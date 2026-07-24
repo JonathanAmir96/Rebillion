@@ -1,8 +1,8 @@
 # systemPatterns.md — Architecture & Non-Negotiable Laws
 
-> Memory Bank file 2/5. Backend decisions here were gated in Phase I
-> (`docs/phase_reports/PHASE_I_BACKEND_REPORT.md`) and audited against the owner's
-> security/performance checklist (`docs/phase_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md`).
+> Memory Bank file 2/5. Backend decisions here were gated in the backend wave
+> (`docs/wave_reports/BACKEND_WAVE_REPORT.md`) and audited against the owner's
+> security/performance checklist (`docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md`).
 > Owning docs win on detail; this file is the map.
 
 ## System architecture overview
@@ -74,7 +74,7 @@ repair (`ACCOUNTS_AUTH.md` §2.4).
 Memory-bank workflow tiers, mapped onto the repo's routing law
 (`docs/60_agents/roles/ORG.md` — route by **blast radius**, not volume):
 
-- **Fable — Specs.** Owns specifications, architecture rulings, phase gates, and
+- **Fable — Specs.** Owns specifications, architecture rulings, wave gates, and
   cross-system reconciliation (the Producer/Lead-Architect seat). Never bulk-generates.
 - **Opus — Logic/Audit.** Hard problems that define rules others consume: formulas,
   curves, boss/arena design, backend architecture, coding-pass briefs, adversarial

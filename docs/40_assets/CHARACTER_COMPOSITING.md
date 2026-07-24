@@ -64,7 +64,7 @@ verbatim** — no parallel naming. `ring`/`amulet` render no layer (invisible sl
 - A `head` equip may declare `hides: [hair]` (full helms) and a `body` equip may declare
   `covers: [legs]` (a robe/overall look — the classic single-piece outfit): every layer named
   in `hides`/`covers` is skipped from the stack while that item is worn. `covers` on a `body`
-  item means Phase D authors **one** animated part spanning torso-to-ankle instead of a
+  item means the content pass authors **one** animated part spanning torso-to-ankle instead of a
   matched pair; the item still occupies only its own slot (`10_systems/ITEMS.md` slot rules
   unchanged — this is a visual field, not an equip rule).
 - The equipment-v2 wave's provisional `shield` / `overall` slot tokens
@@ -206,7 +206,7 @@ shop, no monetization).
 
 ## 8. Style catalog (content file shape)
 
-One Phase D content file, `50_content/styles/style_catalog.yaml`, values-only per tree law:
+One content file, `50_content/styles/style_catalog.yaml`, values-only per tree law:
 
 ```yaml
 id: style_catalog
@@ -236,7 +236,7 @@ The point of this whole contract. Naive per-look generation is the product of ev
 composited generation is the **sum of parts**, and palette swaps multiply looks for free.
 Frame math uses the player's 9 states at mid-budget ≈ 34 frames/full set
 (`ANIMATION_STATES.md` §2). Illustrative first-arc wardrobe (authored counts per
-`docs/ID_REGISTRY.md` reservations; Phase D may adjust):
+`docs/ID_REGISTRY.md` reservations; the content pass may adjust):
 
 | Generated asset | Count | Frames each | Frames total |
 |---|---|---|---|
@@ -255,7 +255,7 @@ each look as its own sheet would cost ~34 frames **per look** — three to four 
 magnitude more. Every future addition stays linear: one new hair = 2 frames, one new outfit
 = ~34–68, one new color = 0.
 
-Generation order (Phase D → art pass): base body first (it defines the skeleton and anchor
+Generation order (the content pass → art pass): base body first (it defines the skeleton and anchor
 map every other part is authored against); then per-part generation feeds the base body's
 frames as the pose reference with `ART_BIBLE.yaml` `pixellab_defaults` plus a
 transparent-background, "part only, no body" instruction — the part inject list stays inside
@@ -263,7 +263,7 @@ transparent-background, "part only, no body" instruction — the part inject lis
 equips reuse the base body's animation via pose-guided per-frame generation rather than
 free generation per frame.
 
-## 10. Engine wiring note (design-level, Phase E)
+## 10. Engine wiring note (design-level)
 
 One parent player node drives the state machine and clip timing from the base body's manifest;
 each layer is a child sprite sharing the parent's flip and frame index — animated parts sample
@@ -285,7 +285,7 @@ nearest/no-mipmap/pixel-snap all inherit unchanged.
   hair swatches, layer-restricted; §5 binds the catalog to those keys.
 - **`20_schemas/item.schema.md` needs the visual fields.** `covers`/`hides` (§2) and an
   implicit "this equip has a sprite part" marker are not in the item schema today; flagged
-  for that schema's owner. Until then, Phase D equip content must not author these fields.
+  for that schema's owner. Until then, content-pass equip content must not author these fields.
 - **Player schema half of the `entity_id` question stays open (narrowed 2026-07-24).** §6
   settles export naming (part IDs), and the appearance fields now land on
   `10_systems/ACCOUNT.md` §3's character record — what remains of the cross-doc question

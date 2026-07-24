@@ -46,8 +46,8 @@ The battle-pass genre pattern is usually a monetization device; Rebillion's is d
 - A **season** is exactly **30 days**, IDs `season_001`–`season_050` (`docs/ID_REGISTRY.md`),
   minted chronologically. Seasons run back-to-back with no gap; day boundaries are the **daily
   reset** at midnight UTC (server clock once live).
-- Season definitions are content files (`50_content/seasons/season_NNN.yaml`, Phase D) conforming
-  to `20_schemas/season.schema.md` (Phase C): values and references only — task lists, mark
+- Season definitions are content files (`50_content/seasons/season_NNN.yaml`) conforming
+  to `20_schemas/season.schema.md`: values and references only — task lists, mark
   values, and reward lanes; every rule lives here.
 - **Interim solo build:** the season calendar is per-install — `season_001` day 1 is the install's
   first launch date, day boundaries at local midnight. Charter progress, gilt purchase, and claims
@@ -127,7 +127,7 @@ inventory slot; COSMETICS.md §1's laws apply verbatim.
 Nothing stat-bearing may be gilt-exclusive or charter-exclusive: consumables, emberstones, and
 equipment in the lanes must all be obtainable through ordinary play at comparable effort. The
 gilt lane buys *more convenience*, never *only-here power*. A season file violating this fails
-review (VALIDATION.md check via `20_schemas/season.schema.md`, Phase C).
+review (VALIDATION.md check via `20_schemas/season.schema.md`).
 
 ### 5.3 Faucet guardrail (vendor-value budget)
 
@@ -147,7 +147,7 @@ earned is ever forfeited (P2).
 ## 6. The gilt unlock
 
 - Purchased any time during a season from the **Charterhouse clerk** in Millbrook (an ordinary
-  town NPC; ID minted in Phase D from the Millbrook or reserved `npc` block) for a `shards` fee
+  town NPC; ID minted in the content pass from the Millbrook or reserved `npc` block) for a `shards` fee
   **bracketed by the character's `level` band** — the bracket table, its derivation, and the
   charge rule are `10_systems/ECONOMY.md` §4.4's (owner directive 2026-07-24; never restated here).
   The clerk quotes the character's current bracket; the fee is charged once, at purchase, and is

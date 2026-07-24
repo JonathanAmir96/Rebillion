@@ -69,7 +69,7 @@ both sides to their normal inventory state untouched.
 | Other ordinary `equip`/`use`/`etc` items | Tradeable by default. |
 | `shards` | Always tradeable, subject to the receiving wallet cap (§3). |
 
-The concrete `tradeable`/`untradeable` field belongs on the item schema (Phase C,
+The concrete `tradeable`/`untradeable` field belongs on the item schema (the schema pass,
 `20_schemas/item.schema.md`, authored, but does not yet define this field) — this doc fixes the
 **policy** the field must encode, not the field itself (Open Questions).
 
@@ -103,11 +103,11 @@ there is no second character ever present to trade with, so no session ever open
   number in §3/§5 are first-pass; retune once live-server telemetry exists. Owner: this doc with
   `10_systems/ECONOMY.md`.
 - The `tradeable`/`untradeable` field's exact name/type has no schema home yet (§4); proposed for
-  `20_schemas/item.schema.md` at Phase C.
+  `20_schemas/item.schema.md` at the schema pass.
 - Capsule prizes (`10_systems/GACHAPON.md` §7) are a named consumer of this field: PA-001
   requires them untradeable/unlistable at dispense, so the field must support a per-instance
   (not per-item-definition) value.
-- Phase D needs a concrete way to mark a one-off quest-minted `etc` item as untradeable (§4) — no
+- the content pass needs a concrete way to mark a one-off quest-minted `etc` item as untradeable (§4) — no
   ID sub-range distinguishes it from an ordinary regional material (`docs/ID_REGISTRY.md`,
   `10_systems/QUESTS.md` §3.1); it must be a per-item authoring flag, not an ID-range rule.
 - Whether enhancement level and soft-pity counters (`10_systems/ENHANCEMENT.md`) travel with a

@@ -102,7 +102,7 @@ own simulation and correcting it otherwise. The interim solo build has no server
 against, so position/velocity are effectively client-simulated only for now; they are still
 tagged `shared` because that is their permanent shape once networked. The concrete reconciliation
 algorithm (tolerance envelope, correction/snap method, speed-cap displacement margin) is owned by
-`70_integrations/GAMEPLAY_SIMULATION.md` §2 (Phase I backend wave); this doc keeps owning only
+`70_integrations/GAMEPLAY_SIMULATION.md` §2 (backend wave); this doc keeps owning only
 the `shared` tag's meaning.
 
 ## 5. The solo build: a `GameState` facade over a local save
@@ -182,7 +182,7 @@ is assumed safe by default.
 - ~~Position/velocity reconciliation algorithm (§4) is explicitly deferred — out of this run's
   scope per `00_vision/SCOPE.md`; do not design it prematurely here.~~ **Resolved 2026-07-24:**
   owned by `70_integrations/GAMEPLAY_SIMULATION.md` §2 (accept-if-plausible tolerance envelope,
-  error-blend vs hard-snap correction, speed-cap displacement margin — Phase I backend wave).
+  error-blend vs hard-snap correction, speed-cap displacement margin — backend wave).
 - Whether the `shards` wallet and bank are per-character (assumed, matching
   `10_systems/INVENTORY.md` §3/§7's default) or ever account-shared is confirmed here as
   **per-character** for the solo build and the interim server; an account-shared purse/vault is a

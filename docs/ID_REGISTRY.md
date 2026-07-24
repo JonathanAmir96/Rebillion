@@ -4,7 +4,7 @@ IDs are semantic + zero-padded, immutable once assigned, and must fall inside th
 block. Collisions or out-of-range IDs fail VALIDATION.md §4. Region composition detail lives
 in WORLD_PLAN.md; this file owns **who may mint which IDs**. The blocks below cover the
 five-island / two-arc world (Lv 1–80, 11 bosses, regions R1–R11): all ID ranges were laid out
-**before any content IDs were minted** (Phase D authored them afterward), which is the only
+**before any content IDs were minted** (the content pass authored them afterward), which is the only
 permitted kind of re-blocking — never renumber minted IDs.
 
 ## Maps — `map_001`–`map_333` (11 region blocks + two extension ranges: raid-bonus + junction fields)
@@ -137,7 +137,7 @@ follow-up wave (see Open Questions).
 ## Items — `item_use_0001`–`0100`
 
 Well-known IDs `0001`–`0016` are reserved with final names so drop tables and shops can
-reference them before item files exist (stats authored in Phase D):
+reference them before item files exist (stats authored in the content pass):
 
 | ID | Name | ID | Name |
 |---|---|---|---|
@@ -155,7 +155,7 @@ reference them before item files exist (stats authored in Phase D):
 
 Tonic tiers bind to level bands per 10_systems/ITEMS.md (v3: seven tiers across the
 authored Lv 1–80+ arcs).
-`0022`–`0060` reserved for Phase D (region specialties, raid consumables, quest consumables).
+`0022`–`0060` reserved for the content pass (region specialties, raid consumables, quest consumables).
 
 **Gear-modification scrolls (equipment-v2 wave; semantics 10_systems/SCROLLS.md):**
 `0061`–`0078` = 18 SKUs, 3 slot families × 2 kinds × 3 tiers, laid out `0061`–`0066`
@@ -345,7 +345,7 @@ ramp keys; binding in CHARACTER_COMPOSITING.md §5).
 ## Seasons — `season_001`–`season_050`
 Owner: 10_systems/BATTLE_PASS.md (the Wayfarer's Charter). One ID per 30-day season, minted in
 chronological order; season content files land under `50_content/seasons/` (schema
-`20_schemas/season.schema.md`, Phase C). `season_001` is the launch season (authored at Phase D);
+`20_schemas/season.schema.md`). `season_001` is the launch season (authored at the content pass);
 `002`–`050` reserved. Charter tasks carry no global IDs — they are per-season keys inside the
 season file. (Block added 2026-07-24, before any season IDs were minted.)
 
@@ -371,4 +371,4 @@ season file. (Block added 2026-07-24, before any season IDs were minted.)
 - Equipment-v2 integration (v3 merge debt): shield/overall content (`0181`–`0200`) and
   scroll content (`item_use_0061`–`0078`) are registered but unauthored; ITEMS.md §2's v3
   slot roster and the schemas/validator must adopt `shield`/`overall`/`req_line` and the
-  scroll vocabulary before that Phase D batch runs. Owner: ITEMS.md + SCROLLS.md wave.
+  scroll vocabulary before that content-pass batch runs. Owner: ITEMS.md + SCROLLS.md wave.

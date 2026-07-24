@@ -295,7 +295,7 @@ unavailable the hit is blocked, not rolled unverifiably (`70_integrations/BACKEN
 The server checks, in order, all `10_systems/SKILL_SYSTEM.md` gates — never the client:
 - **Learned & ranked** — the skill is in the character's learned set at the claimed rank; tier gate
   (Lv 8 / Lv 40) and line gate satisfied (`10_systems/SKILL_SYSTEM.md` §2).
-- **Prerequisite chain** met (`10_systems/SKILL_SYSTEM.md` §2 policy; edges in the skill's Phase D YAML).
+- **Prerequisite chain** met (`10_systems/SKILL_SYSTEM.md` §2 policy; edges in the skill's content-pass YAML).
 - **`cooldown`** elapsed for this skill instance (per-skill, no GCD; `10_systems/SKILL_SYSTEM.md` §5),
   read from the timestamp table (§1.4).
 - **`essence_cost`** payable from the current pool, after `clarity`'s cost reduction

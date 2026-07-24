@@ -12,10 +12,10 @@
   content Lv 1–80 (elites to 82), game cap 300 reserved. A competing two-island
   reconciliation was reverted; version tags (v2/v3) were stripped — the tree reads as
   one design.
-- **Phase D content is complete for the whole world** and the strict validator
+- **content is complete for the whole world** and the strict validator
   (`python3 tools/validate.py`, entry `map_001`, global reachability) passes
   **0 failures / 0 warnings**.
-- **Phase I backend-design suite is landed and gated** (`docs/70_integrations/`), and
+- **backend-design suite is landed and gated** (`docs/70_integrations/`), and
   audited against the owner's security/performance checklist
   (`BACKEND_CHECKLIST_AUDIT_2026-07-24.md`): 14 of 18 requirements fully covered by the
   suite; 4 flags filed (below). Stack decision owner-confirmed.
@@ -27,9 +27,9 @@
   `DISPLAY.md`, 4-slot roster, AB-002) → wiki generator + per-monster animation notes
   (all 234 authored) → **repo-wide md audit** (this branch: ~27 contradiction rulings,
   connectivity 117/117, quest-exp regen landed, 6 mock-ups, UA-002/ES-002;
-  `docs/phase_reports/MD_AUDIT_REPORT_2026-07-24.md`) → **live-ops layer**
+  `docs/wave_reports/MD_AUDIT_REPORT_2026-07-24.md`) → **live-ops layer**
   (`BATTLE_PASS.md` Wayfarer's Charter + `GACHAPON.md` Cogwork Capsule, MON-001/PA-001)
-  → **design-critic pass 01** (`docs/phase_reports/design_reviews/REVIEW_2026-07-24_01.md`):
+  → **design-critic pass 01** (`docs/wave_reports/design_reviews/REVIEW_2026-07-24_01.md`):
   fifth raid `raid_orrery` (56–69, no new map/mob IDs) closing the Lv 56–69 raid drought,
   capsule amendment **PA-002** (10 tickets/week **per account**; prizes and tickets
   bind-on-dispense — no vendor, no trade, no market listing), and the Gilded Charter fee
@@ -40,7 +40,7 @@
 
 ## Immediate priorities (ordered)
 
-1. **Phase E — coding-pass briefs.** The remaining generation phase: per-feature
+1. **the coding pass — coding-pass briefs.** The remaining generation phase: per-feature
    implementation briefs + the VALIDATION §7 Open-Questions rollup index. Route to
    Opus-tier per ORG.md.
 2. **Balance pass (D-gate retune).** ECONOMY prices/fees, tonic bite (overshoots
@@ -50,7 +50,7 @@
 3. **Art pass.** PixelLab briefs per `ART_GENERATION_RUNBOOK.md` — no longer blocked:
    the 16 px tile-scale lock and the DISPLAY.md resolution law are resolved; the
    compositing spike gate (base body + 1 outfit + 2 hairs, COMPOSITING §9) runs first.
-4. **Backend coding pass** (post-briefs): Elixir/OTP skeleton per the Phase I suite;
+4. **Backend coding pass** (post-briefs): Elixir/OTP skeleton per the backend-wave suite;
    resolve the four audit flags before the affected subsystems are written.
 
 ## Active architectural gaps (filed flags — resolve before coding that area)

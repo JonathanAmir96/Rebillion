@@ -23,7 +23,7 @@
 | Persistence boundary (authority tags) | ✅ | §4 resolved by delegation to GAMEPLAY_SIMULATION §2 |
 | Monetization / Collections / Audio / FTUE / Lore / Camera / HUD / Controls | 🟡 | Designed; tile-scale-dependent values + deep hooks open |
 
-## Backend design (`docs/70_integrations/`, Phase I — all landed & gated)
+## Backend design (`docs/70_integrations/`, the backend wave — all landed & gated)
 
 | Doc | Status | Notes |
 |---|---|---|
@@ -37,7 +37,7 @@
 | TELEMETRY_ANALYTICS | 🟡 | Balance telemetry done; **APM/ops unowned (flag P9)** |
 | BUILD_DISTRIBUTION | 🟡 | Pipeline designed; storefront/CI/signing/platform sign-off open |
 
-## Content (`docs/50_content/` — Phase D complete, validator-clean)
+## Content (`docs/50_content/` — content pass complete, validator-clean)
 
 | Type | Count | Type | Count |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Not minted (reserved blocks): shields/overalls `item_equip_0181`–`0200`, scrol
 
 ## What "done" means for the next milestones
 
-- **Phase E:** per-feature briefs referencing (never restating) owning docs; VALIDATION
+- **The coding pass:** per-feature briefs referencing (never restating) owning docs; VALIDATION
   §7 rollup built; each brief names its ORG.md tier route.
 - **Balance pass:** first-pass numbers replaced with ratified ones in owning docs only;
   content untouched except regenerated values.

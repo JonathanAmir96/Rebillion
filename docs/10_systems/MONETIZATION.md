@@ -70,7 +70,7 @@ the equipped gear keeps supplying all stats. Ownership is server-authoritative; 
 `10_systems/COSMETICS.md` §5, the owner doc for the earned cosmetic system; a future premium
 store sells into that same layer under this doc's charter, minting its own reserved ID block
 (never `10_systems/COSMETICS.md`'s earned blocks). The paper-doll layer ordering must still be
-settled before the Phase E coding pass fixes the character render pipeline.
+settled before the coding pass fixes the character render pipeline.
 
 ### 3.2 Sponsor & supporter billboards
 
@@ -97,7 +97,7 @@ revive tokens) · durability systems introduced as a monetization hook
 
 ## 4. Premium currency (provisional)
 
-`gleam` — proposed Provisional GLOSSARY token (pending promotion at a phase gate). Bought
+`gleam` — proposed Provisional GLOSSARY token (pending promotion at a gate). Bought
 with real money only; spends only in the cosmetic/supporter store; account-bound; never
 trades, never converts to `shards` (§2.5). Semantics beyond this paragraph (denominations,
 pricing) are deferred to the live-service arc.
@@ -110,10 +110,10 @@ told about and asserts nothing. The solo interim build ships **none** of this.
 
 ## Open Questions
 
-- `gleam` token name is Provisional (GLOSSARY) — promote or rename at the next phase gate.
+- `gleam` token name is Provisional (GLOSSARY) — promote or rename at the next gate.
 - ~~Exact cosmetic slot list~~ **resolved 2026-07-24:** the slot list is owned by
   `10_systems/COSMETICS.md` §5 (title / weapon skin / outfit skin / dye / crest flourish).
-  Still open: the paper-doll layer *order*, which must land before Phase E fixes the character
+  Still open: the paper-doll layer *order*, which must land before the coding pass fixes the character
   render stack — owner: `10_systems/COSMETICS.md` with the render-stack pass.
 - Are any convenience purchases (e.g., cosmetic-adjacent quality-of-life like extra character
   slots) acceptable under the charter? Default: character slots yes (no in-world power),

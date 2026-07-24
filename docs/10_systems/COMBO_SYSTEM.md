@@ -130,4 +130,4 @@ the edge, never the entry fee (P2).
   (`10_systems/JOBS.md` §1.1) after the balance pass tunes the thresholds above — the trial must
   stay clearable by any 1st-job kit.
 - Combo-counter accessibility (reduced motion / disable flash) belongs with
-  `40_assets/UI_ART_SPEC.md`'s Phase C amendment channel; flagged, not specified here.
+  `40_assets/UI_ART_SPEC.md`'s schema-pass amendment channel; flagged, not specified here.

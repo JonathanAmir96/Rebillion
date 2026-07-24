@@ -51,7 +51,7 @@ Level-up grants skill points; `10_systems/LEVELING.md` §5 delegates the **magni
   (first-job or same-specialization) at a minimum rank. Chains are **short and shallow**
   (`00_vision/PILLARS.md` P2, no trap builds) — typical patterns: a specialization capstone requiring
   its first-job feeder at rank ≥ 3–5, or a passive requiring the active it enhances at rank ≥ 1. The
-  concrete prereq **edges** live in each skill's Phase D YAML (`prerequisites: [{skill, min_rank}]`);
+  concrete prereq **edges** live in each skill's content-pass YAML (`prerequisites: [{skill, min_rank}]`);
   this doc owns only the rule that (a) prereqs reference **first-job or same-spec** skills — never a
   sibling spec (`10_systems/JOBS.md` §1 branch), (b) a skill is un-rankable until its prereqs are
   met, and (c) a respec that would break a prereq refunds the dependent ranks too (§4).

@@ -176,8 +176,7 @@ verb and no new interactable type. The five signatures and the stage line-ups th
 Map placement is `docs/WORLD_PLAN.md`'s and the map IDs above are cited from it, never minted here.
 `raid_orrery`'s three stage names are the shared open maps' own authored names, not parallel raid-only
 names — the instance is the same room under a different entry context (§4's shared-stage rule).
-Concrete per-stage numbers (required counts, spawn sets, lever counts, cycle periods) are Phase D
-content authored against the pattern + signature this table fixes.
+Concrete per-stage numbers (required counts, spawn sets, lever counts, cycle periods) are content authored against the pattern + signature this table fixes.
 
 **Why the orbit is not the tide.** The two rhyme and are not the same lever. (a) *Mechanism:* the
 orbit is authored geometry — `moving_platforms` (`20_schemas/map.schema.md`,
@@ -352,7 +351,7 @@ from every guaranteed grant above.
   DPS check. No monsters spawn in a bonus room.
 - **The chance table.** Every reactor rolls the raid's bonus table, built only from
   `10_systems/DROPS.md` §2's existing named buckets — this doc fixes the row shape, `10_systems/DROPS.md`
-  owns the bucket values and Phase D owns the concrete per-raid SKUs:
+  owns the bucket values and the content pass owns the concrete per-raid SKUs:
 
 | Row | Bucket | Notes |
 |---|---|---|
@@ -394,7 +393,7 @@ Supporting reward rules (unchanged in shape):
   subject to loot arbitration.
 - **Raid-exclusive consumables.** Raid stage devices and clear rewards may grant raid-exclusive
   use items minted from the reserved `item_use` range (`docs/ID_REGISTRY.md`, `item_use_0021`–
-  `0060` block); concrete items are Phase D content.
+  `0060` block); concrete items are content.
 - **First-ever clear (one-time).** Separate from the daily beat (D): each raid also grants a
   one-time first-*ever*-clear reward per character, folded into `10_systems/LEVELING.md` §4's
   "other" (≈5%) one-time-grant budget alongside first-kill and discovery grants
@@ -444,7 +443,7 @@ never across a save.
   legacy phrasing or `pq_<name>` tokens — at minimum `00_vision/GLOSSARY.md` (token family
   block), `00_vision/SCOPE.md`, `docs/WORLD_PLAN.md`, `docs/ID_REGISTRY.md` (map/quest
   conventions + token block), `10_systems/QUESTS.md` (Open Questions), `20_schemas/quest.schema.md`,
-  `CLAUDE.md`, and the phase reports. Siblings are revising several of these in parallel; run
+  `CLAUDE.md`, and the wave reports. Siblings are revising several of these in parallel; run
   `docs/VALIDATION.md` §1–§2 across the tree after all v3 edits land to confirm no legacy
   phrasing survives. Owner: orchestrator, with this doc as the reference.
 - **Resolved — v1 "Rift raid" collision reconciled.** `10_systems/social/PARTY.md` §6 now
@@ -497,11 +496,11 @@ never across a save.
 - **Resolved — arc-2 ID ranges minted.** `map_240`–`244`, `map_320`–`324`, `mob_178`,
   `mob_234`, the arc-2 herald NPCs, and the arc-2 intro/handler quest slots all sit inside
   `docs/ID_REGISTRY.md`'s extended blocks, and the `frostpeak`/`arcane_reach`/`voidshore`
-  slugs are live in `00_vision/GLOSSARY.md` (only `rift` stays reserved-future). Phase D
+  slugs are live in `00_vision/GLOSSARY.md` (only `rift` stays reserved-future). The content pass
   landed the content and `docs/VALIDATION.md`'s checks pass — nothing remains open here.
 - **Resolved — "raid herald" is minted.** `00_vision/GLOSSARY.md` carries `raid_herald` as a
   Provisional NPC archetype with exactly the promotion condition this entry asked for ("promote if
-  Phase D NPC content uses it as a field value"). No content file uses it as a field value yet, so
+  content-pass NPC content uses it as a field value"). No content file uses it as a field value yet, so
   the entry correctly stays Provisional — but the request itself is satisfied. Nothing open here.
   **Flagged, not acted on (2026-07-24, `raid_orrery` herald pass):** the promotion condition cannot
   be met by NPC content as the schemas stand. `20_schemas/npc.schema.md`'s `role` enum has no
@@ -577,7 +576,7 @@ never across a save.
   the route, and it now costs a never-pausing run clock; (c) there is no **abandon-run** action
   anywhere in this doc, PARTY.md or DEATH_PENALTY.md, so a party that cannot complete a stage — e.g.
   a 3-member party that loses one member before a 3-actor simultaneous puzzle — can only wait out
-  the run clock or log out into (a). A Phase D authoring constraint (simultaneous-actor count ≤ the
+  the run clock or log out into (a). A content-pass authoring constraint (simultaneous-actor count ≤ the
   3-member entry floor) covers the puzzle case; (a) and (b) need owner rulings in
   `10_systems/PERSISTENCE.md` and `10_systems/DEATH_PENALTY.md`.
 - **Disconnect grace: 60 s here, 90 s in the tree's only authority.** §3 and
@@ -622,9 +621,9 @@ never across a save.
   thaw's brazier count and melt duration, the orbit's per-shard `path`/`speed`/`pause_s` values and
   its phase offsets (and, on `map_278`, the simultaneous-actor count, capped at the 3-member entry
   floor by the authoring constraint in the death/disconnect entry above), the tide's surge period and its interaction with
-  `15_maps_system/MAP_TRAVERSAL.md` footholds. Each is Phase D content; none can be validated by
+  `15_maps_system/MAP_TRAVERSAL.md` footholds. Each is content; none can be validated by
   `docs/VALIDATION.md` until authored. Flagged rather than guessed per CLAUDE.md Law 4. Owner:
-  Phase D content pass against this doc's §4 table.
+  content pass against this doc's §4 table.
 - **Do the tide/beat signatures need a new interactable param?** §4 asserts every signature is
   buildable from the existing `quest_object` / `reactor` types with no new param, and the haul and
   thaw clearly are. The **beat** (a hazard firing on a fixed cycle) and the **tide** (a map-wide
@@ -691,14 +690,14 @@ never across a save.
   (≈ 53.7 `/played` h** — `10_systems/LEVELING.md` §1 cum 118.2 h @ Lv 70 − 64.5 h @ Lv 55),
   the third being 5.5× either other and ≈ 1.6× the whole of Arc 1, covering all of Arcane
   Reach — no `raid_token` faucet and no §6.D daily group beat for the game's longest stretch
-  (`docs/phase_reports/design_reviews/REVIEW_2026-07-24_01.md` Proposal 2). The owner chose
+  (`docs/wave_reports/design_reviews/REVIEW_2026-07-24_01.md` Proposal 2). The owner chose
   **option A**: `raid_orrery` at band 56–69 reusing `map_277`–`map_279` → `map_284`
   (Aetheron, `mob_206`), minting no map or mob IDs. Option B (widening the neighboring bands
   to meet) was rejected — it would seat over-leveled parties in under-leveled raids, which is
   exactly what §3's both-ends gate exists to prevent. The arc-2 bands now tile 45–80 with no
   hole. The two arc-1 windows stay open by design (both under 10 h, both inside dense Arc-1
   content); revisit only if telemetry says otherwise.
-- **`raid_orrery` authoring debt (Phase D follow-up).** The rules, IDs and placement landed
+- **`raid_orrery` authoring debt (content-pass follow-up).** The rules, IDs and placement landed
   2026-07-24, then the herald, the §4 signature/stage assignments, the bonus room `map_329` and its
   `drop_raid_bonus_orrery` table followed the same day. Still owed, none of it blocking:
   (a) ~~**Herald NPC.**~~ **Resolved 2026-07-24 (owner).** The owner chose *extend the incumbent*
@@ -720,7 +719,7 @@ never across a save.
   (d) **SKUs.** `item_equip_0301`–`0302` and `item_cosmetic_0065`–`0066` are reserved and still
   **unauthored**; `10_systems/ITEMS.md` §13 and `10_systems/COSMETICS.md` §4 now carry the ID
   ranges (2026-07-24 consistency sweep), and §13's per-raid price rows already cover the fifth
-  raid unchanged — only the concrete SKU rows are owed at Phase D.
+  raid unchanged — only the concrete SKU rows are owed at the content pass.
   (e) ~~**Sibling docs that enumerate four raids** and need the fifth.~~ **Done 2026-07-24
   (consistency sweep).** PARTY §6, SPAWN §7, COMBAT_FORMULA §13.3, DROPS §5.4, ITEMS §13,
   COSMETICS §4, AUDIO_DESIGN, ENHANCEMENT, ONBOARDING_FTUE, DEATH_PENALTY §5.3, BATTLE_PASS,

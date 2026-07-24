@@ -21,7 +21,7 @@ Every interactable carries:
 |---|---|
 | `id` | Unique within the map, `snake_case` |
 | `type` | One of the 10 types below |
-| `rect` \| `position` | Tile-local placement (map schema, `20_schemas/map.schema.md`, Phase C, fixes the exact shape) |
+| `rect` \| `position` | Tile-local placement (map schema, `20_schemas/map.schema.md`, the schema pass, fixes the exact shape) |
 | `interact_prompt` | UI text on approach (`10_systems/HUD.md`); omitted for auto-triggered types (`loot_drop`, an `edge` portal) |
 
 Collision layer: all types below sit on layer **9 (`interactable`)** except `loot_drop`, which
@@ -178,7 +178,7 @@ interactability gate.
 - `storage_chest` `scope` (§8) — per-character or account-wide banks — is an open design call for
   `10_systems/ECONOMY.md`/`10_systems/PERSISTENCE.md`.
 - `reactor`/`quest_object` default `respawn_timer_s` (60 s) is a first-pass number; may need per-
-  region tuning once Phase D populates real material nodes.
+  region tuning once the content pass populates real material nodes.
 - Exact tile-local placement typing (`rect` vs `position` per type) is deferred to
-  `20_schemas/map.schema.md` (Phase C); this doc only names which shape each type conceptually
+  `20_schemas/map.schema.md`; this doc only names which shape each type conceptually
   needs.

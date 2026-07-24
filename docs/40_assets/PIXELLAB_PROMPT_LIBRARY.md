@@ -742,7 +742,7 @@ collisions are recorded as **proposals for that channel**, not recipes:
 - **Parallax has no seamless mechanism (§4.4).** No tool in the verified surface produces a
   horizontally-looping non-tiled band, and `ART_GENERATION_RUNBOOK.md` §5 has no QA line for the
   class. Either parallax needs a tiling post-pass or the band is composited/mirrored in-engine — a
-  Phase E decision, not a generation-time one.
+  coding-pass decision, not a generation-time one.
 - **`pose_ref` is unreachable (§1.2).** AB-002 added it to `pixellab_defaults.per_asset_injects_only`
   as "base-body frames as pose guide", but no tool accepts a pose reference in the sense that inject
   means — the same class of gap as `negatives` (§0.1(3)). Both are flagged for `ROLE_ART_DIRECTOR`:

@@ -45,7 +45,7 @@ target (`10_systems/HUD.md` chrome included), so nothing ever draws at a mixed p
   not designed (it would break integer-only law) — revisit only if hardware telemetry ever
   demands it.
 - **Windowed default size** (largest-fit-with-margin, §1) is a coding-pass heuristic, not a
-  design number — flag for Phase E rather than inventing a constant here.
+  design number — flag for the coding pass rather than inventing a constant here.
 - **Ultrawide:** pillarboxed at integer scale by §2; whether a wider render base ever becomes
   an option is an `ART_BIBLE.yaml` amendment-channel question (resolution policy is locked),
   not this doc's.

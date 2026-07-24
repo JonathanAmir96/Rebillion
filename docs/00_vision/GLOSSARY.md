@@ -156,23 +156,23 @@ WORLD_PLAN.md/MAP_CONNECTIONS.md) · `longship` (paid
 `level_gate` (optional portal property: minimum `level` to pass; rules MAP_CONNECTIONS.md §9).
 The earlier free-warp "waygate" mechanism is retired — that token is invalid in content.
 
-## Provisional (pending promotion at a phase gate)
+## Provisional (pending promotion at a gate)
 - `combo_momentum` — the player-only sustained damage-dealt multiplier built by chaining
   distinct damage sources (basic attack + `deal_damage` actives) inside the chain window ·
   `combo_burst` — the finisher reward for a three-distinct-source sequence. Owner:
   10_systems/COMBO_SYSTEM.md (which also owns all magnitudes/timing). Promote both at the
-  next phase gate once content or schemas consume them as field values.
+  next gate once content or schemas consume them as field values.
 - `gleam` — premium cosmetic-only currency (real money; account-bound; never converts to or
   from `shards`). Owner: 10_systems/MONETIZATION.md (MON-001). OQ: promote or rename at the
-  next phase gate.
+  next gate.
 - `raid_herald` — NPC archetype: the staging-area NPC that fronts a raid's entry
-  (10_systems/social/RAID.md). Promote if Phase D NPC content uses it as a field value.
+  (10_systems/social/RAID.md). Promote if content-pass NPC content uses it as a field value.
 - `guild_level` — a guild's progression tier, raised by `guild_contribution`
   (10_systems/social/GUILD.md §9). Promote if it becomes a field value in guild content/schemas.
 - Cosmetic categories — `title` (cosmetic display string; grants from collection milestones,
   10_systems/COLLECTIONS.md §7, and raid SKUs) · `dye` · `skin` · `crest_flourish`; owner
   10_systems/COSMETICS.md (§2), which is the character-display consumer `title`'s original
-  promotion condition waited on. Promote all four at the next phase gate once the first
+  promotion condition waited on. Promote all four at the next gate once the first
   cosmetic content batch consumes them. (`title` originally ported from the
   equipment-v2/F-gate wave at the v3 merge.)
 - `shield` / `overall` — equipment slot tokens from the equipment-v2 wave (off-hand
@@ -184,7 +184,7 @@ The earlier free-warp "waygate" mechanism is retired — that token is invalid i
   10_systems/ITEMS.md. (Equipment-v2 wave.)
 - Scroll vocabulary — `scroll_kind` (`aspect` · `temper`), `scroll_tier` (`steady` ·
   `bold` · `perilous`), `slot_family` (`weapon_family` · `armor_family` ·
-  `accessory_family`); owner 10_systems/SCROLLS.md. Promote when Phase D scroll content
+  `accessory_family`); owner 10_systems/SCROLLS.md. Promote when content-pass scroll content
   lands.
 - Raid-stage family (owner: 10_systems/social/RAID.md; added 2026-07-24, promote at the next
   gate): `raid_run_timer` (the 30-min whole-run clock, RAID §4.1) · `raid_bonus_timer` (the
@@ -205,5 +205,5 @@ The earlier free-warp "waygate" mechanism is retired — that token is invalid i
 ## Open Questions
 - None blocking. (The `haste` move/attack split was resolved at the B gate: kept combined;
   conversion percentages owned by 10_systems/STATS.md §5. Reopen only if animation breakpoints
-  demand it. Charter and capsule families promote at the next phase gate — owner
+  demand it. Charter and capsule families promote at the next gate — owner
   confirmations 2026-07-24.)

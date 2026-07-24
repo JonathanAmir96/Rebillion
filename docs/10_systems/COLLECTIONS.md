@@ -26,7 +26,7 @@ restates those fields (P5, CLAUDE.md Law 2).
 
 **Consequence:** landing a monster in `50_content/monsters/` (with its paired drop table)
 **automatically adds its bestiary entry** — no separate authoring step, no `bestiary_NNN` file,
-no entry to keep in sync. A Phase D region batch that lands `mob_028`–`047` gets Verdant
+no entry to keep in sync. A content-pass region batch that lands `mob_028`–`047` gets Verdant
 Hollow's 20-entry set "for free" the moment those files pass `docs/VALIDATION.md`. If a monster
 is ever renumbered or reslotted (it cannot be, per CLAUDE.md Law 3 / ID_REGISTRY immutability),
 its bestiary entry moves with it automatically — there is nothing to renumber on this doc's
@@ -142,12 +142,12 @@ character per milestone, same non-repeatable posture as `10_systems/QUESTS.md` �
 A **title** is a short cosmetic display string a character can hold and equip for others to see
 (the equipped-title slot and display surfaces are `10_systems/COSMETICS.md` §5–§6's). This doc fixes
 **which milestones grant a title slot and how many slots exist**; it does not fix the display
-strings themselves (Phase D content/flavor pass names them, exactly as monster `flavor` text is
+strings themselves (content/flavor pass names them, exactly as monster `flavor` text is
 authored, not this doc) nor how/where a title renders (HUD/`UI_ART_SPEC.md`'s, §9).
 
 Title slots (23 total, all one-time):
 - **11 boss titles** — one per region boss, granted on that boss's first `logged` kill (e.g., a
-  title tied to defeating Cindermaw). Named by Phase D alongside that boss's flavor text.
+  title tied to defeating Cindermaw). Named by the content pass alongside that boss's flavor text.
 - **11 region-capstone titles** — one per region, granted when every `mob_NNN` in that region's
   block (all tiers) reaches `logged`.
 - **1 global capstone title** — granted at 234/234 `logged` across the five islands.
@@ -186,7 +186,7 @@ row treatment for §4) goes through `UI_ART_SPEC.md`'s amendment channel, not th
   enumerates exactly three faucets and states "no other faucet exists"; §6's own rules assume a
   closed list for inflation guardrails. This doc's §6 set-completion `shards` idea needs an
   explicit `10_systems/ECONOMY.md` amendment (a fourth faucet line, one-time and capped like
-  the reallocation-fee treatment) before Phase D wires it. Until then, ship titles only for set
+  the reallocation-fee treatment) before the content pass wires it. Until then, ship titles only for set
   completion; the per-species first-kill `exp` grant is unaffected (it is already budgeted inside
   LEVELING §4's existing Other-5% bucket, not a new faucet).
 - **"Title" as shared vocabulary — consumer landed (2026-07-24).** `title` sits in GLOSSARY
@@ -194,7 +194,7 @@ row treatment for §4) goes through `UI_ART_SPEC.md`'s amendment channel, not th
   character-display consumer this entry waited on: this doc keeps owning **which milestones grant**
   the 23 titles (§7, as server grant flags), COSMETICS owns the equipped-title slot and display.
   Remaining: the GLOSSARY promotion itself is a phase-gate call.
-- **Boss/region/global title display strings** are unauthored placeholders (§7); Phase D names
+- **Boss/region/global title display strings** are unauthored placeholders (§7); the content pass names
   all 23 alongside each region's flavor-text pass. Which doc/role owns naming them (region
   content batch vs. a dedicated title-flavor pass) is unresolved.
 - **Sighting range definition — resolved at the F/G reconciliation:** `sighted` triggers at

@@ -15,7 +15,7 @@ formula may drop to Sonnet.
 **Reads first:** GLOSSARY.md, PILLARS.md, SCOPE.md, then every doc its task names.
 
 **Deliverable contract:** system docs with formulas in closed form (tables are checksums,
-formulas are truth), budget tables Phase D can copy without thinking, schema docs in the
+formulas are truth), budget tables the content pass can copy without thinking, schema docs in the
 §Purpose/§Fields/§Enums/§Example/§Validation/§Template shape.
 
 **Definition of done:** no consumer doc contradicts the change; enum families still match

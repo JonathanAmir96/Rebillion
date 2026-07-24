@@ -11,8 +11,8 @@ walks across Emberfoot Isle (`map_001`–`016`, `docs/WORLD_PLAN.md` §R1) in ro
 hour, which mechanic each beat teaches, and what device teaches it. This doc invents no new
 rules — every mechanic cited below is defined in its owning system doc; this doc only sequences
 them onto the region's existing maps and quest block (`quest_001`–`010`, `npc_001`–`010`,
-`docs/WORLD_PLAN.md` §R1). Exact quest/NPC content authoring is Phase D's; this doc fixes the
-*shape* of the hour Phase D content must hit.
+`docs/WORLD_PLAN.md` §R1). Exact quest/NPC content authoring is the content pass's; this doc fixes the
+*shape* of the hour content must hit.
 
 ## 1. Design intent
 
@@ -47,7 +47,7 @@ the **top** of the `10_systems/QUESTS.md` §4 bands, and the island's one-time f
 (dungeon first-entry, the secret map, the Cindermaw kill) are budgeted from `10_systems/LEVELING.md`
 §4's "other" (≈5%) slice. Emberfoot's guided density is deliberately richer than open-world
 pacing — the grace-band island is exactly where a compressed curve is safe (0% death loss, §1) —
-so the **Lv-8 ferry gate stays a real ≈60-minute promise**, not a soft "≈first hour." Phase D's
+so the **Lv-8 ferry gate stays a real ≈60-minute promise**, not a soft "≈first hour." the content pass's
 Emberfoot content pass must sum quest + first-clear `exp` to ≥ `exp_to_next(7)` = **3,800 `exp`**
 (a full Lv 7→8 level — comfortably more than the ≈6-minute overage requires) and sanity-check
 real kills-to-Lv-8.
@@ -208,7 +208,7 @@ system already uses. This keeps the FTUE fully inside the authority model
   60-minute promise. **Budget verified at the 2026-07-24 quest-exp regen:** the authored
   `quest_001`–`010` block sums to 3,804 `exp` on the ratified curve — ≥ the 3,800 §2 target even
   before the one-time first-clear grants (`tools/regen_quest_exp.py`;
-  `docs/phase_reports/MD_AUDIT_REPORT_2026-07-24.md`). Still open: sanity-check real
+  `docs/wave_reports/MD_AUDIT_REPORT_2026-07-24.md`). Still open: sanity-check real
   kills-to-Lv-8 against LEVELING's unmeasured ≈480-kills/hour assumption once playable.
 - Whether the Kiln Heart arena portal (`map_016`) should carry a soft level-suggestion gate (a
   sign/dialogue warning, not a hard block) for a player who rushes there under-leveled is undecided
@@ -216,9 +216,9 @@ system already uses. This keeps the FTUE fully inside the authority model
   for a playtesting pass.
 - Whether the elder's-hall opening quest should be a single quest or a short 2–3 quest
   introductory chain (affecting exactly how many of `quest_001`–`010` Beats 2–5 consume before
-  reaching the dungeon) is Phase D content authoring, not fixed here.
+  reaching the dungeon) is content authoring, not fixed here.
 - This doc assumes the interior order `map_002` inn / `map_003` outfitter / `map_004` elder's hall,
   reading `docs/WORLD_PLAN.md` §R1's listed order ("inn, outfitter, elder's hall") as sequential;
-  if Phase D assigns those three IDs differently, only this doc's beat-to-map labels need
+  if the content pass assigns those three IDs differently, only this doc's beat-to-map labels need
   relabeling, not its sequence or teaching intent.
 

@@ -23,7 +23,7 @@ pixel-rendering citation (see Open Questions on the two-name discrepancy there).
 **logical frame** — that convention does not change here. What this doc adds is the second stage:
 those named frames are **packed** into one PNG per entity (the atlas), at fixed grid positions this
 doc defines, and a manifest sidecar (§7) records exactly which named frame occupies which cell. A
-tool/build step (owned by the eventual Phase E coding pass, not authored here — see Open Questions)
+tool/build step (owned by the eventual coding pass, not authored here — see Open Questions)
 performs the packing; nothing in this doc requires an artist to hand-place cells.
 
 ## 2. Atlas contract (power-of-two, padding, extrusion)
@@ -145,7 +145,7 @@ no per-frame pivot variation exists. In Godot 4's `AnimatedSprite2D`: `centered 
 `offset = Vector2(0, -ch/2)` places the node's local origin at the content box's bottom-center
 (derivation: default centered draws the texture's geometric center at the origin; shifting the draw
 by `-ch/2` on Y moves the origin to the bottom edge instead). E.g. `medium` → `offset = (0, -24)`.
-This is a design-level implementation note for the Phase E coding pass, not new pixel-rendering law —
+This is a design-level implementation note for the coding pass, not new pixel-rendering law —
 `30_engineering/ENGINEERING_STANDARDS.md`'s pixel-rendering rules (nearest filter, no mipmaps, pixel
 snapping) are unchanged and cited, not restated (§8).
 
@@ -309,6 +309,6 @@ One folder per `mob_NNN`/`npc_NNN` (rather than a flat `monsters/mob_010.png` al
   manifest sidecar itself (power-of-two dimensions, `hit_frame` present on every `attack`/`cast` row,
   `states` keys agreeing with the entity's own `animation_states` list). Flagged for
   `docs/VALIDATION.md`'s owner to extend §6 (or add a check) once this contract is in active use.
-- **Packing tool ownership is unassigned.** Whether the frames→atlas build step (§1) is a Phase D
-  content-authoring tool or a Phase E coding-pass utility is not settled by any doc read for this
+- **Packing tool ownership is unassigned.** Whether the frames→atlas build step (§1) is a content-pass
+  content-authoring tool or a coding-pass utility is not settled by any doc read for this
   task; flagged for `60_agents/` scoping.

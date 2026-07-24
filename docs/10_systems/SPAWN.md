@@ -172,10 +172,10 @@ the instance, per the boss respawn decision in §3 and the re-entry model in
   lengths at design granularity) is a `20_schemas/map.schema.md` / `tools/` implementation detail;
   flagged for the validator owner.
 - `target_count`/`max_concurrent` defaults (§2, §4) are first-pass and tunable per region once
-  Phase D populates real zones.
+  the content pass populates real zones.
 - **Resolved (2026-07-24, owner ruling): the absolute-count spawn model is adopted.** §1 now
   carries the `20_schemas/map.schema.md` `{mob, count}` shape (target-population maintenance;
-  `target_count` = sum) — the model all minted Phase D maps already use. The old weighted-random
+  `target_count` = sum) — the model all minted content-pass maps already use. The old weighted-random
   sketch is retired.
 - **Resolved:** the town/interior combat-free rule (§2) is confirmed and owned by
   `15_maps_system/MAPS_SYSTEM.md` §6; if that doc ever allows interior combat, §2's table needs
@@ -183,5 +183,5 @@ the instance, per the boss respawn decision in §3 and the re-entry model in
 - Whether the regional-boss "arena-entry instanced" mechanism (§3) is a true per-player instance
   or a shared arena that resets on empty is left to `15_maps_system/MAPS_SYSTEM.md`; both satisfy
   this doc's "no long timer" intent.
-- Raid add-wave count/pacing is not budgeted here — it is authored per-boss in Phase D monster
+- Raid add-wave count/pacing is not budgeted here — it is authored per-boss in content-pass monster
   data, not a SPAWN.md rule.

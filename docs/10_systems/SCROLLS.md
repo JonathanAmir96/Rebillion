@@ -139,9 +139,9 @@ perfect affix set. Net intent: **sink-dominant at every level band**.
 
 ### 4.1 Drops
 Per `10_systems/DROPS.md` §5 tier shapes (this doc cites, it does not author the tables — those are
-Phase D content against DROPS.md's shapes): `normal` mobs carry scroll rows at the `rare` chance
+content against DROPS.md's shapes): `normal` mobs carry scroll rows at the `rare` chance
 bucket (`10_systems/DROPS.md` §2); `elite` mobs at `uncommon`; bosses may carry `bold`/`perilous`
-rows. Exact rows and which SKU sits where are Phase D drop-table content.
+rows. Exact rows and which SKU sits where are content-pass drop-table content.
 
 **Raid bonus rooms.** The five raid bonus rooms (`10_systems/social/RAID.md` §6.E, `map_325`–
 `map_329`) are a named scroll source: every `reactor` there rolls its raid's bonus table, which
@@ -172,7 +172,7 @@ hook; the concrete price rows in `10_systems/ECONOMY.md` §4.1 are an Open Quest
 
 ### 4.3 Quest rewards
 Scrolls appear as quest rewards banded by region per `10_systems/QUESTS.md` (cited only; magnitudes
-and which quests grant which SKU are that doc's / Phase D's).
+and which quests grant which SKU are that doc's / the content pass's).
 
 ### 4.4 Faucet/sink balance
 Scroll **purchases** (§4.2) and **consumed-on-fail attempts** (§2) are `shards`/item sinks that scale
@@ -195,7 +195,7 @@ Phase-D reservation). This doc owns only the **intra-block layout convention**:
 | `0067`–`0072` | `armor_family` | same order |
 | `0073`–`0078` | `accessory_family` | same order |
 
-SKU display names are Phase D content (`20_schemas/item.schema.md`).
+SKU display names are content (`20_schemas/item.schema.md`).
 
 ## 6. Authority (`10_systems/PERSISTENCE.md` §1)
 
@@ -264,6 +264,6 @@ line count, same budget.
   lower success) is wanted is deferred; it would be a new `scroll_kind` and a new ID sub-block within
   the §5 reserved `0079`–`0090`, not a change to these SKUs. Owner: this doc.
 - **Drop/quest scroll placement.** Exact `10_systems/DROPS.md` §5 rows (which mobs/bosses carry which
-  SKU and tier) and `10_systems/QUESTS.md` region banding (§4.1/§4.3) are Phase D content against
+  SKU and tier) and `10_systems/QUESTS.md` region banding (§4.1/§4.3) are content against
   those docs' shapes; this doc fixes only the buckets (`rare`/`uncommon`, boss `bold`/`perilous`) and
   the vendor `steady`-only rule (§4.2). Flagged for the D content batch.

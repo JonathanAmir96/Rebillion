@@ -51,7 +51,7 @@ or it reasons across systems; volume of mechanical work is the only reason to go
 | Easy — low-ambiguity template fill | **Haiku** | normal-mob YAML from a manifest, drop/item table rows, token scans, stub docs |
 | Medium — judgment inside a fixed contract | **Sonnet** | region map batches, quests/NPCs, elite monsters, schema docs, asset specs, doc reviews |
 | Hard — defines rules others consume / cross-system | **Opus** | core formulas, leveling/economy curves, schemas for combat entities, boss + arena design, backend architecture, coding-pass briefs |
-| Orchestration — plan, gate, reconcile, review | **Top tier (producer)** | phase gates, world-graph reconciliation, conflict resolution; never bulk-generates |
+| Orchestration — plan, gate, reconcile, review | **Top tier (producer)** | wave gates, world-graph reconciliation, conflict resolution; never bulk-generates |
 
 **Escalation rule:** any agent that hits unresolved ambiguity files an `## Open Questions`
 entry and (if blocked) escalates one tier up via the producer — never guesses.

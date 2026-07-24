@@ -10,7 +10,7 @@ References: 00_vision/GLOSSARY.md, 00_vision/PILLARS.md, 10_systems/JOBS.md,
 
 Defines the content shape of one **skill** (`skill_<line>_NNN`, plus `skill_novice_NNN`) — the 94
 line skills + 4 novice skills (98 total) in `00_vision/SCOPE.md` / `10_systems/JOBS.md` v3. A skill file is the
-data a Phase D author fills and the coding pass loads: an identity that must match a
+data a content-pass author fills and the coding pass loads: an identity that must match a
 `10_systems/JOBS.md` roster row exactly, a targeting shape from `10_systems/SKILL_SYSTEM.md` §6, an
 `essence` cost and cooldown, and a `level_data` table of ordered effect ops drawn from the
 `10_systems/SKILL_EFFECTS.md` registry, interpolated per `10_systems/SKILL_SYSTEM.md` §4. It is read
@@ -95,8 +95,8 @@ Every enum value comes from its owning registry; this schema points, never redef
 ## Example
 
 ```yaml
-# illustrative — real instances land in Phase D. Identity matches the JOBS.md roster row
-# (skill_weaver_007 "Fireball"); level_data numbers are first-pass and get tuned in Phase D.
+# illustrative — real instances land in the content pass. Identity matches the JOBS.md roster row
+# (skill_weaver_007 "Fireball"); level_data numbers are first-pass and get tuned in the content pass.
 id: skill_weaver_007
 schema: 20_schemas/skill.schema.md
 references: [SKILL_SYSTEM, SKILL_EFFECTS, SKILL_ANIMATION, STATUS_EFFECTS, ELEMENTS]

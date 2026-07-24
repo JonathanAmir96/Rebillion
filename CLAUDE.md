@@ -3,7 +3,7 @@
 Rebillion is a **design-documentation tree** for a 2D side-scrolling MMORPG platformer
 (Godot 4.3+ target). This run produces docs + machine-loadable YAML content only — no game
 code, no generated art. Read `README.md` for the tree map and
-`docs/phase_reports/`, `memory.md`, and the `memory/` Memory Bank for current generation state.
+`docs/wave_reports/`, `memory.md`, and the `memory/` Memory Bank for current generation state.
 
 ## Laws (apply to every edit, human or agent)
 
@@ -104,18 +104,19 @@ code, no generated art. Read `README.md` for the tree map and
 - `main` is the single source of truth; finished work lands on `main`. Session work lands on
   its designated feature branch, pushed with `git push -u origin <branch>` and merged to
   `main` when done. One concern per commit; content commits separate from doc/rule commits.
-- Generation is phased A→E with hard gates (vision → systems → schemas/assets → content →
-  coding-pass briefs); each phase emits a report in `docs/phase_reports/`.
-- **Phase status (2026-07-24):** A (vision), B (systems), C (schemas/assets gate), D (content —
-  all 324 maps / 234 monsters / drops / NPCs / quests / skills / items; the 5 raid bonus rooms
-  `map_325`–`map_329` were added later by the raid-stage wave), plus the post-plan
-  waves **F** (integrations), **G** (equipment), **H** (consistency), and **I** (backend design)
-  are complete — see their phase reports and `docs/phase_reports/SYNC_AUDIT_v3_2026-07-23.md`.
-  The **pacing curve was
+- Generation runs in gated waves: vision → systems → schemas/assets → content → coding-pass
+  briefs. A wave records what it landed in `memory.md`; whatever it could not decide goes to
+  the owning doc's `## Open Questions`. No wave report is required.
+- **Status (2026-07-25):** the vision, systems, schema/asset, and content waves are complete
+  (all 324 maps / 234 monsters / drops / NPCs / quests / skills / items; the 5 raid bonus rooms
+  `map_325`–`map_329` were added later by the raid-stage wave), as are the post-plan
+  integrations, equipment, consistency, and backend-design waves — see
+  `docs/wave_reports/SYNC_AUDIT_v3_2026-07-23.md`. The **pacing curve was
   retuned 2026-07-24** (`LEVELING.md`); the authored **quest content's `exp` rewards need a
   mechanical regen** against the new curve (see LEVELING/QUESTS Open Questions). Not yet started:
-  **Phase E** (coding-pass briefs), the **art pass** (PixelLab briefs). `memory.md` (newest-first)
-  is the authoritative live log.
+  the **coding pass** (per-feature briefs), the **art pass** (PixelLab briefs). `memory.md`
+  (newest-first) is the authoritative live log; `docs/wave_reports/` is the frozen record of
+  past waves, kept because live docs cite its decisions and findings — it is not appended to.
 - PixelLab (art generation, later pass): the **claude.ai PixelLab connector**, authorized
   interactively by the owner via `/mcp` — no MCP tool consumes an API token, so there is none to
   store in this repo or the environment (verified 2026-07-24 across the tool surface; the earlier
@@ -129,16 +130,17 @@ Start by reading: `README.md` → `docs/00_vision/GLOSSARY.md` → `docs/WORLD_P
 `memory.md` (state + decisions log, newest-first) → `memory/` (Memory Bank:
 `projectbrief` → `systemPatterns` → `techContext` → `activeContext` → `progress` — distilled
 current-state context for future sessions and the coding pass). When
-continuing content generation, follow the batch pattern in the phase reports: region-scoped
+continuing content generation, follow the established batch pattern: region-scoped
 sub-agents, exemplar-first, validator-gated.
 
 **Doc connectivity (rule):** every markdown doc must be **reachable from `README.md`** by
 following links — README's "Start here" section is the tree's index (there is no `docs/` index
 file; README is the root). Run `python3 tools/md_graph.py` to rebuild the link graph and
-BFS-check it (report: `docs/phase_reports/MD_CONNECTIVITY_REPORT.md`); the tree is currently
+BFS-check it (report: `docs/wave_reports/MD_CONNECTIVITY_REPORT.md`); the tree is currently
 one connected component, 120/120 README-reachable (re-verified 2026-07-24, raid-stage wave). After any wave that adds docs — especially a
 parallel-session merge — re-run it and link any new "unreferenced" file from its natural index
-(that is exactly how the F/G/H reports and the role files first slipped in undiscoverable).
+(that is exactly how the integrations/equipment/consistency wave reports and the role files
+first slipped in undiscoverable).
 
 **Staffing sub-agents:** use the virtual-studio role charter in `docs/60_agents/roles/`
 (`ORG.md` = org chart + model routing: easy→Haiku, medium→Sonnet, hard→Opus, route by

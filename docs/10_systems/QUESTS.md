@@ -15,8 +15,8 @@ definitions are `10_systems/ITEMS.md`; kill-credit tagging is `10_systems/DROPS.
 never restates those — it only sets the *quest-side* budget and shape. The authored quests and
 their per-region ID blocks (arc-1 `quest_001`–`090`, arc-2 `quest_091`–`120`; owner-directed
 arc-2 expansion to `quest_133`–`247` planned — Open Questions) are
-`docs/ID_REGISTRY.md`'s; `docs/WORLD_PLAN.md` supplies region level bands. `20_schemas/quest.schema.md` (Phase C) formalizes field types; this
-doc owns the anatomy and the numbers Phase D content copies.
+`docs/ID_REGISTRY.md`'s; `docs/WORLD_PLAN.md` supplies region level bands. `20_schemas/quest.schema.md` formalizes field types; this
+doc owns the anatomy and the numbers content copies.
 
 ## 1. Quest anatomy (fields)
 
@@ -43,7 +43,7 @@ which is what actually enforces "already that line, already that tier" — no se
 field is needed. The four 1st-advancement trainer quests (one per line) are **mutually
 exclusive by authoring convention**: completing one sets the character's line
 (`10_systems/JOBS.md` §1) and the other three must stop being offered to that character from then
-on; this doc fixes the exclusivity, Phase D wires it through each trainer NPC's quest list.
+on; this doc fixes the exclusivity, the content pass wires it through each trainer NPC's quest list.
 The designed **shape** of each advancement quest line (the Lv 40 two-quest Second Rite chain with
 its Clockwork trial ground, and the reserved 3rd-advancement three-quest line `quest_121`–`132`)
 is `10_systems/JOBS.md` §1.1's; to this doc and its schema they are ordinary chained `main`
@@ -108,7 +108,7 @@ quest_exp = round( pct · exp_to_next(quest_level) )     # exp_to_next per 10_sy
 | 99 | 4,140,648 | 621,097–1,242,194 | 207,032–414,065 |
 
 A region's total quest `exp` should land near **≈25%** of the `exp` needed to clear that region's
-level band (`10_systems/LEVELING.md` §4 — cited, not restated); Phase D sums each region's
+level band (`10_systems/LEVELING.md` §4 — cited, not restated); the content pass sums each region's
 authored quests against that target and tunes individual `pct` within the bands above, per
 `10_systems/LEVELING.md`'s own Open Question on this reconciliation. **Raid intro/handler quests**
 (arc-1 `quest_087`–`090`; arc-2 `quest_099`–`100` and `quest_119`–`120`; `docs/WORLD_PLAN.md`,
@@ -147,7 +147,7 @@ a `side` quest pays the **elite-kill** `shards` mean at the quest's level, a `ma
 retune the multipliers above at the D gate if the total faucet drifts. **Item rewards** (an
 `item_equip`/`item_use`/`item_etc` line in addition to `exp`/`shards`) are permitted and common for
 `main` quests (e.g., a trainer quest's line-appropriate starter gear, or a boss-adjacent quest's
-region material) — no separate budget cap is fixed here; Phase D authors them against
+region material) — no separate budget cap is fixed here; the content pass authors them against
 `10_systems/ITEMS.md`/`10_systems/ECONOMY.md` value bands.
 
 ## 6. Level requirement & recommended-level display
@@ -205,7 +205,7 @@ without its accept gates (§2, §6) and step-completion criteria (§3) actually 
   repeat-clear rewards flow through `10_systems/social/RAID.md`'s own clear/cooldown mechanics
   (its §5–§6 and `10_systems/LEVELING.md` §3.1), never a re-acceptable quest. §7 keeps zero
   exceptions; RAID §3's wording is synced.
-- Exact per-quest `pct` within the §4 bands, and the regional ≈25% reconciliation, is Phase D
+- Exact per-quest `pct` within the §4 bands, and the regional ≈25% reconciliation, is content-pass
   authoring work per `10_systems/LEVELING.md` §4's own Open Question; not resolved to the exact
   quest here.
 - **Resolved (2026-07-24 md audit): the quest-`exp` regen landed.** All 120
@@ -214,13 +214,13 @@ without its accept gates (§2, §6) and step-completion criteria (§3) actually 
   (`10_systems/LEVELING.md` §1): authored `pct`s preserved (round-trip-verified against the old
   curve), §4 bands unchanged with 0 out-of-band pcts, comments refreshed, two Phase-D authoring
   slips healed. `shards` rewards (§5) and monster `stats.exp` were never stale and are untouched.
-  Report: `docs/phase_reports/MD_AUDIT_REPORT_2026-07-24.md`.
+  Report: `docs/wave_reports/MD_AUDIT_REPORT_2026-07-24.md`.
 - `quest_object` full mechanics (respawn timer, whether non-questers can see/interact with it) are
   owned by `15_maps_system/MAP_INTERACTABLES.md`, not yet authored; this doc only fixes the
   grant-on-interact contract (§3.1).
 - **Resolved (2026-07-24, owner ruling): the `reach`-step trigger-zone declaration landed** —
   `15_maps_system/MAPS_SYSTEM.md` §1 `trigger_zones`, exactly the SPAWN-style named rect this
-  doc assumed. Validator wiring + map backfill are Phase E items tracked there.
+  doc assumed. Validator wiring + map backfill are coding-pass items tracked there.
 - ~~Daily/weekly/repeatable quests are explicitly **not** a launch feature (§7); if added later it
   is a new system referencing this doc's anatomy, not a change to it.~~ **Resolved 2026-07-24:**
   the Wayfarer's Charter (`10_systems/BATTLE_PASS.md`) is that system — its daily/weekly tasks
@@ -264,7 +264,7 @@ without its accept gates (§2, §6) and step-completion criteria (§3) actually 
   - **Repeatable endgame content — split correctly.** The **Wayfarer's Charter**
     (`10_systems/BATTLE_PASS.md`) provides repeatable *cosmetic/item* engagement but pays **no `exp`
     and no `shards`** (its §3/§5), so it does **not** close the *recurring-`exp`* beat the Lv 60+ grind
-    wants (`docs/phase_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3.5). That beat — a rotating hunt
+    wants (`docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3.5). That beat — a rotating hunt
     bonus / first-kill-of-day / rested-`exp` — is a **deferred `10_systems/LEVELING.md` §4 owner
     item**, not resolved by this wave or the Charter. One-time "bounty-ladder" side chains (the
     `quest_018`/`quest_095` flavor) are in scope; a hub bounty-board, if wanted, would *surface*

@@ -29,7 +29,7 @@ when the monster dies (one monster can drop several rows, or none but its guaran
 | `qty_min`–`qty_max` | integer quantity rolled uniformly if the row hits (unstacked equips are always 1) |
 | `rarity_source` | *(pool rows only)* which §5 rarity-weight row instantiates the equip's `rarity` |
 
-`20_schemas/drop_table.schema.md` (Phase C) formalizes the field types; this doc owns the roll
+`20_schemas/drop_table.schema.md` formalizes the field types; this doc owns the roll
 semantics. Every `ref` must resolve (`docs/VALIDATION.md` §2). Region pools are authored in
 `50_content/drop_tables/pools.yaml`.
 
@@ -251,7 +251,7 @@ Drops are **tagged** to whoever earned the kill; loot is not free-for-all off th
 First-time events grant small one-time `exp` (`10_systems/LEVELING.md` §4 "other" ≈ 5%): a
 region-boss **first clear**, a **first kill** of each bestiary species, and secret-map discovery.
 These are one-time grants tracked in persistence (`10_systems/PERSISTENCE.md`), authored alongside
-`drop_mob`/map data in Phase D; magnitudes are `10_systems/LEVELING.md`'s budget, not restated
+`drop_mob`/map data in the content pass; magnitudes are `10_systems/LEVELING.md`'s budget, not restated
 here. The first-clear **unique guarantee** (§5.3) is this doc's rule.
 
 ## 9. Authority

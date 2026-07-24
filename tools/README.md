@@ -1,7 +1,7 @@
 # tools/ — content validator, doc graph, wiki generator, quest-exp regen
 
 `validate.py` implements the `docs/VALIDATION.md` pass/fail contract (§1–§6) for
-Phase D content batches. **Python 3 standard library only** — it uses PyYAML if it
+content batches. **Python 3 standard library only** — it uses PyYAML if it
 is importable and otherwise falls back to a small tolerant YAML reader built into
 the file, so it runs on a bare `python3` with no `pip install`.
 

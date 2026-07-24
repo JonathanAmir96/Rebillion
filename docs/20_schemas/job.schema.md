@@ -1,4 +1,4 @@
-# job.schema.md — Derived JobData Resource shape (coding-pass generated, not Phase D content)
+# job.schema.md — Derived JobData Resource shape (coding-pass generated, not content)
 
 References: 00_vision/GLOSSARY.md, 00_vision/PILLARS.md, 00_vision/SCOPE.md, 10_systems/JOBS.md,
 10_systems/STATS.md, 10_systems/SKILL_SYSTEM.md, 10_systems/LEVELING.md, 10_systems/ITEMS.md,
@@ -21,11 +21,11 @@ stat/skill/quest runtimes; owned as a shape contract by this schema.
 
 **Deviation — jobs are not authored as `50_content` YAML in this run (state this loudly).** The 15
 authored jobs are already **fully specified** in the `10_systems/JOBS.md` §0–§7 roster tables; there is
-nothing left to hand-author per job. The coding pass (`60_agents/`, Phase E) **generates** these
+nothing left to hand-author per job. The coding pass (`60_agents/`) **generates** these
 JobData Resources deterministically from `10_systems/JOBS.md` (identity, roster, skill ranges),
 `10_systems/STATS.md` §4 (growth), and `docs/ID_REGISTRY.md` (skill ranges). This schema therefore
 defines the **derived-Resource shape** the generator emits and the coding pass loads — not a
-content-authoring template a Phase D agent fills. The `## Template` block shows that derived shape.
+content-authoring template a content-pass agent fills. The `## Template` block shows that derived shape.
 
 ## File conventions
 
@@ -73,8 +73,8 @@ gate (`10_systems/SKILL_SYSTEM.md` §8); display strings are `client`.
 | `advancement` | map | yes | `10_systems/JOBS.md` §1 | The advancement hook into this job. Sub-fields below. `server`. |
 | `advancement.requires_prior` | string (job id) \| null | yes | `10_systems/JOBS.md` §1 | The job that must precede this one: `first`←`job_novice`; every spec of a line ← that line's `job_<line>_first` (the Lv-40 branch point — a character enters exactly **one** of the siblings, permanently; mutual exclusivity is the per-character runtime rule, `10_systems/JOBS.md` §1 / `10_systems/SKILL_SYSTEM.md` §2, not a resource-level link). `null` for `novice`. A `third`←`second` link is not applicable — `third` is named-and-reserved only (`00_vision/GLOSSARY.md` Job lines; `00_vision/SCOPE.md` Deliberate scope limits). |
 | `advancement.trainer_town` | enum \| null | yes | `10_systems/JOBS.md` §1; `docs/WORLD_PLAN.md` "Job instructors" | The line's home-town region hosting its job instructor (`bulwark`→`ashfall` [Cindershelf], `keeneye`→`tidewatch` [Tidewatch Port], `weaver`→`verdant` [Mossmere], `flicker`→`millbrook` [Millbrook Central]); the **same** instructor issues both first and second advancement (`10_systems/JOBS.md` §1). `null` for `novice`. `server`. |
-| `advancement.quest` | string `quest_NNN` \| null | yes | `10_systems/JOBS.md` §1; `10_systems/QUESTS.md`; `docs/ID_REGISTRY.md` | The trainer quest gate. **`null` until Phase D authors trainer quests** (`10_systems/JOBS.md` §1 OQ); when set, a `quest_NNN` in the trainer town's quest block. `server`. |
-| `advancement.trainer_npc` | string `npc_NNN` \| null | yes | `10_systems/JOBS.md` §1; `docs/ID_REGISTRY.md` | The job-trainer NPC. **`null` until Phase D**; when set, an `npc_NNN` in the trainer town's NPC block. `server`. |
+| `advancement.quest` | string `quest_NNN` \| null | yes | `10_systems/JOBS.md` §1; `10_systems/QUESTS.md`; `docs/ID_REGISTRY.md` | The trainer quest gate. **`null` until the content pass authors trainer quests** (`10_systems/JOBS.md` §1 OQ); when set, a `quest_NNN` in the trainer town's quest block. `server`. |
+| `advancement.trainer_npc` | string `npc_NNN` \| null | yes | `10_systems/JOBS.md` §1; `docs/ID_REGISTRY.md` | The job-trainer NPC. **`null` until the content pass**; when set, an `npc_NNN` in the trainer town's NPC block. `server`. |
 
 ## Enums
 
@@ -93,7 +93,7 @@ Points at owners; never redefines members.
 
 ```yaml
 # illustrative — a DERIVED resource (coding pass generates all 15 from JOBS.md + STATS.md;
-# this is not authored in Phase D). Growth values are copied from STATS.md §4 — do not hand-edit.
+# this is not authored in the content pass). Growth values are copied from STATS.md §4 — do not hand-edit.
 # A specialization resource: Stoneguard, one of bulwark's three Lv-40 branch choices (JOBS §2.3).
 id: job_bulwark_stoneguard
 name: Stoneguard
@@ -113,8 +113,8 @@ skills: [skill_bulwark_014, skill_bulwark_015, skill_bulwark_016, skill_bulwark_
 advancement:
   requires_prior: job_bulwark_first   # Lv-40 branch point: siblings ironbrand/warcaller are mutually exclusive per character (JOBS §1)
   trainer_town: ashfall        # bulwark home town = Cindershelf (Ashfall), WORLD_PLAN "Job instructors"; trial routes through the Clockwork Ruins
-  quest: null          # backfilled by the generator from the Phase D trainer-quest set (JOBS §1 OQ)
-  trainer_npc: null    # backfilled from the Phase D trainer NPC
+  quest: null          # backfilled by the generator from the content-pass trainer-quest set (JOBS §1 OQ)
+  trainer_npc: null    # backfilled from the content-pass trainer NPC
 ```
 
 ## Validation rules
@@ -154,7 +154,7 @@ per File conventions; it is still subject to referential integrity (check 2) and
    Clockwork Ruins (`bulwark`→`ashfall`, `keeneye`→`tidewatch`, `weaver`→`verdant`,
    `flicker`→`millbrook`; `docs/WORLD_PLAN.md` "Job instructors"), `null` for novice.
 6. **Advancement hooks resolve when set (hard-when-present).** `advancement.quest`/`trainer_npc` are
-   `null` until Phase D; once set they must resolve to a `quest_NNN`/`npc_NNN` in the trainer town's
+   `null` until the content pass; once set they must resolve to a `quest_NNN`/`npc_NNN` in the trainer town's
    block (`docs/ID_REGISTRY.md`, `docs/WORLD_PLAN.md`) — a trainer quest/NPC in the line's
    home-town region block for both first and second advancement (bulwark→Cindershelf/Ashfall,
    keeneye→Tidewatch Port/Tidewatch, weaver→Mossmere/Verdant, flicker→Millbrook Central/Millbrook;
@@ -181,8 +181,8 @@ skills: [{the job's ID sub-block from ID_REGISTRY / JOBS §1: first 001-006; spe
 advancement:
   requires_prior: {job_novice | job_{line}_first | null}   # specs hang off their line's first job (the Lv-40 branch)
   trainer_town: {ashfall|tidewatch|verdant|millbrook|null}
-  quest: {quest_NNN | null}            # backfilled by the generator from the Phase D trainer-quest set
-  trainer_npc: {npc_NNN | null}        # backfilled from the Phase D trainer NPC
+  quest: {quest_NNN | null}            # backfilled by the generator from the content-pass trainer-quest set
+  trainer_npc: {npc_NNN | null}        # backfilled from the content-pass trainer NPC
 # weapon_type omitted for novice; else:
 # weapon_type: {blade|bow|staff|dirk}
 ```
@@ -207,7 +207,7 @@ advancement:
   (`10_systems/SKILL_SYSTEM.md` §2 line/spec gate). If the coding pass wants JobData to enumerate
   all skills usable at that job (prior tiers included), that is a generator choice — flag it;
   default is per-job.
-- **Advancement quest/NPC IDs are Phase D.** `advancement.quest`/`trainer_npc` stay `null` until
-  `10_systems/QUESTS.md` / Phase D author the trainer quests and NPCs (`10_systems/JOBS.md` §1 OQ);
+- **Advancement quest/NPC IDs are set in the content pass.** `advancement.quest`/`trainer_npc` stay `null` until
+  `10_systems/QUESTS.md` / the content pass author the trainer quests and NPCs (`10_systems/JOBS.md` §1 OQ);
   the generator backfills them then. Whether a `shards`/item gate accompanies the quest is
   `10_systems/ECONOMY.md`/`10_systems/QUESTS.md`'s call (default quest-only).

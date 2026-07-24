@@ -47,7 +47,7 @@ already implements the generator core of this sketch — 805 cross-linked static
 `docs/50_content/` into the gitignored `wiki/` output. The hosting/versioning design below (CDN,
 version banner, manifest/checksums, release gating) remains future coding-pass scope on top of it.
 
-Prose only: each Phase D content batch passes through the validators in `docs/VALIDATION.md` before landing on the feature branch. When a release is ready, the build system (see `docs/70_integrations/BUILD_DISTRIBUTION.md` for the full pipeline) invokes a static-site generator (implementation language TBD at engineering phase) that reads the validated `50_content/` YAML, resolves cross-references to system docs and schemas, and outputs HTML and/or Markdown files using wiki-page templates. Each page is named by entity ID and includes generated metadata (last-updated timestamp, content version).
+Prose only: each content batch passes through the validators in `docs/VALIDATION.md` before landing on the feature branch. When a release is ready, the build system (see `docs/70_integrations/BUILD_DISTRIBUTION.md` for the full pipeline) invokes a static-site generator (implementation language TBD at engineering phase) that reads the validated `50_content/` YAML, resolves cross-references to system docs and schemas, and outputs HTML and/or Markdown files using wiki-page templates. Each page is named by entity ID and includes generated metadata (last-updated timestamp, content version).
 
 The generated wiki is published to static hosting (CDN or GitHub Pages; choice deferred) and versioned by the content version string (see `docs/70_integrations/BUILD_DISTRIBUTION.md`), ensuring players always see the wiki matching their installed game build. A version banner in the wiki footer says "You are reading content for version X.Y"; updating the game updates this banner automatically.
 
@@ -69,7 +69,7 @@ The generator's input set is closed, which doubles as its disclosure boundary:
 - **May read:** `50_content/*` YAML (the only source of entity values), `docs/20_schemas/*`
   (field shapes and which fields are public), `docs/WORLD_PLAN.md` (region ordering for
   indexes), and `docs/00_vision/GLOSSARY.md` (display spellings of tokens).
-- **May not read:** internal process docs — `docs/60_agents/*`, `docs/phase_reports/*`,
+- **May not read:** internal process docs — `docs/60_agents/*`, `docs/wave_reports/*`,
   `memory.md`, role charters, and any `## Open Questions` section anywhere. Design rationale,
   unresolved questions, and agent workflow never leak into player-facing pages.
 - Flavor text renders verbatim from content fields; the generator never composes new prose

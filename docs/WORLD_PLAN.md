@@ -6,7 +6,7 @@ Arc 1 (Lv 1–42) and Arc 2 (Lv 40–80; elite overshoot to 82)**. Arc 2 opens a
 far isles reached from Harthmoor. Every map
 and monster inherits its region's biome identity (palette ramp + motif per
 `40_assets/ART_BIBLE.yaml` `environment.biome_identity`) and level band. ID blocks are owned
-by `ID_REGISTRY.md`; this file allocates **what each ID is**. Phase D region batches treat
+by `ID_REGISTRY.md`; this file allocates **what each ID is**. content-pass region batches treat
 their region section here as their biome brief.
 
 ## The islands (five, across two arcs)
@@ -218,7 +218,7 @@ the Clockwork Ruins: each line keeps its own **trial ground** there (zone
 (The Last Archive) · `keeneye` map_190 (Flywheel Hall) · `weaver` map_177 (East Gate) ·
 `flicker` map_180 (Brassvein Terraces). 3rd-advancement geography (the far-isle pilgrimage,
 JOBS §1.1) is reserved for the future arc — no map IDs assigned. Rules owned by
-10_systems/JOBS.md; instructor NPCs are authored in Phase D inside each region's NPC block.
+10_systems/JOBS.md; instructor NPCs are authored in the content pass inside each region's NPC block.
 A novice guide lives in Emberfoot Village's elder's hall.
 
 ## Map order & monster gradient law
@@ -258,8 +258,8 @@ clock, and only one party per channel may hold a given raid at a time (`10_syste
 
 A **Raid Quartermaster** NPC (the `raid_token` vendor, `10_systems/ITEMS.md` §13) stands in
 **Millbrook Central** (`map_018`, the social hub) as the world's shared raid-rewards counter;
-Phase D may also seat one in each far-isle port town (Frosthaven / Spirehaven / Duskwatch
-Landing) for arc-2 convenience. Placement is an NPC-block detail authored in Phase D.
+The content pass may also seat one in each far-isle port town (Frosthaven / Spirehaven / Duskwatch
+Landing) for arc-2 convenience. Placement is an NPC-block detail authored in the content pass.
 
 ---
 
