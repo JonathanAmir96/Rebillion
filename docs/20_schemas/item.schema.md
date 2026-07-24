@@ -37,19 +37,20 @@ table wrapper" — binding the names here is this schema's job, not a restatemen
 
 | Path | `id` | Row IDs (`docs/ID_REGISTRY.md`) | Authored |
 |---|---|---|---|
-| `equip/weapons.yaml` | `item_table_weapons` | `item_equip_0001`–`0040` (arc 1, T1–T6) + `0231`–`0254` (arc 2, T7–T12; ID_REGISTRY v3) | arc batches share the file |
-| `equip/armor.yaml` | `item_table_armor` | `item_equip_0041`–`0140` (arc 1) + `0255`–`0284` (arc 2) (+ reserved-growth `0181`–`0200`, ITEMS.md §4 OQ) | arc batches share the file |
-| `equip/accessories.yaml` | `item_table_accessories` | `item_equip_0141`–`0180` (arc 1) + `0285`–`0300` (arc 2) | arc batches share the file |
-| `equip/uniques.yaml` | `item_table_uniques` | `item_equip_0201`–`0222` (bosses #1–#11; `0223`–`0230` reserved) | one batch |
+| `equip/weapons.yaml` | `item_table_weapons` | `item_equip_0001`–`0040` (arc 1, T1–T6) + `0231`–`0254` (arc 2, T7–T12; ID_REGISTRY) | arc batches share the file |
+| `equip/armor.yaml` | `item_table_armor` | `item_equip_0041`–`0140` (arc 1) + `0255`–`0284` (arc 2) + `shield` `0177`–`0188` / `overall` `0189`–`0200` (both arcs, T1–T12 each) | arc batches share the file; `shield`/`overall` live here because they use the same ITEMS §8 base formula |
+| `equip/accessories.yaml` | `item_table_accessories` | `item_equip_0141`–`0176` (arc 1, `0157`–`0176` reserved growth) + `0285`–`0300` (arc 2) | arc batches share the file |
+| `equip/uniques.yaml` | `item_table_uniques` | `item_equip_0201`–`0222` (bosses #1–#11) + raid-exclusive gear `0223`–`0230` + `0301`–`0302` (ITEMS.md §13) | two batches share the file — `flourish` lines are legal only here, and raid gear carries one |
 | `use/consumables.yaml` | `item_table_consumables` | `item_use_0001`–`0060` | one batch (`0001`–`0016` well-known, `docs/ID_REGISTRY.md`) |
 | `etc/materials_r01.yaml` … `materials_r11.yaml` | `item_table_materials_r<NN>` | that region's 16-item `item_etc` block (`docs/ID_REGISTRY.md`) | **one file per region batch** — lands with that region's `drop_mob_*` files (`20_schemas/drop_table.schema.md` batch-order rule, since region drop tables `ref` these materials) |
 | `etc/enhancement.yaml` | `item_table_enhancement` | `item_etc_0193`–`0197` (Emberstone I–V; `0198`–`0200` reserved, unauthored) | one batch |
 | `cosmetics.yaml` | `item_table_cosmetics` | `item_cosmetic_0001`–`0064` (`docs/ID_REGISTRY.md` cosmetic sub-blocks) | **reserved — no batch this run**; row shape owned by `10_systems/COSMETICS.md` §3 (no `price`/`stats`/`effects`/`stack`), to be formalized here when the first cosmetic batch is authored (Open Questions) |
 
-- The **reserved-growth split** (`0181`–`0200`) is not fixed by this schema —
-  `10_systems/ITEMS.md` §4's own Open Question leaves the per-slot SKU count to the content pass
-  bounded only by `docs/ID_REGISTRY.md`'s ranges. (`0231`–`0300` was re-blocked at the v3
-  gate as the arc-2 weapons/armor/accessories ranges above and is no longer free growth.)
+- The former reserved-growth span `0177`–`0200` is now **fixed**: `shield` `0177`–`0188` and
+  `overall` `0189`–`0200`, twelve tiers each (`docs/ID_REGISTRY.md` owns the block and records the
+  re-blocking rationale). Free growth in the `equip` space is `0025`–`0040`, `0071`–`0140`,
+  `0157`–`0176`, and `0303`–`0340`. (`0231`–`0300` was re-blocked at the arc-2 gate as the arc-2
+  weapons/armor/accessories ranges above and is no longer free growth.)
 - Field values use only GLOSSARY tokens (`docs/VALIDATION.md` §1); no unknown fields
   (`docs/VALIDATION.md` §3).
 
@@ -88,7 +89,7 @@ Front-matter obeys `docs/VALIDATION.md` check 3.
 
 | Field | Type | Required | References | Notes |
 |---|---|---|---|---|
-| `items[].slot` | enum | yes | `10_systems/ITEMS.md` §2 (GLOSSARY Equipment slots) | One of the 9 tokens. `server`. |
+| `items[].slot` | enum | yes | `10_systems/ITEMS.md` §2 (GLOSSARY Equipment slots) | One of the 11 tokens. `overall` fills the `body`+`legs` worn positions at once (ITEMS §2.1) — a data fact for the equip/inventory code, not a second row. `server`. |
 | `items[].weapon_type` | enum | `slot: weapon` only | `10_systems/ITEMS.md` §3 (GLOSSARY Weapon types) | `blade`\|`bow`\|`staff`\|`dirk`. Forbidden on non-weapon slots (Validation). `server`. |
 | `items[].line_hint` | enum | `slot: weapon` only | `10_systems/JOBS.md` / GLOSSARY Job lines | The job line this weapon equips (fixed 1:1 by `weapon_type`, `10_systems/ITEMS.md` §3). Redundant with `weapon_type` by design — authored explicitly so tooling/UI never re-derives the mapping (see Open Questions). Must equal the fixed mapping (Validation, hard). `server`/`client`. |
 | `items[].tier` | int 1–12 | yes | `10_systems/ITEMS.md` §4 | The `T1`–`T12` gear tier (T1–T6 arc 1, T7–T12 arc 2); keys the §7–§9 base-line lookup. Must correspond to `req_level` per the §4 table (Validation). `server`. |
@@ -351,7 +352,7 @@ items:
   and hands this schema the optional visual fields it names: `covers` (a `body` item spanning
   torso-to-ankle, skipping the `legs`/`boots` layers) and `hides` (a full helm hiding `hair`).
   Field shape/validation land here in that wave's follow-up; not authored yet.
-- **Boss-unique region-order table — resolved (v3).** `docs/ID_REGISTRY.md` now tabulates the 11
+- **Boss-unique region-order table — resolved.** `docs/ID_REGISTRY.md` now tabulates the 11
   boss-order→unique pairs by name (Cindermaw `0201`–`0202` … Nyxaris `0221`–`0222`), so
   `unique_of` validation reads the mapping directly instead of recomputing it from
   `docs/WORLD_PLAN.md`'s region order. There are exactly 11 pairs — raid finale bosses are region

@@ -16,7 +16,7 @@ machine-loadable YAML content. No game code, no generated art, no backend. A lat
 | Drop tables | 234 + 5 + 11 pools | One per monster, 5 raid bonus-room tables (`10_systems/social/RAID.md` §6.E), plus one equip pool per region |
 | Job lines | 4 | One per primary stat; novice → 1st (Lv 8) → 2nd (Lv 40, **branching: choose 1 of 2–3 specializations**, 10 specs total); 3rd tier deferred to future arcs |
 | Skills | 98 | Per line: 6 first-job + 7 per specialization (bulwark/weaver ×3, keeneye/flicker ×2) + 4 novice |
-| Items — equip | ~170 | 48 weapons, 60 armor, 32 accessories (T1–T12, Lv 1–78), 22 boss uniques, 8 raid exclusives + 2 reserved for `raid_orrery` (batched tables) |
+| Items — equip | ~206 | 48 weapons, 60 armor, 12 `shield` + 12 `overall` (T1–T12 each, Lv 1–78), 32 accessories, 22 boss uniques, 10 raid exclusives (batched tables) |
 | Items — use | ~34 | Tonics (7 tiers), cleanses, scrolls, foods (batched table) |
 | Items — etc | ~185 | 16 materials per region (×11) + 5 raid tokens + emberstone tiers (batched tables) |
 | NPCs | 120 | Town-weighted; see ID_REGISTRY.md |
@@ -30,7 +30,7 @@ machine-loadable YAML content. No game code, no generated art, no backend. A lat
 | Animation states | 12 | Owner: 40_assets/ANIMATION_STATES.md |
 
 The game's level cap is **300 (initial design, owner revision)**. This run authors the
-**first two arcs**: arc 1 spans Lv 1–42 on Emberfoot/Harthmoor; arc 2 (v3 revision) spans
+**first two arcs**: arc 1 spans Lv 1–42 on Emberfoot/Harthmoor; arc 2 spans
 Lv 40–82 across the three far isles, reached via the Lv-40 Deepway passage and the paid
 longship network. Leveling past arc 2 is a slow grind on Voidshore endgame maps and raids
 until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
@@ -67,7 +67,7 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
 ## Deliberate scope limits
 - One weapon type per job line (4 total). Armor is class-agnostic with stat leans.
 - The 2nd advancement (Lv 40) **branches**: each line chooses one of 2–3 permanent
-  specializations (v3 revision; rules and rosters in JOBS.md). **3rd-tier jobs are designed
+  specializations (rules and rosters in JOBS.md). **3rd-tier jobs are designed
   in name only** — their skills, quests, and regions ship with future arcs on the road to
   cap 300, and their skill IDs stay reserved in ID_REGISTRY.md.
 - The ART_BIBLE `rift` biome is reserved for future islands/expansions and unused in this
@@ -76,7 +76,7 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
   count toward the 234 designs.
 - Map YAMLs describe structure (zones, spawns, portals, interactables) at design granularity,
   not geometry; exact foothold segments and terrain-chunk placement happen in the engine
-  pass (v2.4: terrain is Maple-style footholds + painted chunks per ART_BIBLE amendment
+  pass (terrain is Maple-style footholds + painted chunks per ART_BIBLE amendment
   AB-001 — a deliberate art-scope increase over reusable tilesets, owner-approved).
 
 ## Phase deliverables (gates per GENERATE.md §5)
@@ -88,6 +88,6 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
 
 ## Open Questions
 - Should secret maps count toward region completion metrics used by quests? Default: no.
-- The v2 B-revision wave landed (docs/wave_reports/, phases F–H); the v3.1 straggler sync is
-  tracked in docs/wave_reports/SYNC_AUDIT_v3_2026-07-23.md — flag any remaining straggler
+- The B-revision wave landed (docs/wave_reports/); the straggler sync is
+  tracked in docs/wave_reports/SYNC_AUDIT_2026-07-23.md — flag any remaining straggler
   references there.

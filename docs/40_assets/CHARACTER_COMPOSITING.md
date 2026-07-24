@@ -42,9 +42,10 @@ everything here inherits it unchanged).
 
 ## 2. Layer registry and z-order
 
-Ten layers, fixed back-to-front order. Layer tokens are GLOSSARY law ("Player sprite
-layers"); the seven visible equipment layers **reuse the `10_systems/ITEMS.md` slot tokens
-verbatim** — no parallel naming. `ring`/`amulet` render no layer (invisible slots).
+Eleven layers, fixed back-to-front order. Layer tokens are GLOSSARY law ("Player sprite
+layers"); the eight visible equipment layers **reuse the `10_systems/ITEMS.md` slot tokens
+verbatim** — no parallel naming. `ring`/`amulet` render no layer (invisible slots), and
+`overall` renders through the `body` layer's `covers` mechanism rather than a layer of its own.
 
 | z | Layer token | Part source | Part class (§3) |
 |---|---|---|---|
@@ -57,7 +58,8 @@ verbatim** — no parallel naming. `ring`/`amulet` render no layer (invisible sl
 | 6 | `face` | `style_face_NN` (character creation) | anchored (`head_px`) |
 | 7 | `hair` | `style_hair_NN` + `style_haircolor_NN` swatch (§5) | anchored (`head_px`) |
 | 8 | `head` | `head`-slot equip (hats/helms) | anchored (`head_px`) |
-| 9 | `weapon` | `weapon`-slot equip | anchored (`grip_px` + `grip_pose`, §4.2) |
+| 9 | `shield` | `shield`-slot equip | anchored (`offhand_px`) |
+| 10 | `weapon` | `weapon`-slot equip | anchored (`grip_px` + `grip_pose`, §4.2) |
 
 - The base body includes simple neutral undergarb drawn within palette — an empty `body`/
   `legs`/`boots`/`gloves` slot exposes the base layer, never a gap.
@@ -67,12 +69,15 @@ verbatim** — no parallel naming. `ring`/`amulet` render no layer (invisible sl
   item means the content pass authors **one** animated part spanning torso-to-ankle instead of a
   matched pair; the item still occupies only its own slot (`10_systems/ITEMS.md` slot rules
   unchanged — this is a visual field, not an equip rule).
-- The equipment-v2 wave's provisional `shield` / `overall` slot tokens
-  (`00_vision/GLOSSARY.md` Provisional; IDs re-homed at the v3 merge, `docs/ID_REGISTRY.md`)
-  are **not yet layers** — they join this registry only with their ITEMS §2 integration wave.
-  When they do: `overall` is exactly this table's `covers` mechanism promoted to a real slot
-  (one animated torso-to-ankle part, `body`+`legs` layers skipped), and `shield` slots in as
-  an animated off-hand layer whose z-position that wave must fix (Open Questions).
+- **`shield` / `overall` (landed 2026-07-25 with `10_systems/ITEMS.md` §2).** `overall` is
+  exactly this table's `covers` mechanism promoted to a real slot: an `overall` equip authors
+  **one** animated torso-to-ankle part drawn on the `body` layer with `legs` skipped — no
+  eleventh *layer*, matching the way it is no eleventh *worn position* (ITEMS §2.1). `shield`
+  does get a layer, **anchored** (not animated) like `weapon`: it is a rigid held shape, so it
+  authors 1 image rather than a ~34-frame set, and adding a sixth animated layer for it would
+  have been the single most expensive line in §9's token economy. Its z sits directly under
+  `weapon` — the off-hand reads in front of the torso, the swung weapon still reads over
+  everything — and it is hidden during `climb`, the same rule `weapon` already follows.
 - This fixed global z-order is deliberately state-independent (no per-frame z-map) — one
   invariant, no downstream reorder tables. If a specific clip proves to need a weapon-behind-
   body frame, that is an Open Question, not a silent exception.
@@ -102,6 +107,7 @@ IS a 1-frame state row, never a new token:
 | `hair` | `idle` (front view), `climb` (back view) | — | `climb` shows the character's back (§4.1) |
 | `head` | `idle` (front), `climb` (back) | — | same back-view rule as `hair` |
 | `cape` | `idle` | `walk` (flowing variant) | drawn behind everything; back view during `climb` is the cape's `idle` image unchanged |
+| `shield` | `idle` (guard) | `hit` (braced) | positioned by `offhand_px`; hidden during `climb`, same rule as `weapon` |
 | `weapon` | `idle` (rest), `jump` (raised), `attack` (strike) | — | which of the three rows renders on a given frame is the anchor map's `grip_pose` call (§4.2); hidden during `climb` (`15_maps_system/MAP_TRAVERSAL.md` §4 already disables attacking there) |
 
 ## 4. The anchor map (base-body manifest extension)
@@ -126,8 +132,8 @@ anchors:
     ...
 ```
 
-- `head_px` positions `face`, `hair`, `head`; `torso_px` positions `cape`; `grip_px` +
-  `grip_pose` position and select the `weapon` image.
+- `head_px` positions `face`, `hair`, `head`; `torso_px` positions `cape`; `offhand_px`
+  positions `shield`; `grip_px` + `grip_pose` position and select the `weapon` image.
 - Each anchored part's own sidecar (§6) declares its `origin_px` — the pixel **in the part
   image** that lands on the anchor. Placement is `anchor - origin`, integer math only
   (`ART_BIBLE.yaml` `no_sub_pixel`).
@@ -242,15 +248,17 @@ Frame math uses the player's 9 states at mid-budget ≈ 34 frames/full set
 |---|---|---|---|
 | Base body (full set, canonical skin) | 1 | ~34 | ~34 |
 | Animated equip visuals (`body`/`legs`/`boots`/`gloves` pieces, 4 slots x 6 tiers) | 24 | ~34 | ~816 |
+| Overalls (`overall` slot, 6 arc-1 tiers — one torso-to-ankle part each, `covers` §2) | 6 | ~34 | ~204 |
 | Hats (`head` slot, 6 tiers, front + back) | 6 | 2 | 12 |
+| Shields (`shield` slot, 6 tiers, guard + braced) | 6 | 2 | 12 |
 | Weapons (4 lines x 6 tiers, 3 poses) | 24 | 3 | 72 |
 | Hair styles (front + back) | 12 | 2 | 24 |
 | Faces (neutral + hit) | 8 | 2 | 16 |
 | Skin / hair-color swatches | 5 + 6 | 0 (remap) | 0 |
-| **Total generated** | | | **~974** |
+| **Total generated** | | | **~1,190** |
 
 Distinct player looks covered: 12 hair x 6 hair colors x 8 faces x 5 skins x the full
-mix-and-match wardrobe ≈ **10⁵–10⁶ composites from under 1,000 generated frames**; baking
+mix-and-match wardrobe ≈ **10⁵–10⁶ composites from ~1,200 generated frames**; baking
 each look as its own sheet would cost ~34 frames **per look** — three to four orders of
 magnitude more. Every future addition stays linear: one new hair = 2 frames, one new outfit
 = ~34–68, one new color = 0.
@@ -308,11 +316,11 @@ nearest/no-mipmap/pixel-snap all inherit unchanged.
 - **Cape motion.** Cape as anchored-with-optional-`walk`-variant (§3.1) is a first-pass
   economy call; if capes read as stiff in playtest, promote `cape` to an animated part (costs
   ~34 frames per cape) — a per-part class change, no contract change.
-- **`shield`/`overall` slot integration.** When the equipment-v2 wave lands in
-  `10_systems/ITEMS.md` §2 (§2 note above), this doc's layer registry gains both: `overall`
-  rides the existing `covers` mechanism; `shield`'s z-order (behind or in front of the body
-  on which states) and its part class need fixing then — flagged for that wave, not decided
-  early here.
+- **`shield` cross-body poses (follow-on to the 2026-07-25 integration).** The single global
+  z (shield under `weapon`, over the body) is right for a guard held on the near side. A pose
+  that swings the shield across to the far side would want it *behind* the torso for those
+  frames — the same per-state-override question the `weapon` note above already raises, and it
+  should be answered once for both rather than twice. Default until then: one z, no exceptions.
 - **Cosmetic skins/dyes vs. this stack.** `10_systems/COSMETICS.md`'s reserved `skin`/`dye`
   categories (`item_cosmetic_NNNN`) are a separate, future system — but their natural
   implementation is this exact contract: a cosmetic `skin` = an alternate sprite part swapped

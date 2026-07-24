@@ -116,8 +116,8 @@ Whether a soft-pity should ease repeated `perilous` failures later is an Open Qu
 ## 3. Slot families (`slot_family`)
 
 A scroll SKU targets one `slot_family`; it applies only to equips in that family
-(`10_systems/ITEMS.md` §2 slot roster, being extended with `shield`/`overall` in that doc's §2/§10
-revision — this doc binds to the family grouping, not a hardcoded slot count):
+(`10_systems/ITEMS.md` §2 slot roster — this doc binds to the family grouping, not a hardcoded
+slot count, which is why the §2 roster gaining `shield`/`overall` needed no change here):
 
 | `slot_family` | Equip slots covered |
 |---|---|

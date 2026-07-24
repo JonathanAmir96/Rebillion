@@ -87,7 +87,11 @@ Cleanse tags (promoted at B gate): `burn_type` · `poison_type` · `chill_type` 
 `field` · `dungeon` · `town` · `interior` · `arena` · `secret`
 
 ## Equipment slots (owner: 10_systems/ITEMS.md)
-`weapon` · `head` · `body` · `legs` · `boots` · `gloves` · `cape` · `ring` · `amulet`
+`weapon` · `shield` · `head` · `body` · `legs` · `overall` · `boots` · `gloves` · `cape` ·
+`ring` · `amulet`
+
+Eleven slot tokens across ten worn positions — an `overall` fills the `body` **and** `legs`
+positions at once (rule: 10_systems/ITEMS.md §2.1).
 
 ## Weapon types (owner: 10_systems/ITEMS.md; one per job line)
 `blade` (might) · `bow` (finesse) · `staff` (focus) · `dirk` (fortune)
@@ -114,9 +118,11 @@ this run authors two arcs to Lv 80 (Voidshore elites overshoot to 82); the game 
 `heater` · `round` · `banner` · `diamond` · `crest_ornate`
 
 ## Player sprite layers (owner: 40_assets/CHARACTER_COMPOSITING.md; owner directive 2026-07-24)
-`base` · `face` · `hair`, plus the seven visible equipment-slot tokens (`weapon` · `head` ·
-`body` · `legs` · `boots` · `gloves` · `cape`) reused verbatim as layer names; `ring`/`amulet`
-render no layer. Z-order and part classes live in the owner doc, never restated.
+`base` · `face` · `hair`, plus the eight visible equipment-slot tokens (`weapon` · `shield` ·
+`head` · `body` · `legs` · `boots` · `gloves` · `cape`) reused verbatim as layer names;
+`ring`/`amulet` render no layer, and `overall` renders through the `body` layer's `covers`
+mechanism rather than a layer of its own. Z-order and part classes live in the owner doc,
+never restated.
 
 ## ID prefixes (ranges owned by docs/ID_REGISTRY.md)
 `map_NNN` · `mob_NNN` · `item_equip_NNNN` · `item_use_NNNN` · `item_etc_NNNN` ·
@@ -174,14 +180,11 @@ The earlier free-warp "waygate" mechanism is retired — that token is invalid i
   10_systems/COSMETICS.md (§2), which is the character-display consumer `title`'s original
   promotion condition waited on. Promote all four at the next gate once the first
   cosmetic content batch consumes them. (`title` originally ported from the
-  equipment-v2/F-gate wave at the v3 merge.)
-- `shield` / `overall` — equipment slot tokens from the equipment-v2 wave (off-hand
-  defensive piece; body+legs single piece). Semantics: 10_systems/SCROLLS.md's companion
-  ITEMS §2 revision, **not yet integrated with the v3 T1–T12 content** — IDs re-homed to
-  `item_equip_0181`–`0200` at the v3 merge (see ID_REGISTRY). Promote with that
-  integration wave.
+  equipment/F-gate wave.)
 - `req_line` — optional equip-restriction field (values = job-line tokens); owner
-  10_systems/ITEMS.md. (Equipment-v2 wave.)
+  10_systems/ITEMS.md. Reserved with the `shield`/`overall` roster but deliberately left
+  unused: no authored piece carries an equip lock, so nothing consumes it as a field value
+  yet. Promote if advancement-reward or boss-unique content ever does.
 - Scroll vocabulary — `scroll_kind` (`aspect` · `temper`), `scroll_tier` (`steady` ·
   `bold` · `perilous`), `slot_family` (`weapon_family` · `armor_family` ·
   `accessory_family`); owner 10_systems/SCROLLS.md. Promote when content-pass scroll content

@@ -34,7 +34,7 @@ values (restore amounts, buff magnitudes, material vendor price) are authored in
 serves a level band and is meant to be out-leveled as its flat restore stops keeping pace
 (`10_systems/ECONOMY.md` §4.1). This doc owns the **tier → level-band binding** (delegated here by
 `docs/ID_REGISTRY.md` §use); the per-tier `shards` price is `10_systems/ECONOMY.md` §4.1 and the
-flat restore magnitudes are content-pass use-item data. The v3 ladder is **seven tiers**, each a
+flat restore magnitudes are content-pass use-item data. The ladder is **seven tiers**, each a
 `life`/`essence` pair — five arc-1 tiers (`item_use_0001`–`0010`, Lesser→Prime) plus two arc-2
 tiers minted from the reserved `item_use_0017`–`0060` range (raid consumables, owner
 `10_systems/social/RAID.md`, draw from the same reserved range above these — reference only):
@@ -50,32 +50,54 @@ tiers minted from the reserved `item_use_0017`–`0060` range (raid consumables,
 | 7 | **Mythic** | `0019` / `0020` | Lv 62–80+ | 2 |
 
 The Lv 40–42 overlap between Prime and Sovereign is the intended arc-1→arc-2 handoff (both are
-viable there). Arc-1 bands are compressed to the authored Lv 1–42 arc (the v2 re-scope;
-`docs/ID_REGISTRY.md` §use); `10_systems/ECONOMY.md` §4.1 still carries the pre-v2 Lv-100 bands and
+viable there). Arc-1 bands are compressed to the authored Lv 1–42 arc (the arc re-scope;
+`docs/ID_REGISTRY.md` §use); `10_systems/ECONOMY.md` §4.1 still carries superseded Lv-100 bands and
 prices only through Prime, and must follow this binding and add price rows for Sovereign/Mythic
 (Open Questions). Cleanses, scrolls, and foods (`item_use_0011`–`0016`, plus content-pass specialties in
 `0021`–`0060`) are un-tiered and not on this ladder.
 
-## 2. Equipment slots (nine)
+## 2. Equipment slots (eleven tokens, ten worn positions)
 
-Nine worn slots; one item each. Each slot carries a fixed **base line** set (§6). Ordering used
-for the armor budget is `body > legs > head > boots = gloves` (torso protects most).
+**Eleven slot tokens across ten worn positions** — an `overall` occupies **two** positions
+(`body`+`legs`), so at most ten items are worn but eleven distinct slot tokens exist. One item
+per worn position. Each slot carries a fixed **base line** set (§6). Ordering used for the armor
+budget is `body > legs > head > shield > boots = gloves` (torso protects most; §8).
 
 | Slot | Worn | Base line(s) | Equip restriction |
 |---|---|---|---|
 | `weapon` | main hand | `power` or `spellpower` = `W` (§7) | weapon **type** gates by job line (§3) + `req_level` |
+| `shield` | off hand | `armor` + `warding` | `req_level` only (class-agnostic, `00_vision/SCOPE.md`) |
 | `head` | head | `armor` + `warding` | `req_level` only (class-agnostic, `00_vision/SCOPE.md`) |
 | `body` | torso | `armor` + `warding` | `req_level` |
 | `legs` | legs | `armor` + `warding` | `req_level` |
+| `overall` | torso + legs (fills the `body` **and** `legs` positions) | `armor` + `warding` (two-position base, §8) | `req_level`; auto-swaps `body`/`legs` (§2.1) |
 | `boots` | feet | `armor` + `warding` | `req_level` |
 | `gloves` | hands | `armor` + `warding` | `req_level` |
 | `cape` | back | `warding` + `evasion` | `req_level` |
 | `ring` | finger (×1) | one primary + `crit_rate` | `req_level` |
 | `amulet` | neck | one primary + `crit_power` | `req_level` |
 
-Armor and accessory slots are **class-agnostic** (`00_vision/SCOPE.md`): any line may wear any
-piece that meets `req_level`. Build identity on armor comes from **which primary** its affixes
-roll (the "stat lean," §10), not from a class lock.
+Armor, `shield`, `overall`, and accessory slots are **class-agnostic** (`00_vision/SCOPE.md`):
+any line may wear any piece that meets `req_level` — including a `bulwark` blade and a `weaver`
+staff both pairing with a `shield`, since no piece in this run carries an equip lock. Build
+identity on shared gear comes from **which primary** its affixes roll (the "stat lean," §10),
+not from a class lock.
+
+### 2.1 The `overall` dual-position rule
+
+An `overall` is a single equip that fills **both** the `body` and `legs` worn positions — the
+eleventh slot **token**, adding **no** eleventh worn position. Swaps are automatic and reciprocal:
+
+- Equipping an `overall` auto-unequips any worn `body` **and** `legs` to inventory, space
+  permitting per `10_systems/INVENTORY.md`'s full-tab rules (if the tab cannot hold the returned
+  pieces the swap is refused by that doc's rule — carry mechanics are not restated here).
+- Equipping a `body` **or** a `legs` piece auto-unequips the worn `overall` back to inventory
+  under the same full-tab rule.
+
+An `overall` therefore competes with a **two-item** `body`+`legs` loadout. Its **balance
+identity**: one strong two-position base (`w = 0.44`, §8) paired with **one** item's worth of
+affix lines — it does **not** get double affix budget. That is the deliberate trade (one large
+base vs two separate items' affix rolls), restated in §8 and §10.
 
 ## 3. Weapon types (four)
 
@@ -124,7 +146,7 @@ rather than replace it.
 | T12 | 78 | 2 | Voidshore (arc-2 top) |
 
 Exact per-region level bands are owned by `docs/WORLD_PLAN.md`; the arc-2 island bands cited above
-are the v3 owner revision (2026-07-23).
+are the owner revision of 2026-07-23.
 
 **ID-block layout** within `item_equip` (`docs/ID_REGISTRY.md` owns the ranges; this is the
 intra-block convention). **Arc 1 (`0001`–`0180`):** weapons `0001`–`0040` = 4 lines × 6 tiers,
@@ -133,7 +155,10 @@ contiguous by line as minted in `50_content/items/equip/weapons.yaml` (`blade 00
 the single unminted tail `0025`–`0040` — intra-line growth, nothing minted there per
 `docs/ID_REGISTRY.md`); armor `0041`–`0140` = 5 slots
 × 6 tiers (`head`, `body`, `legs`, `boots`, `gloves`, then reserved growth for intermediate/
-region-variant pieces); accessories `0141`–`0180` = `cape`/`ring`/`amulet` × tiers. **Arc 2
+region-variant pieces); accessories `0141`–`0176` = `cape`/`ring`/`amulet` × tiers plus growth.
+**Both arcs, one block:** `shield` `0177`–`0188` and `overall` `0189`–`0200`, each **T1–T12**
+in one contiguous run rather than split by arc — the two slots joined the roster after both
+arcs were authored, so their ladders were minted whole (`docs/ID_REGISTRY.md`). **Arc 2
 (`0231`–`0300`, re-blocked from the old `0231`–`0300` growth reserve — no content was ever minted
 there, so re-blocking is legal; proposed to `docs/ID_REGISTRY.md`, see Open Questions):** weapons
 `0231`–`0254` (4 lines × T7–T12), armor `0255`–`0284` (5 slots × T7–T12), accessories `0285`–`0300`
@@ -183,7 +208,7 @@ at-level geared character reaches the `power_ref` offense of `10_systems/COMBAT_
 
 `W` follows the closed-form curve `W_phys(L) = round(0.055·L² + 2.05·L + 6)` (with
 `L = req_level`) and `W_staff(L) = round(1.10·W_phys(L))` — the table is the per-tier checksum. The
-curve is calibrated to `level`, not to tier ordinal, so the v2/v3 re-scope (arc-1 tiers compressed
+curve is calibrated to `level`, not to tier ordinal, so the arc re-scope (arc-1 tiers compressed
 onto Lv 1–36, arc-2 tiers Lv 43–78) preserves the at-level `power` a character carries at any given
 level (the `power_ref` relationship, §7 prose and Open Questions):
 
@@ -205,27 +230,37 @@ level (the `power_ref` relationship, §7 prose and Open Questions):
 ## 8. Armor / warding base by slot × tier
 
 Formula is authoritative; the checksum table samples it. `K(L)` is the mitigation denominator
-owned by `10_systems/COMBAT_FORMULA.md` §5 (defined there, not restated) — a full at-level 5-piece
-set targets `Σarmor ≈ K(L)/3` (≈ 25% physical reduction in that doc's band). Pieces lean physical
-(`warding` = 70% of `armor`); a caster tops up `warding` via `focus` and `cape` (§9).
+owned by `10_systems/COMBAT_FORMULA.md` §5 (defined there, not restated) — a full at-level
+**6-piece** set targets `Σarmor ≈ K(L)/3` (≈ 25% physical reduction in that doc's band). Pieces
+lean physical (`warding` = 70% of `armor`); a caster tops up `warding` via `focus` and `cape` (§9).
 
 ```
 armor_base(slot, L)   = round( w[slot] · K(L) / 3 )        # K(L) per COMBAT_FORMULA §5
 warding_base(slot, L) = round( 0.70 · armor_base(slot, L) )
-w[slot]: body 0.28 · legs 0.24 · head 0.18 · boots 0.15 · gloves 0.15   (Σ = 1.0)
+w[slot]: body 0.24 · legs 0.20 · head 0.16 · shield 0.14 · boots 0.13 · gloves 0.13   (Σ = 1.0)
+w[overall] = 0.44 = w[body] + w[legs]      # it fills both positions (§2.1)
 ```
+
+**The set target is a fixed budget, not a per-slot one.** `shield` was folded into the same
+`Σ = 1.0` split rather than added on top, so a fully geared character sits at the same
+`K(L)/3` the five-slot roster targeted — an extra worn position buys *distribution*, never a
+free mitigation increase. `w[overall]` equals the two positions it replaces exactly, so an
+`overall` loadout and a `body`+`legs` loadout have identical `armor`; they differ only in
+affix count (§2.1, §10).
 
 Sample columns span both arcs (Lv 1 = T1, 22 = T4, 36 = T6 arc-1 top, 50 = T8, 64 = T10, 78 = T12
 arc-2 top); intermediate tiers interpolate on the same formula.
 
 | Slot | Lv 1 | Lv 22 | Lv 36 | Lv 50 | Lv 64 | Lv 78 |
 |---|---|---|---|---|---|---|
-| body `armor`/`warding` | 7 / 5 | 46 / 32 | 72 / 50 | 98 / 69 | 124 / 87 | 150 / 105 |
-| legs | 6 / 4 | 39 / 27 | 62 / 43 | 84 / 59 | 106 / 74 | 129 / 90 |
-| head | 4 / 3 | 29 / 20 | 46 / 32 | 63 / 44 | 80 / 56 | 97 / 68 |
-| boots | 4 / 3 | 25 / 18 | 39 / 27 | 52 / 36 | 66 / 46 | 80 / 56 |
-| gloves | 4 / 3 | 25 / 18 | 39 / 27 | 52 / 36 | 66 / 46 | 80 / 56 |
-| **5-set `armor`** | **25** | **164** | **258** | **349** | **442** | **536** |
+| body `armor`/`warding` | 6 / 4 | 39 / 27 | 62 / 43 | 84 / 59 | 106 / 74 | 129 / 90 |
+| legs | 5 / 4 | 33 / 23 | 51 / 36 | 70 / 49 | 89 / 62 | 107 / 75 |
+| head | 4 / 3 | 26 / 18 | 41 / 29 | 56 / 39 | 71 / 50 | 86 / 60 |
+| shield | 3 / 2 | 23 / 16 | 36 / 25 | 49 / 34 | 62 / 43 | 75 / 52 |
+| boots | 3 / 2 | 21 / 15 | 33 / 23 | 46 / 32 | 58 / 41 | 70 / 49 |
+| gloves | 3 / 2 | 21 / 15 | 33 / 23 | 46 / 32 | 58 / 41 | 70 / 49 |
+| **6-set `armor`** | **24** | **163** | **256** | **351** | **444** | **537** |
+| `overall` (in place of `body`+`legs`) | 10 / 7 | 72 / 50 | 113 / 79 | 154 / 108 | 195 / 136 | 236 / 165 |
 
 ## 9. Accessory base by tier
 
@@ -294,10 +329,13 @@ pe cap; total = count × cap):
 | `legendary` | 4 | 12 | 32 | 52 | 68 | 88 | 108 |
 
 **Affix eligibility by slot** (keeps base identity intact): `weapon` rolls
-`power`/`spellpower`/primary/`crit_rate`/`crit_power`/`haste`; armor rolls
-primary/`life`/`armor`/`warding`/`haste`; `gloves` may also roll `crit_rate`/`precision`;
+`power`/`spellpower`/primary/`crit_rate`/`crit_power`/`haste`; armor — `head`/`body`/`legs`/
+`boots`/`gloves` plus `shield` and `overall` — rolls primary/`life`/`armor`/`warding`/`haste`;
+`gloves` may also roll `crit_rate`/`precision`;
 `cape` rolls `evasion`/`warding`/`haste`; `ring`/`amulet` roll primary/`crit_rate`/`crit_power`/
-`power`/`spellpower`. Armor rolling a primary is the "stat lean" (§2).
+`power`/`spellpower`. Armor rolling a primary is the "stat lean" (§2). An `overall` rolls the
+**armor line count for its rarity like any single item** — never the two-item sum it replaces
+(§2.1); that, not its base, is what the dual-position piece pays.
 
 **Worked example** — `rare` T8 (Lv 50) `body` armor: base 98 `armor` / 69 `warding`
 (16.7 pe); affixes = 2 lines, budget 34 pe: e.g. +12 `might` (12 pe) + +132 `life` (3.96 pe) =
@@ -349,7 +387,11 @@ items:
 ```
 
 Grouping (aligned to existing `50_content/items/` tree): `equip/item_table_weapons`,
-`equip/item_table_armor`, `equip/item_table_accessories`, `equip/item_table_uniques`;
+`equip/item_table_armor` (the six armor slots **plus** `shield` and `overall` — same §8 formula,
+same `armor_family` grouping `10_systems/SCROLLS.md` §3 already uses),
+`equip/item_table_accessories`, `equip/item_table_uniques` (boss uniques §11 **and** the
+raid-exclusive gear of §13 — both are flourish-bearing one-offs, and `flourish` lines are legal
+only in that file per `20_schemas/item.schema.md`);
 `use/item_table_use`; `etc/item_table_etc_<region_slug>` (16/region) + `etc/item_table_emberstones`
 (`item_etc_0193`–`0197`). `20_schemas/item.schema.md` owns the exact field list, types,
 and required/optional flags; this doc owns only the table wrapper and the meaning of `base`/
@@ -391,7 +433,17 @@ stays viable).
   first-pass target bands (equip 8–12, cosmetic 15–20) because the token faucet is guaranteed
   (no drop luck to compensate). Equips remain **side-grades** (capped at the ordinary `epic`
   budget above — never best-in-slot over same-band boss uniques). Tokens are per-raid variants, so
-  each catalog is chased by running *its* raid. Concrete SKUs authored in the content pass.
+  each catalog is chased by running *its* raid.
+
+**Authored (2026-07-25), `50_content/items/equip/uniques.yaml`.** All ten equips exist. Two
+authoring conventions, neither an ITEMS rule: (a) `req_level` = the **floor** of the raid's band
+(15 · 32 · 45 · 56 · 70) so anyone who can legally enter can wear what the run pays out — note
+`raid_undervault` and `raid_mainspring` sit **below Lv 40**, so raid gear is not arc-2-only; and
+(b) the ten pieces take the ten **non-weapon** slots exactly once each (`boots`·`gloves` ·
+`shield`·`head` · `body`·`cape` · `ring`·`amulet` · `overall`·`legs`), mirroring the arc-1
+boss-unique convention. No weapon SKUs: weapons are the one line-locked slot (§3), and a
+class-agnostic catalog is what makes every piece useful to every member of the party that earned
+it. Each carries one signature flourish keyed to its raid's `raid_signature`.
 
 ## Open Questions
 
@@ -399,21 +451,25 @@ stays viable).
   `docs/ID_REGISTRY.md` carries the full layout (weapons `0231`–`0254`, armor `0255`–`0284`,
   accessories `0285`–`0300`, uniques `0201`–`0222`, `0223`–`0230` + `0301`–`0302` raid gear), the tonics
   `item_use_0017`–`0020` are minted in `50_content/items/use/consumables.yaml`, §1.1 reads seven
-  tiers, and `00_vision/SCOPE.md` lists the v3 counts (~170 equip).
+  tiers, and `00_vision/SCOPE.md` lists the counts (~170 equip).
 - **ENHANCEMENT emberstone band mapping (arc-2) — owner `10_systems/ENHANCEMENT.md`.** §4's twelve
   tiers now need enhancement stones through T12. Recommendation: keep one stone per **two** tiers and
-  add **Emberstone VI** at the reserved `item_etc_0198`, re-mapping to the v3 `req_level`s — I → T1–T2
+  add **Emberstone VI** at the reserved `item_etc_0198`, re-mapping to the current `req_level`s — I → T1–T2
   (Lv 1–14), II → T3–T4 (15–28), III → T5–T6 (29–42), IV → T7–T8 (43–56), V → T9–T10 (57–70),
   VI → T11–T12 (71–80). Owner ENHANCEMENT; do not edit from here. (The stale worked-example
   clause once flagged here was fixed in ENHANCEMENT §4 — T6 `W` = 151 is cited correctly there.)
-- **`shield` / `overall` slot integration (pending wave).** `docs/ID_REGISTRY.md` reserves
-  `item_equip_0181`–`0200` for the equipment-v2 `shield`/`overall` pieces (GLOSSARY Provisional;
-  semantics in `10_systems/SCROLLS.md`'s companion ITEMS revision), and this doc's §2 nine-slot
-  table does not yet carry them — the §2/§10 roster integration with the v3 T1–T12 ladder is the
-  follow-up wave ID_REGISTRY's own Open Questions name. Owner: this doc + SCROLLS wave. (Made
-  discoverable from here by the 2026-07-24 md audit.)
+- **Resolved (2026-07-25): `shield` / `overall` slot integration landed.** §2 carries the eleven
+  slot tokens, §2.1 the dual-position rule, §8 the six-slot `w[slot]` re-split (`shield` folded
+  into `Σ = 1.0`, so the five existing armor slots' base lines moved and every authored armor row
+  was recomputed), §10 the eligibility rows; the tokens are GLOSSARY-promoted and content is
+  minted at `item_equip_0177`–`0200`, **T1–T12 each** — both slots exist from Lv 1, not only in
+  arc 2. Still open: whether a `shield` should carry any two-handed-weapon tension. This run has
+  no two-handed concept (`10_systems/JOBS.md` §3 gives every line exactly one weapon type and no
+  grip rule), so the default stands — any line may equip a `shield` — and the question only
+  becomes real if a future arc introduces a grip distinction. `req_line` stays GLOSSARY-Provisional
+  and unused: no authored piece carries an equip lock.
 - **ECONOMY tonic re-band + new price rows — owner `10_systems/ECONOMY.md` §4.1.** That table still
-  carries pre-v2 Lv-100 tonic bands and stops at Prime. It should adopt the seven-tier tier→band
+  carries superseded Lv-100 tonic bands and stops at Prime. It should adopt the seven-tier tier→band
   binding in §1.1 (arc-1 tiers compressed to Lv 1–42) and add `shards` price rows for the two arc-2
   tonics (`item_use_0017`/`0018` Sovereign, `0019`/`0020` Mythic) continuing its rising-sink curve
   above Prime. Restate bands in one place only (this doc owns the binding; ECONOMY references it).
