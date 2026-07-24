@@ -94,7 +94,7 @@ A **bank** lets a character stash items beyond the carried inventory, accessed a
 interior in any bind town** (arc 1: Emberfoot Village `map_001`, Millbrook Central `map_018`,
 Mossmere `map_043`, Tidewatch Port `map_071`, Cindershelf `map_125`; arc 2: Frosthaven
 `map_204`, Spirehaven `map_245`, Duskwatch Landing `map_285` — the bind-town list is
-`10_systems/DEATH_PENALTY.md` §4's, per `docs/WORLD_PLAN.md` v3). The bank mirrors the three tabs:
+`10_systems/DEATH_PENALTY.md` §4's, per `docs/WORLD_PLAN.md`). The bank mirrors the three tabs:
 
 | Bank tab | Holds | Base slots | Stack size |
 |---|---|---|---|

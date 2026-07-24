@@ -59,7 +59,7 @@ base_fee(T) = round( 3 · mean_shards_normal(T.req_level) )   # DROPS §3
 plus_mult(n) = 1 + 0.5·(n - 1)                        # +1 → ×1.0 … +9 → ×5.0
 ```
 
-Tier `req_level`s follow `10_systems/ITEMS.md` §4's v3 twelve-tier ladder (T1–T6 arc 1, T7–T12
+Tier `req_level`s follow `10_systems/ITEMS.md` §4's twelve-tier ladder (T1–T6 arc 1, T7–T12
 arc 2); sampled rows below, intermediate tiers computed from the same formula.
 
 | Tier (`req_level`) | `base_fee` | fee @ +1 | @ +5 | @ +9 |
@@ -117,7 +117,7 @@ buy)`.
 | Sharpening Oil (`0015`) / Ironhide Draught (`0016`) | any | 150 | 37 |
 
 Restore/buff magnitudes are content-pass use-item data (`10_systems/ITEMS.md` §1); this table owns only
-price. The tier→band binding is `10_systems/ITEMS.md` §1.1's (the v3 seven-tier ladder: five
+price. The tier→band binding is `10_systems/ITEMS.md` §1.1's (the seven-tier ladder: five
 arc-1 tiers plus the arc-2 Sovereign/Mythic pairs; the Lv 40–42 Prime/Sovereign overlap is the
 intended arc handoff) — restated here as price rows only. The Sovereign/Mythic prices are
 first-pass, deliberately flatter than the arc-1 doubling so the §5 bite stays bounded (Open
@@ -159,7 +159,7 @@ buy anything at 25%. Buy value = `base_buy(tier) · rarity_mult`:
 | T10 (64) | 8,000 |  | | |
 | T12 (78) | 13,000 |  | | |
 
-Tier `req_level`s per `10_systems/ITEMS.md` §4 (v3 twelve-tier ladder); `base_buy` for
+Tier `req_level`s per `10_systems/ITEMS.md` §4 (twelve-tier ladder); `base_buy` for
 intermediate tiers interpolates (T3 300, T5 1,050, T7 2,800, T9 6,000, T11 10,500).
 **`legendary` and boss-unique vendor value is suppressed to the `epic` multiplier** so the best
 gear is used or traded on the future market (`10_systems/social/MARKET.md`), never vendored for a
@@ -230,11 +230,11 @@ potion spend assumes ≈ **18 tonics/hour** of the band tonic (≈ 1 per 27 kill
 | 70 | Mythic (1,500) | 51,840 | 27,000 | 52.1% | +24,840 |
 | 90 | Mythic (1,500) | 66,240 | 27,000 | 40.8% | +39,240 |
 
-Band tonics per `10_systems/ITEMS.md` §1.1's v3 ladder. The bite **rises through the 30–70 band**
+Band tonics per `10_systems/ITEMS.md` §1.1's ladder. The bite **rises through the 30–70 band**
 (the combat-heavy dungeon years) then eases past 80 as income outpaces the capped Mythic price;
 early levels (10–18) sit well under 20% — intended tutorial gentleness (P2). Net stays positive
 at every level (the hard law), funding the enhancement (§3) and gear (§4) sinks that turn surplus
-`shards` into power. Note the honest recompute against the v3 band compression: the modeled bite
+`shards` into power. Note the honest recompute against the band compression: the modeled bite
 now **overshoots the ~20–30% target from the Superior band up** under the unchanged arc-1 prices
 and the fixed 18-drinks/hour assumption — flagged for D-gate retune (Open Questions). Exact
 restore amounts (content-pass use-item data) set the real drink rate; if tonics restore more/less than
@@ -346,12 +346,12 @@ server-authoritative flag (`10_systems/PERSISTENCE.md`); every later crossing pa
   the tonic model first, then re-read the fee against the corrected net/hr; the fee is currently a
   slight over-estimate of real hours. Same caution for the §3.1 stat-reallocation fee and every
   other number in this doc quoted as "≈ N minutes/hours of income".
-- **Tonic bite overshoot (§5).** Recomputed against `10_systems/ITEMS.md` §1.1's compressed v3
+- **Tonic bite overshoot (§5).** Recomputed against `10_systems/ITEMS.md` §1.1's compressed
   bands, the modeled potion bite exceeds the ~20–30% target from Superior up (peaking ≈ 58% at
   Lv 50) even with the deliberately flat Sovereign/Mythic prices. Retune the tonic price ladder
   (§4.1) — or revisit the 18-drinks/hour assumption — at the D gate once the content pass restore values
   land. Owner: this doc with `10_systems/ITEMS.md`.
-- The §4.1 `steady` scroll-shelf prices predate the v3 revision and have not been re-anchored to
+- The §4.1 `steady` scroll-shelf prices predate the current tier ladder and have not been re-anchored to
   the new bands — known debt; revisit with `10_systems/SCROLLS.md` at the D gate.
 - Quest `shards` reward budgets (§1) depend on `10_systems/QUESTS.md` honoring a per-region share;
   the split of the total faucet between hunting-drops and quests is unfixed here (default: drops

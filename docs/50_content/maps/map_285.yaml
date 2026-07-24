@@ -60,6 +60,6 @@ npcs: [npc_109, npc_111, npc_112]
 platform_brief: |
   Flat basalt quay on a single band, no verticality gimmick -- the arc's last easy footing.
   Terrain is foothold segments dressed with painted terrain_chunks (ART_BIBLE AB-001,
-  MAP_TRAVERSAL v2.4). The Voidwake pier sits east, the shore road west; the whole span
+  MAP_TRAVERSAL). The Voidwake pier sits east, the shore road west; the whole span
   is one continuous foothold, no gaps.
 flavor: "The last safe harbor under the torn sky, built on black basalt where the void-tide has not yet climbed. Longships ride at anchor, waiting on a schedule the sea barely respects."

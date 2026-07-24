@@ -2,7 +2,7 @@ id: item_table_accessories
 schema: 20_schemas/item.schema.md
 references: [ITEMS, ECONOMY, ENHANCEMENT]
 # This file holds both arc blocks (item.schema File conventions: one shared accessories.yaml):
-# arc-1 item_equip_0141-0156 (this batch: 16 rows, ITEMS §4 v3 re-block) and arc-2
+# arc-1 item_equip_0141-0156 (this batch: 16 rows, ITEMS §4 re-block) and arc-2
 # item_equip_0285-0300 (16 rows). Arc-1's own range is also exactly 16 IDs (no growth tail),
 # mirroring the arc-2 file's convention exactly: ring x6 (T1-T6, 0141-0146) + amulet x6 (T1-T6,
 # 0147-0152) + cape x4 (0153-0156). Cape skips the same relative tiers as the arc-2 block (there:

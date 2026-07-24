@@ -61,7 +61,7 @@ bind for a new character is the starting town, **Emberfoot Village** (`map_001`)
 only when the player deliberately rests at a different town's inn — never automatically on death,
 travel, or level-up.
 
-**Valid bind towns** (the towns with an inn interior, `docs/WORLD_PLAN.md` v3) — arc 1:
+**Valid bind towns** (the towns with an inn interior, `docs/WORLD_PLAN.md`) — arc 1:
 Emberfoot Village (`map_001`), Millbrook Central (`map_018`), Mossmere (`map_043`), Tidewatch
 Port (`map_071`), Cindershelf (`map_125`); arc 2: Frosthaven (`map_204`), Spirehaven
 (`map_245`), Duskwatch Landing (`map_285`). The remaining towns (Rosen Harbor, Wyrmcrag Hold,
@@ -143,7 +143,7 @@ deaths have no revive option at all (respawn is the only path).
   Provisional; it is not defined here and no op name is assumed.
 - Dungeon/zone content-reset-on-death behavior (§5.1) is flagged for
   `15_maps_system/MAPS_SYSTEM.md` to confirm, not assumed here.
-- §5.3's Release destination (the raid's staging area / herald's map) is a v3 first-pass; the
+- §5.3's Release destination (the raid's staging area / herald's map) is a first-pass; the
   concrete instance-door wiring per raid is `10_systems/social/RAID.md` §3 +
   `15_maps_system/MAP_CONNECTIONS.md`'s to confirm when raid maps are authored.
 - Exp-loss brackets between the authored Lv 82 top and the Lv 300 cap (3rd-tier jobs, future

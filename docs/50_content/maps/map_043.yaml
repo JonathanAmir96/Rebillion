@@ -65,6 +65,6 @@ npcs: [npc_034, npc_036, npc_037]            # bidirectional with each NPC's `ma
 platform_brief: |
   Flat mossy square on a single band, no verticality gimmick -- a welcoming ring town.
   Terrain is foothold segments dressed with painted terrain_chunks (ART_BIBLE AB-001,
-  MAP_TRAVERSAL v2.4). Millbrook road west, the hollow's first field east, the athenaeum
+  MAP_TRAVERSAL). Millbrook road west, the hollow's first field east, the athenaeum
   and inn doors flank the square; the whole walkable span is one continuous foothold.
 flavor: "Mossmere sits half-sunk in ferns and lantern-moss where the ring road meets the hollow, its roofs green with the same growth that hems the wild beyond."

@@ -10,7 +10,7 @@ References: 00_vision/GLOSSARY.md, 00_vision/PILLARS.md, 10_systems/COMBAT_FORMU
 ## Purpose
 
 Defines the content shape of one **monster** (`mob_NNN`) — the 234 designs in `00_vision/SCOPE.md`
-(178 `normal` + 45 `elite` + 11 `boss`, `docs/ID_REGISTRY.md` v3; summon templates are authored the same way outside those counts). A
+(178 `normal` + 45 `elite` + 11 `boss`, `docs/ID_REGISTRY.md`; summon templates are authored the same way outside those counts). A
 monster file is the data a content-pass author fills and the coding pass loads: a stat block copied from
 the `10_systems/COMBAT_FORMULA.md` §13 budget, an `ai_profile` from `10_systems/AI_BEHAVIOR.md`, an
 element affinity set from `10_systems/ELEMENTS.md`, elite/boss abilities composed from the
@@ -54,7 +54,7 @@ presentation; `shared` = both, client-predicts). Front-matter obeys `docs/VALIDA
 | `weak_to` | list[element] | no — default `[]` | `10_systems/ELEMENTS.md` §2 | ×1.5 elements. Mutually exclusive with `resists`/`immune_to`. Keep lists short/thematic (`10_systems/ELEMENTS.md` §2). `server`. |
 | `resists` | list[element] | no — default `[]` | `10_systems/ELEMENTS.md` §2 | ×0.5 elements. `server`. |
 | `immune_to` | list[element] | no — default `[]` | `10_systems/ELEMENTS.md` §2 | ×0 elements (short-circuits at pipeline step 2). Rare. `server`. |
-| `level` | int | yes | `10_systems/COMBAT_FORMULA.md` §13; `docs/WORLD_PLAN.md` | Authored 1–82 (the two authored arcs top out with Voidshore's Lv-82 elites, `00_vision/SCOPE.md` v3); the field is legal to 300 (the game cap), but higher levels are future-arc content. Keys the stat budget, `exp`, level dampener, and CC tier scaling. `server`. |
+| `level` | int | yes | `10_systems/COMBAT_FORMULA.md` §13; `docs/WORLD_PLAN.md` | Authored 1–82 (the two authored arcs top out with Voidshore's Lv-82 elites, `00_vision/SCOPE.md`); the field is legal to 300 (the game cap), but higher levels are future-arc content. Keys the stat budget, `exp`, level dampener, and CC tier scaling. `server`. |
 | `size_class` | enum | yes | `40_assets/ART_BIBLE.yaml` `sizing.size_classes` | `tiny`\|`small`\|`medium`\|`large`\|`boss`. Drives sprite size **and** the knockback/CC size multiplier (`10_systems/COMBAT_FORMULA.md` §11 — `boss` size = knockback-immune). `shared`. |
 | `stats` | map | yes | `10_systems/COMBAT_FORMULA.md` §13/§13.2, §13.3; `10_systems/LEVELING.md` §3 | Sub-fields below. **All values are copied from the §13 monster budget** (formulas authoritative, §13.2 tier multipliers; §13.3 party scaling is runtime-applied for raid finales (`10_systems/social/RAID.md` §7), never baked into the file) — this schema never restates them. `server`. |
 | `stats.life` | int | yes | `COMBAT_FORMULA` §13 | Survival pool. Within ±15% of budget (Validation). |

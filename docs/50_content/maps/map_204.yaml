@@ -48,6 +48,6 @@ npcs: [npc_085]                              # bidirectional with each NPC's `ma
 platform_brief: |
   Flat whale-bone quay on a single band, no verticality gimmick — a safe arrival town.
   Terrain is foothold segments dressed with painted terrain_chunks (ART_BIBLE AB-001,
-  MAP_TRAVERSAL v2.4). The Deepway mouth sits west, the longship pier east, the field
+  MAP_TRAVERSAL). The Deepway mouth sits west, the longship pier east, the field
   gate at the right edge; the whole walkable span is one continuous foothold, no gaps.
 flavor: "The first town on the far ice, built on whale-bone piers where the Deepway breaks the surface. Longships ride at the frozen quay, waiting on the tide."

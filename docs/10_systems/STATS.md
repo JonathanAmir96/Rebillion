@@ -99,7 +99,7 @@ Applied on each level-up. `novice` (Lv 1–7) grows evenly; from the 1st advance
 
 Cumulative auto-growth for a main primary at level `L≥9`: `5 + 7 + 3*(L-8)`. For an off-primary:
 `5 + 7 + 1*(L-8)`. The growth table is specified through Lv 100 today; its extension toward the
-300 cap (`00_vision/SCOPE.md` v3) is future-arc design (Open Questions) — the authored arcs top
+300 cap (`00_vision/SCOPE.md`) is future-arc design (Open Questions) — the authored arcs top
 at Lv 82 and are unaffected.
 
 ### 4.3 Free allocation pool (hybrid model)

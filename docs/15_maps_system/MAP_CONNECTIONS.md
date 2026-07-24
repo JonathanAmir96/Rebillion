@@ -11,7 +11,7 @@ tables are the sole authoritative source for *which* `map_NNN` pairs connect —
 never reproduced, here. This doc formalizes the spawn-naming convention `docs/WORLD_PLAN.md`
 previews, the paid coach-network rule, death-return routing, `dead_end` marking, the
 region-progression gate policy, the arc-2 longship and `level_gate` primitives (§§8–9), and
-records the v3 retirement of the old terminus drop chutes (§7). Portal object params are
+records the retirement of the old terminus drop chutes (§7). Portal object params are
 `15_maps_system/MAP_INTERACTABLES.md` §2's; this doc owns only the rules governing them.
 
 ## Transport taxonomy
@@ -63,7 +63,7 @@ endpoint a `from_verdant` spawn. (Arc-2's Deepway and longship crossings use the
 transport spawns — `from_deepway`, `longship_deck`/`longship_dock` — per `docs/WORLD_PLAN.md`'s
 arc-2 spawn convention and §8.)
 
-**v3 (longship transport spawns):** §8 reserves two further transport-network spawns following
+**Longship transport spawns:** §8 reserves two further transport-network spawns following
 this same law — `longship_deck` (the boarding point on every longship deck map) and
 `longship_dock` (the arrival point on every longship destination pier) — analogous to
 `docs/WORLD_PLAN.md`'s existing `coach_stop` / `from_ferry` transport spawns. They are proposed as
@@ -138,7 +138,7 @@ over-level kills, and `docs/WORLD_PLAN.md`'s world-graph spine naturally lands a
 player roughly in-band anyway. This is deliberate (P2 — no trap walls, only a hard-but-not-
 impossible curve) and matches §3's coach network, which also never gates on `level`.
 
-**v3 scope note:** the "none" policy above describes the **arc-1 Harthmoor ring**, where no boundary
+**Scope note:** the "none" policy above describes the **arc-1 Harthmoor ring**, where no boundary
 is gated and every portal is ungated. Arc-2 introduces exactly one deliberate exception *primitive* —
 the `level_gate` portal property (§9), debuting on the Deepway (Lv 40+). It is a **visible,
 signposted** requirement (the player sees the door and the level it wants), not a hidden trap wall,
@@ -152,10 +152,10 @@ tables**: the arc-1 "Cross-region walk edges" table plus the arc-2 edge table (t
 chain and the longship links, §§8–9). This doc adds no edges of its own; `docs/VALIDATION.md` §5's
 "must match `docs/WORLD_PLAN.md`'s edge table exactly" reads literally.
 
-The pre-v3 revision of this section authored two extra one-way "terminus drop chutes"
+An earlier revision of this section authored two extra one-way "terminus drop chutes"
 (`map_108`→`map_073` and `map_144`→`map_109`, answering a since-superseded `docs/WORLD_PLAN.md`
 open question about walk-chain termini). **Both are retired.** They are geographically impossible
-in the v3 world: "Frostpeak" is now the Arc-2 *island* R9 (`map_201`–`map_244`, reached by
+in the current world: "Frostpeak" is now the Arc-2 *island* R9 (`map_201`–`map_244`, reached by
 Deepway/longship, not a walk chain), Clockwork's arena is `map_200`, and the four chute-endpoint
 IDs all sit inside mid-ring arc-1 blocks (Tidewatch/Gloomwood/Ashfall per `docs/ID_REGISTRY.md`)
 where no terminus arena exists. The termini that remain (Sunken Depths; Clockwork as the ring's
@@ -257,7 +257,7 @@ Authored by the content-pass world-graph reconciler after every map in the set (
 
 ## Open Questions
 
-- **Drop-chute retirement (v3, resolved here; residue flagged).** §7's former terminus drop chutes
+- **Drop-chute retirement (resolved here; residue flagged).** §7's former terminus drop chutes
   (`map_108`→`map_073`, `map_144`→`map_109`) are retired; `docs/VALIDATION.md` §5's "must match
   `docs/WORLD_PLAN.md`'s edge table exactly" once again reads literally with no §7 rider.
   `docs/WORLD_PLAN.md` no longer carries a terminus-shortcut open question (its successor is the
@@ -270,16 +270,16 @@ Authored by the content-pass world-graph reconciler after every map in the set (
   `10_systems/HUD.md`'s design call, not decided here.
 - The in-raid release destination (`10_systems/DEATH_PENALTY.md` §5.3, consumed by
   `10_systems/social/RAID.md` §5) is those docs' rule, not this one's — but §5.3's own text still
-  carries pre-v3 map refs (a retired "R12" staging-shard layout) that contradict the v3 raid
-  roster (`RAID.md` §2). Flagged for `10_systems/DEATH_PENALTY.md`'s v3 reconciliation; §4 here
+  carries superseded map refs (a retired "R12" staging-shard layout) that contradict the current raid
+  roster (`RAID.md` §2). Flagged for `10_systems/DEATH_PENALTY.md`'s reconciliation; §4 here
   deliberately cites the rule without repeating any map IDs.
-- **v2.2 coach reconciliation (resolved):** §§1–4 previously described the retired free-forever
+- **Coach reconciliation (resolved):** §§1–4 previously described the retired free-forever
   town-warp mechanism (`docs/00_vision/GLOSSARY.md`'s retired token); this pass reconciled them to
   the **paid** Harthmoor Coachworks — renamed the
   kind through §§1–3, made it paid-per-ride (fares `10_systems/ECONOMY.md` §7.1) with no unlock set,
   and re-derived §4 death-return routing off ordinary travel rather than free warp-home. The debt is
   closed; recorded here only as a change marker.
-- **`from_longship` vs `longship_dock` (cross-doc) — resolved at the v3 gate:**
+- **`from_longship` vs `longship_dock` (cross-doc) — resolved:**
   `docs/WORLD_PLAN.md`'s arc-2 spawn convention now targets `longship_dock` (with
   `longship_deck` for boarding), matching this doc's §2/§8.
 - **Coach/longship token promotion:** the interactable and NPC tokens this reconciliation relies on —

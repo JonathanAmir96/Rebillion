@@ -20,7 +20,7 @@ bind its pieces together.
 
 **"Raid" fully replaces the legacy "party quest" / "PQ" phrasing across the tree.** The token
 family is `raid_<name>` (replacing the retired `pq_<name>` family); the legacy tokens and
-phrasing are invalid in all docs and content once the v3 revision lands, and
+phrasing are invalid in all docs and content, and
 `docs/VALIDATION.md` §2's referential checks enforce the rename. This paragraph is the single
 statement of that law — sibling docs adopt the new term by reference, never by re-declaring it.
 
@@ -439,14 +439,14 @@ never across a save.
 
 ## Open Questions
 
-- **Rename migration completeness.** The v3 rename (§1) touches every file that carried the
+- **Rename migration completeness.** The raid rename (§1) touches every file that carried the
   legacy phrasing or `pq_<name>` tokens — at minimum `00_vision/GLOSSARY.md` (token family
   block), `00_vision/SCOPE.md`, `docs/WORLD_PLAN.md`, `docs/ID_REGISTRY.md` (map/quest
   conventions + token block), `10_systems/QUESTS.md` (Open Questions), `20_schemas/quest.schema.md`,
   `CLAUDE.md`, and the wave reports. Siblings are revising several of these in parallel; run
-  `docs/VALIDATION.md` §1–§2 across the tree after all v3 edits land to confirm no legacy
+  `docs/VALIDATION.md` §1–§2 across the tree after all rename edits land to confirm no legacy
   phrasing survives. Owner: orchestrator, with this doc as the reference.
-- **Resolved — v1 "Rift raid" collision reconciled.** `10_systems/social/PARTY.md` §6 now
+- **Resolved — the legacy "Rift raid" collision reconciled.** `10_systems/social/PARTY.md` §6 now
   describes exactly this doc's roster — party-instanced runs across the five finale arenas
   (`map_042`/`map_200`/`map_244`/`map_284`/`map_324`; `map_284` added with `raid_orrery`,
   2026-07-24) at the binding **3–6** party size, fixing

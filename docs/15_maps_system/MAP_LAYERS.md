@@ -69,7 +69,7 @@ Every map's `tileset_id` = `tileset_<biome_key>`, where `biome_key` is looked up
 the same as the region slug for Millbrook and Sunken (below). A map's biome (and therefore
 tileset) is fully determined by its region; there is no second map-level art token.
 
-| Region (v3, `docs/WORLD_PLAN.md`) | Biome key | Tileset token |
+| Region (`docs/WORLD_PLAN.md`) | Biome key | Tileset token |
 |---|---|---|
 | Emberfoot Isle | `emberfoot` | `tileset_emberfoot` |
 | Millbrook & Rosen Harbor | `old_town` | `tileset_old_town` |

@@ -30,7 +30,7 @@ Start here:
   `SYSTEMS_WAVE_REPORT.md`, `CONTENT_WAVE_ARC2_REPORT.md`, `ARC2_PLAN_REPORT.md`,
   `INTEGRATIONS_WAVE_REPORT.md`, `EQUIPMENT_WAVE_REPORT.md`,
   `CONSISTENCY_WAVE_REPORT.md`, `BACKEND_WAVE_REPORT.md`,
-  `SYNC_AUDIT_v3_2026-07-23.md`, `MD_CONNECTIVITY_REPORT.md`,
+  `SYNC_AUDIT_2026-07-23.md`, `MD_CONNECTIVITY_REPORT.md`,
   `BACKEND_CHECKLIST_AUDIT_2026-07-24.md`, `DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md`,
   `GAMEPLAY_LOOP_REVIEW_2026-07-24.md`, `MD_AUDIT_REPORT_2026-07-24.md`), plus
   `docs/wave_reports/design_reviews/` — the standing Design Critic passes
@@ -60,3 +60,8 @@ Start here:
 
 Rules of the tree: `CLAUDE.md` Laws 1–6 (glossary tokens · single source of truth · immutable
 IDs · flag-don't-guess · change-controlled files · validate before landing).
+
+**There is only one canon.** The design tree has no versioned editions — every doc under `docs/`
+is current as written. Where `docs/wave_reports/` and `memory.md` still say "v2" / "v3", those
+are *generation-wave vintages* in a dated historical record, never document versions; the living
+docs carry no such tags. Dates and owner directives are the only change markers that matter.

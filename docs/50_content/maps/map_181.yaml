@@ -43,5 +43,5 @@ interactables:
 npcs: []
 platform_brief: |
   A wide, flat expanse of ash-caked plating, easiest crossing in the chain. No verticality
-  gimmick; a single continuous foothold end to end (ART_BIBLE AB-001, MAP_TRAVERSAL v2.4).
+  gimmick; a single continuous foothold end to end (ART_BIBLE AB-001, MAP_TRAVERSAL).
 flavor: "Ash sifts down from some unseen furnace above, settling gray over brass that never cools."

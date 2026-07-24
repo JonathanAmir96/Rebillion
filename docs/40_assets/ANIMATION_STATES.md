@@ -292,10 +292,10 @@ Examples: `mob_010_telegraph_00`, `mob_010_telegraph_01` (a 2-frame clip, within
   `30_engineering/ENGINEERING_STANDARDS.md`'s existing citation of it — **resolved:** both
   `40_assets/ANIMATION_TIMING.md` and `40_assets/SKILL_ANIMATION.md` now exist (the schema pass
   checkpoint + the consistency wave); hit-frame-accurate combat has its contracts.
-- **Monster tier-count discrepancy (112/23/15 vs 118/24/8) — resolved at the v2 straggler
-  wave, and the counts have since moved again with v3:** `20_schemas/monster.schema.md`'s
-  Purpose section matches `docs/ID_REGISTRY.md`; the current v3 split is **178/45/11**
-  (normal/elite/boss), and content-pass budgets **11** `boss` asset sets.
+- **Monster tier-count discrepancy (112/23/15 vs 118/24/8) — resolved at the straggler
+  wave, and the counts have since moved again:** `20_schemas/monster.schema.md`'s
+  Purpose section matches `docs/ID_REGISTRY.md`; the current split is **178/45/11**
+  (normal/elite/boss), and the content pass budgets **11** `boss` asset sets.
 - **No evade/dodge visual (owner request, 2026-07-24).** A monster's successful `evasion` roll
   (`10_systems/COMBAT_FORMULA.md` §13 stat; the owner's "monsters have a % to dodge") currently
   has **no dedicated clip** — the 12-state set is closed, so the miss is presentation-only
