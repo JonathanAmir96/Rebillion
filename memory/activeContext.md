@@ -79,7 +79,10 @@ providers · character-slot expansion pricing · platform priority sign-off
 - MARKET proceeds: wallet credit vs MAIL delivery (blocks market + mail code).
 - Account/credential store placement: `char` schema vs dedicated `account` schema
   (default: separate).
-- Out-of-combat life/essence rest-regen: unowned rule (STATS/COMBAT shared OQ).
+- ~~Out-of-combat life/essence rest-regen: unowned rule (STATS/COMBAT shared OQ).~~
+  **Resolved 2026-07-25** — `COMBAT_FORMULA.md` §16 owns it (combat state + percent-of-max
+  rates); the same section closes the `essence`-sustain gap. Downstream: ECONOMY tonic
+  re-pricing, filed there.
 - `round(raw)` rounding convention: pinned round-half-up in fixtures; COMBAT_FORMULA
   owner to confirm.
 - Shop-pricing / coach-fare server-validation ownership (no sim section owns it).
