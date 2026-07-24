@@ -370,6 +370,57 @@ balance target, not a formula this doc owns.
 Very early mobs (Lv 1–4) may die below 3 s once a player has any active skill; that fast end is
 intended tutorial pacing (P2) and stays inside the "snappy" spirit of the band.
 
+## 16. Combat state & pool recovery (owner)
+
+Owner ruling 2026-07-25 (owner-directed, closing the `10_systems/STATS.md` regen flag and the
+`essence`-sustain gap raised in `docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3.1/§3.2).
+`10_systems/STATS.md` owns the pool *formulas*; this section owns how pools **refill**, because
+"in combat" is a combat-state concept this doc already tracks for i-frames (§12) and cadence (§10).
+
+**16.1 Combat state.** A character is **in combat** from the moment they deal or take damage, and
+leaves combat after **5.0 s** with neither dealt nor taken. Nothing else sets the flag — not
+targeting, not proximity, not aggro. One timer, one boolean; `10_systems/HUD.md` may tint the
+pool bars from it.
+
+**16.2 Recovery rates.** All rates are **percent of that pool's maximum per second**, never flat
+values. This is deliberate: both pools grow with `level` and gear (`10_systems/STATS.md` §2), so a
+percentage rule stays balanced at every level with **zero per-level tuning** and no table to keep
+in sync.
+
+| Pool | In combat | Out of combat |
+|---|---|---|
+| `life` | **0 %/s** | **6 %/s** (empty → full in ≈ 17 s) |
+| `essence` | **2.5 %/s** | **10 %/s** (empty → full in 10 s) |
+
+`life` does not regenerate in combat **by design** — it is what keeps a fight tense and what keeps
+life tonics a real `10_systems/ECONOMY.md` sink. `essence` does, because the §15 DPS contract
+requires sustained casting rather than basic attacks.
+
+**16.3 Why 2.5 %/s of `essence` (the §15 sustain check).** Worked at Lv 50, the band where §15
+demands `m ≈ 4.27` and the review found the pool unable to pay for it. A Lv-50 `bulwark`
+(off-primary `focus` ≈ 22) has `essence ≈ 40 + 200 + 66 ≈ 306`.
+
+- **Burn:** a 4.5 s kill (§14) spends ≈ 3 specialization casts at ≈ 20 `essence` (SKILL_SYSTEM §5
+  band) ≈ **60 `essence` per kill**. At the ratified 480 kills/h pacing anchor (`10_systems/LEVELING.md`
+  §1) that is one kill per 7.5 s including pull and travel → ≈ **8.0 `essence`/s** sustained.
+- **Regen:** 2.5 % · 306 ≈ **7.7 `essence`/s** in combat, plus the 10 %/s out-of-combat ramp
+  topping the pool off during every walk between pulls.
+
+Regen therefore covers ≈ 96 % of the rotation's cost, and the between-pull ramp covers the rest.
+The intent is **sustainable but tight**: a player who never drinks can hunt indefinitely at the
+§15 rotation, while `restore_essence` tonics and `clarity` (`10_systems/STATUS_EFFECTS.md` §4.2)
+buy *burst* — the extra casts that matter in a boss or raid window — rather than being a per-hour
+tax. That is the P2 line the anti-pillars draw: consumables matter, consumables are never rent.
+
+**16.4 Consequences other docs must honor.**
+- `10_systems/ECONOMY.md` §5 should re-check tonic demand against this: **life** tonics carry the
+  consumable sink now (no in-combat `life` regen), **essence** tonics shift from sustain to burst.
+  Filed to that doc's Open Questions rather than re-priced here.
+- `10_systems/SKILL_SYSTEM.md` §5's cost bands are **confirmed affordable** by 16.3 and need no
+  change; a future cost retune must re-run the 16.3 check.
+- Server-authoritative: regen ticks are derived from the combat-state flag and pool maxima, so they
+  are recomputable server-side and carry no client trust (`10_systems/PERSISTENCE.md`).
+
 ## Open Questions
 
 - **Resolved (2026-07-24 contradiction fix):** `base_move_speed` = 8 tiles/s (128 px/s), synced to
@@ -389,5 +440,8 @@ intended tutorial pacing (P2) and stays inside the "snappy" spirit of the band.
   cut is a joint ITEMS/COMBAT_FORMULA call; default keeps STATS's uniform `2·G_phys`.
 - Heavy-hit cast interruption versus `normal`/`elite` super-armor flags needs the flag vocabulary
   from `10_systems/AI_BEHAVIOR.md`; default is "interruptible unless flagged."
-- Out-of-combat `life`/`essence` regen (resting) inherited from `10_systems/STATS.md` OQ is still
-  unowned; propose a short rest rule here or in a dedicated doc. Flagged, not resolved.
+- **Resolved (2026-07-25 owner ruling):** out-of-combat `life`/`essence` regen is **owned by this
+  doc, §16** — no dedicated rest doc was needed. §16 also closes the `essence`-sustain gap
+  (`docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3.2) with the 16.3 worked check;
+  `10_systems/SKILL_SYSTEM.md` §5 cost bands stand unchanged. Remaining downstream item is
+  `10_systems/ECONOMY.md`'s tonic re-pricing, filed there (§16.4).

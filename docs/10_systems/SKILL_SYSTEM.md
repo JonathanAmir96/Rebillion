@@ -44,9 +44,10 @@ Level-up grants skill points; `10_systems/LEVELING.md` §5 delegates the **magni
   from Lv 1.
 - **Line & spec gate.** You may only put points into (a) your own line's **first-job** skills
   (`001`–`006`, line chosen at the Lv 8 advancement), (b) your **chosen specialization**'s roster
-  (spec chosen at the Lv 40 advancement — the sibling specs' rosters stay permanently locked,
-  `10_systems/JOBS.md` §1), and (c) the shared novice kit. Equip/weapon proficiency is
-  `10_systems/ITEMS.md`'s.
+  (spec chosen at the Lv 40 advancement — the sibling specs' rosters stay locked **while that spec
+  is held**; changing which spec is held goes through `10_systems/JOBS.md` §1.2's paid, 7-day-cooled
+  re-choice, which refunds the outgoing roster's points to the free pool), and (c) the shared novice
+  kit. Equip/weapon proficiency is `10_systems/ITEMS.md`'s.
 - **Prerequisite chains (policy).** A skill may declare a prerequisite: another **accessible** skill
   (first-job or same-specialization) at a minimum rank. Chains are **short and shallow**
   (`00_vision/PILLARS.md` P2, no trap builds) — typical patterns: a specialization capstone requiring

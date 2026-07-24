@@ -276,6 +276,41 @@ part of the 70/25/5 budget: the §1 curve and its `/played` estimates assume a p
 the grouped pool and speed the climb, but none is in the 70/25/5 budget and none touches the §1
 curve.
 
+### 4.1 Rested `exp` — the solo recurring beat (owner ruling 2026-07-25)
+
+Resolves `docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3.5. P2 promises a rewarding
+20-minute session, but arc-2 levels cost 1.8–5.4 h each (§1.1), quests are strictly one-time
+(`10_systems/QUESTS.md` §7 — no dailies by explicit decision), and collection/bestiary grants are
+one-time §4 "other". That left the **raid first-clear-of-day as the only recurring beat**, and it
+is group-gated behind a 3-member floor (`10_systems/social/PARTY.md` §6) — so the solo player's
+short session in the long-grind band had no designed payoff at all.
+
+Rested `exp` is the chosen fix because it is the **cheapest of the three candidates**: one integer
+on the character record, no authored content, no per-species daily flags, no rotation infrastructure.
+
+- **Accrual.** While a character is **logged out**, it banks rested credit at **5 % of
+  `exp_to_next(level)` per real-time hour**. Nothing accrues while logged in — this rewards coming
+  back, not idling in town.
+- **Cap.** Credit caps at **150 % of `exp_to_next(level)`** (≈ 30 h offline to fill). The cap is
+  what keeps it a *beat* rather than a savings account: a returning weekly player and a returning
+  daily player arrive at the same ceiling.
+- **Spend.** While credit > 0, **monster-kill `exp` pays ×1.5**; every bonus point granted drains
+  the pool 1:1. Quest `exp` and the §3.1 raid grants are **not** multiplied — otherwise the 70/25/5
+  budget would skew and one-time grants would become worth hoarding rested credit for.
+- **Re-anchoring on level-up.** Credit is stored as an absolute `exp` amount, so it does not rescale
+  when `exp_to_next` grows; the accrual *rate* and cap are simply evaluated against the new level.
+
+**Relationship to the §1 curve.** Rested is an **elective accelerator in exactly the sense §4
+already defines** for raids, party, and guild bonuses — the §1 `/played` anchors (Lv 40 ≈ 30 h,
+Lv 80 ≈ 166 h, Lv 100 ≈ 300 h) are stated for the **unrested baseline** and are unchanged. What
+rested does is **compress the gap** between the continuous player and the 20-minutes-a-day player
+rather than inflate everyone: the continuous player burns their credit in the first minutes of a
+long session and spends the rest at baseline, while the short-session player spends most of their
+session inside the bonus. That asymmetry *is* the design intent (P2), not a side effect.
+
+**No monetization surface.** Rested credit cannot be bought, extended, or refilled with `shards` or
+real money (`10_systems/MONETIZATION.md` MON-001, `10_systems/GACHAPON.md` PA-001 caps).
+
 ## 5. Level-up rewards
 
 On reaching a new `level`, atomically (server-authoritative, `10_systems/PERSISTENCE.md`):
@@ -326,8 +361,13 @@ Voidshore maps and the three arc-2 raids until arc 3 authors Lv 80+ regions (onl
 - **Lv > 100 softcap is provisional (§1.2).** The frozen quadratic now holds through the
   owner-ratified Lv-100 `/played` anchor; the linear continuation past Lv 100 is a placeholder to stop
   the quadratic from emitting absurd near-cap values. The real Lv 100–300 pacing is future-arc design
-  and must be re-tabled per arc against that arc's content, quests, and any rested-`exp` system,
+  and must be re-tabled per arc against that arc's content, quests, and the §4.1 rested-`exp` system,
   without touching the frozen Lv 1–100 curve. Owner: LEVELING.md, future arcs.
+- **Resolved (2026-07-25 owner ruling): the solo recurring beat is rested `exp`, §4.1.** Chosen over
+  a first-kill-of-day bonus (needs per-species daily flags across 234 monsters) and rotating hunt
+  bounties (needs authored bounty content plus rotation infrastructure) purely on cost — all three
+  close the P2 gap, rested is one integer on the character record. The §1 `/played` anchors remain
+  the **unrested** baseline and did not move.
 - **Resolved (2026-07-24 md audit): the quest-`exp` regen landed.** All 120
   `docs/50_content/quests/*.yaml` `exp` integers were mechanically regenerated against this §1
   curve by `tools/regen_quest_exp.py` (authored `pct`s preserved and round-trip-verified; inline

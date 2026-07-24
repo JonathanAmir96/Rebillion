@@ -191,8 +191,9 @@ client/server boundary are owned by `10_systems/PERSISTENCE.md`.
   `10_systems/ITEMS.md`; default keeps the uniform `2*G_phys` coefficient.
 - Free-pool size (+2/level) and the reallocation `shards` fee are first-pass; owners
   `10_systems/LEVELING.md` / `ECONOMY.md` may tune.
-- Passive out-of-combat `life`/`essence` regeneration (resting) is not defined here; propose
-  ownership by `10_systems/COMBAT_FORMULA.md` or a dedicated rest rule. Flagged.
+- **Resolved (2026-07-25 owner ruling):** passive `life`/`essence` regeneration is owned by
+  `10_systems/COMBAT_FORMULA.md` §16 (combat state + percent-of-max recovery rates). This doc
+  keeps the pool *formulas*; that doc owns how they refill. Nothing to restate here.
 - Resolved: `armor`/`warding` → damage-reduction curve owned by `10_systems/COMBAT_FORMULA.md`
   §5 (mitigation curve); `precision`-vs-`evasion` hit resolution owned by §3 (hit check).
 - Primary growth beyond Lv 100 (toward the 300 cap) is unspecified — future arcs decide whether
