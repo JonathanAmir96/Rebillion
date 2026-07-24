@@ -65,7 +65,7 @@ code; a schema change updates Resource class + validator + content + doc togethe
 Open Question; never edit ART_BIBLE (Agent-3 only) or read-only docs (copy locally).
 
 **Amendments:** ES-001 (2026-07-24, owner-directed contradiction fix C-27c,
-`docs/phase_reports/DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md`): the survival-pool component is
+`docs/wave_reports/DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md`): the survival-pool component is
 named `Life` (was `Health`), per prime directive 6's stat-names-from-GLOSSARY rule and the `life`
 token. · ES-002 (2026-07-24, owner-directed md audit): added the closing `## Open Questions`
 section required of every doc (CLAUDE.md Law 4 / `docs/VALIDATION.md` §7) — structural

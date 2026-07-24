@@ -8,7 +8,7 @@ docs/15_maps_system/MAP_TRAVERSAL.md, docs/WORLD_PLAN.md, docs/ID_REGISTRY.md,
 docs/60_agents/roles/ORG.md, docs/60_agents/roles/ROLE_ART_DIRECTOR.md,
 docs/60_agents/roles/ROLE_INTEGRATION_ENGINEER.md, docs/70_integrations/BUILD_DISTRIBUTION.md
 
-Owner doc for **operating** the PixelLab MCP generation pass once Phase D content lands — batch
+Owner doc for **operating** the PixelLab MCP generation pass once content lands — batch
 order, credential handling, brief sourcing, and the QA/rejection loop. It does not restate any
 visual law: palette ramps, size classes, biome identity, and the AB-001 terrain model stay
 `docs/40_assets/ART_BIBLE.yaml`'s (change-controlled); 9-slice/font/window geometry stays
@@ -20,7 +20,7 @@ sequences the work and gates it, per this role's runbook remit
 ## 1. Scope and trigger
 
 This pass **does not run during this design-doc generation run**. It is a future operational
-phase, triggered only once Phase D (`50_content/*` YAML — maps, monsters, NPCs, items, skills)
+phase, triggered only once the content pass (`50_content/*` YAML — maps, monsters, NPCs, items, skills)
 has landed and passed `docs/VALIDATION.md` checks 1–6 for the region(s) in scope. Inputs are
 strictly: the validated `50_content/*` YAML for those regions (source of entity IDs, `tier`,
 `element`, `size_class`-implying stats, `animation_states`) and the locked `40_assets/*` specs
@@ -72,7 +72,7 @@ previously described was a forward guess that never materialized). Rules, no exc
 ## 3. Batch order — region-scoped, exemplar-first
 
 Generation follows the same region-scoped, exemplar-first, validator-gated discipline the content
-phases already use (`docs/phase_reports/PHASE_A_REPORT.md`, `PHASE_B_REPORT.md`): nothing bulk-
+phases already use (`docs/wave_reports/VISION_WAVE_REPORT.md`, `SYSTEMS_WAVE_REPORT.md`): nothing bulk-
 generates before a small, representative sample has cleared QA.
 
 **Region order** follows `docs/WORLD_PLAN.md`'s numbering exactly — Emberfoot Isle (`emberfoot`,
@@ -185,7 +185,7 @@ never shipped "close enough" to a failed checklist line.
 
 - **Frames→atlas packing tool ownership is unassigned** (`40_assets/SPRITESHEET_SPEC.md` Open
   Questions): whether this runbook's "bulk" stage includes atlas packing, or only raw named-frame
-  export with packing left to a later Phase E tool, is not settled here.
+  export with packing left to a later coding-pass tool, is not settled here.
 - **`telegraph`/`phase_shift`/`spawn` frame budgets are still a proposal**, not landed in
   `ART_BIBLE.yaml amendments[]` (`40_assets/ANIMATION_STATES.md` §2.2). This runbook should not
   batch-generate those three states against the proposed numbers until Agent-3 blesses them.

@@ -21,8 +21,8 @@ machine-loadable YAML content. No game code, no generated art, no backend. A lat
 | Items — etc | ~185 | 16 materials per region (×11) + 5 raid tokens + emberstone tiers (batched tables) |
 | NPCs | 120 | Town-weighted; see ID_REGISTRY.md |
 | Quests | 120 | Region-banded kill/collect/talk/reach chains, incl. 8 raid handler quests; `raid_orrery`'s pair (`quest_133`–`134`) is reserved and unauthored (ID_REGISTRY.md) |
-| Seasons (charter) | 1 | `season_001` (Wayfarer's Charter launch season, Phase D); owner 10_systems/BATTLE_PASS.md; IDs to `season_050` reserved |
-| Capsule prize pool | 1 | Cogwork Capsule gacha pool (Phase D); owner 10_systems/GACHAPON.md; cosmetics from the `item_cosmetic` capsule sub-block |
+| Seasons (charter) | 1 | `season_001` (Wayfarer's Charter launch season); owner 10_systems/BATTLE_PASS.md; IDs to `season_050` reserved |
+| Capsule prize pool | 1 | Cogwork Capsule gacha pool; owner 10_systems/GACHAPON.md; cosmetics from the `item_cosmetic` capsule sub-block |
 | Elements | 6 | Owner: 10_systems/ELEMENTS.md (`arcane` mobs appear in Clockwork Ruins and Arcane Reach only) |
 | Status effects | 16 | Owner: 10_systems/STATUS_EFFECTS.md |
 | AI profiles | 12 | Owner: 10_systems/AI_BEHAVIOR.md |
@@ -41,13 +41,13 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
 - Social/economy systems (trading, party, guild, chat, mail, market): full design docs or
   honest stubs, all flagged server-dependent; **no implementation**.
 - The Wayfarer's Charter seasonal system (30-day battle pass, free + `shards`-purchased gilt
-  lanes; 10_systems/BATTLE_PASS.md): design doc now, `season.schema.md` at Phase C,
-  `season_001` content at Phase D. Owner addition 2026-07-24.
+  lanes; 10_systems/BATTLE_PASS.md): design doc now, `season.schema.md` at the schema pass,
+  `season_001` content at the content pass. Owner addition 2026-07-24.
 - The Cogwork Capsule gachapon (bounded real-money tickets per pillar amendment PA-001;
-  10_systems/GACHAPON.md): design doc now, `capsule_pool.schema.md` at Phase C, prize-pool
-  content at Phase D. Owner addition 2026-07-24.
+  10_systems/GACHAPON.md): design doc now, `capsule_pool.schema.md` at the schema pass, prize-pool
+  content at the content pass. Owner addition 2026-07-24.
 - `VALIDATION.md` pass/fail rules, run against every content batch during generation.
-- Coding-pass phase briefs in `60_agents/` (Phase E).
+- Coding-pass phase briefs in `60_agents/`.
 
 ## Out of scope (this run)
 - GDScript/scenes/engine work of any kind; art or audio asset generation (PixelLab briefs are
@@ -88,6 +88,6 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
 
 ## Open Questions
 - Should secret maps count toward region completion metrics used by quests? Default: no.
-- The v2 B-revision wave landed (docs/phase_reports/, phases F–H); the v3.1 straggler sync is
-  tracked in docs/phase_reports/SYNC_AUDIT_v3_2026-07-23.md — flag any remaining straggler
+- The v2 B-revision wave landed (docs/wave_reports/, phases F–H); the v3.1 straggler sync is
+  tracked in docs/wave_reports/SYNC_AUDIT_v3_2026-07-23.md — flag any remaining straggler
   references there.

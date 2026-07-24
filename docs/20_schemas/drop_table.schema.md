@@ -259,7 +259,7 @@ pools:
   actual "has this character cleared before" state is server-tracked
   (`10_systems/PERSISTENCE.md`, parallel to `10_systems/DROPS.md` §8's one-time first-clear `exp`
   grants) — this field only marks *which row*, not *whether granted*. Confirm the field name/shape
-  with the orchestrator before Phase D authors all 11 region-boss tables.
+  with the orchestrator before the content pass authors all 11 region-boss tables.
 - **Raid `shards` (rule 8, raid case).** `10_systems/DROPS.md` §5.4 gives raid `shards` only as "use
   `boss` ×15 as the floor, tuned per raid," not an exact formula like normal/elite/boss — this
   schema can only validate a floor for raid tables, not an exact value. Owner: `10_systems/DROPS.md`

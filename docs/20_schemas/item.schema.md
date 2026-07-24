@@ -23,7 +23,7 @@ table file carries front-matter plus an `items:` list, each row one `item_equip_
 (`10_systems/QUESTS.md`). This schema owns the **row field shape and enum owners**; it never
 restates the stat-budget formulas, prices, or effect-op parameter schemas — it cites them.
 
-**This schema also fixes the Phase D table filenames** (File conventions below), since
+**This schema also fixes the content-pass table filenames** (File conventions below), since
 `10_systems/ITEMS.md` §12 only illustrates naming and explicitly defers "this doc owns only the
 table wrapper" — binding the names here is this schema's job, not a restatement of ITEMS.md.
 
@@ -32,7 +32,7 @@ table wrapper" — binding the names here is this schema's job, not a restatemen
 - **Batch tables, not one-entity-per-file** (`10_systems/ITEMS.md` §12). Each file is one YAML
   document: front-matter trio + a top-level `items:` list of rows. A table's own `id` is
   `item_table_<name>`, where `<name>` is the file's stem (below).
-- **Fixed Phase D file list** (binds ITEMS.md §12's illustrative names to concrete paths; all
+- **Fixed content-pass file list** (binds ITEMS.md §12's illustrative names to concrete paths; all
   under `50_content/items/`):
 
 | Path | `id` | Row IDs (`docs/ID_REGISTRY.md`) | Authored |
@@ -47,7 +47,7 @@ table wrapper" — binding the names here is this schema's job, not a restatemen
 | `cosmetics.yaml` | `item_table_cosmetics` | `item_cosmetic_0001`–`0064` (`docs/ID_REGISTRY.md` cosmetic sub-blocks) | **reserved — no batch this run**; row shape owned by `10_systems/COSMETICS.md` §3 (no `price`/`stats`/`effects`/`stack`), to be formalized here when the first cosmetic batch is authored (Open Questions) |
 
 - The **reserved-growth split** (`0181`–`0200`) is not fixed by this schema —
-  `10_systems/ITEMS.md` §4's own Open Question leaves the per-slot SKU count to Phase D
+  `10_systems/ITEMS.md` §4's own Open Question leaves the per-slot SKU count to the content pass
   bounded only by `docs/ID_REGISTRY.md`'s ranges. (`0231`–`0300` was re-blocked at the v3
   gate as the arc-2 weapons/armor/accessories ranges above and is no longer free growth.)
 - Field values use only GLOSSARY tokens (`docs/VALIDATION.md` §1); no unknown fields
@@ -77,7 +77,7 @@ Front-matter obeys `docs/VALIDATION.md` check 3.
 | `items[].name` | string | yes | `docs/ID_REGISTRY.md` (well-known `item_use_0001`–`0016` only) | US spelling. Well-known use IDs must match the ID_REGISTRY name exactly (Validation). `client`. |
 | `items[].category` | enum | yes | this schema (`10_systems/ITEMS.md` §1) | `equip`\|`use`\|`etc`; must match the table's own file (Validation). `server`. |
 | `items[].rarity` | enum | yes | `10_systems/ITEMS.md` §5 (GLOSSARY Rarity) | Drives affix-line count/budget **only for `equip`** (§10); on `use`/`etc` rows it is display-tier only (icon border, `40_assets/ART_BIBLE.yaml` `rarity_code`) with no mechanical effect — see Open Questions. `client` (display) / `server` (equip: gates affix rolling). |
-| `items[].req_level` | int 1–300 (cap; authored ≤78) | yes | `10_systems/ITEMS.md` §4 (equip); Phase D (use/etc) | Minimum character `level` to equip/benefit as intended. For `equip`, must equal the tier's `req_level` (§4 table). For `use`/`etc`, an authoring guideline (band placement, `10_systems/ECONOMY.md` §4.1/§6), not a hard equip gate. `server`. |
+| `items[].req_level` | int 1–300 (cap; authored ≤78) | yes | `10_systems/ITEMS.md` §4 (equip); the content pass (use/etc) | Minimum character `level` to equip/benefit as intended. For `equip`, must equal the tier's `req_level` (§4 table). For `use`/`etc`, an authoring guideline (band placement, `10_systems/ECONOMY.md` §4.1/§6), not a hard equip gate. `server`. |
 | `items[].price` | map `{buy, sell}` | yes | `10_systems/ECONOMY.md` §4 | Sub-fields below. |
 | `items[].price.buy` | int | equip/use: yes; etc: **omit** | `ECONOMY` §4.1 (use)/§4.2 (equip) | Etc items are not vendor-purchasable (`10_systems/ITEMS.md` §1 "mostly vendor/trade value"; emberstones specifically never purchasable, `10_systems/ENHANCEMENT.md` §6) — omit `buy` entirely for `etc` rows. |
 | `items[].price.sell` | int | yes | `ECONOMY` §4 | Equip/use: `= round(0.25 · buy)` (hard, `ECONOMY` §4). Etc: authored directly (no `buy` to derive from — see Open Questions, `ECONOMY.md` prices only `use`/`equip`). |
@@ -140,7 +140,7 @@ Every enum value comes from its owning registry; this schema points, never redef
 ## Example
 
 ```yaml
-# illustrative — real tables land in Phase D. This file holds all 40 rows item_equip_0001-0040;
+# illustrative — real tables land in the content pass. This file holds all 40 rows item_equip_0001-0040;
 # one shown. Numbers are exact per ITEMS.md §7/§10 and ECONOMY.md §4.2 (a checkable worked case).
 id: item_table_weapons
 schema: 20_schemas/item.schema.md
@@ -168,7 +168,7 @@ items:
 
 **Use-row pattern** (illustrative fragment, `use/consumables.yaml`, well-known `item_use_0001`
 "Lesser Life Tonic" — name/price fixed by `docs/ID_REGISTRY.md`/`10_systems/ECONOMY.md` §4.1,
-restore `amount` is Phase D's):
+restore `amount` is the content pass's):
 
 ```yaml
   - id: item_use_0001
@@ -178,7 +178,7 @@ restore `amount` is Phase D's):
     req_level: 1
     price: { buy: 15, sell: 4 }         # ECONOMY §4.1 exact (well-known ID, hard-checked)
     effects:
-      - { op: heal, scaling: flat, amount: 60 }    # matches the minted item_use_0001 (Phase D landed)
+      - { op: heal, scaling: flat, amount: 60 }    # matches the minted item_use_0001 (the content pass landed)
     use_cooldown: 1.0                    # first-pass; see Open Questions
     stack: 100
     flavor: "A watered cordial that dulls the day's scrapes."
@@ -311,18 +311,18 @@ items:
   own illustrative row instead uses two top-level siblings, `base:`/`affixes:`. This schema nests
   them as `stats.base`/`stats.affixes` to satisfy the task's field name while preserving the
   base/affix split ITEMS.md's budget math and ENHANCEMENT's "+ scales base, never affixes" rule
-  (`10_systems/ENHANCEMENT.md` §4) depend on. Confirm before Phase D authors at scale.
+  (`10_systems/ENHANCEMENT.md` §4) depend on. Confirm before the content pass authors at scale.
 - **`req_level` vs. task's `level_req`.** `10_systems/ITEMS.md`, `10_systems/ENHANCEMENT.md`, and
   `docs/ID_REGISTRY.md` all use `req_level` consistently; this schema keeps that spelling for
   cross-doc consistency rather than the task brief's `level_req` shorthand. Flagged, not guessed.
 - **Redundant-but-explicit fields.** `tier` (↔ `req_level` via ITEMS §4), `line_hint` (↔
   `weapon_type` via ITEMS §3), `stack` (↔ category via INVENTORY §2), and `enhance_max` (↔
   ENHANCEMENT §2's uniform 9) are each fully determined by another field or a fixed constant. They
-  are kept as explicit authored/validated fields for Phase D and tooling legibility rather than
+  are kept as explicit authored/validated fields for the content pass and tooling legibility rather than
   derived at load time; flag if the content pipeline would rather compute them instead.
 - **`etc` price has no ECONOMY.md owner.** `10_systems/ECONOMY.md` §4 prices only `use` (§4.1) and
   `equip` (§4.2); no table or formula prices `item_etc` materials or emberstones. `etc` rows'
-  `price.sell` is therefore Phase D's first-pass number against no cited band — flagged for
+  `price.sell` is therefore the content pass's first-pass number against no cited band — flagged for
   `10_systems/ECONOMY.md` to adopt an etc price section, not guessed here.
 - **`use_cooldown` has no owning pacing doc.** `10_systems/SKILL_SYSTEM.md` §5 fixes "no GCD" for
   *skills*; no doc says whether consumables share an analogous per-item or shared cooldown, or

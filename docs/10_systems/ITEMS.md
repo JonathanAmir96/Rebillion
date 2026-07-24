@@ -9,7 +9,7 @@ docs/ID_REGISTRY.md, docs/WORLD_PLAN.md
 
 Owner doc for **items**: the three categories, the nine equipment slots and four weapon types
 (semantics for the GLOSSARY tokens whose owner is this doc), the `rarity` ladder, and — the
-load-bearing part — the **equip stat-line budget** every equip is built from and that Phase D
+load-bearing part — the **equip stat-line budget** every equip is built from and that content-pass
 copies verbatim. Stat *definitions* and the formulas that sum gear into derived values are
 `10_systems/STATS.md` (this doc supplies the `W` and `Σ*_gear` numbers STATS §2 consumes, never
 the combination rule); damage *math* is `10_systems/COMBAT_FORMULA.md`; enhancement is
@@ -21,11 +21,11 @@ carry/stack rules `10_systems/INVENTORY.md`. This doc never restates those.
 | Category | ID prefix (`docs/ID_REGISTRY.md`) | Contents | Owner of behavior |
 |---|---|---|---|
 | `equip` | `item_equip_NNNN` | Worn gear (§2). Unstacked. | This doc + `10_systems/ENHANCEMENT.md` |
-| `use` | `item_use_NNNN` | Consumables: tonics (restore `life`/`essence`), cleanses (remove a `10_systems/STATUS_EFFECTS.md` cleanse tag), scrolls (utility/return), foods (temporary buffs). The 16 well-known IDs `0001`–`0016` are reserved in `docs/ID_REGISTRY.md`. | Effect ops `10_systems/SKILL_EFFECTS.md`; restore/buff magnitudes authored Phase D; prices `10_systems/ECONOMY.md` |
+| `use` | `item_use_NNNN` | Consumables: tonics (restore `life`/`essence`), cleanses (remove a `10_systems/STATUS_EFFECTS.md` cleanse tag), scrolls (utility/return), foods (temporary buffs). The 16 well-known IDs `0001`–`0016` are reserved in `docs/ID_REGISTRY.md`. | Effect ops `10_systems/SKILL_EFFECTS.md`; restore/buff magnitudes authored in the content pass; prices `10_systems/ECONOMY.md` |
 | `etc` | `item_etc_NNNN` | Non-worn: monster materials (16/region), quest items, and enhancement materials Emberstone I–V (`item_etc_0193`–`0197`, `10_systems/ENHANCEMENT.md`). Mostly vendor/trade value. | This doc (category); materials themed by `docs/WORLD_PLAN.md` region |
 
 `equip` is fully specified here. `use`/`etc` items carry no stat-line budget; their functional
-values (restore amounts, buff magnitudes, material vendor price) are authored in Phase D against
+values (restore amounts, buff magnitudes, material vendor price) are authored in the content pass against
 `20_schemas/item.schema.md` and priced by `10_systems/ECONOMY.md`.
 
 ### 1.1 Consumable restore tiers (the tonic ladder)
@@ -34,7 +34,7 @@ values (restore amounts, buff magnitudes, material vendor price) are authored in
 serves a level band and is meant to be out-leveled as its flat restore stops keeping pace
 (`10_systems/ECONOMY.md` §4.1). This doc owns the **tier → level-band binding** (delegated here by
 `docs/ID_REGISTRY.md` §use); the per-tier `shards` price is `10_systems/ECONOMY.md` §4.1 and the
-flat restore magnitudes are Phase D use-item data. The v3 ladder is **seven tiers**, each a
+flat restore magnitudes are content-pass use-item data. The v3 ladder is **seven tiers**, each a
 `life`/`essence` pair — five arc-1 tiers (`item_use_0001`–`0010`, Lesser→Prime) plus two arc-2
 tiers minted from the reserved `item_use_0017`–`0060` range (raid consumables, owner
 `10_systems/social/RAID.md`, draw from the same reserved range above these — reference only):
@@ -53,7 +53,7 @@ The Lv 40–42 overlap between Prime and Sovereign is the intended arc-1→arc-2
 viable there). Arc-1 bands are compressed to the authored Lv 1–42 arc (the v2 re-scope;
 `docs/ID_REGISTRY.md` §use); `10_systems/ECONOMY.md` §4.1 still carries the pre-v2 Lv-100 bands and
 prices only through Prime, and must follow this binding and add price rows for Sovereign/Mythic
-(Open Questions). Cleanses, scrolls, and foods (`item_use_0011`–`0016`, plus Phase D specialties in
+(Open Questions). Cleanses, scrolls, and foods (`item_use_0011`–`0016`, plus content-pass specialties in
 `0021`–`0060`) are un-tiered and not on this ladder.
 
 ## 2. Equipment slots (nine)
@@ -100,7 +100,7 @@ type→line pairing is fixed by GLOSSARY/`10_systems/JOBS.md`; this doc owns its
 Twelve gear tiers **T1–T12**, each keyed to a required level aligned to region entry
 (`docs/WORLD_PLAN.md`), following `req_level(tier) = 1 + 7·(tier − 1)`. The ladder spans the two
 authored arcs: **T1–T6** (arc 1, Lv 1–42) and **T7–T12** (arc 2, Lv 40–80). Weapons and armor
-share the tier grid; accessories use the same grid (Phase D may author accessories at fewer bands,
+share the tier grid; accessories use the same grid (the content pass may author accessories at fewer bands,
 §12). The **Lv 8 first advancement** (`10_systems/JOBS.md`) is the gate at which a character can
 first equip a line weapon (past T1's `req_level` 1 by then, at roughly T2). At the top of each arc
 the power source is **the arc's top tier + enhancement (`10_systems/ENHANCEMENT.md`) + boss uniques
@@ -259,10 +259,10 @@ cape_warding(L) = round( 0.15 · K(L) / 3 )     # K(L) per COMBAT_FORMULA §5
 `crit_rate`/`crit_power`/`evasion` from accessories feed `10_systems/STATS.md` §2 and are
 soft-capped there (§6) — stacking beyond the band is self-limiting, no special rule here.
 
-## 10. Affix lines — the stat-line budget (Phase D copies this)
+## 10. Affix lines — the stat-line budget (the content pass copies this)
 
 Rarity adds **N affix lines** (§5). Each line is one entry from the **affix menu** below (concrete
-per-tier magnitudes), subject to two constraints Phase D and `docs/VALIDATION.md` enforce: (a) no
+per-tier magnitudes), subject to two constraints the content pass and `docs/VALIDATION.md` enforce: (a) no
 line exceeds the **per-line pe cap**; (b) the item's total affix pe ≤ the **rarity affix budget**.
 This is the "total stat budget and how it splits" — base (§7–§9) + up to N menu lines.
 
@@ -351,7 +351,7 @@ items:
 Grouping (aligned to existing `50_content/items/` tree): `equip/item_table_weapons`,
 `equip/item_table_armor`, `equip/item_table_accessories`, `equip/item_table_uniques`;
 `use/item_table_use`; `etc/item_table_etc_<region_slug>` (16/region) + `etc/item_table_emberstones`
-(`item_etc_0193`–`0197`). `20_schemas/item.schema.md` (Phase C) owns the exact field list, types,
+(`item_etc_0193`–`0197`). `20_schemas/item.schema.md` owns the exact field list, types,
 and required/optional flags; this doc owns only the table wrapper and the meaning of `base`/
 `affixes`/`tier`/`rarity`. Field values reference only GLOSSARY tokens (`docs/VALIDATION.md` §1–§3).
 
@@ -391,7 +391,7 @@ stays viable).
   first-pass target bands (equip 8–12, cosmetic 15–20) because the token faucet is guaranteed
   (no drop luck to compensate). Equips remain **side-grades** (capped at the ordinary `epic`
   budget above — never best-in-slot over same-band boss uniques). Tokens are per-raid variants, so
-  each catalog is chased by running *its* raid. Concrete SKUs authored in Phase D.
+  each catalog is chased by running *its* raid. Concrete SKUs authored in the content pass.
 
 ## Open Questions
 
@@ -441,4 +441,4 @@ stays viable).
   `10_systems/MONETIZATION.md` §3.1 is now owned by `10_systems/COSMETICS.md` — its §5 fixes the
   loadout slot list (title / weapon skin / outfit skin / dye / crest flourish) rendered above this
   doc's §2 equipment slots. Still open here: the paper-doll layer *ordering* must be settled with
-  the Phase E render-stack pass. No cosmetic items are authored this run.
+  the render-stack pass. No cosmetic items are authored this run.

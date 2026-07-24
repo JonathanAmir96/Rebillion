@@ -110,12 +110,12 @@ are here"), and a new **World Map** (all five islands, current island highlighte
 ## 2026-07-24 — first standing design-critic pass + the three fixes it landed (owner-directed)
 
 Branch `claude/autonomous-design-review-88i3fc`. The recurring Design Critic role ran its first
-pass (`docs/phase_reports/design_reviews/REVIEW_2026-07-24_01.md`, HEAD `48484d6`), reviewing the
+pass (`docs/wave_reports/design_reviews/REVIEW_2026-07-24_01.md`, HEAD `48484d6`), reviewing the
 same-day charter/capsule wave and sweeping the ratified LEVELING curve against RAID banding.
 Three proposals, **all owner-approved the same day**, then fixed by three parallel Opus agents on
 non-overlapping file sets plus a fourth consistency sweep. Gates after landing: `validate.py`
 **0/0**; `md_graph.py` **121 files / 1 component / 0 orphans / 0 unreferenced**, 121/121
-README-reachable. `docs/phase_reports/design_reviews/` is now linked from README (it was the only
+README-reachable. `docs/wave_reports/design_reviews/` is now linked from README (it was the only
 unreferenced dir). Supersedes, where they conflict, the live-canon numbers in the dated charter/
 capsule entry below — that entry is left intact as history, per the newest-first law.
 
@@ -167,7 +167,7 @@ capsule entry below — that entry is left intact as history, per the newest-fir
   SPAWN §7 / COMBAT_FORMULA §13.3 / MAPS_SYSTEM §8 arena+boss lists, DROPS §5.4 + ITEMS §13 +
   COSMETICS §4 reward blocks, four schemas, the `memory/` Bank. Where a doc merely *restated* the
   raid roster it was replaced with a pointer to RAID §2 rather than a fifth copy (Law 2). Left
-  deliberately alone: executed/superseded historical prompts and phase reports, and content files
+  deliberately alone: executed/superseded historical prompts and wave reports, and content files
   that mention a raid because they *are* that raid's content.
 - **Rebased onto `main` @ `21ef1c6`** (PRs #10 raid-staged-runs · #11 quest expansion · #12 PixelLab
   library) and reconciled — `raid_orrery` predates main's much richer raid model and had to become a
@@ -204,7 +204,7 @@ capsule entry below — that entry is left intact as history, per the newest-fir
   authoring-pass OQ. Under a separate `account` schema, that schema's write grant must widen past
   auth-service-only — folded into the open account-store bullet. Pre-existing and untouched:
   `item.schema.md` still has no trace of the `tradeable` field both TRADING §4 and GACHAPON §7 are
-  owed (Phase C), and INVENTORY §8's quick-vendor would try to sell a bind-on-dispense equip roll.
+  owed, and INVENTORY §8's quick-vendor would try to sell a bind-on-dispense equip roll.
   One pre-existing false claim corrected in passing: RAID said `validate.py` enforces bonus-room
   `level_band` ⊆ region band; it only checks presence.
 
@@ -218,7 +218,7 @@ skill.schema rule 10 / VALIDATION §6; validate.py's unknown-field gate now enfo
 change needed). **(C15)** SPAWN §1 adopts map.schema's **absolute-count** spawn model
 (`{mob, count}`, `target_count` = sum) — the shape all minted maps use. **(C20)** MAPS_SYSTEM §1
 declares optional **`trigger_zones`** (named SPAWN-style rects) for quest `reach` steps;
-validator wiring + map backfill deferred to Phase E. **(C26)** Agent-3 operates **all three**
+validator wiring + map backfill deferred to the coding pass. **(C26)** Agent-3 operates **all three**
 amendment channels (AB-/UA-/ES-), coordinating with the engineering roles on substantive ES-
 entries. **(C29)** ECONOMY §7.1's 3+-segment coach tier stays as **explicit future headroom**
 (no current pair spans 3+; 2-segment row carries the real longest hop, Mossmere ↔ Tidewatch
@@ -228,11 +228,11 @@ Port). Shield/overall (call 4) stays tracked debt for its integration wave. Gate
 
 Branch `claude/md-audit-2026-07-24` — **presented for owner review; nothing merged to `main`
 per the audit's merge policy.** Full report (the authoritative record of this wave):
-`docs/phase_reports/MD_AUDIT_REPORT_2026-07-24.md`. Method: 8 read-only reviewer sub-agents
+`docs/wave_reports/MD_AUDIT_REPORT_2026-07-24.md`. Method: 8 read-only reviewer sub-agents
 over all 117 md files (grill evidence contract) + producer adjudication; 6 mock-up authors;
 validator + md_graph gated every commit (0/0 throughout).
 
-- **Relevance pass:** dated supersession banners on 4 phase reports + the executed
+- **Relevance pass:** dated supersession banners on 4 wave reports + the executed
   BACKEND_KICKOFF_PROMPT; ~10 stale already-landed Open Questions closed (ITEMS registry
   re-block, JOBS skill re-block + spec tokens, SPAWN filename, PARTY_FINDER tokens, PARTY HUD
   region, SKILL_SYSTEM bar count…); Law-2 restatement trims (ACCOUNT name law, README rules,
@@ -301,7 +301,7 @@ fully resolved on main (§5 log) — nothing to fix; both gates clean before sta
   `docs/VALIDATION.md` §6 + `tools/validate.py` (subset + non-empty). Worked example re-synced
   to minted `mob_011` in full (C-07 lesson).
 - **Content: all 234 monsters authored** — R1 exemplar batch first (mob_001–012), then 10
-  region-scoped author sub-agents (R2–R11, Phase D batch pattern) for mob_013–234. Machine-
+  region-scoped author sub-agents (R2–R11, content-pass batch pattern) for mob_013–234. Machine-
   verified: 234/234 files, notes keys == declared states everywhere, all 143 elite/boss
   abilities carry `animation_note`, boss `phase_shift` notes sell each phase transition.
   Gates after landing: `validate.py` 0/0; `md_graph.py` 1 component / 0 orphans.
@@ -328,7 +328,7 @@ directives: (1) MapleStory-style customizable player sprites motivated by PixelL
   per frame by the base body's anchor map; `grip_pose` selects among 3 weapon orientation rows).
   Per-part export reuses SPRITESHEET_SPEC verbatim (part ID in the `{entity_id}` position —
   resolves the export-naming half of the old player-`entity_id` question). Generation cost linear
-  in parts: arc-1 wardrobe ≈ 1k frames vs ~34/look baked. **Spike before Phase D wardrobe
+  in parts: arc-1 wardrobe ≈ 1k frames vs ~34/look baked. **Spike before content-pass wardrobe
   authoring:** base body + 1 outfit + 2 hairs to validate pose-guided part alignment.
 - **AB-002 (ART_BIBLE amendments[], owner-authorized)** — 5 skin ramps (only new colors) + 6 hair
   swatches reusing existing palette hexes; layer-restricted; composited export blessed;
@@ -401,7 +401,7 @@ coverage (deliberately not every spec); (4) real quest lines for the 2nd and 3rd
 
 Branch `claude/game-design-review-mockup-yemsgl`. (Relocated here 2026-07-24 by the md audit —
 this entry sat unheaded at the file tail, violating the newest-first law; content unchanged.)
-Critical review in `docs/phase_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md`; visual mock-up
+Critical review in `docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md`; visual mock-up
 (field HUD, boss variant, depth stack, windows) in `docs/mockups/gameplay_scene_mockup.html`.
 Owner decisions landed: COMBAT_FORMULA §10 move speed synced to 8 tiles/s (128 px/s); SPAWN §2
 density re-anchored to per-20-walkable-tiles (zoom-independent, dynamic map sizes); FTUE keeps
@@ -415,7 +415,7 @@ listed in the review's §6 resolution log.
 ## 2026-07-24 — full-tree contradiction sweep (post social/cosmetics merge)
 
 Six-cluster parallel review of `main` (commit `0b1a632`), every finding hand-verified; report:
-`docs/phase_reports/DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md`. Mechanical gates clean
+`docs/wave_reports/DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md`. Mechanical gates clean
 (`validate.py` 0/0, `md_graph.py` 1 component / 0 orphans); **27 semantic contradictions found**
 (C-01…C-27): 15 high (two live ECONOMY fare tables; tonic + T11/T12 prices vs minted content;
 `mob_151`–`160` summon-template claim colliding with the Frostpeak block; COMBAT_FORMULA `life`
@@ -475,7 +475,7 @@ live-build-only, ≤ 10/week/character. Odds 55/20/10/12/3 (consumables/embersto
 equip-roll/cosmetic), 40-pull cosmetic pity, odds always displayed. Capsule-exclusive
 cosmetics: `item_cosmetic_0049`–`0064` (reassigned from growth). No real-money↔`shards`
 bridge: tickets never shards-priced, all prizes vendor 0 (needs per-instance `no_vendor`
-flag — Phase C). Capsule state server-authoritative, excluded from import; solo build has no
+flag — the schema pass). Capsule state server-authoritative, excluded from import; solo build has no
 store. Owed: `capsule_pool.schema.md` (C), pool content + ticket drop rows (D), `capsule`
 interactable kind (MAP_INTERACTABLES), compliance/legal review + real-currency pricing before
 live-ops.
@@ -572,7 +572,7 @@ item names; `party_finder` mechanism. IDs use existing reserved blocks (no renum
 `main` is the single source of truth: the **five-island / two-arc world** (11 regions,
 324 maps, 234 monsters, 11 bosses, 4 raids, branching 2nd-job specializations, cap 300) is
 the one design. A parallel two-island reconciliation had briefly been merged in and is now
-**reverted** — its docs, decision-contract framing, and phase report were removed so the
+**reverted** — its docs, decision-contract framing, and wave report were removed so the
 tree no longer carries competing "versions." Owner rulings this session:
 
 1. **Pacing retune.** Too fast before. New ratified `/played` anchors: **Lv 40 ≈ 30 h ·
@@ -581,7 +581,7 @@ tree no longer carries competing "versions." Owner rulings this session:
    provisional linear softcap past 100 · `/played = kills_per_level / (480×0.70)`. Owner doc
    `10_systems/LEVELING.md`. Per-kill exp, monster stats, economy, drops, and TTK are
    curve-invariant. **Follow-up owed:** the authored `50_content/quests/*.yaml` `exp` rewards
-   (pct × exp_to_next) are now stale and need a mechanical regen pass (Phase D); FTUE Lv-8
+   (pct × exp_to_next) are now stale and need a mechanical regen pass; FTUE Lv-8
    gate now lands ≈1.1 h, flagged for the intro owner.
 2. **Raid naming** stays as the tree already had it: "raid" / `raid_<name>` / `social/RAID.md`
    for the instanced co-op runs; "party quest" / `pq_*` is retired notation. (The mode remains
@@ -594,7 +594,7 @@ tree no longer carries competing "versions." Owner rulings this session:
 
 New tool `tools/md_graph.py` (stdlib) builds the whole-tree link graph — edges from markdown
 links *and* inline `path/FILE.md` mentions (how this tree actually cross-links) — and BFS-checks
-it. Report: `docs/phase_reports/MD_CONNECTIVITY_REPORT.md`. **Undirected graph was already one
+it. Report: `docs/wave_reports/MD_CONNECTIVITY_REPORT.md`. **Undirected graph was already one
 connected component, 0 orphans** (98 files after adding the report; ~1,208 edges). The real gap
 was **directed reachability**: 10 files linked out but nothing linked *to* them, so a reader
 following links from `README`/`CLAUDE`/`memory` could never reach them — the 5 role charters
@@ -605,12 +605,12 @@ phase-reports / tools / content-README paths in `README.md` — no content resta
 **1 component, 0 orphans, 98/98 directed-reachable.** Also refreshed `CLAUDE.md` with a phase-status
 line and a re-run-`md_graph.py`-after-merges note. **Phase check (owner asked "need re-run?"):**
 A/B/C/D + F/G/H/I are all complete and reconciled to v3.1 (SYNC_AUDIT 0/0) — nothing to re-run;
-only forward work remains — Phase E (coding-pass briefs), the art pass, and the balance pass.
+only forward work remains — the coding pass (coding-pass briefs), the art pass, and the balance pass.
 
 ## 2026-07-23 — full-tree markdown sync vs v3.1 (session: markdown-sync-check)
 
 Audited every markdown doc against v3.1 canon and fixed the stragglers the merge waves
-missed — report: `docs/phase_reports/SYNC_AUDIT_v3_2026-07-23.md`. Headlines: DEATH_PENALTY
+missed — report: `docs/wave_reports/SYNC_AUDIT_v3_2026-07-23.md`. Headlines: DEATH_PENALTY
 rebuilt from its untouched v1 state (brackets, canon bind towns incl. the three arc-2
 ports, raid deaths via social/RAID.md); STATUS_EFFECTS/AI_BEHAVIOR off the deleted
 PARTY_QUEST.md; job.schema rebuilt to the branching 15-job model and the other schemas
@@ -624,9 +624,9 @@ COLLECTIONS/AUDIO/FTUE deep hooks; WORLD_CHANNELS capacity targets; validate.py 
 ceiling — flagged in VALIDATION OQs). New OQs: arc-2 WORLD_LORE expansion; Emberstone
 VI for T11–T12; ECONOMY §5 tonic-bite retune past Superior.
 
-## 2026-07-23 — Phase I: backend-design suite (session: backend-kickoff-prompt) + v3 merge
+## 2026-07-23 — the backend wave: backend-design suite (session: backend-kickoff-prompt) + v3 merge
 
-**I (backend-design suite) ✅** — see `docs/phase_reports/PHASE_I_BACKEND_REPORT.md`. Executed
+**I (backend-design suite) ✅** — see `docs/wave_reports/BACKEND_WAVE_REPORT.md`. Executed
 `docs/60_agents/BACKEND_KICKOFF_PROMPT.md`: the full `70_integrations/` authoritative-server
 suite authored and gated (14 architect/QA passes) — BACKEND_ARCHITECTURE + ACCOUNTS_AUTH
 (revised), WORLD_CHANNELS, DATABASE_PERSISTENCE, NETWORK_PROTOCOL, GAMEPLAY_SIMULATION,
@@ -645,7 +645,7 @@ Argon2id, opaque 60-min tokens + 30-day rotating refresh, fail-closed re-derive+
 import (answers PERSISTENCE §9); channels = demand-driven, cap 5/map, 150/60 occupancy caps,
 2,000/node; boss arenas are shared reset-when-empty maps — only raid gates allocate per-party
 instances; `intent` is a NETWORK_PROTOCOL wire-role annotation, deliberately NOT a fourth
-PERSISTENCE tag. Open-questions rollup: PHASE_I_BACKEND_REPORT.md §4.
+PERSISTENCE tag. Open-questions rollup: BACKEND_WAVE_REPORT.md §4.
 
 **v3 merge at landing:** the suite was authored against the v2 world and merged into the v3.1
 line at PR time. Same policy as the prior reconciliation: v3 wins world facts; the suite is
@@ -657,11 +657,11 @@ opcode machinery; no new opcodes needed). Residue: the suite's capacity targets 
 scale horizontally, but re-check at the balance pass; ACCOUNTS_AUTH's import bounds now cite the
 authored-arc cap via SCOPE/WORLD_PLAN rather than a hardcoded level.
 
-## 2026-07-23 — main merge reconciliation (after Phase D completion)
+## 2026-07-23 — main merge reconciliation (after content-pass completion)
 
 Merged `origin/main` (phases F/G/H from parallel sessions: 70_integrations backend/
 accounts/telemetry docs, AUDIO_DESIGN/COLLECTIONS/ONBOARDING_FTUE/WORLD_LORE/
-WRITING_STYLE/SCROLLS/SKILL_ANIMATION, ROLE_ART_QUARTERMASTER, phase reports F/G/H) into
+WRITING_STYLE/SCROLLS/SKILL_ANIMATION, ROLE_ART_QUARTERMASTER, the integrations/equipment/consistency wave reports) into
 the v3 line. Policy: **v3 wins co-modified design files** (it is the owner's latest
 directive, backed by the minted 50_content tree); main's net-new docs all kept. Semantic
 fixes at the merge: PARTY_QUEST.md deleted (superseded by social/RAID.md), pq_*/party-
@@ -674,17 +674,17 @@ hooks with the v3 systems docs and content (they were written against the v2 wor
 see ID_REGISTRY Open Questions; main's variant of tools/validate.py was dropped in favor
 of the v3-aware one (diff it from git history if its extra checks are wanted).
 
-## 2026-07-23 — v3 owner revision + Arc-2 Phase D (session: maps-levels-40-80)
+## 2026-07-23 — v3 owner revision + Arc-2 the content pass (session: maps-levels-40-80)
 
 **State now:** design tree is at **v3.1** (five islands, two authored arcs Lv 1–82, cap
-300, backtracking law + reserved cross-arc boss-connectivity hook). **Phase D is COMPLETE
+300, backtracking law + reserved cross-arc boss-connectivity hook). **The content pass is COMPLETE
 for the whole world:** `docs/50_content/` holds every content file — 324 maps, 234
 monsters, 234 drop tables + 11 pools, 120 NPCs, 120 quests, 98 skills, all item tables
 (T1–T12, uniques 0201–0222, consumables 0001–0020, Emberstone I–V) — and the **strict**
 `tools/validate.py` run (no allow-missing, entry map_001, global reachability) passes
 with 0 failures, 0 warnings. Remaining known reconciliations: raid_undervault band 15–22
 vs Millbrook ceiling 14; `spec_trial_gate` zone token; the Open Questions rollups in the
-phase reports. Next phases: art pass (PixelLab briefs), Phase E coding-pass briefs
+wave reports. Next waves: art pass (PixelLab briefs), coding-pass briefs
 review, arc-1/arc-2 balance pass.
 
 **v3 decisions (owner + producer):**
@@ -715,6 +715,6 @@ map/quest/NPC batches to Sonnet-tier, per `docs/60_agents/roles/ORG.md`.
 **Known dangling (closed by the arc-1 batch):** `map_071`/`map_125` reciprocal portals,
 `item_use_0011`, `item_etc_0193`–`0197` (enhancement.yaml), arc-1 equip rows 0001–0216,
 pools r01–r08, novice/first-job/spec-#1-era skills 001–006. Open Questions live in the
-owning docs; rollups in `docs/phase_reports/ARC2_PLAN_REPORT.md` and
-`PHASE_D_ARC2_REPORT.md`.
+owning docs; rollups in `docs/wave_reports/ARC2_PLAN_REPORT.md` and
+`CONTENT_WAVE_ARC2_REPORT.md`.
 

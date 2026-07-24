@@ -10,7 +10,7 @@ References: 00_vision/GLOSSARY.md, 00_vision/PILLARS.md, 00_vision/SCOPE.md,
 
 Owner doc for the combat **math**: how the stat values from `10_systems/STATS.md` and a monster's
 schema resolve into a damage number, a hit/miss, a crit, knockback, and death timing. Also owns
-the **monster stat budget** (the numbers Phase D content copies) and the level-difference dampener
+the **monster stat budget** (the numbers content copies) and the level-difference dampener
 curve. Stat *definitions* are `10_systems/STATS.md`; element multiplier values are
 `10_systems/ELEMENTS.md`; status magnitudes are `10_systems/STATUS_EFFECTS.md`. This doc consumes
 those; it never restates them.
@@ -212,7 +212,7 @@ combos land fully (P1). The 0.40 s window bounds monster touch/attack stacking (
 instance per 0.8 s of overlap, preventing stun-lock deaths (P2, "death stings, never deletes an
 evening").
 
-## 13. Monster stat budget (LOAD-BEARING — Phase D copies these)
+## 13. Monster stat budget (LOAD-BEARING — the content pass copies these)
 
 Baseline **normal, at-level** monster stats. Formulas are authoritative (for `life`, the formula
 **includes** the round-to-5 step below); the table is the checksum. For any level not listed,

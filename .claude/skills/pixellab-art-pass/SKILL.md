@@ -41,7 +41,7 @@ restate a value; never edit a change-controlled file (`CLAUDE.md` Law 5).
 `animate_character` in `pro` mode **ignores `frame_count`** and substitutes a size-derived
 constant, which no `ART_BIBLE.yaml` `animation.frame_budgets` range can accommodate. Nothing
 downstream catches it — the runbook's QA lines do not check frame count and `VALIDATION.md` has no
-atlas-manifest check, so it surfaces in Phase E as wrong clip lengths and `hit_frame` indices
+atlas-manifest check, so it surfaces in the coding pass as wrong clip lengths and `hit_frame` indices
 pointing into clips that no longer have that shape.
 
 This overrides the quartermaster's quality ladder, which escalates *toward* `pro` after a QA

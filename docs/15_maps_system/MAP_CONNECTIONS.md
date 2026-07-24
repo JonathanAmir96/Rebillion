@@ -253,7 +253,7 @@ map, no new mechanism.
 
 ## Map-level edge table
 
-Authored by the Phase D world-graph reconciler after every map in the set (`docs/WORLD_PLAN.md`) exists.
+Authored by the content-pass world-graph reconciler after every map in the set (`docs/WORLD_PLAN.md`) exists.
 
 ## Open Questions
 
@@ -263,9 +263,9 @@ Authored by the Phase D world-graph reconciler after every map in the set (`docs
   `docs/WORLD_PLAN.md` no longer carries a terminus-shortcut open question (its successor is the
   reserved cross-arc boss-connectivity hook, §7/§9.2). One stale chute residue survives in content:
   `50_content/maps/map_109.yaml` still authors a `from_clockwork` chute-arrival spawn and a
-  platform-brief mention — flagged for the Phase D world-graph reconciler to strip.
+  platform-brief mention — flagged for the content-pass world-graph reconciler to strip.
 - Freely-authored extra spawn names on multi-entrance maps (§2) have no stricter naming
-  convention yet; flag if Phase D authoring shows collisions or ambiguity in practice.
+  convention yet; flag if content-pass authoring shows collisions or ambiguity in practice.
 - Whether a map UI visually flags a `dead_end` portal before the player commits to it (§5) is
   `10_systems/HUD.md`'s design call, not decided here.
 - The in-raid release destination (`10_systems/DEATH_PENALTY.md` §5.3, consumed by

@@ -11,7 +11,7 @@ References: 00_vision/GLOSSARY.md, 00_vision/PILLARS.md, 10_systems/COMBAT_FORMU
 
 Defines the content shape of one **monster** (`mob_NNN`) — the 234 designs in `00_vision/SCOPE.md`
 (178 `normal` + 45 `elite` + 11 `boss`, `docs/ID_REGISTRY.md` v3; summon templates are authored the same way outside those counts). A
-monster file is the data a Phase D author fills and the coding pass loads: a stat block copied from
+monster file is the data a content-pass author fills and the coding pass loads: a stat block copied from
 the `10_systems/COMBAT_FORMULA.md` §13 budget, an `ai_profile` from `10_systems/AI_BEHAVIOR.md`, an
 element affinity set from `10_systems/ELEMENTS.md`, elite/boss abilities composed from the
 `10_systems/SKILL_EFFECTS.md` op registry, a `drop_mob_NNN` reference, and the animation/asset
@@ -34,7 +34,7 @@ owner `20_schemas/monster.schema.md`) and the entity that `10_systems/SKILL_EFFE
   normals-first, then elites, then boss(es); a file's `tier` must match the slot its `mob_NNN`
   occupies (`docs/VALIDATION.md` §4). This schema does not restate the per-region slot numbers.
 - Region, level band, biome ramp, and element mix for a monster's `mob_NNN` are its region section
-  in `docs/WORLD_PLAN.md`; a Phase D region batch treats that section as its brief.
+  in `docs/WORLD_PLAN.md`; a content-pass region batch treats that section as its brief.
 
 ## Fields
 
@@ -287,7 +287,7 @@ flavor: "{<=2 sentences}"
   have no reserved block in `docs/ID_REGISTRY.md` today (only `skill_<line>_NNN` for player skills);
   `10_systems/AI_BEHAVIOR.md` §15 flags the same gap and proposes `mob_ability_<mob_NNN>_NN`. This
   schema uses a **file-local** `abilities[].id` key pending that ID_REGISTRY decision; confirm before
-  Phase D authors boss kits and whether summon templates consume `mob_NNN` slots or a new block.
+  the content pass authors boss kits and whether summon templates consume `mob_NNN` slots or a new block.
 - **`references` list vs `exp`/animation deps.** The master-brief anchor's normal-mob `references`
   omits `LEVELING` even though `stats.exp` is sourced from `10_systems/LEVELING.md` §3, and omits the
   asset doc `ANIMATION_STATES`. This schema keeps the anchor's 5-doc baseline valid and only

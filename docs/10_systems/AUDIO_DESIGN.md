@@ -13,7 +13,7 @@ never redefines the `bgm`/`ambience` tag *shapes* (freeform `snake_case`, no ass
 `bgm` + 0+ `ambience` per map) — those stay MAPS_SYSTEM §5's and `20_schemas/map.schema.md`'s.
 It binds **identity** to those shapes and adds a parallel `sfx_` family namespace for combat/UI
 sound. The concrete audio asset catalog (actual sample files, licensing, PixelLab-adjacent
-sourcing) is a later `40_assets/` pass at Phase C/D — this doc is design prose, not that catalog.
+sourcing) is a later `40_assets/` pass at the schema pass/D — this doc is design prose, not that catalog.
 
 ## 1. Scope & non-goals
 
@@ -154,7 +154,7 @@ special-cased transition.
 MAPS_SYSTEM.md's Open Questions flags `bgm`/`ambience` tag-catalog governance ("who prevents
 duplicate near-synonym tags, e.g. `amb_wind` vs. `amb_windy`") as unowned, pending `40_assets/` at
 the C gate. **Decision: this doc is that governor**, for `bgm_`/`amb_`/`sfx_` alike. §3's table is
-the canonical per-region `bgm`/`amb` identity list; any new tag proposed during Phase D content
+the canonical per-region `bgm`/`amb` identity list; any new tag proposed during content
 authoring is checked against it first — a near-synonym is folded into the existing tag, not added
 alongside it. Genuinely new tags (a texture or family §3/§5/§6 don't cover) are proposed here via
 an Open Question, not invented silently in a content file (`docs/VALIDATION.md` §1's spirit, same
@@ -180,7 +180,7 @@ enforcement shape as GLOSSARY tokens even though `bgm`/`amb`/`sfx` tags are not 
   here is one shared cue; flag for a HUD.md-side confirmation if playtesting disagrees.
 - The three arc-2 region rows in §3 (R9–R11, mood words marked first-pass) and §9's
   Deepway/longship crossing beats are first-pass identities authored against
-  `docs/WORLD_PLAN.md`'s Arc-2 region briefs; the tags match the minted Phase D map files
+  `docs/WORLD_PLAN.md`'s Arc-2 region briefs; the tags match the minted content-pass map files
   (incl. the `amb_arcane_hum`/`amb_void_hum` textures those files introduced), but the musical
   descriptions await the `40_assets/` catalog pass — and MAP_CONNECTIONS.md's transit-model
   answer — before being treated as settled.

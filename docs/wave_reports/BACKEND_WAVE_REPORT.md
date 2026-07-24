@@ -1,4 +1,4 @@
-# PHASE_I_BACKEND_REPORT.md — Backend-Design Wave (docs/70_integrations/ suite)
+# BACKEND_WAVE_REPORT.md — Backend-Design Wave (docs/70_integrations/ suite)
 
 References: docs/60_agents/BACKEND_KICKOFF_PROMPT.md, docs/60_agents/roles/ORG.md,
 docs/60_agents/roles/ROLE_INTEGRATION_ENGINEER.md, docs/10_systems/PERSISTENCE.md,

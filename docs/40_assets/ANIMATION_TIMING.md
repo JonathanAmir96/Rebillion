@@ -136,7 +136,7 @@ hit_frame = ceil(0.6 * frame_count) - 1        # 0-indexed; overridable per asse
 | 5 | 3 | 2 | 40% |
 | 6 | 4 | 3 | 50% |
 
-This is the value Phase D writes into the manifest absent a specific reason to differ — e.g. a slow
+This is the value the content pass writes into the manifest absent a specific reason to differ — e.g. a slow
 overhead swing that reads better with a later hit. The manifest's stored integer is always what
 engineering reads (`40_assets/SPRITESHEET_SPEC.md` §7.1); this formula is an authoring aid, never a
 runtime computation (`30_engineering/ENGINEERING_STANDARDS.md` prime directive 1, data-driven — the
@@ -242,7 +242,7 @@ combat-resume (`10_systems/AI_BEHAVIOR.md` §15: "combat resumes" once the phase
 gated by `phase_shift_duration_s` itself, never by "however long the animation happens to take." This
 generalizes `30_engineering/ENGINEERING_STANDARDS.md`'s no-duplicate-timer principle (§3 above) from
 damage timing to invulnerability timing: there is exactly one clock, and the animation defers to it
-in both directions (hold if short, truncate if long). Phase D should still pick `frame_count`/pick a
+in both directions (hold if short, truncate if long). The content pass should still pick `frame_count`/pick a
 per-boss `phase_shift_duration_s` combination that avoids routine truncation in practice — this doc
 states the correctness rule, not an authoring guarantee against it (Open Questions).
 
@@ -258,7 +258,7 @@ total_on_screen_s = clip_duration_s        # spawn has no external timer to hold
 
 `spawn`'s invulnerability drop is gated by the same clock as its own playthrough — there is no second
 duration anywhere in `10_systems/SPAWN.md` for it to drift against. At the proposed `[3,5]` budget
-and `8 fps` (§1), that is `0.375 s`–`0.625 s`, entirely Phase D's choice within the budget; no floor
+and `8 fps` (§1), that is `0.375 s`–`0.625 s`, entirely the content pass's choice within the budget; no floor
 or ceiling beyond it is stated by any doc read for this task.
 
 ## Open Questions
@@ -287,7 +287,7 @@ or ceiling beyond it is stated by any doc read for this task.
   gait to its movement speed is a plausible future enhancement, not attempted here; also pending
   `10_systems/COMBAT_FORMULA.md` §10's own flagged placeholder on `base_move_speed`'s px/s value.
 - **`phase_shift_duration_s` truncation (§6) is a correctness rule, not an authoring guarantee.**
-  Nothing in this doc prevents Phase D from authoring a `frame_count`/per-boss-override combination
+  Nothing in this doc prevents the content pass from authoring a `frame_count`/per-boss-override combination
   that truncates routinely; flag if `docs/VALIDATION.md` should warn when a boss's
   `phase_shift_duration_s` override is shorter than its `phase_shift` clip's natural length at §1's
   fps.

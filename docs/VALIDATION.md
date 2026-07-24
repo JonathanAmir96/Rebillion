@@ -2,7 +2,7 @@
 
 Defines what makes a file valid. A generation batch lands only after passing every check; the
 coding pass later implements this same contract as a CI validator (see
-30_engineering/ENGINEERING_STANDARDS.md). Seeded at Phase A; finalized at Phase E with the
+30_engineering/ENGINEERING_STANDARDS.md). Seeded at the vision pass; finalized at the coding pass with the
 Open Questions rollup.
 
 ## 1. No forbidden tokens
@@ -56,17 +56,17 @@ Appearance-style references resolve to the ID_REGISTRY.md `style_<category>_NN` 
 `animation_states`, and every value a non-empty string (20_schemas/monster.schema.md rule 11).
 
 ## 7. Open Questions rollup
-Every doc ends with `## Open Questions`. Phase E collects every entry into the index at the
+Every doc ends with `## Open Questions`. The coding pass collects every entry into the index at the
 bottom of this file; an entry may only be dropped by resolving it in the owning doc.
 
 ## Batch protocol
-Each Phase D batch runs checks 1–6 before landing (orchestrator's validator script); check 5
+Each content-pass batch runs checks 1–6 before landing (orchestrator's validator script); check 5
 runs region-locally per batch and globally after the world-graph reconciliation pass; check 7
-runs at phase gates. Fix-or-flag: a failing file is corrected in-batch or reverted — never
+runs at wave gates. Fix-or-flag: a failing file is corrected in-batch or reverted — never
 landed "to fix later."
 
 ## Open Questions
-- (Phase E) Should the CI validator also lint flavor-text length (≤2 sentences) mechanically?
+- Should the CI validator also lint flavor-text length (≤2 sentences) mechanically?
   Default: yes, warn-only.
 - tools/validate.py's `item_use` ID ceiling (0060) predates the scroll block
   `item_use_0061`–`0100` (ID_REGISTRY.md) — raise it when scroll content mints (owner:

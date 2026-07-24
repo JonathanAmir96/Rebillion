@@ -332,14 +332,14 @@ Voidshore maps and the three arc-2 raids until arc 3 authors Lv 80+ regions (onl
   `docs/50_content/quests/*.yaml` `exp` integers were mechanically regenerated against this §1
   curve by `tools/regen_quest_exp.py` (authored `pct`s preserved and round-trip-verified; inline
   comments refreshed; two Phase-D authoring slips healed; 0 out-of-band pcts). Before/after table
-  and the FTUE budget verification: `docs/phase_reports/MD_AUDIT_REPORT_2026-07-24.md`. Monster
+  and the FTUE budget verification: `docs/wave_reports/MD_AUDIT_REPORT_2026-07-24.md`. Monster
   `stats.exp` (per-kill `exp_per_kill_normal`, §3) was never stale and is untouched.
 - **Resolved (2026-07-24 contradiction fix): the FTUE Lv 1→8 reconciliation.**
   `10_systems/ONBOARDING_FTUE.md` §2 now fixes the lever: the Emberfoot intro front-loads scripted
   first-clear/guided-quest `exp` — top-of-band quest `pct`s plus one-time grants budgeted from this
   doc's §4 "other" (≈5%) slice — so Lv 8 lands inside the 60-minute FTUE budget despite the
   ratified curve's ≈ 1.1 h open-pacing cost. Nothing in §1 changes; the compressed pace is scoped
-  to the grace-band island only. Phase D verifies the sum when Emberfoot content is authored.
+  to the grace-band island only. the content pass verifies the sum when Emberfoot content is authored.
 - **Branching 2nd-job advancement at Lv 40** (owner `10_systems/JOBS.md`, patched in parallel): the
   advancement lands at the arc-1→arc-2 seam (Lv 40), exactly where per-level cost first exceeds an
   hour. If pacing wants a **beat** there — an advancement quest granting a one-time `exp` bump or
@@ -377,7 +377,7 @@ Voidshore maps and the three arc-2 raids until arc 3 authors Lv 80+ regions (onl
 - The ≈ 480 kills/hour pacing assumption (and the 0.70 duty-cycle behind the ≈ 336 effective rate)
   folds in travel/aggro/turn-in downtime that has not been measured; if real spawn density
   (`docs/WORLD_PLAN.md`, map spawn data) diverges, the `/played` estimates shift while the
-  `exp_to_next` curve stays fixed. Flagged for the Phase D content pass.
+  `exp_to_next` curve stays fixed. Flagged for the content pass.
 - Quest `exp` totalling exactly 25% per region depends on `10_systems/QUESTS.md` honoring this
   budget; if quest counts per region (`docs/ID_REGISTRY.md`) can't hit 25% cleanly at a given band,
   the residual shifts to hunting (higher `kills_per_level` in practice). Owner: QUESTS.md.

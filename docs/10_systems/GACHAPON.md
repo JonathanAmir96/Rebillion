@@ -13,14 +13,14 @@ drops) **and purchasable for real money** — the game's only real-money product
 owner amendment **PA-001** (2026-07-24): the single bounded exception to
 `10_systems/MONETIZATION.md`'s MON-001 cosmetic-only charter, logged there and in
 `00_vision/PILLARS.md`, and bounded by the §1 caps. This doc owns the machine, ticket sources, odds/pity, prize-pool rules, and the
-containment guardrails. The prize pool's values are Phase D content
+containment guardrails. The prize pool's values are content
 (`50_content/gacha/capsule_pool.yaml`); shards economy interactions are recorded in
 `10_systems/ECONOMY.md` §6; authority is `10_systems/PERSISTENCE.md`'s.
 
 ## 1. The PA-001 containment caps (non-negotiable design bounds)
 
 The owner accepted **small** pay-for-convenience, not a pay-to-win economy. Every cap below is
-load-bearing; a change to any of them is a new pillar-amendment decision, not a Phase D tune:
+load-bearing; a change to any of them is a new pillar-amendment decision, not a content-pass tune:
 
 1. **Power ceiling.** Every stat-relevant prize must be obtainable through ordinary play at
    comparable rates: consumables, emberstones, gear-modification scrolls
@@ -69,13 +69,13 @@ those. Free-earned and bought tickets stack indistinguishably, so the bind appli
 |---|---|---|
 | Charter free lane | 4 / season | `10_systems/BATTLE_PASS.md` §5.1 |
 | Charter gilt lane | +8 / season | gilt total 12/season |
-| Rare world drop | ≈ 1 per 6–8 h at-level play (owner-set band) | drop-table row, Phase D (`10_systems/DROPS.md`) |
+| Rare world drop | ≈ 1 per 6–8 h at-level play (owner-set band) | drop-table row, the content pass (`10_systems/DROPS.md`) |
 | Real-money pack (live build only) | ≤ 10 / week / **account** | §1.3 (PA-002), §6; the solo build has **no store** |
 
 ## 4. Pull resolution
 
 One ticket → one server-side roll against the season-agnostic prize pool
-(`50_content/gacha/capsule_pool.yaml`, schema `20_schemas/capsule_pool.schema.md`, Phase C).
+(`50_content/gacha/capsule_pool.yaml`, schema `20_schemas/capsule_pool.schema.md`).
 Equipment prizes reuse the existing `pool_equip_rNN` roll of the character's current region band
 (`10_systems/DROPS.md` mechanics, P4 — compose, don't enumerate) with rarity clamped to ≤
 `rare`. Consumable and emberstone prizes are band-appropriate to the character's `level`
@@ -126,7 +126,7 @@ Equipment prizes reuse the existing `pool_equip_rNN` roll of the character's cur
   field, set false at dispense (market listings inherit it —
   `10_systems/social/MARKET.md` reuses TRADING's policy). Both must be **per-instance, not
   per-item-definition**: the same scroll SKU is tradable from an ordinary drop and bound from
-  a capsule (`20_schemas/item.schema.md` / `10_systems/INVENTORY.md`, Phase C addition — Open
+  a capsule (`20_schemas/item.schema.md` / `10_systems/INVENTORY.md`, schema-pass addition — Open
   Questions). Combined with §1.5, the capsule adds **no `shards` faucet**
   (`10_systems/ECONOMY.md` §6) and no player-run route from real money into `shards`.
 - All capsule state is `authority: server` (`10_systems/PERSISTENCE.md` §2): pull rolls, pity
@@ -153,7 +153,7 @@ before live-ops launch is flagged in Open Questions.
 - Real-currency pack pricing (§6) — owner decision at live-ops launch; design fixes caps/shapes
   only.
 - The per-instance bind-on-dispense flag (§7) does not yet exist in `20_schemas/item.schema.md` /
-  `10_systems/INVENTORY.md` — owed at Phase C. PA-001 (`10_systems/MONETIZATION.md`) requires
+  `10_systems/INVENTORY.md` — owed at the schema pass. PA-001 (`10_systems/MONETIZATION.md`) requires
   dispensed prizes to be **non-vendorable AND never tradable/listable**, not merely vendor-0:
   scrolls, emberstones and equip rolls are otherwise ordinary tradable items, and
   `10_systems/social/MARKET.md` would let a paying player convert them to `shards`, defeating
@@ -166,7 +166,7 @@ before live-ops launch is flagged in Open Questions.
 - `15_maps_system/MAP_INTERACTABLES.md` needs a `capsule` interactable kind (§2) — flagged, not
   yet added there.
 - The rare world-drop ticket rate (exact value inside the owner-set 6–8 h band) and its
-  drop-table placement are Phase D work with `10_systems/DROPS.md`; unresolved whether it
+  drop-table placement are content-pass work with `10_systems/DROPS.md`; unresolved whether it
   drops from all at-level normals or elites only (default: all at-level normals, very low
   rate).
 - ~~Whether the weekly purchase cap should be account-wide rather than per-character once
@@ -179,5 +179,4 @@ before live-ops launch is flagged in Open Questions.
   place.
 - Regional SKU disablement (§8) implies a server-side feature flag design that belongs to the
   future live-ops/server docs — flagged, not designed here.
-- `20_schemas/capsule_pool.schema.md` (Phase C) and `50_content/gacha/capsule_pool.yaml`
-  (Phase D) are owed; SCOPE totals updated.
+- `20_schemas/capsule_pool.schema.md` and `50_content/gacha/capsule_pool.yaml` are owed; SCOPE totals updated.

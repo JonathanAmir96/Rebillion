@@ -78,7 +78,7 @@ cites them and does not restate the reasoning behind any figure.
 `40_assets/ART_BIBLE.yaml` `animation.frame_budgets` predates 3 of this doc's 12 tokens. Since that
 file is locked and outside this doc's file ownership, the following is a **proposal**, not a
 ruling — flagged for Agent-3 to bless and land as an `40_assets/ART_BIBLE.yaml` `amendments[]`
-entry (the file's `amendments[]` list already holds entry AB-001) before Phase D authors assets
+entry (the file's `amendments[]` list already holds entry AB-001) before the content pass authors assets
 against them:
 
 | Token | Proposed budget | Rationale |
@@ -233,7 +233,7 @@ owning content file's immutable `id`:
 - Player: no `entity_id` token is registered anywhere in the tree today — see Open Questions.
 
 `NN` indexes `0` .. `count-1` for whichever frame count the asset actually authors inside its
-state's locked (§2.1) or proposed (§2.2) `[min, max]` budget — the budget is a range Phase D/asset
+state's locked (§2.1) or proposed (§2.2) `[min, max]` budget — the budget is a range the content pass/asset
 authors choose within, not a fixed count; e.g., an `attack` clip authored at 5 frames (inside the
 locked `[4,6]`) exports `..._attack_00` through `..._attack_04`, never `_05`.
 
@@ -267,8 +267,8 @@ Examples: `mob_010_telegraph_00`, `mob_010_telegraph_01` (a 2-frame clip, within
   `export_contract.frame_naming` needs `{entity_id}_{state}_{NN}` for the player exactly as it does
   for `mob_NNN`/`npc_NNN`, but no ID prefix exists for the player character anywhere in the tree
   (`00_vision/GLOSSARY.md`'s ID-prefix list has none) and no `player.schema.md` exists.
-  Consequently the player row in §5 is a spec for the Phase E coding pass
-  (`30_engineering/ENGINEERING_STANDARDS.md`, `60_agents/`), not a Phase D `animation_states`-field
+  Consequently the player row in §5 is a spec for the coding pass
+  (`30_engineering/ENGINEERING_STANDARDS.md`, `60_agents/`), not a content-pass `animation_states`-field
   check the way `docs/VALIDATION.md` check 6 currently runs for monsters — flag whether the player
   needs its own schema/ID block, or whether the job-line tokens
   (`bulwark`/`keeneye`/`weaver`/`flicker`) double as the export `entity_id`.
@@ -290,12 +290,12 @@ Examples: `mob_010_telegraph_00`, `mob_010_telegraph_01` (a 2-frame clip, within
 - **`ANIMATION_TIMING` does not exist in the tree yet.** This doc's hit-frame boundary (§4) defers
   exact per-frame damage timing to `ANIMATION_TIMING`, per
   `30_engineering/ENGINEERING_STANDARDS.md`'s existing citation of it — **resolved:** both
-  `40_assets/ANIMATION_TIMING.md` and `40_assets/SKILL_ANIMATION.md` now exist (Phase C
+  `40_assets/ANIMATION_TIMING.md` and `40_assets/SKILL_ANIMATION.md` now exist (the schema pass
   checkpoint + the consistency wave); hit-frame-accurate combat has its contracts.
 - **Monster tier-count discrepancy (112/23/15 vs 118/24/8) — resolved at the v2 straggler
   wave, and the counts have since moved again with v3:** `20_schemas/monster.schema.md`'s
   Purpose section matches `docs/ID_REGISTRY.md`; the current v3 split is **178/45/11**
-  (normal/elite/boss), and Phase D budgets **11** `boss` asset sets.
+  (normal/elite/boss), and content-pass budgets **11** `boss` asset sets.
 - **No evade/dodge visual (owner request, 2026-07-24).** A monster's successful `evasion` roll
   (`10_systems/COMBAT_FORMULA.md` §13 stat; the owner's "monsters have a % to dodge") currently
   has **no dedicated clip** — the 12-state set is closed, so the miss is presentation-only

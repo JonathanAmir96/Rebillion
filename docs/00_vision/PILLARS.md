@@ -62,7 +62,7 @@ would read as another game's asset, term, or map is out — homage yes, clone ne
 - No silent invention: unknown token, rule, or number → Open Question, not a guess.
 
 ## Open Questions
-- None. (Pillars locked at Phase A; changes require an orchestrator amendment. Amendment
+- None. (Pillars locked at the vision pass; changes require an orchestrator amendment. Amendment
   log: **MON-001**, owner, 2026-07-23 — anti-pillar "no pay-style economy" refined to
   "no pay-to-win"; cosmetic-only monetization direction fixed in
   10_systems/MONETIZATION.md. **PA-001**, owner, 2026-07-24 — one bounded exception to

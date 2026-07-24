@@ -11,9 +11,9 @@ values in `00_vision/GLOSSARY.md`. Movement physics is `15_maps_system/MAP_TRAVE
 interactable object types are `15_maps_system/MAP_INTERACTABLES.md`; the depth/collision layer
 stack is `15_maps_system/MAP_LAYERS.md`; portal, spawn-naming, and coach/longship transport rules
 between maps are `15_maps_system/MAP_CONNECTIONS.md`. This doc consumes those and never restates them. Exact YAML
-field typing/validation is the future `20_schemas/map.schema.md` (Phase C); this doc defines the
+field typing/validation is the future `20_schemas/map.schema.md`; this doc defines the
 conceptual anatomy that schema will formalize. 1 screen = the locked render base 640×360 px ≈
-40×22.5 tiles at the 16 px tile grid (`40_assets/ART_BIBLE.yaml`, Phase C) — used throughout §2's
+40×22.5 tiles at the 16 px tile grid (`40_assets/ART_BIBLE.yaml`) — used throughout §2's
 size guidance.
 
 ## 1. Map anatomy
@@ -43,7 +43,7 @@ per-map toggle; there is no way to author a combat-enabled town or a combat-free
 
 ## 2. The 6 map types
 
-Size guidance is authoring guidance for Phase D, not a `docs/VALIDATION.md` hard check.
+Size guidance is authoring guidance for the content pass, not a `docs/VALIDATION.md` hard check.
 
 | `map_type` | Purpose | Width guidance | Height guidance | Combat |
 |---|---|---|---|---|
@@ -74,7 +74,7 @@ the map screen — not restated here, to keep one source of truth.
 ## 3. Naming conventions (`display_name`)
 
 Patterns below are authoring law for the *shape* of a name; the specific name for any given
-`map_NNN` is Phase D content, not fixed here.
+`map_NNN` is content, not fixed here.
 
 | `map_type` | Pattern | Rationale |
 |---|---|---|
@@ -99,7 +99,7 @@ feeds `10_systems/SPAWN.md`'s `mob_pool` tuning and a future recommended-level d
 ## 5. `bgm` / `ambience` tag policy — names only, assets later
 
 Tags are freeform `snake_case` identifiers with no file paths, IDs, or asset references; the
-concrete audio catalog is authored at Phase C/D by `40_assets/`. `bgm` is a single required tag
+concrete audio catalog is authored at the schema pass/D by `40_assets/`. `bgm` is a single required tag
 per map; `ambience` is an optional list of independent looped-texture tags layered under it.
 
 | Field | Convention | Example shape |
@@ -137,7 +137,7 @@ already cleared would be exactly that kind of sting).
 (`15_maps_system/MAP_INTERACTABLES.md` §2) from its adjoining field/dungeon map — arenas never
 have a second walkable entrance, satisfying `docs/VALIDATION.md` §5 reachability with exactly one
 edge. Default gate = open (no level lock, no quest lock — P1, the player chooses engagements). A
-per-arena quest-flag override is an optional Phase D authoring choice, not a rule here. The five
+per-arena quest-flag override is an optional content-pass authoring choice, not a rule here. The five
 raid finale arenas (`map_042`/`map_200`/`map_244`/`map_284`/`map_324`) double as their raids' finale
 instances: the raid entry — party 3–6, through the raid herald and the party-instanced stage chain
 (`10_systems/social/RAID.md` §3–§4, `10_systems/SPAWN.md` §7) — is a separate path that never
@@ -171,13 +171,12 @@ owned by `15_maps_system/MAP_TRAVERSAL.md` §6) and phase-triggered `camera_lock
 
 ## Open Questions
 
-- `arena_reset_grace_s` (30 s) is a first-pass default; may need per-boss tuning once Phase D
-  content exists (e.g., a longer grace for encounters with a long walk-in).
+- `arena_reset_grace_s` (30 s) is a first-pass default; may need per-boss tuning once content exists (e.g., a longer grace for encounters with a long walk-in).
 - The render-base lock (screen ≈ 40×22.5 tiles, cited above) resolves `10_systems/SPAWN.md` §2's
   provisional "1 screen-width ≈ 20 tiles" assumption — the real figure is double. SPAWN.md's
   density numbers are authored per-screen (not per-tile) so they do not need renumbering, but its
   owner should update that citation once this doc lands.
-- Per-arena quest-flag gates (§8) are left fully to Phase D map authoring; no catalog of which
+- Per-arena quest-flag gates (§8) are left fully to content-pass map authoring; no catalog of which
   arenas use one is proposed here.
 - `bgm`/`ambience` tag catalog governance (who prevents duplicate near-synonym tags, e.g.
   `amb_wind` vs. `amb_windy`) is unowned; flag for `40_assets/` at the C gate.
@@ -185,8 +184,8 @@ owned by `15_maps_system/MAP_TRAVERSAL.md` §6) and phase-triggered `camera_lock
   fight) is out of scope here; default holds strictly combat-free per §6.
 - **Resolved (2026-07-24, owner ruling): `reach`-step trigger zones declared.** §1 now carries
   the optional `trigger_zones` field (named `{zone_id, rect}` list, SPAWN-style rect — exactly
-  what `10_systems/QUESTS.md` §3 assumed). Still deferred to Phase E: wiring validator
+  what `10_systems/QUESTS.md` §3 assumed). Still deferred to the coding pass: wiring validator
   resolution of quest `reach` targets against declared zones, and backfilling `trigger_zones`
   onto the minted maps whose quests reference named zones. Owner: this doc + validator/tools at
-  Phase E.
+  the coding pass.
 - Secret-map size guidance (§2) has no WORLD_PLAN precedent to anchor against; first-pass only.

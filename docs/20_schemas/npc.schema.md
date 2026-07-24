@@ -11,10 +11,10 @@ The content schema for one NPC in the 120-NPC cast (`docs/ID_REGISTRY.md`) — f
 typing for a town cast entry (`docs/WORLD_PLAN.md`) whose service ultimately opens an interactable
 (inn bed, storage chest, coach station; `15_maps_system/MAP_INTERACTABLES.md`) priced by
 `10_systems/ECONOMY.md`. This doc never restates those — it fixes field names, types, the `role`
-enum, and the schema-local checks a validator runs on top of them. Read by: Phase D region-batch
+enum, and the schema-local checks a validator runs on top of them. Read by: content-pass region-batch
 authors writing `npc_NNN.yaml` files; `10_systems/QUESTS.md` content authors wiring
 `giver_npc`/`turn_in_npc` references; `20_schemas/map.schema.md` (bidirectional `map`/`npcs`
-check); and the Phase E coding pass loading NPC/dialogue/shop data (`60_agents/`, not yet
+check); and the coding pass loading NPC/dialogue/shop data (`60_agents/`, not yet
 authored).
 
 **Single-source rule.** Quest linkage lives in quest files only — a quest's `giver_npc` and
@@ -43,14 +43,14 @@ never reconciled), or `shared` (none of this schema's fields need it; see
 | `id` | string `npc_NNN` | yes | `docs/ID_REGISTRY.md` | Immutable; `NNN` must fall inside this NPC's region block. `server` (identity). |
 | `schema` | string | yes | this file | Literal `20_schemas/npc.schema.md` (`docs/VALIDATION.md` §3). |
 | `references` | list of string | yes | `docs/VALIDATION.md` §3 | Bare system-doc names (no path/extension) — baseline set in Validation rules. |
-| `name` | string | yes | — | Display name; no fixed pattern owned by any doc — a Phase D authoring choice. `client`. |
+| `name` | string | yes | — | Display name; no fixed pattern owned by any doc — a content-pass authoring choice. `client`. |
 | `region` | enum | yes | `docs/WORLD_PLAN.md` | Must equal the home `map`'s `region` (Validation). `server`. |
 | `map` | string `map_NNN` | yes | `20_schemas/map.schema.md` | That map's `npcs` list must include this NPC's `id`, and vice versa. `server` (world-placement fact). |
 | `role` | enum, ≤12 tokens | yes | this schema (see Enums) | Proposed for `00_vision/GLOSSARY.md` Provisional promotion at the C gate, mirroring `10_systems/JOBS.md` §0's pattern for job-line tokens. `server` (gates which services/UI the NPC may serve). |
 | `shop` | `{items: [item id]}` | no | `10_systems/ITEMS.md`; `10_systems/ECONOMY.md` §4 | `item_equip_*`/`item_use_*`/`item_etc_*` ids only — **no price field anywhere in this file**; price is always read from the item's own ECONOMY.md band. `server` (transactions are server-authoritative economy state). |
 | `services` | list of enum | no | `15_maps_system/MAP_INTERACTABLES.md`; `10_systems/ENHANCEMENT.md`; `10_systems/PERSISTENCE.md` | See Enums; role-service consistency in Validation. `server` — `inn_rest`/`storage`/`coach`/`longship` trigger server-authoritative state elsewhere (bind point, bank contents, coach fare + free-pilgrimage flag, longship fare + scheduled transit) that this file does not itself store. |
 | `dialog` | `{greeting, idle?, farewell?}` | `greeting` required; `idle`/`farewell` optional | — | Each ≤2 sentences. `client`. |
-| `portrait` | string, token | no | `40_assets/` (not yet authored) | Asset resolved at Phase C/D; no file path. Proposed convention `portrait_<npc_id>` (this schema's own first-pass, see Open Questions). `client`. |
+| `portrait` | string, token | no | `40_assets/` (not yet authored) | Asset resolved at the schema pass/D; no file path. Proposed convention `portrait_<npc_id>` (this schema's own first-pass, see Open Questions). `client`. |
 | `flavor` | string, ≤2 sentences | yes | `docs/VALIDATION.md` §7 | General descriptive blurb about the NPC, distinct from what they *say* (`dialog`). `client`. |
 
 ## Enums
@@ -90,7 +90,7 @@ only) · `coach` (`15_maps_system/MAP_INTERACTABLES.md` §9, `15_maps_system/MAP
 
 ## Example
 
-Illustrative shape only — **not a mirror of the minted npc_002.yaml** (Phase D landed; see
+Illustrative shape only — **not a mirror of the minted npc_002.yaml** (the content pass landed; see
 `docs/50_content/npcs/npc_002.yaml` for a real instance).
 
 ```yaml
@@ -172,7 +172,7 @@ flavor: "{≤2 sentences}"
   unresolved; flagged for `docs/WORLD_PLAN.md`/`10_systems/ENHANCEMENT.md`'s owners.
 - Millbrook's guild hall/tavern/mayor's-house and Arcane Reach's interiors — the Spirehaven inn
   (`map_246`), the *Runewake* deck (`map_247`), and the Highrune sanctum hall (`map_267`)
-  (`docs/WORLD_PLAN.md` R10) — don't map cleanly onto one obvious `role` from the enum above. Phase D may
+  (`docs/WORLD_PLAN.md` R10) — don't map cleanly onto one obvious `role` from the enum above. the content pass may
   reuse `quest_giver`/`flavor`/`guide` for these, or a future revision may add 1–2 roles within the
   ≤12 cap. Not resolved here.
 - `quest_giver`'s "should appear on ≥1 quest file" expectation is a soft, cross-file-only check —

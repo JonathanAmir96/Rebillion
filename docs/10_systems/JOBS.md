@@ -535,7 +535,7 @@ per line when authored.
 - Whether a small `shards` cost or item gate should accompany the trainer quests (beyond the quest
   itself) is an `10_systems/ECONOMY.md`/`10_systems/QUESTS.md` call; default is quest-only.
 - Prerequisite chains among a spec's skills (e.g., a passive feeding off an earlier skill's rank)
-  are owned by `10_systems/SKILL_SYSTEM.md`; concrete prereq edges are authored in Phase D skill
+  are owned by `10_systems/SKILL_SYSTEM.md`; concrete prereq edges are authored in content-pass skill
   YAML. This roster fixes tier order only. Prereqs reference **same-spec** (or first-job) skills —
   never a sibling spec (`10_systems/SKILL_SYSTEM.md` §2 line/spec gate).
 - Summon caps here (`Falcon` 1, `Battle Standard` 1) assume the `10_systems/SKILL_EFFECTS.md` /

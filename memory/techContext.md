@@ -1,6 +1,6 @@
 # techContext.md — Stack, Protocols, Schemas, Constraints
 
-> Memory Bank file 3/5. Every decision below is gated canon from the Phase I backend
+> Memory Bank file 3/5. Every decision below is gated canon from the backend
 > suite (`docs/70_integrations/`) unless marked open. Numbers are load-bearing — cite
 > the owning doc before changing any of them.
 

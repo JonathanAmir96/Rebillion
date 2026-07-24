@@ -6,8 +6,7 @@ References: 00_vision/GLOSSARY.md, 00_vision/PILLARS.md, docs/WORLD_PLAN.md, doc
 
 Owner doc, within `15_maps_system/`, for the visual **depth-layer stack** every map renders,
 how the playfield depth splits into `TileMapLayer`s, and the per-biome tileset binding convention.
-The 9-value collision layer enum and the depth-layer list themselves are locked by the Phase C
-art/engineering bibles (`40_assets/ART_BIBLE.yaml`, `30_engineering/ENGINEERING_STANDARDS.md`);
+The 9-value collision layer enum and the depth-layer list themselves are locked by the art/engineering bibles (`40_assets/ART_BIBLE.yaml`, `30_engineering/ENGINEERING_STANDARDS.md`);
 this doc is the first place in the tree that needs the full mapping, so it tabulates that lock for
 the map-system docs' shared use rather than restating it per-doc. Two different things are both
 colloquially "layers" below — **depth layers** (visual, parallax) and **collision layers**
@@ -105,7 +104,7 @@ light source (stays inside the anti-goal).
 - Whether one tileset per biome is visually sufficient for a region's more different sub-areas
   (e.g., Sunken Depths' ruin-halls vs. open trenches) is `40_assets/ART_BIBLE.yaml`'s call, not
   resolved here.
-- `ambient_tint` values themselves (which color/strength per map) are Phase D content, not
+- `ambient_tint` values themselves (which color/strength per map) are content, not
   specified in this systems doc.
 - Parallax factor ranges (§1) are first-pass guidance; exact per-map values are an authoring
   choice within the stated bands, not individually validated here.

@@ -80,7 +80,7 @@ crest:
   per guild (server-tracked). Both numbers are this doc's first-pass proposal; the `shards`
   magnitude is still `10_systems/ECONOMY.md`'s sink budget to confirm (Open Questions).
 - The guild record (roster/ranks/crest/MOTD fields) has no schema doc yet; proposed as
-  a `guild.schema` doc (proposed, not yet in the §2 tree) at Phase C (Open Questions).
+  a `guild.schema` doc (proposed, not yet in the §2 tree) at the schema pass (Open Questions).
 
 ## 6. MOTD
 
@@ -245,9 +245,9 @@ resolves.
   `10_systems/ECONOMY.md` needs to fold them into its sink budget (its own Open Questions already
   flags this exact reconciliation for the `social/` docs' fee stubs).
 - Guild records have no ID scheme in `docs/ID_REGISTRY.md` (guilds are runtime player-created data,
-  not Phase D authored content) — proposes server-assigned `guild_<NNNNNN>` IDs; needs
+  not the content pass authored content) — proposes server-assigned `guild_<NNNNNN>` IDs; needs
   `10_systems/PERSISTENCE.md` to confirm the format.
-- No schema doc yet exists for the guild record; proposes a `guild.schema` doc (proposed, not yet in the §2 tree) at Phase C.
+- No schema doc yet exists for the guild record; proposes a `guild.schema` doc (proposed, not yet in the §2 tree) at the schema pass.
 - **Crest shape enum vocabulary — resolved:** the enum
   (`heater`/`round`/`banner`/`diamond`/`crest_ornate`, §5) is canonical in
   `00_vision/GLOSSARY.md` under "Guild crest shapes"; the 24-symbol list remains owned by
@@ -267,7 +267,7 @@ resolves.
 - **`guild_level` needs a `00_vision/GLOSSARY.md` Provisional entry** — it is a derived guild
   quantity like `guild_contribution` (already canonical) but is only described in prose here.
   Whether the §10 grouping buff and §11 weekly-goal reward also need their own tokens is open. Owner:
-  GLOSSARY gatekeeper at the next phase gate (this doc cannot mint tokens).
+  GLOSSARY gatekeeper at the next gate (this doc cannot mint tokens).
 - **Roster headroom above 60 — resolved 2026-07-24:** guild levels 2–5 each unlock one further
   **paid** +10 step (ceiling **100** at level 5); direct unpaid raises rejected (§9). Step `shards`
   amounts remain reserved to `10_systems/ECONOMY.md` exactly as §4's are. Owner: this doc with

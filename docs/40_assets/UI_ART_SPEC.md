@@ -60,7 +60,7 @@ asset); UI atlas by category (frames/icons/crest_parts/cursor); Nearest/mipmaps 
 ART_BIBLE defaults and inject only variant/motif, ramp accent, size, patch margins (if frame).
 
 **Amendments:** UA-001 (2026-07-24, owner-directed contradiction fix C-17,
-`docs/phase_reports/DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md`): icon grids narrowed 16/24/32 →
+`docs/wave_reports/DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md`): icon grids narrowed 16/24/32 →
 16/24 to match ART_BIBLE's locked `iconography` ("16x16 or 24x24 icons"); no authored asset or
 doc used a 32px icon grid. · UA-002 (2026-07-24, owner-directed md audit): converted the trailing
 Open-Questions paragraph to the `## Open Questions` heading every doc must end with

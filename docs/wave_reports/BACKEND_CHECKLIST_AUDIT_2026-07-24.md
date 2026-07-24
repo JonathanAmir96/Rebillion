@@ -1,6 +1,6 @@
 # BACKEND_CHECKLIST_AUDIT_2026-07-24.md — Owner Security/Performance Checklist vs the Phase I Suite
 
-References: docs/phase_reports/PHASE_I_BACKEND_REPORT.md, 70_integrations/BACKEND_ARCHITECTURE.md,
+References: docs/wave_reports/BACKEND_WAVE_REPORT.md, 70_integrations/BACKEND_ARCHITECTURE.md,
 70_integrations/GAMEPLAY_SIMULATION.md, 70_integrations/NETWORK_PROTOCOL.md,
 70_integrations/DATABASE_PERSISTENCE.md, 70_integrations/WORLD_CHANNELS.md,
 70_integrations/ACCOUNTS_AUTH.md, 70_integrations/CHAT_SOCIAL_BACKEND.md,
@@ -9,7 +9,7 @@ docs/VALIDATION.md
 
 On **2026-07-24** the owner issued a backend **security** (anti-cheat / data-integrity) and
 **performance** (scalability / low-latency) requirements checklist. The Phase I backend wave
-(`docs/phase_reports/PHASE_I_BACKEND_REPORT.md`, run 2026-07-23) had landed one day earlier and
+(`docs/wave_reports/BACKEND_WAVE_REPORT.md`, run 2026-07-23) had landed one day earlier and
 already decides most of the same ground. This report audits every checklist requirement against
 the landed suite: **verdict, owning doc/section, and the gaps flagged** (as Open Questions in the
 owning docs, per the tree's flag-don't-guess law). It states no new rules itself.

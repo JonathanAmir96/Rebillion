@@ -13,9 +13,9 @@ YAML typing for the map anatomy `15_maps_system/MAPS_SYSTEM.md` §1 describes co
 portal/spawn shapes `15_maps_system/MAP_CONNECTIONS.md` and `15_maps_system/MAP_INTERACTABLES.md`
 leave to "the future map schema." This doc never restates those docs' rules (size guidance, portal
 semantics, coach/longship transport, spawn-density budgets, traversal physics) — it only fixes field names,
-types, and the schema-local checks a validator runs on top of them. Read by: Phase D region-batch
-authors writing `map_NNN.yaml` files; the Phase D world-graph reconciler (`docs/VALIDATION.md` §5);
-`20_schemas/npc.schema.md` (bidirectional `map`/`npcs` check); and the Phase E coding pass loading
+types, and the schema-local checks a validator runs on top of them. Read by: content-pass region-batch
+authors writing `map_NNN.yaml` files; the content-pass world-graph reconciler (`docs/VALIDATION.md` §5);
+`20_schemas/npc.schema.md` (bidirectional `map`/`npcs` check); and the coding pass loading
 map data into Godot scenes (`60_agents/`, not yet authored).
 
 ## File conventions
@@ -165,7 +165,7 @@ ability (`15_maps_system/MAPS_SYSTEM.md` §8), authored on the boss's own monste
 
 ## Example
 
-Illustrative shape only — **not a mirror of the minted map_005.yaml** (Phase D landed; see
+Illustrative shape only — **not a mirror of the minted map_005.yaml** (the content pass landed; see
 `docs/50_content/maps/map_005.yaml` for the real instance).
 
 ```yaml
@@ -338,7 +338,7 @@ flavor: "{≤2 sentences}"
   future refinement if a zone ever needs different overrides per mob within it.
 - `interactables[].params.required_quest_flag` (`quest_object`) has no confirmed syntax even after
   `10_systems/QUESTS.md`'s authoring — that doc defines quest anatomy/steps but no concrete "flag"
-  identifier grammar. This schema does not invent one; Phase D must coordinate a convention (e.g.
+  identifier grammar. This schema does not invent one; the content pass must coordinate a convention (e.g.
   `quest_NNN.step_<n>`) with `10_systems/QUESTS.md`'s owner before `quest_object` content lands.
 - `arena_config.camera_locks`/`geometry_changes` `params` shape depends on `10_systems/CAMERA.md`,
   outside this task's required reading; left loosely typed (`{}`) pending that doc's review.
@@ -359,5 +359,5 @@ flavor: "{≤2 sentences}"
   consistent with `docs/VALIDATION.md` §7's existing warn-only posture on flavor-length linting;
   this schema does not propose a stricter rule than that doc already carries.
 - The front-matter `references` baseline (Validation rule 12) is this schema's own first-pass
-  proposal, not yet exercised against a real Phase D batch; may need adjustment once region
+  proposal, not yet exercised against a real content-pass batch; may need adjustment once region
   batches reveal which system docs a given map genuinely invokes.

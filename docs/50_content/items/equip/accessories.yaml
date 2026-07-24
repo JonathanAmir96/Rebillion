@@ -21,7 +21,7 @@ references: [ITEMS, ECONOMY, ENHANCEMENT]
 # Arc-2 rows (landed earlier batch): the arc-2 range is exactly 16 IDs (no reserved-growth tail), so it cannot fit 3 slots x 6 tiers
 # (18). Authored split: ring x6 (T7-T12, 0285-0290) + amulet x6 (T7-T12, 0291-0296) + cape x4
 # (0297-0300). Cape is authored at only 4 of the 6 tiers (T7/T8/T10/T12, skipping T9/T11) --
-# a Phase D first-pass choice with no owning-doc tiebreak for which 2 tiers to drop; flagged
+# a content-pass first-pass choice with no owning-doc tiebreak for which 2 tiers to drop; flagged
 # below (Open Questions) for the region-batch lead / ITEMS.md to confirm or replace with an
 # even/uneven split rule of its own.
 #

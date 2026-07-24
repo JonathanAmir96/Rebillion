@@ -19,7 +19,7 @@ references: [ITEMS, ECONOMY, ENHANCEMENT, DROPS, WORLD_PLAN]
 # Custodian T6 -- same Open Question as the arc-2 block on this field's convention).
 #
 # Non-weapon slot is chosen so the 8 arc-1 bosses cover the 8 non-weapon equip slots once each
-# (head/body/legs/boots/gloves/cape/ring/amulet) -- a Phase D authoring convention, not an
+# (head/body/legs/boots/gloves/cape/ring/amulet) -- a content-pass authoring convention, not an
 # ITEMS.md rule. Weapon type mirrors each home-ring-town job line where the boss's region is a
 # job-line home (CLAUDE.md: Bulwark->Cindershelf/Ashfall, Keeneye->Tidewatch Port, Weaver->
 # Mossmere/Verdant, Flicker->Millbrook), doubled up across the remaining bosses for an even

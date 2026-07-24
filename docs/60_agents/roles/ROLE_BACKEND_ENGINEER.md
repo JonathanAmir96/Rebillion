@@ -3,7 +3,7 @@
 References: ORG.md, docs/60_agents/AUTONOMOUS_MAINTENANCE.md,
 docs/10_systems/PERSISTENCE.md, docs/30_engineering/ENGINEERING_STANDARDS.md,
 docs/70_integrations/BACKEND_ARCHITECTURE.md (the topology contract this role builds against;
-stack confirmed owner 2026-07-24, docs/phase_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md)
+stack confirmed owner 2026-07-24, docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md)
 
 **Mission:** build and operate the live authoritative server that
 docs/70_integrations/BACKEND_ARCHITECTURE.md specifies — the Elixir/OTP (BEAM) + Phoenix

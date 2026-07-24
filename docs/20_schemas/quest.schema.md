@@ -10,7 +10,7 @@ docs/WORLD_PLAN.md, docs/VALIDATION.md
 ## Purpose
 
 Defines the content shape of one **quest** (`quest_NNN`) — the 120 quests in `00_vision/SCOPE.md`
-/ `docs/ID_REGISTRY.md`. A quest file is the data a Phase D author fills and the coding pass
+/ `docs/ID_REGISTRY.md`. A quest file is the data a content-pass author fills and the coding pass
 loads: the anatomy fields `10_systems/QUESTS.md` §1 names (giver/turn-in, level gate, prereqs), an
 ordered set of the four `10_systems/QUESTS.md` §3 step types, and an `exp`/`shards`/item reward
 budgeted against `10_systems/LEVELING.md`/`10_systems/ECONOMY.md` per `10_systems/QUESTS.md`
@@ -70,7 +70,7 @@ gates, step progress, and turn-in grants are **server-authoritative**
 | `rewards` | map | yes | `10_systems/QUESTS.md` §4–§5 | Sub-fields below. No reward *numbers* are authored by this schema (cited, not restated). |
 | `rewards.exp` | int | yes | `10_systems/QUESTS.md` §4; `10_systems/LEVELING.md` §1 | `= round(pct · exp_to_next(quest_level))`, `pct` ∈ the `quest_type`'s §4 band. Every quest pays `exp` — the raid intro/handler quests (`quest_087`–`090`/`099`–`100`/`119`–`120`) are ordinary quests on the ordinary §4/§5 reward bands (`10_systems/social/RAID.md` §3; raid *clear* rewards are `RAID.md` §6's, never a quest field). `server`. |
 | `rewards.shards` | int | yes | `10_systems/QUESTS.md` §5; `10_systems/DROPS.md` §3 | `side = mean_shards_normal(quest_level)·4`; `main = mean_shards_normal(quest_level)·15` (exact formula, not a band). `server`. |
-| `rewards.items` | list `{id, qty}` | no | `10_systems/ITEMS.md`; `20_schemas/item.schema.md` | No budget cap fixed by `10_systems/QUESTS.md` (Phase D authors against `ITEMS`/`ECONOMY` value bands). Each `id` resolves; `qty` ≥1. `server`. |
+| `rewards.items` | list `{id, qty}` | no | `10_systems/ITEMS.md`; `20_schemas/item.schema.md` | No budget cap fixed by `10_systems/QUESTS.md` (the content pass authors against `ITEMS`/`ECONOMY` value bands). Each `id` resolves; `qty` ≥1. `server`. |
 | `flavor` | string | yes | `00_vision/PILLARS.md` P1 | ≤2 sentences, US spelling; quest-log/journal description. `client`. |
 | `offer_text` | string | yes | `10_systems/QUESTS.md` §8 | ≤2 sentences, `giver_npc`'s dialog voice, shown on offer. `client`. |
 | `complete_text` | string | yes | `10_systems/QUESTS.md` §8 | ≤2 sentences, `turn_in_npc`'s dialog voice, shown on turn-in. `client`. |
@@ -203,7 +203,7 @@ complete_text: "{<=2 sentences, turn-in's dialog voice}"
 - **`level_requirement`/`giver_npc`/`turn_in_npc` vs. the task's shorthand.** The task brief uses
   `level_req`/`giver`/`turn_in`; `10_systems/QUESTS.md` §1 uses `level_requirement`/`giver_npc`/
   `turn_in_npc` throughout. This schema keeps QUESTS.md's own spelling for cross-doc consistency
-  (a Phase D author reading both files should see one vocabulary). Flagged, not guessed.
+  (a content-pass author reading both files should see one vocabulary). Flagged, not guessed.
 - **`steps[].zone` is this schema's addition.** `10_systems/QUESTS.md` §3 requires a `reach` step
   to carry both a `map_NNN` and a named trigger zone/waypoint, but that doc explicitly defers the
   zone's declaration shape to `15_maps_system/MAPS_SYSTEM.md` (not yet authored), "assumed
@@ -212,7 +212,7 @@ complete_text: "{<=2 sentences, turn-in's dialog voice}"
   change.
 - **`requires_step` addressing.** `10_systems/QUESTS.md` §3 names the feature but not how one step
   references another. This schema picks a 1-based index into the quest's own `steps` list as the
-  simplest self-contained scheme; confirm before Phase D authors sequenced (non-parallel) quests.
+  simplest self-contained scheme; confirm before the content pass authors sequenced (non-parallel) quests.
 - **`kill` step count semantics with a multi-mob target list.** `10_systems/QUESTS.md` §3 allows "a
   short explicit list" of `mob_NNN` for a kill step but does not say whether `count` is a total
   across the list (this schema's assumption — "kill any combination of these N times") or per-mob.

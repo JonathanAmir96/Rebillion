@@ -109,7 +109,7 @@ the paper-doll order. Loadout slots, one item each, all optional:
 
 Equipping/unequipping is free, instant, anywhere (a cosmetic is never a build decision — P2).
 The worn equipment keeps supplying every stat; a cosmetic slot left empty simply shows the gear.
-Paper-doll layer ordering must be fixed before the Phase E coding pass locks the character render
+Paper-doll layer ordering must be fixed before the coding pass locks the character render
 stack (`10_systems/MONETIZATION.md` §3.1's standing seam — now anchored to this doc's slot list;
 Open Questions).
 
@@ -141,7 +141,7 @@ loadout so the live-server swap changes no calling code.
 ## Open Questions
 
 - **GLOSSARY promotion:** `title` · `dye` · `skin` · `crest_flourish` are Provisional (§2);
-  promote (or rename) at the next phase gate once the first cosmetic content batch consumes them.
+  promote (or rename) at the next gate once the first cosmetic content batch consumes them.
   `title`'s original promotion condition (`10_systems/COLLECTIONS.md` §7 — "a character-sheet or
   social-display doc consumes it") is now met by this doc. Owner: GLOSSARY gatekeeper.
 - **VALIDATION rule proposal (producer-owned — proposed, not edited):** add a check that any

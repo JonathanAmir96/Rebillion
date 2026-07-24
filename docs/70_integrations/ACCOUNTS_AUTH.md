@@ -18,7 +18,7 @@ restates neither — it fixes the account-layer contract and hands the wiring to
 
 **Decision posture (this revision).** `70_integrations/BACKEND_ARCHITECTURE.md` §9 assigns
 reconnect-grace, session-lifetime numbers, and the credential/session lifecycle to this doc — which
-this doc reads as covering the hashing choice and the rate-limit/lockout posture; the Phase F
+this doc reads as covering the hashing choice and the rate-limit/lockout posture; the integrations wave
 version wrongly deferred them *back* to that doc, a ping-pong the architecture review flagged. This revision **sets those engineering values here**, from best practice, each with a
 one-line rationale and rejected alternatives (§3–§4). Only real price-tag items — SSO/storefront
 vendors and the email-provider contract — remain owner-priced Open Questions. Secrets (hash pepper,

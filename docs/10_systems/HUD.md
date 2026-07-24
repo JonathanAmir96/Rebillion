@@ -12,7 +12,7 @@ vs. contextual/toggle, and the frame-variant/font/color usage mapping the rest o
 by name. Gauge/skill/status *semantics* (pool math, cooldowns, status magnitudes) are owned
 elsewhere (`10_systems/STATS.md`, `10_systems/SKILL_SYSTEM.md`, `10_systems/STATUS_EFFECTS.md`);
 this doc owns only what is drawn, where, and in what always-on/toggle state. Exact pixel
-metrics/hex values are `40_assets/UI_ART_SPEC.md`'s (Phase C); this doc fixes layout regions and
+metrics/hex values are `40_assets/UI_ART_SPEC.md`'s; this doc fixes layout regions and
 which locked token (frame/color/font) each element uses.
 
 ## 0. Design stance — classic-inspired, original identity
@@ -151,7 +151,7 @@ above). Rules:
   proportion, the damage numbers (§7) are the arithmetic. Width scales with the monster's size
   class (`40_assets/ART_BIBLE.yaml` `sizing.size_classes`): roughly sprite-width for
   `tiny`/`small`/`medium`, clamped for `large` so it never spans the screen. Exact pixel metrics
-  are `40_assets/UI_ART_SPEC.md`'s (Phase C amendment channel).
+  are `40_assets/UI_ART_SPEC.md`'s (schema-pass amendment channel).
 - **Elite trim.** An `elite`'s bar carries a thin `frame_system`-style edge and sits alongside its
   ember.light name tag — a glance distinguishes "elite at half" from "normal at half."
 - **Bosses never show one.** `boss`-tier and raid bosses use the top-center `boss_bar` (§6)
@@ -160,7 +160,7 @@ above). Rules:
   same as damage numbers (§11).
 
 This resolves the monster-`life`-feedback gap flagged in
-`docs/phase_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §4.1, per owner direction (bar beneath
+`docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §4.1, per owner direction (bar beneath
 the animation, non-boss tiers only).
 
 ## 6.2 Raid clocks — top-center, above `boss_bar`
@@ -205,7 +205,7 @@ as an empty socket). A `combo_burst` (`10_systems/COMBO_SYSTEM.md` §4) plays a 
 flash on the counter, reusing §7's crit punch-scale language. No `frame_*` chrome — like damage
 numbers, it is combat feedback, not a window. `combo_momentum` is **not** a status and never
 appears in the §8 status icon row. Exact pixel metrics/animation are `40_assets/UI_ART_SPEC.md`'s
-(Phase C amendment channel).
+(schema-pass amendment channel).
 
 ## 8. Status icon row
 
@@ -262,6 +262,6 @@ position and the always-on-collapsed default (§11).
   `ink` letterbox; the HUD draws inside it), so what remains is an
   engineering/`40_assets/ART_BIBLE.yaml` safe-area call inside that frame.
 - Exact pixel sizes, hex values, and icon art for every element above are
-  `40_assets/UI_ART_SPEC.md`'s (Phase C); this doc fixes layout and token usage only.
+  `40_assets/UI_ART_SPEC.md`'s; this doc fixes layout and token usage only.
 - Whether the player plate should ever show a portrait/character-icon is not modeled; default is
   text-only (name/level/job).

@@ -12,8 +12,8 @@ commit: `tools/validate.py` **0 failures / 0 warnings** at every step; `tools/md
 1 component / 0 orphans throughout.
 
 References: `CLAUDE.md`, `README.md`, `memory.md`, `docs/VALIDATION.md`,
-`docs/phase_reports/MD_CONNECTIVITY_REPORT.md`, `tools/regen_quest_exp.py`,
-`docs/phase_reports/DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md`
+`docs/wave_reports/MD_CONNECTIVITY_REPORT.md`, `tools/regen_quest_exp.py`,
+`docs/wave_reports/DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md`
 
 ## 1. Coverage
 
@@ -36,16 +36,16 @@ closures + FTUE verification (4 files) · then the mock-ups commit and this repo
 ## 2. Relevance pass — every removal / supersession marker (Task 1)
 
 Phase reports and amendment logs were **never rewritten** — supersession is marked by dated
-additive banners (the pattern `PHASE_D_ARC2_REPORT.md` and `BACKEND_CHECKLIST_AUDIT` already
+additive banners (the pattern `CONTENT_WAVE_ARC2_REPORT.md` and `BACKEND_CHECKLIST_AUDIT` already
 model). Deletions elsewhere were surgical, each replacing stale text with the owner-doc link.
 
 | File | What | Why |
 |---|---|---|
-| `phase_reports/ARC2_PLAN_REPORT.md` | + status banner | its "arc-2 ≈ 90 played hours" superseded by the 2026-07-24 retune (LEVELING §1: arc-2 span ≈ 136.6 h) |
-| `phase_reports/PHASE_B_REPORT.md` | + status banner | "~201h to cap" superseded by ratified anchors 30/166/300 h |
-| `phase_reports/PHASE_F_INTEGRATIONS_REPORT.md` | + status banner | "3-slot symmetry" superseded by the 3→4 slot ruling |
-| `phase_reports/PHASE_H_CONSISTENCY_REPORT.md` | + status banner | its v2 re-anchor target (two islands / 2 PQs) itself superseded same-day by v3 |
-| `phase_reports/DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md` | + status line under the H1 | resolution lives 280 lines down in §5; readers took §1–§2 as open |
+| `wave_reports/ARC2_PLAN_REPORT.md` | + status banner | its "arc-2 ≈ 90 played hours" superseded by the 2026-07-24 retune (LEVELING §1: arc-2 span ≈ 136.6 h) |
+| `wave_reports/SYSTEMS_WAVE_REPORT.md` | + status banner | "~201h to cap" superseded by ratified anchors 30/166/300 h |
+| `wave_reports/INTEGRATIONS_WAVE_REPORT.md` | + status banner | "3-slot symmetry" superseded by the 3→4 slot ruling |
+| `wave_reports/CONSISTENCY_WAVE_REPORT.md` | + status banner | its v2 re-anchor target (two islands / 2 PQs) itself superseded same-day by v3 |
+| `wave_reports/DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md` | + status line under the H1 | resolution lives 280 lines down in §5; readers took §1–§2 as open |
 | `60_agents/BACKEND_KICKOFF_PROMPT.md` | + EXECUTED banner | prompt was run 2026-07-23 (Phase I complete); read as live and re-runnable |
 | `10_systems/ACCOUNT.md` | name-law enumeration → bare §5 pointer | Law 2: restated ACCOUNTS_AUTH §5's five sub-rules while claiming not to |
 | `README.md` | closing rules paragraph → CLAUDE.md Laws pointer | Law 2 restatement |

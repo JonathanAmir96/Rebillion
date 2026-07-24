@@ -116,7 +116,7 @@ buy)`.
 | Hearth Bread (`0014`, food buff) | any | 80 | 20 |
 | Sharpening Oil (`0015`) / Ironhide Draught (`0016`) | any | 150 | 37 |
 
-Restore/buff magnitudes are Phase D use-item data (`10_systems/ITEMS.md` §1); this table owns only
+Restore/buff magnitudes are content-pass use-item data (`10_systems/ITEMS.md` §1); this table owns only
 price. The tier→band binding is `10_systems/ITEMS.md` §1.1's (the v3 seven-tier ladder: five
 arc-1 tiers plus the arc-2 Sovereign/Mythic pairs; the Lv 40–42 Prime/Sovereign overlap is the
 intended arc handoff) — restated here as price rows only. The Sovereign/Mythic prices are
@@ -237,7 +237,7 @@ at every level (the hard law), funding the enhancement (§3) and gear (§4) sink
 `shards` into power. Note the honest recompute against the v3 band compression: the modeled bite
 now **overshoots the ~20–30% target from the Superior band up** under the unchanged arc-1 prices
 and the fixed 18-drinks/hour assumption — flagged for D-gate retune (Open Questions). Exact
-restore amounts (Phase D use-item data) set the real drink rate; if tonics restore more/less than
+restore amounts (content-pass use-item data) set the real drink rate; if tonics restore more/less than
 the ~40%-of-band-`life` assumption here, drinks/hour shifts and the bite with it — retune tonic
 **price** (§4.1), not the faucet.
 
@@ -330,7 +330,7 @@ server-authoritative flag (`10_systems/PERSISTENCE.md`); every later crossing pa
 - **Tonic bite overshoot (§5).** Recomputed against `10_systems/ITEMS.md` §1.1's compressed v3
   bands, the modeled potion bite exceeds the ~20–30% target from Superior up (peaking ≈ 58% at
   Lv 50) even with the deliberately flat Sovereign/Mythic prices. Retune the tonic price ladder
-  (§4.1) — or revisit the 18-drinks/hour assumption — at the D gate once Phase D restore values
+  (§4.1) — or revisit the 18-drinks/hour assumption — at the D gate once the content pass restore values
   land. Owner: this doc with `10_systems/ITEMS.md`.
 - The §4.1 `steady` scroll-shelf prices predate the v3 revision and have not been re-anchored to
   the new bands — known debt; revisit with `10_systems/SCROLLS.md` at the D gate.

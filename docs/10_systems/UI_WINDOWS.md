@@ -169,4 +169,4 @@ traces to an owning doc's formula output.
   engineering brief, not designed here.
 - Bank-open-beside-inventory sizing (§2) on the 640×360 base is tight; if both 48-slot grids
   can't fit side-by-side at 1×, the bank view may need pagination — flag for
-  `40_assets/UI_ART_SPEC.md`'s Phase C metrics pass.
+  `40_assets/UI_ART_SPEC.md`'s metrics pass.

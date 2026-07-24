@@ -284,10 +284,10 @@ above; set false only if a specific boss needs a softer transition — flag it i
 ## Open Questions
 - **Boss/monster ability ID prefix — resolved at the C gate:** the per-monster
   `mob_ability_<mob_NNN>_01`–`_08` namespace was adopted
-  (`docs/phase_reports/PHASE_H_CONSISTENCY_REPORT.md`). Summon templates, by contrast, have
+  (`docs/wave_reports/CONSISTENCY_WAVE_REPORT.md`). Summon templates, by contrast, have
   **no minted `mob_NNN` block** — `mob_151`–`mob_178` belongs to the Frostpeak roster
   (`docs/ID_REGISTRY.md`, immutable) — so content references them via `summon_tmpl_*`
-  placeholders (`docs/phase_reports/PHASE_D_ARC2_REPORT.md`), real IDs pending (next item).
+  placeholders (`docs/wave_reports/CONTENT_WAVE_ARC2_REPORT.md`), real IDs pending (next item).
 - **Summon-template ID block — request to `docs/ID_REGISTRY.md`:** summon templates need a
   dedicated ID block outside the regional `mob_NNN` rosters; once ID_REGISTRY mints one (in
   its own commit — not minted here), the `summon_tmpl_*` placeholders re-point to real IDs.
@@ -296,7 +296,7 @@ above; set false only if a specific boss needs a softer transition — flag it i
   `on_hit_proc`/death effect (`10_systems/SKILL_EFFECTS.md`), not a change to this profile's base
   rule.
 - `pack_max_size` (4) and `pack_call_radius` (8) are first-pass; may need per-region tuning once
-  pack rosters are authored (Phase D).
+  pack rosters are authored.
 - Whether a non-boss monster may ever combine two profiles (a "hybrid elite") outside the
   `boss_scripted` phase mechanism is out of scope here — default is exactly one profile per
   non-boss monster.

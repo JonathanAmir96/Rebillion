@@ -26,7 +26,7 @@ rename or extend without a GLOSSARY Provisional entry. Job line tokens are the o
 Provisional (JOBS.md proposes at Phase B; promoted at the B gate).
 
 ## Deviations from GENERATE.md
-- Added `README.md` and `docs/phase_reports/` (not in the §2 tree) for repo usability and
+- Added `README.md` and `docs/wave_reports/` (not in the §2 tree) for repo usability and
   durable phase reports. No other structural changes.
 
 ## Open Questions (rolled up)

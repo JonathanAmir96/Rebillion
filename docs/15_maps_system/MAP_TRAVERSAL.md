@@ -8,11 +8,11 @@ References: 00_vision/GLOSSARY.md, 00_vision/PILLARS.md, 10_systems/STATS.md,
 
 Owner doc for the platforming movement contract: run speed, jump physics, one-way platforms,
 climbing, moving platforms, environmental hazards, fall damage, and the Sunken Depths water-physics
-flag — all expressed in **tiles**, so Phase D map authors and a future validator can check gap
+flag — all expressed in **tiles**, so content-pass map authors and a future validator can check gap
 distances by hand. Combat cadence (attack speed, `haste` conversion) is
 `10_systems/COMBAT_FORMULA.md`/`10_systems/STATS.md`'s; this doc owns only traversal.
 
-**Locked constants this doc builds on** (from the Phase C art/engineering bibles —
+**Locked constants this doc builds on** (from the art/engineering bibles —
 `40_assets/ART_BIBLE.yaml`, `30_engineering/ENGINEERING_STANDARDS.md`): tile grid **16 px**;
 render base **640×360 px ≈ 40×22.5 tiles per screen**; entity pivot **feet-center** (every vertical
 distance below — apex height, gap rise — is measured floor-to-floor from this pivot, not
@@ -46,7 +46,7 @@ art snapped to them (`40_assets/ART_BIBLE.yaml` amendment AB-001); organic groun
 from axis-aligned tiles. The 16 px tile grid remains this doc's **measurement and validation
 lens**: distances, jump metrics, and the §1.1 gap rules are authored and checked in tiles, and
 built structures (towns, interiors, platform props) stay on-grid. Exact foothold geometry per
-map is deferred to the Phase E engine pass (`00_vision/SCOPE.md`); slopes steeper than a
+map is deferred to the engine pass (`00_vision/SCOPE.md`); slopes steeper than a
 walkable grade are a flagged Open Question below.
 
 ### 1.1 Validation rule (platform gaps)
@@ -64,8 +64,8 @@ near-max horizontal *and* near-max vertical is not guaranteed jumpable; author c
 ladder, or moving platform (§4–§5) instead. A descending gap has no horizontal ceiling beyond the
 plain 5-tile cap — gravity always resolves a fall; a one-way-platform drop-through (§3) is the
 deliberate tool for a *controlled* descent, not a distance to validate. Pixel-perfect jump-arc
-validation is an engineering-pass tool (`30_engineering/ENGINEERING_STANDARDS.md`, Phase E); this
-rule is the hand-checkable authoring budget for Phase D.
+validation is an engineering-pass tool (`30_engineering/ENGINEERING_STANDARDS.md`); this
+rule is the hand-checkable authoring budget for the content pass.
 
 ## 2. No fall damage
 
@@ -175,11 +175,11 @@ as floaty, not a new animation vocabulary.
 - `climb_speed` (4 tiles/s) and the manual-dismount hop (1.5 tiles) are first-pass; no other doc
   references them yet.
 - Optional status-effect tagging on a hazard (e.g., lava applying `burn`,
-  `10_systems/STATUS_EFFECTS.md`) is not specified here — left as a per-hazard-instance Phase D
+  `10_systems/STATUS_EFFECTS.md`) is not specified here — left as a per-hazard-instance content-pass
   authoring choice using `apply_status`'s existing flat-magnitude option
   (`10_systems/SKILL_EFFECTS.md` §14), not a new mechanic.
 - Moving-platform param shape (§5) is first-pass pending the real map schema
-  (`20_schemas/map.schema.md`, Phase C).
+  (`20_schemas/map.schema.md`).
 - Whether aquatic/flying monsters ignore `water_gravity_mult` entirely (as `aerial_swooper`
   already ignores platform collision, `10_systems/AI_BEHAVIOR.md` §9) is unresolved; flag for
   `10_systems/AI_BEHAVIOR.md`.

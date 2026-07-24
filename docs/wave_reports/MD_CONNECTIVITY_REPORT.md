@@ -7,7 +7,7 @@ connectivity, and closed the discoverability gaps it found.
 Tooling: `tools/md_graph.py` (stdlib-only; reproduces this audit on demand).
 
 References: `README.md`, `CLAUDE.md`, `memory.md`, `docs/60_agents/roles/ORG.md`,
-`tools/md_graph.py`, `tools/README.md`, `docs/phase_reports/MD_AUDIT_REPORT_2026-07-24.md`
+`tools/md_graph.py`, `tools/README.md`, `docs/wave_reports/MD_AUDIT_REPORT_2026-07-24.md`
 
 ## What the tool does
 
@@ -49,7 +49,7 @@ restated (Law 2):
 
 - **`memory.md`** — header now points to the Memory Bank reading chain
   (`projectbrief` → `systemPatterns` → `techContext` → `activeContext` → `progress`).
-- **`README.md`** — new bullet for `memory.md` + `memory/`; the `docs/phase_reports/` bullet
+- **`README.md`** — new bullet for `memory.md` + `memory/`; the `docs/wave_reports/` bullet
   now also names `DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md` and
   `GAMEPLAY_LOOP_REVIEW_2026-07-24.md`; the tools line adds `tools/wiki_gen.py`; new
   `docs/mockups/` bullet.
@@ -78,7 +78,7 @@ The original audit at 97 files found the undirected graph already one component 
 charters `ROLE_PRODUCER` / `ROLE_WORLD_BUILDER` / `ROLE_CONTENT_AUTHOR` /
 `ROLE_GAMEPLAY_DEVELOPER` / `ROLE_ART_QUARTERMASTER`; the F/G/H phase reports (merged from
 parallel sessions, never indexed); and `tools/README.md`. Fixes: ORG.md gained its "Role files
-(index)"; README.md's `50_content`/`phase_reports`/`tools` bullets were extended. After:
+(index)"; README.md's `50_content`/`wave_reports`/`tools` bullets were extended. After:
 98/98 directed-reachable at the then-98-file tree.
 
 ## Notes for future sessions
