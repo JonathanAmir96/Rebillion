@@ -90,6 +90,18 @@ code, no generated art. Read `README.md` for the tree map and
   tickets** are **bind-on-dispense**: non-vendorable *and* never tradable *and* never
   listable (vendor-0 alone left a MARKET listing route open). Changing any PA-001/PA-002 cap
   is a new pillar amendment, not a tune. Direction only; no store content authored this run.
+- Equipment (owner directive 2026-07-25, `docs/10_systems/ITEMS.md`): **eleven slot tokens over ten
+  worn positions** — the nine base slots plus `shield` (off-hand) and `overall` (fills `body`+`legs`
+  for one item's affix budget, §2.1). Both are authored across the **whole T1–T12 ladder**
+  (`item_equip_0177`–`0200`, Lv 1→78) — equipment is never arc-2-only. `shield` is folded **into**
+  §8's `w[slot]` `Σ = 1.0` split, so a full set still targets `K(L)/3`: an extra position, not extra
+  power. Raid-exclusive gear is authored too (`0223`–`0230` + `0301`–`0302`, ten non-weapon slots,
+  `req_level` = each raid's band floor — two raids sit under Lv 40).
+- **One canon, no versioned editions.** `v2`/`v3` tags were stripped from every living doc
+  (2026-07-25); where they survive in `docs/phase_reports/` and `memory.md` they are
+  *generation-wave vintages in a dated record*, never document versions. Do not reintroduce them —
+  use dates and owner directives as change markers. (PixelLab's `mode: "v3"` and MAP_TRAVERSAL's
+  `v0` are real values, not tags.)
 - Player sprite is **composited** (Maple-style paper-doll), never one baked sheet:
   layer stack + anchor map in `docs/40_assets/CHARACTER_COMPOSITING.md`, appearance palette
   via ART_BIBLE amendment AB-002, `style_*` IDs in ID_REGISTRY. Generation cost is linear in

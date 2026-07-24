@@ -54,6 +54,59 @@ whose §3 items had not.
 
 Checks: `validate.py` 0/0 · `md_graph.py` one component, 126/126, 0 orphans / 0 unreferenced ·
 `oq_index.py --selftest` passes. Both new docs linked from README per the connectivity rule.
+## 2026-07-25 — vintage-tag cleanup + the shield/overall and raid-gear equipment landing
+
+Branch `worktree-cleanup-and-lowlevel-equipment`. Two owner asks: strip the misleading "v2/v3"
+version tags, and make sure equipment covers **up to Lv 40**, not only Lv 40+.
+
+**1. There is only one canon.** ~100 generation-wave vintage tags (`v2` · `v2.2` · `v2.3` · `v2.4`
+· `v3` · `v3.1` · `pre-v3` · "equipment-v2 wave") were removed from every living doc — systems,
+schemas, vision, maps, integrations, `ID_REGISTRY`, content YAML headers, `validate.py`, README,
+CLAUDE.md. They read as if the tree had versioned editions; it does not. Where a tag carried
+meaning it was reworded rather than dropped (`pre-v3 numbers` → `superseded numbers`, `at the v3
+merge` → a date, `the v3 rename` → `the raid rename`). **Deliberately kept:** PixelLab's
+`mode: "v3"` and `create_character`/`animate_character` v3 (real vendor API values),
+MAP_TRAVERSAL's `v0` (jump velocity), BUILD_DISTRIBUTION's product `v1`, and the dated history in
+`docs/phase_reports/` + this file — a log is a record, not a stale doc. `SYNC_AUDIT_v3_2026-07-23.md`
+→ `SYNC_AUDIT_2026-07-23.md` (all inbound links fixed). README now states the one-canon rule and
+explains what a "v3" in the history means, so the question does not come back.
+
+**2. `shield` + `overall` landed, full ladder.** The equipment wave had been reverted at the arc-2
+merge: GLOSSARY carried both tokens as Provisional, SCROLLS `armor_family` already listed them, but
+ITEMS §2 was back to nine slots and the content was never authored — `ID_REGISTRY` said "6 planned"
+each, which reads as one arc's worth. Now: ITEMS §2 carries **eleven slot tokens over ten worn
+positions**, §2.1 the `overall` dual-position rule (fills `body`+`legs`, one item's affix budget —
+that is the trade), §10 the eligibility rows; GLOSSARY promoted both out of Provisional;
+`item.schema` + `validate.py` accept them. Content is **T1–T12 each** — `item_equip_0177`–`0188`
+shield, `0189`–`0200` overall, Lv 1/8/15/22/29/36/43/50/57/64/71/78 — in `armor.yaml`, plus a
+shield+overall row in every one of the 11 region drop pools so they have a field faucet from Lv 1.
+
+**The §8 re-split is the load-bearing consequence.** `shield` was folded **into** `w[slot]`'s
+`Σ = 1.0` (body .24 · legs .20 · head .16 · shield .14 · boots .13 · gloves .13; `w[overall]` =
+0.44 = body+legs), not added on top — so the at-level set still targets `K(L)/3` and the roster
+gained a *position*, not power. That moved every existing armor base line: **59 rows in
+`armor.yaml` and 5 armor-slot boss uniques were recomputed** from the formula.
+
+**3. Raid-exclusive gear authored** (`uniques.yaml`, where `flourish` lines are legal):
+`item_equip_0223`–`0230` + `0301`–`0302`, two per raid. `req_level` = the **floor** of each raid's
+band (15 · 32 · 45 · 56 · 70) — note `raid_undervault` and `raid_mainspring` are **sub-Lv-40**
+raids, so this gear is not arc-2-only either. The ten pieces take the ten **non-weapon** slots
+exactly once each (weapons are the one line-locked slot, so a class-agnostic catalog is usable by
+everyone in the party that earned it); each carries one flourish keyed to its `raid_signature`.
+
+**ID bookkeeping (Law 3, nothing renumbered).** 12 tiers × 2 slots needs 24 IDs where the old plan
+reserved 20, so the block moved to `0177`–`0200`, shortening the accessories growth reserve to
+`0157`–`0176`. `0157`–`0200` never held minted content — the same condition under which
+`0231`–`0300` was legally re-blocked for arc 2. Also fixed two stale `validate.py` caps that would
+have rejected already-registered IDs: `item_equip` 300→340 (`raid_orrery`'s `0301`–`0302`) and
+`item_use` 60→100 (the registered scroll block `0061`–`0078`).
+
+CHARACTER_COMPOSITING gained the `shield` layer — **anchored** (`offhand_px`), not animated, so it
+costs ~2 images instead of ~34 frames; `overall` needs no layer at all, riding the existing `covers`
+mechanism. Equip total ~170 → **~206** (SCOPE). `validate.py` 0/0; `md_graph` one component,
+124/124, no new docs. Still open from the old wave: **scroll content** (`item_use_0061`–`0078`)
+is registered but unauthored, and `req_line` stays Provisional and unused — no authored piece
+carries an equip lock.
 
 ## 2026-07-25 — four wide junction fields on the Harthmoor ring (owner-directed)
 
@@ -660,7 +713,7 @@ only forward work remains — the coding pass (coding-pass briefs), the art pass
 ## 2026-07-23 — full-tree markdown sync vs v3.1 (session: markdown-sync-check)
 
 Audited every markdown doc against v3.1 canon and fixed the stragglers the merge waves
-missed — report: `docs/wave_reports/SYNC_AUDIT_v3_2026-07-23.md`. Headlines: DEATH_PENALTY
+missed — report: `docs/wave_reports/SYNC_AUDIT_2026-07-23.md`. Headlines: DEATH_PENALTY
 rebuilt from its untouched v1 state (brackets, canon bind towns incl. the three arc-2
 ports, raid deaths via social/RAID.md); STATUS_EFFECTS/AI_BEHAVIOR off the deleted
 PARTY_QUEST.md; job.schema rebuilt to the branching 15-job model and the other schemas
