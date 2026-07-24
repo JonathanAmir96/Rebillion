@@ -42,5 +42,5 @@ platform_brief: |
   Also raid_orrery stage 1 (RAID.md §2/§4, kill-gate pattern). Everything above describes the
   OPEN copy and is unchanged; a raid entry allocates a private instance (SPAWN §7) in which the
   back portal is sealed and to_middle_gears is stage-gated. The instance's own spawn set is
-  banded to the raid, not to this map's Lv 68-69 open gradient -- Phase D owes it (RAID.md OQ).
+  banded to the raid, not to this map's Lv 68-69 open gradient -- the content pass owes it (RAID.md OQ).
 flavor: "These gears once turned in step with the sky itself. Now they lie still, rusted through with void-damp."

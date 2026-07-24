@@ -36,5 +36,5 @@ platform_brief: |
   Voidtide stage 1 of 3 -- the PUZZLE (RAID.md §4 reach/quest_object), which introduces
   the signature "the tide": the water level cycles on a timer, and the approach is only
   crossable at low water. Members must reach the far trigger zones inside one low window
-  or wait out the next. Surge period is Phase D. Party-instanced per SPAWN §7.
+  or wait out the next. Surge period is set in the content pass. Party-instanced per SPAWN §7.
 flavor: "The first hall of the Voidtide stage chain, its walls already weeping black water from the tide above."

@@ -20,7 +20,7 @@ references: [ITEMS, ECONOMY, ENHANCEMENT]
 # `source_hint` names the arc region whose elite/boss monsters are this stone's primary drop
 # source (ENHANCEMENT §6: emberstones drop from elite/boss, keyed to the region's level band);
 # picked as the region matching the LOWER of the stone's two gear tiers per ITEMS §4's own
-# "Region context" column, one region per stone (a Phase D authoring choice -- multiple regions
+# "Region context" column, one region per stone (a content-pass authoring choice -- multiple regions
 # legitimately drop each stone's tier band, this names only the earliest/primary one).
 #
 # rarity steps common->legendary across the five stones as a purely cosmetic display tier
