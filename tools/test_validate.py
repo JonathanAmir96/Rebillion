@@ -10,8 +10,11 @@ clean run; only a fixture that expects it to fire catches it.
 Each test feeds a deliberately-broken structure to a validator and asserts it complains.
 No framework: plain asserts, run with `python3 tools/test_validate.py`.
 """
+import contextlib
+import io
 import os
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import validate as V  # noqa: E402
@@ -153,6 +156,14 @@ def test_id_ranges():
     assert not bad("style_haircolor_09"), "longer prefix must win over style_hair"
     assert not bad("season_050")
     assert bad("season_051")
+    # ID validation used to be anchored only at the ends, so the middle was free: these
+    # reached wiki_gen's HTML attributes and filesystem paths verbatim.
+    assert bad("item_equip_0001'><script>alert(1)</script><b x='0001"), "XSS payload"
+    assert bad('mob_002" onmouseover="alert(1)" data-x="002'), "attribute break"
+    # id_category() returns None for this, so it must be rejected BEFORE that lookup
+    assert bad("../../../../../ESCAPED_THE_WIKI"), "path traversal"
+    assert not bad("drop_raid_bonus_undervault"), \
+        "a legal non-numeric id must survive the charset gate"
 
 
 # --- §5 dead_end reconciliation (map.schema rule 3) -------------------------------
@@ -283,6 +294,53 @@ def test_flavor_length():
     # nested dialog and quest fields are covered too
     assert fires([i[4] for i in prose({"dialog": {"idle": "A. B. C."}})], "dialog.idle")
     assert fires([i[4] for i in prose({"complete_text": "A. B. C."})], "complete_text")
+
+
+# --- main() intake: a file the validator could not check must FAIL, not vanish ----
+# Every fixture above calls a validate_* function directly. main()'s intake loop is where
+# the silent skips lived: an unparseable file, a non-mapping, or one naming no registered
+# schema never entered content[], so it was never validated, never counted and never NAMED
+# — 0 failures on a file nobody read. One fixture here would have caught four defects.
+def _main_on(name, text):
+    """Run main() over a scratch tree holding one file; return (exit_code, output)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        with open(os.path.join(tmp, name), "w", encoding="utf-8") as fh:
+            fh.write(text)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = V.main([tmp])
+        return code, buf.getvalue()
+
+
+# The smallest file that legitimately passes the whole intake path — the control that
+# proves these fixtures test a discriminating gate rather than an always-red one.
+GOOD = ("id: drop_pools\nschema: 20_schemas/drop_table.schema.md\n"
+        "references: []\npools: []\n")
+
+
+def test_main_intake_reports_files_it_could_not_check():
+    code, out = _main_on("pools.yaml", GOOD)
+    assert code == 0, ("a well-formed file must still pass", out)
+
+    code, out = _main_on("mob_999.yaml", "a: [1, 2\n  b: {{{\n")
+    assert code == 1, ("unparseable must fail the build", out)
+    # naming the file matters as much as the exit code: the old failure mode was failing
+    # loudly about the *innocent* file that referenced this one.
+    assert "mob_999.yaml" in out, ("must name the broken file", out)
+    assert "unparseable" in out, out
+
+    code, out = _main_on("noschema.yaml", "id: drop_pools\nreferences: []\n")
+    assert code == 1, ("a missing schema: key must fail", out)
+    assert "noschema.yaml" in out and "NOT checked" in out, out
+
+    code, out = _main_on("typo.yaml", "id: drop_pools\n"
+                         "schema: 20_schemas/drop_taybel.schema.md\nreferences: []\n")
+    assert code == 1, ("a typo'd schema: value must fail", out)
+    assert "typo.yaml" in out and "NOT checked" in out, out
+
+    code, out = _main_on("seq.yaml", "- a\n- b\n")
+    assert code == 1, ("a non-mapping must fail", out)
+    assert "seq.yaml" in out and "not a YAML mapping" in out, out
 
 
 def main():
