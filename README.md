@@ -42,7 +42,7 @@ Start here:
   — the quest-`exp` regen vs `docs/10_systems/LEVELING.md` §1; `tools/oq_index.py` — rebuilds
   the triaged Open-Questions index (run it after any wave that adds or answers questions)
 - `docs/mockups/` — non-binding HTML wireframe mock-ups; **start at `index.html`**, which links
-  all ten. The original six are referenced from `docs/40_assets/UI_ART_SPEC.md` (UA-003):
+  all eleven. The original six are referenced from `docs/40_assets/UI_ART_SPEC.md` (UA-003):
   `gameplay_scene_mockup.html`, `entry_roster_creation_mockup.html`,
   `town_hub_millbrook_mockup.html`, `inventory_character_windows_mockup.html`,
   `world_travel_mockup.html`, `raid_boss_hud_mockup.html`. Added 2026-07-25 (animated, honoring
@@ -50,7 +50,9 @@ Start here:
   `monster_ai_bestiary_mockup.html` (tier readouts, AI state machine, aggro/leash, telegraph
   floors, all 12 profiles), `core_mechanics_mockup.html` (traversal, elements, status row,
   i-frames), `monetization_mockup.html` (charter, Cogwork Capsule, cosmetic loadout,
-  billboards). The `gameplay_scene_mockup.html` field scene also gained a motion pass.
+  billboards), `job_lines_mockup.html` (all 19 jobs — `novice`, the 4 lines, the 10 Lv-40
+  specializations and the 4 reserved 3rd-tier names — as tabbed, animated sprite cards).
+  The `gameplay_scene_mockup.html` field scene also gained a motion pass.
   UI_ART_SPEC's UA-003 amendment still enumerates only the original six — extending that
   enumeration is an owner-directed edit to a change-controlled file (CLAUDE.md Law 5), flagged
   not made.
