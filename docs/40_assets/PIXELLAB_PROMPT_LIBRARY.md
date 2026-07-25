@@ -444,6 +444,23 @@ generation produces. States and counts are `ANIMATION_STATES.md` §5's player ro
 `ART_BIBLE.yaml` `animation.frame_budgets`; fps and hit-frame are `ANIMATION_TIMING.md`'s; atlas
 packing is `SPRITESHEET_SPEC.md`'s. None of those numbers are restated here.
 
+### 3.0 Before you send: owner review, and verify the template ⚠
+
+**Owner directive: "if you want before you send any pixellab prompt send m before you send to
+pixellab."** Every call goes to the owner for review before it is sent — the prompt text, the mode,
+the frame count and the anchor frames. This costs nothing and it is the cheapest gate in the pass:
+a rejected call is free, a rejected generation is not.
+
+**And verify what a template actually animates before anchoring on it.** A template id reads like a
+description and is not one. `pushing` sounds like the two-armed forward thrust a cast needs; what it
+animates is a **deep forward lunge shoving a heavy object** — legs in a wide split, torso leaning
+hard forward, both arms already extended in every frame with no coil to anchor against. Anchoring a
+standing cast on it would have produced a character crawling forward. `fireball`, for the same
+state, animates an **upright** charge-and-release with the feet planted, which is the shape wanted.
+
+Both cost 1 generation. So: pull the candidate template, **look at its frames**, and only then pick
+the anchor. Choosing off the name is guessing with extra steps.
+
 ### 3.1 The call
 
 ```
@@ -496,23 +513,6 @@ animate_character(
   `cross-punch`, `lead-jab`, …); the rest do not, so check the stored count against the budget on
   arrival — `walking-2` silently returned 4 frames, outside `walk`'s [6,8], and is an auto-reject.
   `ai_freedom: 0` keeps the template pose rigid; template-only, ignored in `v3`.
-
-### 3.0 Before you send: owner review, and verify the template ⚠
-
-**Owner directive: "if you want before you send any pixellab prompt send m before you send to
-pixellab."** Every call goes to the owner for review before it is sent — the prompt text, the mode,
-the frame count and the anchor frames. This costs nothing and it is the cheapest gate in the pass:
-a rejected call is free, a rejected generation is not.
-
-**And verify what a template actually animates before anchoring on it.** A template id reads like a
-description and is not one. `pushing` sounds like the two-armed forward thrust a cast needs; what it
-animates is a **deep forward lunge shoving a heavy object** — legs in a wide split, torso leaning
-hard forward, both arms already extended in every frame with no coil to anchor against. Anchoring a
-standing cast on it would have produced a character crawling forward. `fireball`, for the same
-state, animates an **upright** charge-and-release with the feet planted, which is the shape wanted.
-
-Both cost 1 generation. So: pull the candidate template, **look at its frames**, and only then pick
-the anchor. Choosing off the name is guessing with extra steps.
 
 ### 3.1.0 The one rule that decides whether a v3 clip works: ANCHOR THE POSE
 
