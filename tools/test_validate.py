@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Known-bad fixtures for tools/validate.py.
+
+Why this exists: every check below was, at some point, asserted by a doc and absent from
+the code — `dead_end` "honored" per tools/README.md, the animation matrix "enforced" per
+ANIMATION_STATES.md §5, the unknown-field gate "enforcing" the icon ruling per
+VALIDATION.md §77. A check that silently does nothing passes code review and passes a
+clean run; only a fixture that expects it to fire catches it.
+
+Each test feeds a deliberately-broken structure to a validator and asserts it complains.
+No framework: plain asserts, run with `python3 tools/test_validate.py`.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import validate as V  # noqa: E402
+
+
+def run(fn, data, kind_args=()):
+    """Run one validator over `data`; return the list of FAIL messages."""
+    rep = V.Report()
+    fn(rep, "fixture.yaml", 1, data, *kind_args)
+    return [i[4] for i in rep.items if i[1] == "FAIL"]
+
+
+def fires(msgs, needle):
+    return any(needle in m for m in msgs)
+
+
+# --- §3 item rows: unknown fields, and the icon ruling -----------------------------
+def test_item_row_unknown_field():
+    base = {"id": "item_use_0099", "name": "X", "category": "use", "rarity": "common",
+            "req_level": 1, "price": {"buy": 1, "sell": 1}, "effects": [],
+            "use_cooldown": 1.0, "stack": 1}
+    assert not fires(run(V.validate_item, {"items": [dict(base)]}), "unknown field"), \
+        "a well-formed use row must pass"
+
+    stored_icon = dict(base, icon="ui_icon_item_HAND_STORED")
+    msgs = run(V.validate_item, {"items": [stored_icon]})
+    assert fires(msgs, "unknown field 'icon'"), msgs
+    assert fires(msgs, "derived, never stored"), "the icon message should say why"
+
+    typo = dict(base, stacks=1)          # `stacks` for `stack`: silent no-op at .tres time
+    assert fires(run(V.validate_item, {"items": [typo]}), "unknown field 'stacks'")
+
+
+# --- §6 animation-state floor per entity class ------------------------------------
+def _mob(**kw):
+    d = {"id": "mob_001", "tier": "normal", "ai_profile": "territorial_guard",
+         "animation_states": ["idle", "walk", "attack", "hit", "die"],
+         "weak_to": [], "resists": [], "immune_to": []}
+    d.update(kw)
+    return d
+
+
+def test_animation_state_floor():
+    assert not run(V.validate_monster, _mob()), "a complete normal mob must pass"
+
+    # a boss declaring only [idle, telegraph] used to pass: die/spawn/phase_shift missing
+    msgs = run(V.validate_monster, _mob(
+        tier="boss", ai_profile="boss_scripted",
+        phases=[{"base_profile": "territorial_guard"}],
+        abilities=[{"id": "a", "targeting": "melee_arc"}],
+        animation_states=["idle", "telegraph"]))
+    for needed in ("die", "spawn", "phase_shift", "hit"):
+        assert fires(msgs, needed), (needed, msgs)
+
+    # kamikaze_burster is the documented normal-tier telegraph exception (§5.2)
+    assert fires(run(V.validate_monster, _mob(ai_profile="kamikaze_burster")), "telegraph")
+
+    # an immobile profile legitimately has no `walk`, and must not be forced to declare one
+    assert not fires(run(V.validate_monster, _mob(
+        ai_profile="stationary_turret",
+        animation_states=["idle", "attack", "hit", "die"])), "walk")
+
+    # `cast` satisfies the offensive-clip rule in place of `attack` (caster profiles)
+    assert not fires(run(V.validate_monster, _mob(
+        animation_states=["idle", "walk", "cast", "hit", "die"])), "offensive clip")
+    assert fires(run(V.validate_monster, _mob(
+        animation_states=["idle", "walk", "hit", "die"])), "offensive clip")
+
+
+# --- §3 monster.schema rule 3 (marked "hard"): affinity sets are disjoint ----------
+def test_element_affinity_disjoint():
+    msgs = run(V.validate_monster, _mob(weak_to=["frost"], resists=["frost"],
+                                        immune_to=["frost"]))
+    assert fires(msgs, "weak_to and resists"), msgs
+    assert fires(msgs, "immune_to"), msgs
+    assert not fires(run(V.validate_monster, _mob(weak_to=["frost"], resists=["ember"])),
+                     "appear in both")
+
+
+# --- §6 skill animation naming: <skill_id>_cast, actives only ---------------------
+def _skill(**kw):
+    d = {"id": "skill_bulwark_001", "kind": "active", "animation": "skill_bulwark_001_cast"}
+    d.update(kw)
+    return d
+
+
+def test_skill_animation_naming():
+    assert not run(V.validate_skill, _skill())
+    assert fires(run(V.validate_skill, _skill(animation="wrong_name")), "must be")
+    assert fires(run(V.validate_skill, _skill(kind="passive")), "must not carry")
+    assert fires(run(V.validate_skill, _skill(animation=None)), "requires an animation")
+
+
+# --- §4 ID ranges: registry-reserved IDs accepted, out-of-block rejected -----------
+def test_id_ranges():
+    def bad(idv):
+        rep = V.Report()
+        V.check_id(rep, "fixture.yaml", 1, idv)
+        return [i[4] for i in rep.items if i[1] == "FAIL"]
+
+    assert not bad("quest_133"), "ID_REGISTRY reserves quest_133-134; must not be blocked"
+    assert bad("quest_135"), "past the registry cap must still fail"
+    assert not bad("item_cosmetic_0080")
+    assert bad("item_cosmetic_9999"), "outside the cosmetic block must fail"
+    assert not bad("style_hair_40")
+    assert bad("style_hair_99"), "outside the style_hair block must fail"
+    assert not bad("style_haircolor_09"), "longer prefix must win over style_hair"
+    assert not bad("season_050")
+    assert bad("season_051")
+
+
+# --- §5 dead_end reconciliation (map.schema rule 3) -------------------------------
+def test_dead_end_reconciliation():
+    def graph(maps):
+        rep = V.Report()
+        present = {m: ("docs/50_content/maps/%s.yaml" % m, d) for m, d in maps.items()}
+        V.check_world_graph(rep, present, "map_001", None)
+        return [i[4] for i in rep.items if i[1] == "FAIL"]
+
+    def mp(*portals):
+        return {"spawn_points": [{"id": "main"}], "portals": list(portals)}
+
+    def door(pid, tgt, dead=None):
+        p = {"id": pid, "kind": "door", "target_map": tgt, "target_spawn": "main"}
+        if dead is not None:
+            p["dead_end"] = dead
+        return p
+
+    # paired both ways, neither flagged: clean
+    assert not graph({"map_001": mp(door("a", "map_002")),
+                      "map_002": mp(door("b", "map_001"))})
+    # one-way and NOT declared -> fail
+    assert fires(graph({"map_001": mp(door("a", "map_002")), "map_002": mp()}),
+                 "must set dead_end: true")
+    # one-way and declared -> clean
+    assert not graph({"map_001": mp(door("a", "map_002", True)), "map_002": mp()})
+    # paired but declared dead_end -> fail
+    assert fires(graph({"map_001": mp(door("a", "map_002", True)),
+                        "map_002": mp(door("b", "map_001"))}), "paired but sets dead_end")
+
+    # transport kinds warn rather than fail: pairing is a network property, not a portal one
+    coach = {"id": "c", "kind": "coach", "target_map": "map_002", "target_spawn": "main"}
+    assert not graph({"map_001": mp(coach), "map_002": mp()}), \
+        "coach/longship asymmetry must warn, never fail"
+
+
+def main():
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    for t in tests:
+        t()
+    print("validate selftest ok (%d fixtures)" % len(tests))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

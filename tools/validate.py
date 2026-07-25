@@ -142,17 +142,31 @@ MOB_BLOCKS = [
 # Category overall numeric ranges (prefix -> (lo, hi, digit_width))
 ID_RANGES = {
     "map": (1, 333, 3), "mob": (1, 234, 3), "drop_mob": (1, 234, 3),
-    "npc": (1, 120, 3), "quest": (1, 120, 3),
+    "npc": (1, 120, 3),
+    # quest caps at 134, not 120: ID_REGISTRY.md appends quest_121-132 (3rd-tier job,
+    # reserved) and quest_133-134 (raid_orrery intro/handler). The stale 120 ceiling was
+    # rejecting registry-reserved IDs, i.e. blocking good content. Raise WITH the registry
+    # — QUESTS.md's proposed 247 is a future expansion; do not pre-raise and lose the guard.
+    "quest": (1, 134, 3),
     "item_equip": (1, 400, 4), "item_use": (1, 100, 4), "item_etc": (1, 200, 4),
+    "item_cosmetic": (1, 80, 4),
+    "season": (1, 50, 3),
     "skill": (1, 60, 3),  # per line; novice caps at 10 but 1-60 is the block
     "pool_equip": (1, 11, 2),
+    # Appearance styles (ID_REGISTRY.md "Appearance styles — style_<category>_NN"): each
+    # category carries its own block, so each is its own prefix here. base/skin/haircolor
+    # are 0-based; hair/face are 1-based.
+    "style_base": (0, 4, 2), "style_hair": (1, 40, 2), "style_face": (1, 20, 2),
+    "style_skin": (0, 9, 2), "style_haircolor": (0, 9, 2),
 }
 
 # Reference-scan regex: any content ID token that must resolve (§2).
 REF_RE = re.compile(
     r"\b("
     r"mob_\d{3}|map_\d{3}|npc_\d{3}|quest_\d{3}|drop_mob_\d{3}"
-    r"|item_(?:equip|use|etc)_\d{4}"
+    r"|item_(?:equip|use|etc|cosmetic)_\d{4}"
+    r"|season_\d{3}"
+    r"|style_(?:base|haircolor|hair|face|skin)_\d{2}"
     r"|skill_(?:bulwark|keeneye|weaver|flicker|novice)_\d{3}"
     r"|pool_equip_r\d{2}"
     # Raid bonus-room tables (10_systems/social/RAID.md §6.E). Non-numeric IDs, so they are
@@ -178,7 +192,16 @@ SCHEMA_BY_PATH = {
     "20_schemas/npc.schema.md": "npc",
     "20_schemas/quest.schema.md": "quest",
     "20_schemas/drop_table.schema.md": "drop_table",
+    # NOTE: 20_schemas/job.schema.md is deliberately absent — JobData is a derived Resource,
+    # not a 50_content file, and that schema exempts itself from check 3's front-matter trio.
+    # But an unregistered schema is a SILENT skip below, which is indistinguishable from
+    # success, so KNOWN_SCHEMA_FILES makes the skip loud instead of quiet.
 }
+# Every schema doc that exists in the tree. A content file naming one of these but not in
+# SCHEMA_BY_PATH is reported rather than skipped; a file naming something else entirely is a
+# typo and is also reported. Either way the validator never silently passes on a file it did
+# not actually check.
+KNOWN_SCHEMA_FILES = set(SCHEMA_BY_PATH) | {"20_schemas/job.schema.md"}
 
 # Required top-level fields per schema (front-matter + always-required content
 # fields). Conditional fields (tier-gated, type-gated) are handled in code.
@@ -203,6 +226,35 @@ REQUIRED = {
 }
 MONSTER_STATS_REQ = ["life", "power", "armor", "warding", "precision", "evasion", "exp"]
 
+# Allowed keys INSIDE an items[] row, per category (§3 "no unknown fields", §6 "no stored
+# `icon` field"). The top-level gate below only ever iterated top-level keys, so item rows
+# — where nearly every icon lives — accepted `icon:` and arbitrary typos silently. That made
+# VALIDATION.md §77's "the unknown-field gate now enforces the ruling" false. Note `icon` is
+# absent from every set on purpose: icons are derived, never stored (owner ruling).
+# §6 required animation-state floor per entity class. 40_assets/ANIMATION_STATES.md §5 calls
+# this "the set VALIDATION check 6 enforces" — it did not. Only the elite/boss `telegraph`
+# line existed, so a boss declaring [idle, telegraph] passed and its die/spawn/phase_shift
+# clips were never briefed to the art pass (the most expensive art in the tree).
+# Two rows of §5's matrix are conditional, so they are applied in code rather than listed:
+#   - the offensive clip is `attack` OR `cast`. §5.1's "plus `cast`" reads additive, but no
+#     authored caster carries both and 8 authored monsters use `cast` alone; content is right.
+#   - `walk` does not apply to an immobile profile — a `stationary_turret` has no
+#     patrol/chase/flee movement to animate (§5.3 covers aerial, but never immobile).
+MONSTER_STATE_FLOOR = {
+    "normal": {"idle", "hit", "die"},
+    "elite": {"idle", "hit", "die", "telegraph", "spawn"},
+    "boss": {"idle", "hit", "die", "telegraph", "spawn"},
+}
+IMMOBILE_PROFILES = {"stationary_turret"}
+
+ITEM_ROW_COMMON = {"id", "name", "category", "rarity", "req_level", "price", "flavor"}
+ALLOWED_ROW = {
+    "equip": ITEM_ROW_COMMON | {"slot", "tier", "stats", "enhance_max", "line_hint",
+                                "weapon_type", "unique_of"},
+    "use": ITEM_ROW_COMMON | {"effects", "use_cooldown", "stack"},
+    "etc": ITEM_ROW_COMMON | {"source_hint", "stack"},
+}
+
 # Allowed top-level keys per schema (unknown top-level key = §3 fail).
 ALLOWED = {
     "monster": set(REQUIRED["monster"]) | {
@@ -210,7 +262,11 @@ ALLOWED = {
         "respawn_override", "summon_owner", "animation_notes"},
     "map": set(REQUIRED["map"]) | {
         "water_physics", "ambience", "portals", "moving_platforms", "spawn_zones",
-        "interactables", "npcs", "arena_config"},
+        "interactables", "npcs", "arena_config",
+        # 10_systems/WORLD_MAP.md §2's curation override. It was absent here, so the field
+        # its owner doc documents was unconditionally rejected — good content blocked, and a
+        # designer following that doc would conclude their own file was wrong.
+        "world_map"},
     "item": set(REQUIRED["item"]),
     "skill": set(REQUIRED["skill"]) | {"max_level", "prerequisites", "animation"},
     "npc": set(REQUIRED["npc"]) | {"shop", "services", "portrait"},
@@ -533,7 +589,11 @@ def enum_check(rep, path, line, field, value, key):
 # ---------------------------------------------------------------------------
 def scan_banned(rep, files):
     for path in files:
-        if rel(path) == "docs/VALIDATION.md":
+        # VALIDATION.md is the one doc allowed to name the banned tokens (it defines them);
+        # this file must spell all eight to build BANNED_RE, so it is exempt for the same
+        # reason. Nothing else is — `tools/` used to be outside the scan set entirely, which
+        # is how tools/wiki_gen.py came to emit `HP` into player-facing wiki output.
+        if rel(path) in ("docs/VALIDATION.md", "tools/validate.py"):
             continue
         try:
             with open(path, "r", encoding="utf-8") as fh:
@@ -605,6 +665,16 @@ def validate_monster(rep, path, ln, data):
             if t is not None and t not in REGISTRY["targeting"]:
                 rep.fail(3, path, ln, "abilities targeting '%s' not a shape token" % t)
             check_effects(rep, path, ln, a.get("effects"), "op")
+    # monster.schema.md rule 3 (marked **hard**): no element may appear in more than one of
+    # weak_to/resists/immune_to. Previously unimplemented — a monster simultaneously
+    # weak to, resistant to and immune to the same element passed, and COMBAT_FORMULA defines
+    # no resolution order for that, so it is a genuine runtime contradiction.
+    aff = {k: set(data.get(k) or []) for k in ("weak_to", "resists", "immune_to")}
+    for a, b in (("weak_to", "resists"), ("weak_to", "immune_to"), ("resists", "immune_to")):
+        both = sorted(aff[a] & aff[b])
+        if both:
+            rep.fail(3, path, ln, "element(s) %s appear in both %s and %s "
+                     "(monster.schema rule 3)" % (", ".join(both), a, b))
     # phases iff boss_scripted
     if data.get("phases") and data.get("ai_profile") != "boss_scripted":
         rep.fail(3, path, ln, "phases present but ai_profile is not boss_scripted")
@@ -622,8 +692,26 @@ def validate_monster(rep, path, ln, data):
         for st in states:
             if st not in REGISTRY["animation_state"]:
                 rep.fail(6, path, ln, "animation_states: '%s' not an ANIMATION_STATES token" % st)
-        if tier in ("elite", "boss") and "telegraph" not in states:
-            rep.fail(6, path, ln, "elite/boss must declare 'telegraph' animation state")
+        floor = set(MONSTER_STATE_FLOOR.get(tier) or ())
+        prof = data.get("ai_profile")
+        # AI_BEHAVIOR.md §12: kamikaze_burster is the one normal-tier profile that telegraphs.
+        if prof == "kamikaze_burster":
+            floor.add("telegraph")
+        if prof not in IMMOBILE_PROFILES:
+            floor.add("walk")
+        # `phase_shift` follows 20_schemas/monster.schema.md rule 8 (gated on authored
+        # `phases`), the NARROWER of the two live readings — 40_assets/ANIMATION_STATES.md
+        # §5.4 requires it for every boss unconditionally. That contradiction is an open
+        # question in both docs; enforce the narrow one so the validator never demands a clip
+        # the owning schema calls conditional.
+        if tier == "boss" and data.get("phases"):
+            floor.add("phase_shift")
+        missing = sorted(floor - set(states))
+        if missing:
+            rep.fail(6, path, ln, "tier %s missing required animation_states: %s"
+                     % (tier, ", ".join(missing)))
+        if tier is not None and not ({"attack", "cast"} & set(states)):
+            rep.fail(6, path, ln, "must declare an offensive clip: 'attack' or 'cast'")
     # §6 animation_notes keys ⊆ animation_states (monster.schema rule 11)
     notes = data.get("animation_notes")
     if notes is not None and not isinstance(notes, dict):
@@ -711,6 +799,16 @@ def validate_item(rep, path, ln, data):
         for f in ("id", "name", "rarity", "req_level", "price"):
             if f not in row:
                 rep.fail(3, path, ln, "item row %s missing '%s'" % (rid, f))
+        # §3 unknown-field gate, at ROW level. Without this a typo'd key (`stacks` for
+        # `stack`) is a silent no-op at .tres conversion, and a stored `icon:` slips past
+        # the owner ruling the top-level gate was believed to enforce.
+        allowed = ALLOWED_ROW.get(cat)
+        if allowed:
+            for k in row:
+                if k not in allowed:
+                    rep.fail(3, path, ln, "item row %s: unknown field '%s'%s"
+                             % (rid, k, " (icons are derived, never stored)"
+                                if k == "icon" else ""))
         # §4 row id range/prefix
         check_id(rep, path, ln, row.get("id"))
 
@@ -726,8 +824,19 @@ def validate_skill(rep, path, ln, data):
     t = targeting_shape(data.get("targeting"))
     if t is not None and t not in REGISTRY["targeting"]:
         rep.fail(3, path, ln, "targeting '%s' not a shape token" % t)
-    if data.get("kind") == "active" and not data.get("animation"):
-        rep.fail(6, path, ln, "active skill requires an animation id")
+    # §6: SKILL_ANIMATION.md naming — `<skill_id>_cast`, actives only. Previously this
+    # was presence-only, so a misnamed clip (or one on a passive) passed and the art pass would
+    # generate an asset nobody loads, at real PixelLab cost. All 98 authored skills already
+    # comply, so this locks in existing practice rather than demanding new work.
+    anim, kind, sid = data.get("animation"), data.get("kind"), data.get("id")
+    if kind == "active":
+        if not anim:
+            rep.fail(6, path, ln, "active skill requires an animation id")
+        elif isinstance(sid, str) and anim != "%s_cast" % sid:
+            rep.fail(6, path, ln, "animation '%s' must be '%s_cast' (SKILL_ANIMATION.md naming)"
+                     % (anim, sid))
+    elif kind == "passive" and anim:
+        rep.fail(6, path, ln, "passive skill must not carry an animation id (actives only)")
     for row in data.get("level_data") or []:
         if isinstance(row, dict):
             check_effects(rep, path, ln, row.get("effects"), "op")
@@ -826,7 +935,11 @@ def parse_id_num(idv):
 def id_category(idv):
     if not isinstance(idv, str):
         return None
-    for pref in ("drop_mob", "item_equip", "item_use", "item_etc", "pool_equip",
+    # "style_haircolor" before "style_hair" so the longer prefix wins; likewise the
+    # item_* family is spelled out rather than matched on a bare "item".
+    for pref in ("drop_mob", "item_equip", "item_use", "item_etc", "item_cosmetic",
+                 "pool_equip", "style_base", "style_haircolor", "style_hair",
+                 "style_face", "style_skin", "season",
                  "map", "mob", "npc", "quest", "skill"):
         if idv.startswith(pref + "_") or (pref == "pool_equip" and idv.startswith("pool_equip_r")):
             return pref
@@ -893,6 +1006,40 @@ def check_world_graph(rep, maps, entry, scope, allow_missing=False):
                 if tm in spawns and ts not in spawns[tm]:
                     rep.fail(5, rel(path), ln, "portal '%s' targets missing spawn '%s' on %s"
                              % (p.get("id"), ts, tm))
+    # §5 dead_end reconciliation (20_schemas/map.schema.md rule 3): a portal whose destination
+    # carries no return portal MUST declare `dead_end: true`, and a paired portal must NOT.
+    # The schema calls this "checked globally at world-graph reconciliation" and
+    # tools/README.md claimed it was honored — neither was true, while `dead_end` appears in
+    # 265 authored maps. Whole-tree only: a --scope run sees just one half of a border pair.
+    if scope is None and not allow_missing:
+        edges = {(mid, p["target_map"])
+                 for mid, (_, data) in present.items()
+                 for p in (data.get("portals") or [])
+                 if isinstance(p, dict) and p.get("target_map")}
+        for mid, (path, data) in present.items():
+            ln = find_line(open(path, encoding="utf-8").read().split("\n"), "id")
+            for p in data.get("portals") or []:
+                if not isinstance(p, dict):
+                    continue
+                tm = p.get("target_map")
+                if not tm or tm not in present:
+                    continue
+                paired, declared = (tm, mid) in edges, bool(p.get("dead_end"))
+                # `coach`/`longship`/`ferry` pairing is a property of the transport NETWORK,
+                # not of a portal object: the return leg is another station's menu entry, not
+                # a mirrored portal, and one deck services several routes (docs/WORLD_PLAN.md's
+                # open "shared vessel vs per-route instance" question, owner MAP_CONNECTIONS).
+                # So those warn; `door`/`edge` pairing is concrete and fails.
+                report = rep.warn if p.get("kind") in ("coach", "longship", "ferry") else rep.fail
+                if not paired and not declared:
+                    report(5, rel(path), ln,
+                           "portal '%s' -> %s has no return portal; must set dead_end: true"
+                           % (p.get("id"), tm))
+                elif paired and declared:
+                    report(5, rel(path), ln,
+                           "portal '%s' -> %s is paired but sets dead_end: true"
+                           % (p.get("id"), tm))
+
     # reachability from entry
     if entry not in present:
         rep.warn(5, "world-graph", 0, "entry %s not in checked map set; reachability skipped" % entry)
@@ -959,6 +1106,7 @@ def main(argv):
 
     if not paths:
         scan_paths = [os.path.join(REPO, "docs"),
+                      os.path.join(REPO, "tools"),   # generators emit player-facing text too
                       os.path.join(REPO, "CLAUDE.md"),
                       os.path.join(REPO, "README.md")]
     else:
@@ -982,6 +1130,14 @@ def main(argv):
             continue
         sch = data.get("schema")
         if sch not in SCHEMA_BY_PATH:
+            # A silent skip here is the worst failure mode available: the file passes with
+            # 0 failures while being wholly unvalidated, which is indistinguishable from
+            # success. Say something instead.
+            if sch is not None:
+                rep.warn(3, rel(f), find_line(text.split("\n"), "schema"),
+                         "schema '%s' has no validator; file NOT checked%s" % (
+                             sch, " (known schema, deliberately unregistered)"
+                             if sch in KNOWN_SCHEMA_FILES else " — typo?"))
             continue
         content.append((f, data, text.split("\n")))
 

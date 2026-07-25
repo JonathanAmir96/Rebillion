@@ -1,0 +1,42 @@
+name: validate
+
+# The tree's gates were convention-only until this workflow: CODING_PASS_BRIEF §0 says "a failing
+# validate must fail the build", AUTONOMOUS_MAINTENANCE §2 triages "CI failures on the tree
+# itself", and VALIDATION.md promises a CI validator — with no CI. Every check depended on an
+# agent remembering to run it, which is how the drift this workflow now blocks got in.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      # Tools first: a broken validator reports 0 failures, which reads as success.
+      - name: Tool self-tests
+        run: |
+          python3 tools/test_validate.py
+          python3 tools/oq_index.py --selftest
+
+      - name: Content validation (VALIDATION.md §1-§6)
+        run: python3 tools/validate.py
+
+      - name: Doc connectivity (every doc reachable from README.md)
+        run: python3 tools/md_graph.py
+
+      # The index is generated. If a wave adds an Open Question and does not re-run the
+      # generator, the committed file silently stops matching the tree it claims to describe.
+      - name: Open-Questions index is in sync
+        run: |
+          python3 tools/oq_index.py
+          git diff --exit-code docs/OPEN_QUESTIONS_INDEX.md

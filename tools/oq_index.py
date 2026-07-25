@@ -34,9 +34,15 @@ BUCKETS = [
     ("BLOCKS-ART", r"\bart\b|sprite|palette|PixelLab|atlas|spritesheet|portrait|tileset|parallax|animation frame|ART_BIBLE|UI_ART"),
     ("BLOCKS-CODE", r"before (any |the )?coding pass|coding pass|implementer|engine|Godot|runtime|server-side|client/server|authorit|net(work|code)|schema field|resource class"),
     ("BLOCKS-CONTENT", r"before .{0,30}author|authoring|content pass|Phase D|per-region|region batch|minted|content batch"),
-    ("TUNE", r"first[- ]pass|placeholder|provisional|retune|tune|balance|playtest|from playtesting|numbers? (here|are)"),
+    # `tune` is anchored: an unanchored `tune` also matched `fortune` and `attunement`,
+    # filing core-stat balance questions (the dirk/fortune double-dip, raised in three
+    # docs) under a bucket labelled "Never blocking".
+    ("TUNE", r"first[- ]pass|placeholder|provisional|\bretune\b|\btune\b|balance|playtest|from playtesting|numbers? (here|are)"),
 ]
-DEFAULT_BUCKET = "OPEN-DESIGN"
+# Not "OPEN-DESIGN": membership here means only that no probe matched. Calling that
+# "a real design decision nobody has made yet" made 269 unreviewed bullets read as a
+# triaged category, and a live content bug (map_325's level_band) hid in it.
+DEFAULT_BUCKET = "UNTRIAGED"
 
 # Reviewed overrides: substring of the bullet -> bucket. Mechanical guessing is a
 # keyword match and gets the load-bearing ones wrong often enough to matter; these
@@ -44,6 +50,10 @@ DEFAULT_BUCKET = "OPEN-DESIGN"
 OVERRIDES = {
     "Drowned Kingdom": "OPEN-DESIGN",       # matched "engine-city"; it's lore, not code
     "tone of the intro": "OPEN-DESIGN",
+    # Both matched TUNE on "first-pass"/"numbers are" but are missing *rules*, not
+    # numbers to retune — a party can lose a 25-minute run to the first one.
+    "Nothing gates finale-arena entry": "BLOCKS-CODE",
+    "`use_cooldown` has no owning pacing doc": "BLOCKS-CODE",
 }
 
 # Reviewed: the handful of live questions that genuinely gate the coding
@@ -72,7 +82,14 @@ HEADLINE = [
      "migrated by it."),
 ]
 
-RESOLVED = re.compile(r"~~|\bresolved\b", re.I)
+# A bullet leaves the live backlog ONLY when its owner doc says so explicitly, at the
+# START of the bullet: `- ~~struck~~` or `- **Resolved (date):** …`. VALIDATION.md §7
+# is the law here — "an entry may only be dropped by resolving it in the owning doc".
+# This was previously a bare `\bresolved\b` substring over the first 220 chars,
+# which silently deleted 82 bullets, 24 of them carrying unresolved residue ("…flagged
+# in both stubs, not resolved") — including one half each of two live circular
+# deferrals, which is why those cycles were invisible from the index.
+RESOLVED = re.compile(r"^[-*]\s+(?:~~|\*{0,2}resolved\b)", re.I)
 
 
 def bucket_for(text):
@@ -111,7 +128,10 @@ def drop_gitignored(root, paths):
     ignored = set(r.stdout.split("\n")) - {""}
     return [p for p, rl in zip(paths, rels) if rl not in ignored]
 
-def harvest(root="."):
+def harvest(root=".", dropped=None):
+    """Collect live Open-Questions bullets. `dropped`, if given, is appended with
+    (path, text) for every bullet excluded as resolved, so deletions are auditable
+    rather than silent."""
     out = []
     files = sorted(glob.glob(os.path.join(root, "docs/**/*.md"), recursive=True))
     files += [os.path.join(root, f) for f in ("CLAUDE.md", "README.md")]
@@ -126,16 +146,22 @@ def harvest(root="."):
             continue
         for b in bullets(m.group(1)):
             flat = " ".join(b.split())
-            if RESOLVED.search(flat[:220]):
-                continue  # already answered; kept in the doc for history, not backlog
+            if RESOLVED.search(flat):
+                # already answered; kept in the doc for history, not backlog
+                if dropped is not None:
+                    dropped.append((rel, flat))
+                continue
             out.append((rel, bucket_for(flat), flat))
     return out
 
 
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    rows = harvest(root)
-    order = [n for n, _ in BUCKETS] + [DEFAULT_BUCKET]
+    dropped = []
+    rows = harvest(root, dropped)
+    # "OPEN-DESIGN" is no longer the default but is still reachable via OVERRIDES, so it
+    # must stay in `order` — a bucket missing here is silently dropped from the output.
+    order = [n for n, _ in BUCKETS] + ["OPEN-DESIGN", DEFAULT_BUCKET]
     counts = {b: sum(1 for r in rows if r[1] == b) for b in order}
 
     lines = [
@@ -152,7 +178,8 @@ def main():
         f"| `BLOCKS-CODE` | {counts['BLOCKS-CODE']} | A rule or number the coding pass needs before it can implement the system. |",
         f"| `BLOCKS-CONTENT` | {counts['BLOCKS-CONTENT']} | Needed before more content can be authored. |",
         f"| `BLOCKS-ART` | {counts['BLOCKS-ART']} | Needed before the PixelLab art pass. |",
-        f"| `OPEN-DESIGN` | {counts['OPEN-DESIGN']} | A real design decision nobody has made yet. |",
+        f"| `OPEN-DESIGN` | {counts.get('OPEN-DESIGN', 0)} | A real design decision nobody has made yet. |",
+        f"| `UNTRIAGED` | {counts['UNTRIAGED']} | **No probe matched — nobody has read these.** Not a category; a to-do. |",
         f"| `TUNE` | {counts['TUNE']} | First-pass number, retune from playtest. Never blocking. |",
         f"| `FUTURE-ARC` | {counts['FUTURE-ARC']} | Beyond the authored Lv 1–82 arcs. Out of scope this run. |",
         "",
@@ -193,6 +220,13 @@ def main():
     print(f"{REPORT}: {len(rows)} live open questions")
     for b in order:
         print(f"  {b:16} {counts[b]}")
+    # Audit the exclusions. VALIDATION.md §7 lets an entry leave the backlog only by being
+    # resolved in its owner doc, so every drop is reported — a generator that loses backlog
+    # quietly is worse than no generator.
+    print(f"  {'(excluded)':16} {len(dropped)} bullets marked resolved/struck")
+    if os.environ.get("OQ_SHOW_DROPPED"):
+        for rel, txt in dropped:
+            print(f"    {rel}: {txt[:100]}")
     return 0
 
 
@@ -204,8 +238,19 @@ def _selftest():
     assert bucket_for("who decides the tone of the intro") == "OPEN-DESIGN"
     # precedence: FUTURE-ARC is tested before TUNE, so a bullet with both lands FUTURE-ARC
     assert bucket_for("first-pass, revisit in a future arc") == "FUTURE-ARC"
-    assert RESOLVED.search("**Resolved (2026-07-25):** done")
-    assert not RESOLVED.search("still unowned; flagged")
+    # a probe must not fire on a substring of an unrelated word: `fortune` is a GLOSSARY
+    # primary and its balance questions are not "never blocking" tuning notes
+    assert bucket_for("the fortune cap and whether it nudges shards") == "UNTRIAGED"
+    assert bucket_for("attunement consumable per element") == "UNTRIAGED"
+    assert bucket_for("retune the tonic ladder") == "TUNE"
+    # no-probe-match is UNTRIAGED, not a reviewed category
+    assert bucket_for("whether the guild hall needs a second door") == "UNTRIAGED"
+    # resolved-filtering: only an explicit marker at the START of the bullet drops it
+    assert RESOLVED.search("- **Resolved (AB-003):** done")
+    assert RESOLVED.search("- ~~struck through~~ superseded")
+    assert not RESOLVED.search("- still unowned; flagged")
+    assert not RESOLVED.search("- flagged in both stubs, not resolved.")
+    assert not RESOLVED.search("- the counts have since moved again (resolved earlier)")
     two = bullets("- alpha line\n  continued here\n- beta line\n")
     assert len(two) == 2 and "continued here" in two[0], two
     print("oq_index selftest ok")
