@@ -479,9 +479,15 @@ animate_character(
      template bills **1 per direction, flat**. At the AB-005 player frame: template **1** against
      `v3`'s **4** (4-frame idle) and **6** (6-frame walk). The gap widens with every size class
      above the player, so price a bulk run before opening it.
-  2. **`action_description` must never stay vague.** "walking" produced foot separations of
-     8, 9, **40**, 4, 8, 10 px — not a gait. Describe the *cycle*: which limbs alternate, what the
-     weight does, what stays level, and that it ends where it began.
+  2. **`action_description` must never stay vague, and must never name the EFFECT.** "walking"
+     produced foot separations of 8, 9, **40**, 4, 8, 10 px — not a gait. Describe the *cycle*:
+     which limbs alternate, what the weight does, what stays level, and that it ends where it
+     began. And describe the **gesture, never the magic**: a `cast` briefed with "gather glowing
+     energy" and "release the spell" came back with spiky FX bursts drawn around the character and
+     168 source colours against a clean clip's 52. Projectiles and fx are **separate per-skill
+     assets** (`ART_GENERATION_RUNBOOK.md` §4 -> `SKILL_ANIMATION.md`); a character clip is body
+     movement only. Brief it as "both arms push forward to full extension, palms out" and the
+     effect stays out of the frame.
 
   **Template mode is the reference source, not a rival.** Its clips ride an authored skeleton, so
   the cheapest way to get a real gait is: generate the template (1 generation), take its widest
