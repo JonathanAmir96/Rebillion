@@ -66,7 +66,7 @@ this doc owns).
 | `fall` | 1–2 | `animation.frame_budgets.fall` |
 | `climb` | 2–4 | `animation.frame_budgets.climb` |
 | `attack` | 4–6 | `animation.frame_budgets.attack` |
-| `cast` | 4–6 | `animation.frame_budgets.cast` |
+| `cast` | 4–8 | `animation.frame_budgets.cast` (widened by AB-006) |
 | `hit` | 2–3 | `animation.frame_budgets.hit` |
 | `die` | 4–6 | `animation.frame_budgets.die` |
 
@@ -83,8 +83,8 @@ content pass and the art pass may author against them, and
 
 | Token | Proposed budget | Rationale |
 |---|---|---|
-| `telegraph` | 2–3 | A wind-up "tell" is one held pose read at a glance — shorter than a full `attack`/`cast` (4–6) but needs at least 2 frames to read as a distinct pose rather than a single flash frame, consistent with `animation.telegraphs`'s "distinct wind-up pose" language. |
-| `phase_shift` | 4–6 | An authored transition beat, not a hit reaction — budgeted like `attack`/`cast`/`die` rather than the terser `telegraph`/`hit`, long enough to read as a distinct event across an invulnerable window (`10_systems/STATUS_EFFECTS.md` §1). |
+| `telegraph` | 2–3 | A wind-up "tell" is one held pose read at a glance — shorter than a full `attack` (4–6) or `cast` (4–8) but needs at least 2 frames to read as a distinct pose rather than a single flash frame, consistent with `animation.telegraphs`'s "distinct wind-up pose" language. |
+| `phase_shift` | 4–6 | An authored transition beat, not a hit reaction — budgeted like `attack`/`die` rather than the terser `telegraph`/`hit`, long enough to read as a distinct event across an invulnerable window (`10_systems/STATUS_EFFECTS.md` §1). |
 | `spawn` | 3–5 | Between `telegraph`'s terseness and `attack`/`cast`'s full budget — an entrance beat needs to read clearly (`10_systems/SPAWN.md` §6's "something dangerous just arrived") without the frame count of a full action clip. |
 
 Blessed as proposed (AB-003); the rationale column is the reasoning the owner adopted.
