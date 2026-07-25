@@ -61,10 +61,6 @@ HEADLINE = [
      "ship unreachable\", the herald door on `map_037`, and every \"stage exit locked until the "
      "objective completes\" live in YAML comments that neither the validator nor the runtime "
      "can read. One optional `open_condition` param closes all three."),
-    ("`10_systems/social/RAID.md` + `70_integrations/ACCOUNTS_AUTH.md`",
-     "**Disconnect grace contradicts itself: 60 s vs 90 s.** RAID §3 and WORLD_CHANNELS §2.1 "
-     "each cite a 60 s grace and each attributes it to the other; ACCOUNTS_AUTH §4.3 actually "
-     "*sets* 90 s. A dropped raider's session outlives their instance claim by 30 s."),
     ("`70_integrations/TELEMETRY_ANALYTICS.md`",
      "Operational telemetry (APM) is **unowned**, and both AUTONOMOUS_MAINTENANCE §2's "
      "budget-breach triggers and ROLE_BACKEND_ENGINEER depend on it. Schedule early in the "

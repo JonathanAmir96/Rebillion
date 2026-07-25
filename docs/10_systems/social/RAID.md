@@ -106,8 +106,9 @@ an existing boss arena" rule.
     part of the same instance and the same claim, so the claim persists until the bonus room
     resolves. "The instance dissolves on clear" (§5) means *after* §6.E, never at the kill itself;
     the party must still be standing in the finale arena for the bonus portal to open. A disconnected party releases its
-    claim on the same 60 s disconnect grace that governs the instance
-    (`70_integrations/WORLD_CHANNELS.md` §2), so a dropped group cannot strand a channel.
+    claim on the same disconnect grace that governs the instance — the window is
+    `70_integrations/ACCOUNTS_AUTH.md` §4.3's, not restated here (Law 2) — so a dropped
+    group cannot strand a channel.
   - **The herald reports it.** Standing at a herald on a channel where the raid is claimed gives a
     refusal line naming the state ("the vault is already spoken for"), not a silent failure — the
     player is told to change channels, which is the intended loop.
@@ -439,6 +440,32 @@ never across a save.
 
 ## Open Questions
 
+- **Four of the five signature mechanics cannot be expressed by the interactable set that
+  exists. Proposal below; owner decides. This blocks stage authoring for four raids.**
+  §4 asserts the signatures "invent no new interactable type"; that assertion does not hold.
+  Only **orbit** is buildable today — it is `moving_platforms`, an existing authored map field.
+  The other four need mechanisms nothing owns: **beat** has no representation at all (a
+  `reactor`'s `respawn_timer_s` starts *on harvest*, so an untouched node has no cycle — the
+  exact opposite of a fixed rhythm identical every run — and no interactable deals damage);
+  **tide** needs map-wide cycling state, runtime mutation of footholds/collision (static per
+  `15_maps_system/MAP_LAYERS.md` and `MAP_TRAVERSAL.md`), and phase-gated spawning that
+  `10_systems/SPAWN.md` §7 explicitly does not do; **haul** and **thaw** need carried-object
+  and per-node progress state with no home.
+
+  **Proposal — split the decision by raid rather than taking it all at once.** (1) Ship
+  `raid_orrery` on orbit now; it is unblocked and proves the staged-run shape end to end.
+  (2) Re-scope **haul** and **thaw** onto mechanisms that already exist — both are really
+  "carry/complete N objects to a point", which `quest_object` (§10 of
+  `15_maps_system/MAP_INTERACTABLES.md`) plus a stage objective already almost expresses;
+  this is a rewording of §4, not new engine surface. (3) Take **beat** and **tide** through
+  scoped additions to MAP_INTERACTABLES / SPAWN / MAP_LAYERS as a deliberate mechanism wave,
+  or cut them and give those two raids re-scoped signatures. Cutting is not a downgrade: §4's
+  real requirement is that no two raids repeat a stage pattern, and that survives re-scoping.
+
+  Alternative rejected: authoring the stages anyway and leaving the mechanic to the coding
+  pass. That hands an unspecified engine feature to an implementer with no rule to implement
+  against, which is exactly what Law 4 exists to prevent. **Owner call:** re-scope vs build,
+  per raid.
 - **Rename migration completeness.** The raid rename (§1) touches every file that carried the
   legacy phrasing or `pq_<name>` tokens — at minimum `00_vision/GLOSSARY.md` (token family
   block), `00_vision/SCOPE.md`, `docs/WORLD_PLAN.md`, `docs/ID_REGISTRY.md` (map/quest
@@ -536,8 +563,9 @@ never across a save.
   `10_systems/DEATH_PENALTY.md` cost either. A party can therefore enter, stand still, let the §4.1
   run clock expire at 30:00, and re-enter within seconds, holding their band's slot on that channel
   indefinitely at zero cost. The 15-minute cooldown cannot restrain it because it fires only on a
-  *successful* kill, and every squatting path ends in a wipe. The 60 s disconnect grace is also
-  undefined as per-member or per-party, so reconnect-chaining may hold a claim the same way.
+  *successful* kill, and every squatting path ends in a wipe. The disconnect grace
+  (`70_integrations/ACCOUNTS_AUTH.md` §4.3) is also undefined as per-member or per-party, so
+  reconnect-chaining may hold a claim the same way.
   Candidate fixes, none taken here: dissolve an instance on no-progress (no stage objective advanced
   in N minutes), or apply a short re-entry cooldown specifically to a zero-progress wipe while
   keeping genuine failure free. Owner: this doc with `70_integrations/WORLD_CHANNELS.md` §2.1.
@@ -579,14 +607,15 @@ never across a save.
   the run clock or log out into (a). A content-pass authoring constraint (simultaneous-actor count ≤ the
   3-member entry floor) covers the puzzle case; (a) and (b) need owner rulings in
   `10_systems/PERSISTENCE.md` and `10_systems/DEATH_PENALTY.md`.
-- **Disconnect grace: 60 s here, 90 s in the tree's only authority.** §3 and
-  `70_integrations/WORLD_CHANNELS.md` §2.1 both cite a "60 s disconnect grace… that governs the
-  instance" and each attributes it to the other; §5 never defines it, and the string does not appear
-  anywhere else in this doc. Meanwhile `70_integrations/ACCOUNTS_AUTH.md` §4.3 *sets* a reconnect
-  grace of **90 seconds** and `70_integrations/NETWORK_PROTOCOL.md` defers to it explicitly. So a
-  dropped raider's session survives 90 s while their instance and claim are asserted to die at 60 s.
-  Either §5 sets 60 s with a stated reason for diverging, or both citations defer to ACCOUNTS_AUTH
-  §4.3. Not resolved here because this doc does not own the number.
+- ~~**Disconnect grace: 60 s here, 90 s in the tree's only authority.**~~ **Resolved — both
+  citations now defer.** §3 and `70_integrations/WORLD_CHANNELS.md` §2.1 each asserted a "60 s
+  disconnect grace" and attributed it to the other, while `70_integrations/ACCOUNTS_AUTH.md`
+  §4.3 — which §1 of that doc declares the owner of reconnect-grace numbers, and to which
+  `70_integrations/NETWORK_PROTOCOL.md` already defers — *sets* **90 s**. A dropped raider's
+  session therefore outlived their instance claim by 30 s. Taken the Law 2 way: the restated
+  number is gone from both docs and the window is now cited from ACCOUNTS_AUTH §4.3. No new
+  number was invented, and this doc still does not own it. **Still open (separate concern):**
+  whether the grace is per-member or per-party — see the squatting entry above.
 - **Bonus-room `level_band` sits outside its own raid's entry band.** `map_325` is banded
   `{14, 14}` while `raid_undervault` admits Lv 15–22 — no player who can legally enter the raid is
   inside its bonus room's band. The other four rooms sit inside their raid's band and happen to line

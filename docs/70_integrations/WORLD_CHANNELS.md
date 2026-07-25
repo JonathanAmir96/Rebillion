@@ -109,8 +109,9 @@ claimed no other party on that channel may enter that raid.
   node-local state, not a distributed lock: a channel lives on exactly one world node (§7), so a
   claim never crosses nodes and needs no consensus.
 - **Released on** clear, any `10_systems/social/RAID.md` §5 wipe cause (including the §4.1 run
-  clock expiring), the instance emptying, and the 60 s disconnect grace elapsing for a dropped
-  party. Release is driven by **worker teardown**, so a claim can neither outlive the run it guards
+  clock expiring), the instance emptying, and the disconnect grace elapsing for a dropped party
+  — that window is `70_integrations/ACCOUNTS_AUTH.md` §4.3's, not restated here (Law 2).
+  Release is driven by **worker teardown**, so a claim can neither outlive the run it guards
   nor be dropped while a live worker still holds the instance.
 - **No queue, no reservation.** A blocked party is refused at the herald and told to change
   channels; this doc holds no waitlist state.

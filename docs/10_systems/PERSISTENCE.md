@@ -176,6 +176,26 @@ is assumed safe by default.
 
 ## Open Questions
 
+- **`save_version`'s migration framework (§8) is deferred to the coding pass — but every save
+  written before it exists is a save it will have to migrate. Proposal below; owner decides.**
+  The ordering is the whole problem: the solo build ships and writes real player saves at
+  `save_version: 1` while the framework that would upgrade them is still unwritten, so the
+  first schema change after launch is also the first migration ever attempted, on data with
+  no test corpus behind it.
+
+  **Proposal — land three cheap things now, defer the framework itself.** (a) **Refuse, never
+  guess:** a save whose `save_version` is *newer* than the running build must fail closed with
+  a clear message, never load-and-truncate — this is one comparison and it prevents the
+  silent-data-loss class entirely. (b) **Freeze a fixture corpus:** commit a handful of
+  representative saves (fresh character, mid-arc-1, post-2nd-job, full inventory, maxed
+  charter) as test data *before* launch, so the first migration has something to run against;
+  they cost nothing to author now and are impossible to reconstruct later. (c) **Write the
+  no-op migration first:** a v1→v1 identity migration proves the runner's shape — discover,
+  order, apply, record — while the stakes are zero.
+
+  What stays deferred: the actual per-version transform code, which genuinely belongs to the
+  coding pass. **Owner call:** whether saves are forward-compatible at all (refuse vs
+  best-effort), and whether migration runs on load or as an explicit one-time upgrade step.
 - The offline→online import's validation pass is the most important open item here: does it (a)
   re-derive `level` from raw cumulative `exp` and re-simulate stat growth rather than trusting
   stored derived values, (b) range-check every item ID/`enhance_level`/`rarity` against
