@@ -172,12 +172,17 @@ ID_RANGES = {
 # Reference-scan regex: any content ID token that must resolve (§2).
 REF_RE = re.compile(
     r"\b("
-    r"mob_\d{3}|map_\d{3}|npc_\d{3}|quest_\d{3}|drop_mob_\d{3}"
-    r"|item_(?:equip|use|etc|cosmetic)_\d{4}"
-    r"|season_\d{3}"
-    r"|style_(?:base|haircolor|hair|face|skin)_\d{2}"
-    r"|skill_(?:bulwark|keeneye|weaver|flicker|ironfist|novice)_\d{3}"
-    r"|pool_equip_r\d{2}"
+    # Digit-agnostic (\d+, not \d{3}): the counts used to be exact, so `npc_9999` matched
+    # NOTHING and was never checked against `defined` at all. An off-by-one-digit typo was
+    # invisible on every field except target_map. Width is check_id's job (§4); collecting
+    # the token is this regex's, and a wrong-length ID must still be collected so it can
+    # fail to resolve below.
+    r"mob_\d+|map_\d+|npc_\d+|quest_\d+|drop_mob_\d+"
+    r"|item_(?:equip|use|etc|cosmetic)_\d+"
+    r"|season_\d+"
+    r"|style_(?:base|haircolor|hair|face|skin)_\d+"
+    r"|skill_(?:bulwark|keeneye|weaver|flicker|ironfist|novice)_\d+"
+    r"|pool_equip_r\d+"
     # Raid bonus-room tables (10_systems/social/RAID.md §6.E). Non-numeric IDs, so they are
     # invisible to id_category()/check_id() below — listing them here is what makes a map's
     # `drop_table_ref` actually resolve, per VALIDATION.md §2.
@@ -614,16 +619,27 @@ def mob_tier(n):
     return None
 
 
-def walk_strings(node):
-    """Yield every string scalar in a parsed structure."""
+def walk_strings(node, seen=None):
+    """Yield every string scalar in a parsed structure.
+
+    Memoized on id(): safe_load shares an aliased node cheaply, but re-expanding the
+    shared DAG into a tree is exponential. A 507-byte depth-10 YAML alias bomb expands to
+    ~3.5e9 strings, each fed to REF_RE — flat 16 MB RSS, so it presents as a hang, not a
+    crash, and runs CI to its 6-hour cap. Visiting an alias once is equivalent here: the
+    caller collects into a set.
+    """
     if isinstance(node, str):
         yield node
-    elif isinstance(node, dict):
-        for k, v in node.items():
-            yield from walk_strings(v)
-    elif isinstance(node, (list, tuple)):
-        for v in node:
-            yield from walk_strings(v)
+        return
+    if not isinstance(node, (dict, list, tuple)):
+        return
+    if seen is None:
+        seen = set()
+    if id(node) in seen:
+        return
+    seen.add(id(node))
+    for v in (node.values() if isinstance(node, dict) else node):
+        yield from walk_strings(v, seen)
 
 
 def check_row_keys(rep, path, line, label, rows, allowed):
@@ -644,8 +660,18 @@ def enum_check(rep, path, line, field, value, key):
 # ---------------------------------------------------------------------------
 # §1 banned-token scan.
 # ---------------------------------------------------------------------------
+# Extensions that are legitimately not text. Anything ELSE that fails to decode is a file
+# §1 could not scan, and §1 is this tree's Law-1 enforcement — silence there is the same
+# defect as the intake skips: "I could not check this" reported as "this is fine".
+BINARY_EXTS = {"png", "jpg", "jpeg", "gif", "webp", "ico", "bmp", "svgz", "pdf", "zip",
+               "gz", "tar", "ttf", "otf", "woff", "woff2", "mp3", "ogg", "wav", "bin",
+               "pyc", "pyo", "so", "dll", "res", "import", "ctex"}
+
+
 def scan_banned(rep, files):
     for path in files:
+        if path.rsplit(".", 1)[-1].lower() in BINARY_EXTS:
+            continue
         # VALIDATION.md is the one doc allowed to name the banned tokens (it defines them);
         # this file must spell all eight to build BANNED_RE, so it is exempt for the same
         # reason. Nothing else is — `tools/` used to be outside the scan set entirely, which
@@ -655,7 +681,16 @@ def scan_banned(rep, files):
         try:
             with open(path, "r", encoding="utf-8") as fh:
                 lines = fh.read().split("\n")
-        except (UnicodeDecodeError, OSError):
+        except UnicodeDecodeError as e:
+            # A UTF-16-saved doc or a Latin-1 em-dash used to skip the banned-token scan in
+            # total silence. Failing (not warning) because warnings do not gate: the tree
+            # ships 26 of them and exits 0, so the warn channel is demonstrably ignored.
+            # BINARY_EXTS above is the escape hatch, by extension, not by shrug.
+            rep.fail(1, rel(path), 0, "not valid UTF-8 (%s); NOT scanned for banned tokens"
+                     % e)
+            continue
+        except OSError as e:
+            rep.fail(1, rel(path), 0, "unreadable (%s); NOT scanned for banned tokens" % e)
             continue
         for n, line in enumerate(lines, 1):
             for m in BANNED_RE.finditer(line):
@@ -1055,7 +1090,7 @@ def check_id(rep, path, ln, idv):
 # ---------------------------------------------------------------------------
 # §5 world-graph.
 # ---------------------------------------------------------------------------
-def check_world_graph(rep, maps, entry, scope, allow_missing=False):
+def check_world_graph(rep, maps, entry, scope, allow_missing=False, whole_tree=True):
     # maps: {map_id: (path, data)}
     def in_scope(mid):
         if scope is None:
@@ -1185,7 +1220,14 @@ def check_world_graph(rep, maps, entry, scope, allow_missing=False):
 
     # reachability from entry
     if entry not in present:
-        rep.warn(5, "world-graph", 0, "entry %s not in checked map set; reachability skipped" % entry)
+        # The most expensive check in the suite — every map reachable from map_001 across
+        # 333 maps — used to disable itself as a WARNING and report success. It disappears
+        # if map_001 is renamed, has its schema key broken, or falls outside the batch.
+        # A scoped or single-file run legitimately cannot see the entry; a whole-tree run
+        # that cannot find it has lost the check, which is a failure.
+        report = rep.fail if (scope is None and whole_tree) else rep.warn
+        report(5, "world-graph", 0,
+               "entry %s not in checked map set; reachability skipped" % entry)
         return
     adj = {mid: [] for mid in present}
     for mid, (path, data) in present.items():
@@ -1527,7 +1569,7 @@ def main(argv):
 
     # §5 world-graph.
     if maps:
-        check_world_graph(rep, maps, entry, scope, allow_missing)
+        check_world_graph(rep, maps, entry, scope, allow_missing, whole_tree=not paths)
         check_map_art_tags(rep, maps)
     if not paths:
         # whole-tree only: a scoped batch run must not fail on a doc it did not touch
