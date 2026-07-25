@@ -152,7 +152,7 @@ func get_map(id: StringName) -> MapData:
 
 ## CODING_PASS_BRIEF §4.2. Keyed by the resource's own `id` — for items that is the **table** id
 ## (`item_table_weapons`), because `20_schemas/item.schema.md` authors items as batch tables and
-## §3 maps one file to one `ItemData`. Row-id lookups have no getter; see the tracking issue.
+## §3 maps one file to one `ItemData`. Row-id lookups have no getter; see issue #61.
 func get_item(id: StringName) -> ItemData:
 	return _lookup(&"_items", id) as ItemData
 
@@ -178,6 +178,6 @@ func get_drop_table(id: StringName) -> DropTableData:
 
 
 ## CODING_PASS_BRIEF §4.2. The job table has no content source yet (§3: "generated, not
-## 50_content/"), so every call quarantines until a generator lands. Tracked as a GitHub issue.
+## 50_content/"), so every call quarantines until a generator lands. Tracked as issue #62.
 func get_job(id: StringName) -> JobData:
 	return _lookup(&"_jobs", id) as JobData

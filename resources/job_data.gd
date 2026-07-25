@@ -6,8 +6,8 @@ extends Resource
 ##
 ## CODING_PASS_BRIEF §3 marks jobs "(generated, not `50_content/`)" and no generator or job YAML
 ## exists in the tree yet, so `Database` boots with an empty job table. The class exists because
-## §3's eight-Resource contract requires it; the missing content source is tracked as a GitHub
-## issue rather than invented here.
+## §3's eight-Resource contract requires it; the missing content source is issue #62 rather
+## than something invented here.
 
 ## job.schema.md Fields — `id`.
 @export var id: String = ""
