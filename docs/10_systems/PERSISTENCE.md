@@ -6,8 +6,10 @@ References: 00_vision/GLOSSARY.md, 00_vision/PILLARS.md, 00_vision/SCOPE.md, 10_
 10_systems/STATUS_EFFECTS.md, 10_systems/COMBAT_FORMULA.md, 10_systems/QUESTS.md,
 10_systems/DEATH_PENALTY.md, 10_systems/CONTROLS.md, 10_systems/CAMERA.md, 10_systems/HUD.md,
 10_systems/social/PARTY.md, 10_systems/social/GUILD.md, 10_systems/social/MARKET.md,
+10_systems/ACCOUNT.md, 15_maps_system/MAP_CONNECTIONS.md,
 30_engineering/ENGINEERING_STANDARDS.md, 70_integrations/GAMEPLAY_SIMULATION.md,
-docs/WORLD_PLAN.md, docs/ID_REGISTRY.md
+70_integrations/ACCOUNTS_AUTH.md, 70_integrations/WORLD_CHANNELS.md,
+70_integrations/NETWORK_PROTOCOL.md, docs/WORLD_PLAN.md, docs/ID_REGISTRY.md
 
 Owner doc for **what is saved, who owns the truth, and how the interim solo build stores it**.
 Every other system doc in this tree already assumes a three-way `authority` tag
@@ -212,10 +214,81 @@ illegally-progressed character into the live economy. This doc fixes the *intent
 validation/sanitization pass an import must run is unresolved (Open Questions) — no import design
 is assumed safe by default.
 
+## 10. Session entry — login → character select → channel select → connect
+
+Reaching the world is four ordered stages, each narrowing what the session may act as: an
+account, then one of its characters, then one copy of the world, then a live connection. Every
+stage's rules are owned by a sibling and are **linked, never restated** (Law 2) — this section is
+the index that no single sibling provides, plus the two facts that are genuinely this doc's:
+where §2.2's login resolution sits in the order, and what the flow leaves behind in the save.
+
+| Stage | What it establishes | Owner doc (cited, not restated) | Interim solo build |
+|---|---|---|---|
+| 1. Credential login | Which account is acting | `70_integrations/ACCOUNTS_AUTH.md` §3.1/§3.3 — username + password, where §3.1 fixes the username as the login handle (never an email, never a character `nickname`) | Stubbed: one install is one implicit account, no credential prompt (`70_integrations/ACCOUNTS_AUTH.md` §7) |
+| 2. Character select | Which character's `GameState` is bound — one per session | `70_integrations/ACCOUNTS_AUTH.md` §4.1; player-facing roster and creation `10_systems/ACCOUNT.md` §1/§2 | The one live stage: the roster screen reads the §6 local save slots through the facade |
+| 3. Channel select | Which copy of the resolved login map the character enters | `70_integrations/WORLD_CHANNELS.md` §1/§3/§7 — that doc owns channel selection entirely, including which of its §3 rules an explicit pick overrides and what a capped or vanished target does | Stubbed: one implicit `channel_01`, never chosen and never crossed (`70_integrations/WORLD_CHANNELS.md` §9) |
+| 4. Connect | The live connection bound to account + character; world simulation begins | `70_integrations/ACCOUNTS_AUTH.md` §4.2 gateway binding | Stubbed: no gateway — the facade loads the slot and play begins |
+
+The wire sequence carrying all four stages is `70_integrations/NETWORK_PROTOCOL.md` §9.2/§9.3's
+to mint and shape; this doc fixes the ordering facts below and nothing about packets.
+
+**§2.2 resolves before stage 3, and stage 3 is scoped to the resolved map.** §2.2's login
+resolution answers *which map*; stage 3 answers *which channel of it*. The order matters because
+the two disagree exactly when it counts: a character logging in with `transit` non-null arrives at
+the **destination's** `longship_dock`, not at `current_map`, and one whose `current_map` is a
+dissolved raid instance resolves to their bind point — a map with channels, where the stored one
+has none at all (`70_integrations/WORLD_CHANNELS.md` §1 Exemption 2). A picker keyed on the
+stored `current_map` would offer channels of a map the character never loads into.
+
+**No channel index is written to the save.** A channel is ops/routing metadata, not game content
+(`70_integrations/WORLD_CHANNELS.md` §1), so it joins no §2 truth-ledger row: §2.2 saves
+`current_map` and `spawn_point` and deliberately not a channel. A character who logs out on
+channel 3 does not log back into channel 3 — stage 3 runs again. Persisting it would save a
+pointer to a map process that §7's teardown grace is free to destroy while the character is away,
+which is the dissolved-destination hazard §2.2 exists to prevent. **This scopes to the save file,
+not to live session state:** a reconnect inside `70_integrations/ACCOUNTS_AUTH.md` §4.3's 90 s
+grace re-runs stage 4 only and is re-bound to the channel its still-live map process holds
+(`70_integrations/NETWORK_PROTOCOL.md` `op_0091`), never re-picked — a resumed blip is not a new
+session entry.
+
+**A relog does not launder combat state.** The in-combat flag is `authority: server` (§2), so it
+is session truth the server holds, not a client-side timer a disconnect clears. It therefore
+survives logout and is still set when stage 3 runs, and the entry path inherits
+`70_integrations/WORLD_CHANNELS.md` §4's combat lock on the same terms as an in-session switch
+with no separate rule needed. Without that, quitting and signing back in would be a strictly
+better channel switch than the switch — free of the cooldown, the combat lock, and the fight.
+
+### 10.1 In-session channel switching
+
+Switching channels mid-session is stage 3 taken again without re-running stages 1, 2, or 4 — the
+account, the bound character, and the live connection all survive it, which is what separates a
+switch from a relog. `70_integrations/WORLD_CHANNELS.md` §4 owns every semantic (what moves, the
+30 s cooldown, the 5 s combat lock, severed mob engagement, resuming at the destination's `main`
+spawn) and is not restated here. This doc adds one scoping fact it owns:
+
+**A switch is a free in-session UI action, not travel.** It costs no `shards` and crosses no
+world-graph edge — the character stays on the same `map_NNN`, so no §2 row changes and the save
+is untouched. The **no-free-warps** law (`docs/WORLD_PLAN.md`, `15_maps_system/MAP_CONNECTIONS.md`)
+governs movement *between* maps and does not reach a same-map channel hop. What rations a switch
+is `70_integrations/WORLD_CHANNELS.md` §4's cooldown and combat lock, never a fare.
+
+All of §10 is **designed but server-deferred**. No live authentication and no multiplayer channels
+ship in the interim build: stages 1, 3, and 4 are stubs behind the §5 facade, so the solo client
+already calls the shape it will call once a server exists (`00_vision/PILLARS.md` P6) without any
+of it being real yet.
+
 ## Open Questions
 
 - **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
   appended here per CLAUDE.md Law 4.
+- **Resolved — the channel index is routing state, not save state.** §10 rules that no channel
+  joins a §2 row and that stage 3 re-runs on every fresh entry, with one carve-out: an
+  `70_integrations/ACCOUNTS_AUTH.md` §4.3 in-grace reconnect re-binds the live process's channel
+  rather than re-picking it. Channel *selection* policy itself — which of
+  `70_integrations/WORLD_CHANNELS.md` §3's four rules an explicit pick overrides, and what a
+  capped or torn-down target does — stays that doc's, which claims "selected *how*" in its own
+  preamble; an earlier revision of this section ruled it from here and contradicted
+  `70_integrations/NETWORK_PROTOCOL.md` `op_0200` in the process (Law 2).
 - **Resolved (amendment ES-005) — `save_version`'s migration framework has its shape, and the
   three cheap things land now.** `30_engineering/ENGINEERING_STANDARDS.md` fixes the minimum
   shape (version starts at 1, ordered pure `v(n) -> v(n+1)` functions, migration ships in the
