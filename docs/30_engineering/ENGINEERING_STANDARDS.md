@@ -48,6 +48,71 @@ node access) implementing COMBAT_FORMULA.md — the only place the formula exist
 **ported server-side against shared test vectors** (ES-006). Hurtbox/Hitbox are Area2D; nodes decide *when* (frame events), CombatMath
 decides *how much*. All randomness through one seeded RNG service (server-verifiable later).
 
+**Seeded RNG (ES-007):** the one seeded RNG service is **xoshiro128\*\***, implemented identically in
+GDScript and Elixir. It is pure 32-bit — shifts, rotates, xor, multiplies by small constants — so
+neither side needs 64-bit overflow masking, which is the asymmetry a bit-exactness bug would hide in.
+Every arithmetic result masks to 32 bits (`M = 0xFFFFFFFF`); every `>>` is a logical shift on a value
+already inside `[0, 2^32)`.
+
+```
+mix32(x)     = x ^= x >> 16; x = (x * 0x7FEB352D) & M; x ^= x >> 15
+               x = (x * 0x846CA68B) & M; x ^= x >> 16; return x
+rotl32(x, k) = ((x << k) | (x >> (32 - k))) & M
+fnv1a32(s)   = h = 0x811C9DC5; for each ASCII byte b of s: h = ((h ^ b) * 0x01000193) & M; return h
+
+seed_state(k) -> s[0..3]:                 # k = u32 stream seed
+  for i in 0..3: k = (k + 0x9E3779B9) & M; s[i] = mix32(k)
+  if s == [0, 0, 0, 0]: s[0] = 1          # the all-zero state is illegal and self-perpetuating
+
+next() -> u32:
+  r = (rotl32((s[1] * 5) & M, 7) * 9) & M
+  t = (s[1] << 9) & M
+  s[2] ^= s[0];  s[3] ^= s[1]
+  s[1] ^= s[2];  s[0] ^= s[3]
+  s[2] ^= t
+  s[3] = rotl32(s[3], 11)
+  return r
+
+next53() -> float in [0, 1):
+  hi = next() >> 5                        # 27 bits — FIRST draw
+  lo = next() >> 6                        # 26 bits — SECOND draw
+  return (hi * 67108864 + lo) / 9007199254740992.0
+
+uniform(a, b) = a + (b - a) * next53()
+```
+
+`next53()` is spelled as two named lines deliberately: written inline, `(next() >> 5) * 2^26 +
+(next() >> 6)` has no guaranteed evaluation order across languages, and swapping the two draws yields
+a different, equally "correct" float — precisely how two correct integer cores still diverge. The
+service exposes **only** `next()`, `next53()` and `uniform(a, b)`. There is no integer-range
+primitive: a discrete choice (drop pool, spawn point, table row) compares one `next53()` against
+cumulative normalized weights, so there is no modulo-bias convention left to disagree about.
+
+**Streams.** One state per (run, stream), never interleaved; `stream_seed = run_seed ^ fnv1a32(name)`,
+then `seed_state(stream_seed)`.
+
+| Stream | `fnv1a32(name)` | Draws |
+|---|---|---|
+| `hit` | `0x02D2B8AA` | hit roll and its clamps (`10_systems/COMBAT_FORMULA.md` §3) |
+| `crit` | `0x9654058D` | crit roll (`10_systems/COMBAT_FORMULA.md` §4) |
+| `variance` | `0x0DD0B0BE` | the ±8 % damage variance (`10_systems/COMBAT_FORMULA.md` §7) |
+| `drop` | `0xA9A58D8C` | pool selection, `rarity`, quantity (`10_systems/DROPS.md` §1/§7) |
+| `spawn` | `0x3A224D98` | spawn point and timing (`10_systems/SPAWN.md` §3/§5) |
+| `enhancement` | `0xD5E0CA91` | attempt success/fail (`10_systems/ENHANCEMENT.md` §3) |
+
+The constants are listed so both ports can assert them before anything else — a wrong string encoding
+is otherwise invisible until the vectors disagree. A new roller adds a row here; it never invents a
+stream name at the call site.
+
+**Run seed.** One `u32` per run — a run is one map/instance process lifetime server-side, one map
+session in the solo build — drawn from the platform CSPRNG by whichever side owns that run's authority
+(`10_systems/PERSISTENCE.md` §5). It is never sent to the client: a client that could seed a roll
+could pre-empt it (`70_integrations/GAMEPLAY_SIMULATION.md` §3). A single draw is reproduced from
+`(run_seed, stream, draw_index)` and nothing else; what a server audit record stores for a roll is
+`70_integrations/DATABASE_PERSISTENCE.md` §3.4's to say. Test vectors pin `run_seed` explicitly
+(`70_integrations/GAMEPLAY_SIMULATION.md` §3's `rng_stream_seed`) — the vectors do not pin the
+algorithm, this section does.
+
 **Performance:** object-pool monsters/projectiles (no instantiate/queue_free in hot paths);
 `preload()` parse-time refs, `load()` only deferred content, never in `_process`; prefer signals
 over polling; gameplay in `_physics_process`, visuals in `_process`; sleep off-screen mobs with
@@ -97,6 +162,14 @@ combat section's "move server-side **untouched**" now reads "**ported** server-s
 shared test vectors" — the server stack is Elixir (`30_engineering/CODING_PASS_BRIEF.md` §0.1),
 so no GDScript class moves anywhere. The rule being protected is unchanged: one pure stateless
 home for the formula, and the two implementations pinned to each other by shared vectors.
+· **ES-007** (owner directive, issue #29 "Pin the seeded RNG algorithm (xoshiro128\*\*)"): the
+**seeded RNG** section above fixes the generator, the `next53()` int→float construction, the
+stream-split table and the run-seed rule. Thirty-plus docs named "the one seeded RNG service" and
+none named an algorithm, while `70_integrations/GAMEPLAY_SIMULATION.md` §3 said the *vectors* pin it
+— a circle, since the vectors are written from whatever the first implementation happens to do. Two
+"seeded" generators that cannot reproduce each other make the demanded bit-for-bit parity
+unreachable, discovered only after the Elixir port exists. The contract lands here; both reference
+implementations and the vectors remain coding-pass work.
 
 **Definition of Done:** data-driven, typed, tested, validates, respects client/server boundary,
 uses only GLOSSARY tokens, no `push_error` on load, Open Questions resolved or logged.
