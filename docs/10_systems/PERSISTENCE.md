@@ -33,6 +33,9 @@ tags. There is no fourth tag; a field that seems to need one is a modeling error
 |---|---|
 | Character identity (`nickname`, `job`, appearance, roster slot) | `70_integrations/ACCOUNTS_AUTH.md` §2/§5 (player-facing flow: `10_systems/ACCOUNT.md`) |
 | `level` / `exp` / `exp_into_level` | `10_systems/LEVELING.md` |
+| `rested_exp` credit balance + last-logout timestamp (accrual is computed server-side on login, never banked by the client) | `10_systems/LEVELING.md` §4.1 |
+| Held specialization + `spec_rechoice_available_at` (the §1.2 7-day cooldown) | `10_systems/JOBS.md` §1.2 |
+| `life` / `essence` current values + the in-combat flag driving their regen | `10_systems/COMBAT_FORMULA.md` §16 |
 | Primary stats, free-point allocation, derived-stat recompute | `10_systems/STATS.md` §7–§8 |
 | Inventory contents (all 3 tabs) + bank | `10_systems/INVENTORY.md` |
 | Equipment worn, `enhance_level`, soft-pity counters | `10_systems/ITEMS.md`, `10_systems/ENHANCEMENT.md` §3/§6 |

@@ -55,17 +55,21 @@ names, spec #2/#3 are **new** and proposed for promotion):
   permanent) → **3rd** tier reserved for a **future arc** (default gate Lv 80, Open Questions).
   Level cap **300** (`00_vision/SCOPE.md`); this run authors two arcs to Lv 80 (Voidshore
   elites overshoot to 82).
-- **Two permanent choices.** The **line** is chosen at the 1st advancement (Lv 8) and is permanent;
-  the **specialization** is chosen at the 2nd advancement (Lv 40) and is likewise permanent — a
-  character is one line + one spec for life. Stat identity is undifferentiated during `novice`
+- **One permanent choice, one weighty-but-reversible choice** (owner ruling 2026-07-25, resolving
+  `docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3.3). The **line** is chosen at the 1st
+  advancement (Lv 8) and is **permanent**. The **specialization** is chosen at the 2nd advancement
+  (Lv 40) and is **default-permanent but re-choosable** at the line's own instructor under §1.2's
+  fee and cooldown — the choice stays heavy without becoming the trap build P2 promises not to
+  sell. Stat identity is undifferentiated during `novice`
   (`10_systems/STATS.md` §4.1–4.2: 5/5/5/5, +1 to all on each novice level), so no build is locked
   before Lv 8, and every spec of a line shares the same main primary and weapon, so the Lv 40
   branch is a **skill-kit** choice, not a stat re-class.
 - **Branching choice rule.** At Lv 40 a character picks exactly **one** of its line's specs (2 for
   `keeneye`/`flicker`, 3 for `bulwark`/`weaver`). That spec's 7-skill roster (§1 budget) becomes
-  learnable; the sibling specs' rosters are **permanently locked** for that character. The specs of
-  a line exist as line content but are **mutually exclusive per character** — the sibling rosters
-  are never accessible, not merely unlearned (`10_systems/SKILL_SYSTEM.md` §2 line/spec gate).
+  learnable; the sibling specs' rosters are **locked** for that character while that spec is held.
+  The specs of a line are **mutually exclusive per character** — exactly one spec roster is
+  accessible at a time (`10_systems/SKILL_SYSTEM.md` §2 line/spec gate) — and which one is held is
+  changeable only through §1.2.
 - **Advancement requirement = level gate + a trainer quest.** Each advancement needs (a) the level
   above **and** (b) completing that line's **job-trainer quest** from the line's home-town
   instructor. Trainer geography is owned by `docs/WORLD_PLAN.md` (§Job instructors, v2.3): each
@@ -135,6 +139,36 @@ shape. Trainer geography stays `docs/WORLD_PLAN.md` §Job instructors'.
   recovering the line's lost regalia; **(c) the Naming rite** — a capstone trial that confers
   the reserved 3rd-tier name (Aegis / Skypiercer / Highweaver / Nightdancer, §0). Geography is
   reserved in `docs/WORLD_PLAN.md`; nothing in this run's content references these IDs.
+
+## 1.2 Specialization re-choice (owner ruling 2026-07-25)
+
+The Lv-40 branch is the only kit decision in the game with no cheap remedy, and the tree is
+otherwise built on reversibility: skill points respec free and unlimited
+(`10_systems/SKILL_SYSTEM.md` §3, "no build is a trap"), stat free points reallocate for a fee
+(`10_systems/ECONOMY.md` §3.1). A permanent spec at ≈ 30 h `/played` (`10_systems/LEVELING.md` §1)
+whose only remedy is rerolling the character contradicts P2. It is therefore **re-choosable**, but
+priced and cooled so it stays a real commitment rather than a per-fight toggle.
+
+- **Where.** The line's own home-town instructor (`docs/WORLD_PLAN.md` §Job instructors) — the same
+  NPC who granted the advancement. No new NPC, no new map, no new quest.
+- **Fee.** `respec_spec_fee(L) = round(1000 · L)` `shards` — **40,000** at Lv 40, **80,000** at
+  Lv 80. Same level-scaled shape as the §3.1 stat-reallocation fee (`50 · L`), 20× the coefficient.
+  At `10_systems/ECONOMY.md` §5 at-band income this lands near **2–3 hours** of hunting: heavier
+  than any enhancement attempt chain (≈ 16 min) and in the same weight class as the top charter
+  band (2½ h), which is the intended "you will think about it" tier. Fee **owner is
+  `10_systems/ECONOMY.md`** — restated here as shape only, tunable there.
+- **Cooldown.** **7 real-time days** per character between re-choices, stored server-side with the
+  character record (`10_systems/PERSISTENCE.md`). The cooldown is not flavor: because every spec of
+  a line shares the same primary and weapon, gear carries over intact, so without it a player could
+  swap spec per boss or per raid mechanic. The fee alone would not stop a wealthy Lv-80 character
+  from doing exactly that.
+- **What transfers.** All skill points spent in the outgoing spec's roster are **refunded to the
+  free pool** (§3's free respec already makes points fluid, so no `shards` are burned twice); the
+  incoming spec's roster becomes learnable and the outgoing one locks. `level`, stats, gear, and
+  quest history are untouched. First-advancement (Lv 8 line) skills are unaffected — the **line is
+  still permanent**.
+- **Not a monetization surface.** The fee is `shards` only. Nothing about this may be sold, shortened,
+  or discounted for money (`10_systems/MONETIZATION.md` MON-001; no real-money→`shards` bridge exists).
 
 ## 2. Bulwark line (`bulwark` · `might` · `blade`)
 

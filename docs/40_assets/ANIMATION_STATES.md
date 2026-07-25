@@ -246,8 +246,8 @@ Examples: `mob_010_telegraph_00`, `mob_010_telegraph_01` (a 2-frame clip, within
   [4,6], and `spawn` [3,5] frame budgets (§2.2) are this doc's first-pass proposal only —
   `40_assets/ART_BIBLE.yaml` is locked and outside this doc's file ownership, so these three cannot
   be treated as canon until Agent-3 blesses them and lands them in that file's own `amendments[]`
-  list (which already contains entry AB-001, for the terrain-model change — not these three). Phase
-  D should not author `telegraph`/`phase_shift`/`spawn` frame counts against these numbers until
+  list (which already contains entry AB-001, for the terrain-model change — not these three). The
+  content pass should not author `telegraph`/`phase_shift`/`spawn` frame counts against these numbers until
   that happens.
 - **`20_schemas/monster.schema.md` rule 8 needs reconciling with this doc on three points**, now
   that `40_assets/ANIMATION_STATES.md` has landed as the "authority on the full per-class set" that

@@ -5,6 +5,56 @@ Companion Memory Bank (distilled current state, coding-pass context):
 `memory/projectbrief.md` → `memory/systemPatterns.md` → `memory/techContext.md` →
 `memory/activeContext.md` → `memory/progress.md`.
 
+## 2026-07-25 — four design holes closed + the coding-pass brief (owner-directed)
+
+Branch `worktree-design-holes-and-coding-brief`. Owner asked whether the design is well-defined
+or needs refining. Assessment: the design tree is strong (114 docs, 245 k words, 1 162 content
+files, validator 0/0, real ownership discipline) and does **not** need more design prose — it
+needed four unresolved load-bearing rulings and the one missing engineering doc. All from
+`docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3, whose §2 items had been fixed but
+whose §3 items had not.
+
+- **Pool recovery — `COMBAT_FORMULA.md` §16 (new).** Closes the review's "biggest hole in the
+  tree" (§3.1, unowned regen) *and* the `essence`-sustain gap (§3.2) with **one** rule, and
+  needed no new doc: COMBAT_FORMULA already tracks combat state for i-frames. Combat flag clears
+  5 s after last damage; rates are **percent of max per second** so they are scale-free and need
+  no per-level table — `life` 0 %/s in combat / 6 %/s out, `essence` 2.5 %/s / 10 %/s. 16.3 shows
+  the worked Lv-50 sustain check (≈ 7.7 regen vs ≈ 8.0 `essence`/s burn): sustainable but tight,
+  so tonics buy *burst*, never rent (P2). SKILL_SYSTEM §5 cost bands confirmed unchanged.
+- **Spec re-choice — `JOBS.md` §1.2 (new).** Closes §3.3. The **line** stays permanent; the Lv-40
+  **specialization** becomes re-choosable at the same instructor for `round(1000 · L)` `shards`
+  (40 k at Lv 40 ≈ 2–3 h income) on a **7-day cooldown**. The cooldown is load-bearing, not
+  flavor: specs of a line share primary and weapon, so gear carries over and the fee alone would
+  not stop per-boss swapping. Outgoing roster's points refund to the free pool.
+- **Rested `exp` — `LEVELING.md` §4.1 (new).** Closes §3.5 (P2's 20-minute session had no
+  solo-viable recurring beat in arc 2 — the only one was raid first-clear-of-day, group-gated).
+  Banks 5 % of `exp_to_next` per offline hour, caps at 150 %, pays ×1.5 on **kill exp only** (not
+  quests/raids, which would skew the 70/25/5 budget). Chosen over first-kill-of-day and rotating
+  bounties purely on cost: one integer on the character record vs per-species daily flags or
+  authored bounty content. §1's `/played` anchors are the **unrested** baseline and did not move.
+- **Consistency sweep for the above:** SKILL_SYSTEM §2 and `job.schema.md` rule 5 no longer say
+  the sibling rosters are *permanently* locked; PERSISTENCE §2 gains the three new
+  server-authoritative fields (rested credit + last-logout, held spec + `spec_rechoice_available_at`,
+  pools + combat flag); ECONOMY's OQ takes ownership of the re-choice fee and the tonic re-pricing.
+- **`docs/30_engineering/CODING_PASS_BRIEF.md` (new).** The tree's thinnest leg was engineering —
+  one 80-line manifesto against 245 k words of design. The brief adds what the manifesto cannot:
+  an **M0–M7 vertical-slice ladder** (one map/one monster/one player end to end before any breadth)
+  with a per-milestone Definition of Done, the **YAML→`.tres` build step**, the **autoload API
+  surfaces** (EventBus signal set, Database getters, GameState, SceneManager — none of which
+  existed anywhere), and the 8 schemas → 8 Resource classes map. It is **not** change-controlled
+  and cites ENGINEERING_STANDARDS rather than restating it (Law 2/5).
+- **OQ triage — `tools/oq_index.py` + `docs/OPEN_QUESTIONS_INDEX.md` (new).** The
+  "788 open questions" figure was misleading: 179 sat in the historical `PHASE_B_REPORT.md` and 77
+  were already resolved. Real live backlog is **503** across 95 owner docs, now bucketed
+  BLOCKS-CODE (42) / BLOCKS-CONTENT (53) / BLOCKS-ART (52) / OPEN-DESIGN (263) / TUNE (83) /
+  FUTURE-ARC (10), with a curated "answer these first" list of the five that genuinely gate the
+  coding pass. Generated, re-runnable, `--selftest` included.
+- **`CLAUDE.md` corrected:** it still claimed the quest-`exp` regen was owed; it landed 2026-07-24
+  (QUESTS.md OQ, values confirmed in the YAML). Map total also refreshed 324 → 333.
+
+Checks: `validate.py` 0/0 · `md_graph.py` one component, 126/126, 0 orphans / 0 unreferenced ·
+`oq_index.py --selftest` passes. Both new docs linked from README per the connectivity rule.
+
 ## 2026-07-25 — four wide junction fields on the Harthmoor ring (owner-directed)
 
 Branch `claude/wide-junction-maps-2026-07-24`. Owner asked for a few very wide "intersection"

@@ -146,9 +146,11 @@ per File conventions; it is still subject to referential integrity (check 2) and
    copies them; a mismatch means the resource drifted from the owner doc).
 5. **Advancement tree (hard).** `advancement.requires_prior` forms the v3 branching tree
    (`00_vision/SCOPE.md`, `10_systems/JOBS.md` §1): `first`←`job_novice`; every spec of a line ←
-   that line's `job_<line>_first`. A character enters exactly one spec at Lv 40 and the sibling
-   specs are permanently locked for it — a per-character runtime rule (`10_systems/SKILL_SYSTEM.md`
-   §2 line/spec gate), not a resource-level link. A `third`←`second` link is not applicable this
+   that line's `job_<line>_first`. A character holds exactly one spec at a time and the sibling
+   specs are locked for it — a per-character runtime rule (`10_systems/SKILL_SYSTEM.md`
+   §2 line/spec gate), not a resource-level link. Which spec is held is mutable via
+   `10_systems/JOBS.md` §1.2 (paid, 7-day-cooled re-choice); the **job resources are unchanged** by
+   that — re-choice rewrites character state only, so no schema field is added for it. A `third`←`second` link is not applicable this
    run (named-and-reserved). `advancement.trainer_town` is the line's home-town region for **both**
    advancements — the same instructor issues the Lv-40 spec choice, whose trial routes through the
    Clockwork Ruins (`bulwark`→`ashfall`, `keeneye`→`tidewatch`, `weaver`→`verdant`,

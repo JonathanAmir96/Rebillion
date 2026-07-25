@@ -327,6 +327,25 @@ server-authoritative flag (`10_systems/PERSISTENCE.md`); every later crossing pa
   `10_systems/LEVELING.md` §1. Retune at the D gate once real spawn density and potion restore
   values land; adjust **prices/fees**, never the `10_systems/DROPS.md` faucet or
   `10_systems/COMBAT_FORMULA.md` `normal_life`.
+- **Tonic demand must be re-checked against `10_systems/COMBAT_FORMULA.md` §16** (2026-07-25 owner
+  ruling on pool recovery). §16.2 gives `essence` 2.5 %/s in-combat regen and `life` **none**, which
+  moves the two halves of the §4.1 tonic pair in opposite directions: **life** tonics now carry the
+  consumable sink essentially alone, while **essence** tonics shift from sustain to burst (boss and
+  raid windows). The §5 "18 drinks/hour" model predates that rule and is the specific number to
+  re-derive. Adjust §4.1 prices and the §5 model only — §16's rates are combat design, not economy.
+- **The §1.2 specialization re-choice fee is filed here for ownership** (2026-07-25 owner ruling,
+  `10_systems/JOBS.md` §1.2). Shape as ruled: `respec_spec_fee(L) = round(1000 · L)` — 40,000 at
+  Lv 40, 80,000 at Lv 80, ≈ 2–3 h of at-band §5 income, deliberately 20× the §3.1 stat-reallocation
+  coefficient. JOBS owns *that the choice is reversible*; this doc owns *what it costs*. Tune the
+  coefficient here if the §5 income model moves; do not make it free and do not remove the 7-day
+  cooldown (that is JOBS' anti-per-boss-swap guard, not a price lever).
+  **These two items are coupled and must be recomputed together.** The fee was sized against §5's
+  current net/hr (2.7 h at Lv 40, 2.5 h at Lv 80), but §5's net/hr is *income minus potion spend* —
+  and the tonic re-check above will **raise** it, because `10_systems/COMBAT_FORMULA.md` §16 gives
+  `essence` self-sustain and so removes roughly half the 18-drinks/hour assumption's demand. Redo
+  the tonic model first, then re-read the fee against the corrected net/hr; the fee is currently a
+  slight over-estimate of real hours. Same caution for the §3.1 stat-reallocation fee and every
+  other number in this doc quoted as "≈ N minutes/hours of income".
 - **Tonic bite overshoot (§5).** Recomputed against `10_systems/ITEMS.md` §1.1's compressed v3
   bands, the modeled potion bite exceeds the ~20–30% target from Superior up (peaking ≈ 58% at
   Lv 50) even with the deliberately flat Sovereign/Mythic prices. Retune the tonic price ladder
