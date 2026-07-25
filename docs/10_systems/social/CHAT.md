@@ -46,8 +46,20 @@ present but dormant**: a player can type (local echo only) but no other characte
 receive it.
 
 ## Open Questions
-- Bubble duration/truncation, scrollback size, and spam/rate limits are unset — owner
-  `10_systems/HUD.md` jointly with this doc.
-- Moderation policy and whether `party`/`guild` history persists across relogin
-  (`10_systems/PERSISTENCE.md`) are undecided.
-- Gamepad chat entry is undecided, inherited from `10_systems/CONTROLS.md`'s own open item.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — a fifth `world` channel is adopted**, at 1 message per 60 s
+  (`70_integrations/CHAT_SOCIAL_BACKEND.md` §1/§2). `10_systems/social/MARKET.md` reaches
+  world-global and without a matching chat surface every want-to-buy lands in `normal`, where
+  it is both spam and unfindable. `00_vision/GLOSSARY.md`'s channel enum carries it and
+  `70_integrations/SERVER_LOGGING_SPEC.md` §3.4's code `4` is live.
+- **Resolved — bubbles show for 4 s and truncate at 60 characters; scrollback holds 200 lines;
+  rate limits are `70_integrations/CHAT_SOCIAL_BACKEND.md` §2's.** The bubble numbers are this
+  doc's with `10_systems/HUD.md`; the server-side limits belong to the backend because they are
+  an abuse control, not a UX preference.
+- **Resolved — moderation is server-side live-ops policy** (the filter wordlist is deliberately
+  unauthored in this tree, `70_integrations/ACCOUNTS_AUTH.md` §5's precedent), and
+  **`party`/`guild` history does not persist across relogin** — it is a live relay, so there is
+  nothing to store and no retention question to answer.
+- **Resolved — gamepad chat entry is an on-screen keyboard** (`10_systems/CONTROLS.md`).

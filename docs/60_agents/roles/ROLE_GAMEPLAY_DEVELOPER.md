@@ -34,4 +34,5 @@ code; implement social systems before the backend exists (stubs stay stubs).
 (boundary questions), producer otherwise.
 
 ## Open Questions
-- None.
+
+- **None.** Role scope changes go through `docs/60_agents/roles/ORG.md`, not this file.

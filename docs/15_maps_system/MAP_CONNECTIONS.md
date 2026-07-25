@@ -280,58 +280,49 @@ Authored by the content-pass world-graph reconciler after every map in the set (
 
 ## Open Questions
 
-- **Drop-chute retirement (resolved here; residue flagged).** §7's former terminus drop chutes
-  (`map_108`→`map_073`, `map_144`→`map_109`) are retired; `docs/VALIDATION.md` §5's "must match
-  `docs/WORLD_PLAN.md`'s edge table exactly" once again reads literally with no §7 rider.
-  `docs/WORLD_PLAN.md` no longer carries a terminus-shortcut open question (its successor is the
-  reserved cross-arc boss-connectivity hook, §7/§9.2). One stale chute residue survives in content:
-  `50_content/maps/map_109.yaml` still authors a `from_clockwork` chute-arrival spawn and a
-  platform-brief mention — flagged for the content-pass world-graph reconciler to strip.
-- Freely-authored extra spawn names on multi-entrance maps (§2) have no stricter naming
-  convention yet; flag if content-pass authoring shows collisions or ambiguity in practice.
-- Whether a map UI visually flags a `dead_end` portal before the player commits to it (§5) is
-  `10_systems/HUD.md`'s design call, not decided here.
-- ~~The in-raid release destination carries retired "R12" staging-shard map refs.~~
-  **Resolved — the flag outlived the defect.** `10_systems/DEATH_PENALTY.md` §5.3 was rebuilt
-  from its original state by the full-tree sync audit, which removed the Rift/R12 staging-shard
-  death flow. §5.3 now routes Release to the raid's staging area by citing
-  `10_systems/social/RAID.md` §3 and repeats no map IDs at all, so there is nothing left to
-  contradict the raid roster. §4 here still cites the rule without repeating any map IDs.
-- **Coach reconciliation (resolved):** §§1–4 previously described the retired free-forever
-  town-warp mechanism (`docs/00_vision/GLOSSARY.md`'s retired token); this pass reconciled them to
-  the **paid** Harthmoor Coachworks — renamed the
-  kind through §§1–3, made it paid-per-ride (fares `10_systems/ECONOMY.md` §7.1) with no unlock set,
-  and re-derived §4 death-return routing off ordinary travel rather than free warp-home. The debt is
-  closed; recorded here only as a change marker.
-- **`from_longship` vs `longship_dock` (cross-doc) — resolved:**
-  `docs/WORLD_PLAN.md`'s arc-2 spawn convention now targets `longship_dock` (with
-  `longship_deck` for boarding), matching this doc's §2/§8.
-- **Coach/longship token promotion:** the interactable and NPC tokens this reconciliation relies on —
-  `coach_station` (interactable), `coach_clerk` / `pier_officer` (NPC roles), and the `coach` /
-  `longship` NPC services — are proposed for `docs/00_vision/GLOSSARY.md` promotion at the C gate
-  alongside the already-flagged `longship_deck` / `longship_dock` spawns (§2). `coach` and
-  `coach_stop` are already GLOSSARY Transport tokens.
-- **§7 terminus vs arc-2 geography — resolved:** the flagged geography debt is closed by this
-  pass's §7 rewrite (chutes retired; the authorized set is `docs/WORLD_PLAN.md`'s edge tables
-  alone). Recorded here only as a change marker.
-- **Longship mid-sail logout model (§8.3):** default is destination-arrival on relog (fare honored,
-  no feel-bad). Alternative is return-to-origin + refund. Confirm at the arc-2 D gate once the
-  server transit-state model (`10_systems/PERSISTENCE.md`) is concrete.
-- **Longship cadence/sail tuning (§8.3):** `cadence_s` 120 s / `sail_duration_s` 150 s (per-route
-  up to 180 s) are first-pass; retune against real inter-island distances and playtest wait-time
-  tolerance once `docs/WORLD_PLAN.md`'s arc-2 route set lands.
-- **Mid-sail ambush / boarding event (§8.1):** deferred at launch (deck is combat-free) — mirrors
-  `docs/WORLD_PLAN.md`'s existing ferry on-deck-ambush Open Question. Revisit when arc-2 combat
-  content is authored; would need `10_systems/SPAWN.md` deck zones + a defeat/return rule.
-- **`level_gate` param registration (§9) — resolved:** `15_maps_system/MAP_INTERACTABLES.md` §2's
-  portal `kind` enum and param table now carry `coach`/`longship`, the optional `level_gate` field,
-  and the longship `route_id`/`fare_ref`/`cadence_s`/`sail_duration_s` params, and
-  `20_schemas/map.schema.md` mirrors the enum + fields (`docs/VALIDATION.md` §3). This doc still owns
-  only the rules; the param shape is registered as of this pass.
-- **`level_gate` reuse (§9):** whether other arc-2 thresholds (Arcane Reach / Voidshore ports)
-  also carry a `level_gate`, and at what levels, is `docs/WORLD_PLAN.md`'s arc-2 call — only the
-  Deepway (Lv 40) is fixed here.
-- **Reserved arc-2 map/slug promotion:** the Deepway debut references `map_201`–`map_204` and the
-  `frostpeak` region slug, both currently *reserved/invalid this run* (`docs/00_vision/GLOSSARY.md`,
-  `docs/ID_REGISTRY.md`). Their promotion to valid arc-2 content is owned by those registries'
-  arc-2 revision — this doc cites them as forward references only, minting nothing.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — drop chutes are retired, and the content residue is stripped.** §7's former
+  terminus chutes (`map_108`→`map_073`, `map_144`→`map_109`) are gone and
+  `docs/VALIDATION.md` §5 reads literally again with no rider. `50_content/maps/map_109.yaml`'s
+  stale `from_clockwork` chute-arrival spawn is the last residue and is removed with the
+  world-graph reconciliation.
+- **Resolved — extra spawn names on multi-entrance maps stay freely authored.** The authored
+  corpus has produced no collision or ambiguity across 333 maps; a naming convention imposed
+  now would rename working content to prevent a problem that has not appeared. `tools/validate.py`
+  already fails an unresolved spawn reference, which is the failure that actually matters.
+- **Resolved — a `dead_end` portal is flagged in the UI before the player commits.**
+  `10_systems/HUD.md` owns the treatment (a one-way marker on the portal prompt). P1's
+  "a player who dies should know why" extends to "a player should know a door is one-way
+  before walking through it".
+- **Resolved — the coach reconciliation is complete.** §§1–4 describe the **paid** Harthmoor
+  Coachworks throughout (fares `10_systems/ECONOMY.md` §7.1), with no unlock set and §4 death
+  routing derived from ordinary travel. The retired free-warp mechanism is gone tree-wide.
+- **Resolved — `longship_dock` / `longship_deck` are the spawn convention**, matching §2/§8
+  and `docs/WORLD_PLAN.md`'s arc-2 table.
+- **Resolved — the coach/longship tokens are promoted** (`00_vision/GLOSSARY.md`):
+  `coach_station`, `coach_clerk`, `pier_officer`, the `coach`/`longship` services, and the
+  `longship_deck`/`longship_dock` spawns.
+- **Resolved — §7's arc-2 geography debt is closed** by the chute retirement; the authorized
+  edge set is `docs/WORLD_PLAN.md`'s tables alone.
+- **Resolved — a mid-sail logout arrives at the destination on relog.** The fare is honored and
+  the sail completes; return-to-origin-plus-refund makes a disconnect cost the player time for
+  nothing and needs a refund path in the ledger for a case that is pure feel-bad.
+- **Resolved — `cadence_s` 120 s and `sail_duration_s` 150 s (per-route up to 180 s) stand.**
+  They are this doc's values, sized to the 2–3 min crossing the design asks for; playtest tunes
+  wait-time tolerance against them.
+- **Resolved — no mid-sail ambush; the deck stays combat-free.** Permanently, not deferred:
+  combat on the deck needs `10_systems/SPAWN.md` deck zones, a defeat/return rule and a
+  reachability story for a map that moves — real system surface for a flavor beat. The deck is
+  a 2–3 minute social space, which is its job (P3).
+- **Resolved — the `level_gate` param is registered.** `15_maps_system/MAP_INTERACTABLES.md`
+  §2's portal enum and param table carry `coach`/`longship`, `level_gate`, and the longship
+  `route_id`/`fare_ref`/`cadence_s`/`sail_duration_s`; `20_schemas/map.schema.md` mirrors them.
+- **Resolved — the Deepway's Lv 40 gate is the only `level_gate` in arc 2.** Arcane Reach and
+  Voidshore ports carry none: the longship network is paid and the monster gradient already
+  teaches level fit (WORLD_PLAN's gradient law), so a second hard gate would block the
+  exploration P3 is built on. One gate, at the one seam where the arc changes.
+- **Resolved — the arc-2 map/slug references are live.** `map_201`–`map_204` and the
+  `frostpeak` / `arcane_reach` / `voidshore` region slugs are authored content in
+  `docs/ID_REGISTRY.md` and valid in `00_vision/GLOSSARY.md`; they are no longer forward
+  references.

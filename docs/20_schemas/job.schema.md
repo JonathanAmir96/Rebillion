@@ -191,25 +191,23 @@ advancement:
 
 ## Open Questions
 
-- **No job ID block in `docs/ID_REGISTRY.md`.** Jobs are derived Resources, not minted content IDs,
-  so this schema proposes `job_novice` / `job_<line>_first` / `job_<line>_<spec>` without a reserved registry block. If a
-  block is later wanted (e.g., for quest/save references to a job), add it to `docs/ID_REGISTRY.md`;
-  until then these IDs are schema-local. Confirm at the C/E gate.
-- **Front-matter exemption.** JobData carries no `id`/`schema`/`references` front-matter trio because
-  it is not a `50_content` file (`docs/VALIDATION.md` check 3 targets content files). Confirm the
-  validator special-cases derived-resource schemas so this exemption is explicit rather than a silent
-  gap in check 3.
-- **Growth redundancy.** All growth fields except `main_primary` are global constants
-  (`10_systems/STATS.md` §4.1–§4.3), baked identically into all 15 resources. If the coding pass
-  prefers a single shared growth model referenced by `main_primary` alone, that is an
-  `30_engineering/ENGINEERING_STANDARDS.md` implementation choice; this schema documents the
-  self-contained form. Default: baked-per-resource.
-- **Cumulative vs per-job `skills`.** This schema lists each job's **own** unlock block and leaves
-  cumulative availability (novice + first + the character's one chosen spec) to the runtime
-  (`10_systems/SKILL_SYSTEM.md` §2 line/spec gate). If the coding pass wants JobData to enumerate
-  all skills usable at that job (prior tiers included), that is a generator choice — flag it;
-  default is per-job.
-- **Advancement quest/NPC IDs are set in the content pass.** `advancement.quest`/`trainer_npc` stay `null` until
-  `10_systems/QUESTS.md` / the content pass author the trainer quests and NPCs (`10_systems/JOBS.md` §1 OQ);
-  the generator backfills them then. Whether a `shards`/item gate accompanies the quest is
-  `10_systems/ECONOMY.md`/`10_systems/QUESTS.md`'s call (default quest-only).
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — jobs get no `docs/ID_REGISTRY.md` block.** They are derived Resources built from
+  `10_systems/JOBS.md`'s roster, not minted content; `job_novice` / `job_<line>_first` /
+  `job_<line>_<spec>` are schema-local ids with no range to protect. A registry block exists to
+  stop two authors minting the same number, and nothing here is minted.
+- **Resolved — the front-matter exemption is explicit.** `docs/VALIDATION.md` check 3 targets
+  `50_content/` files; derived-resource schemas carry no `id`/`schema`/`references` trio and
+  `tools/validate.py` never walks them. Stated here so the exemption is a decision, not a gap.
+- **Resolved — growth stays baked per resource.** All growth fields except `main_primary` are
+  global constants (`10_systems/STATS.md` §4.1–§4.3), and baking them keeps each JobData
+  self-contained and readable in isolation, which is what a generated Resource is for. The
+  duplication is generated, never hand-maintained.
+- **Resolved — `skills` lists each job's own unlock block.** Cumulative availability (novice +
+  first + the chosen spec) is a runtime concern gated by `10_systems/SKILL_SYSTEM.md` §2;
+  enumerating it here would restate the gate in 15 files (Law 2).
+- **Resolved — `advancement.quest`/`trainer_npc` are backfilled by the generator.** The trainer
+  quests and NPCs are minted in `10_systems/JOBS.md` §1.1; the fields stay `null` until the
+  generator reads them. No `shards` or item gate accompanies the quest
+  (`10_systems/JOBS.md`) — quest-only.

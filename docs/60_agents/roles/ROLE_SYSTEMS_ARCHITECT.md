@@ -28,4 +28,5 @@ tune numbers without stating the target they serve (TTK, /played-to-level, price
 **Escalation:** producer, with a one-paragraph decision memo (options + recommendation).
 
 ## Open Questions
-- None.
+
+- **None.** Role scope changes go through `docs/60_agents/roles/ORG.md`, not this file.

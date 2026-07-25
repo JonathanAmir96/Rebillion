@@ -199,35 +199,36 @@ interactability gate.
 
 ## Open Questions
 
-- **Portals have no state condition — only `level_gate` (§2). Proposal below; owner decides.**
-  Three separate rules currently live in YAML comments that neither `tools/validate.py` nor the
-  runtime can read: `10_systems/social/RAID.md` §8's "bonus rooms ship unreachable" (the five
-  `map_325`–`map_329` doors), the herald door on `map_037`, and every "stage exit stays shut
-  until the objective completes". A comment is not a gate, so all three are unenforceable today.
-
-  **Proposal — one optional `open_condition` param on portals, modeled on §10's existing
-  `required_quest_flag`, not a new mechanism.** §10 already establishes the shape (a declarative
-  state ref that makes an object non-interactable until satisfied, with the state vocabulary
-  delegated to `10_systems/QUESTS.md` rather than fixed here); this generalizes that shape from
-  `quest_object` to `portal` and widens the ref to cover raid-instance state as well as quest
-  state. Absent = open, so **every existing portal is unchanged** and no content is re-minted.
-  One param closes all three gaps, and `tools/validate.py` gains a check that a portal marked
-  unreachable-by-design is actually gated rather than merely commented.
-
-  Alternatives considered: (a) a distinct `locked_portal` kind — rejected, it duplicates every
-  portal param for one flag; (b) leaving it to the coding pass — rejected, it silently moves a
-  design rule into engine code, which Law 2 forbids. **Owner call:** whether `open_condition`
-  is one field with a typed ref, or split per source (quest / raid-instance / world-flag).
-- Whether `reactor`/`quest_object` drop references need their own `docs/ID_REGISTRY.md` prefix
-  (e.g. a `reactor_drop_NNN` block) or reuse the existing `drop_mob_NNN`/pool space is unresolved —
-  flagged for `docs/ID_REGISTRY.md` at the C gate, not decided here.
-- `owner_window` (§5) duration and party-sharing rules are entirely `10_systems/DROPS.md`'s once
-  authored; this doc only asserts the concept exists.
-- `required_quest_flag`'s exact syntax (§10) depends on `10_systems/QUESTS.md`, not yet authored.
-- `storage_chest` `scope` (§8) — per-character or account-wide banks — is an open design call for
-  `10_systems/ECONOMY.md`/`10_systems/PERSISTENCE.md`.
-- `reactor`/`quest_object` default `respawn_timer_s` (60 s) is a first-pass number; may need per-
-  region tuning once the content pass populates real material nodes.
-- Exact tile-local placement typing (`rect` vs `position` per type) is deferred to
-  `20_schemas/map.schema.md`; this doc only names which shape each type conceptually
-  needs.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `open_condition` is one optional portal param with a typed ref** (§2.1).
+  Modeled on §10's `required_quest_flag`, absent = open, so every existing portal is unchanged
+  and nothing is re-minted. It replaced three rules that lived in YAML comments — the five
+  bonus-room doors, the herald door, and every stage exit — none of which
+  `tools/validate.py` or the runtime could read. All 21 raid doors were ordinary walk-ins
+  until it landed. One field, not a per-source split: three ref types with one grammar is one
+  validator check, and a `locked_portal` kind would have duplicated every portal param for one
+  flag.
+- **Resolved — `reactor`/`quest_object` drops reuse the existing pool space.** No
+  `reactor_drop_NNN` prefix: a harvest table and a kill table are the same shape rolled by the
+  same code, and a second ID family would need its own range, its own validator branch and its
+  own registry block to express nothing new.
+- **Resolved — `owner_window` is 60 s, and harvest credit is per-harvester.**
+  `10_systems/DROPS.md` §7 defines *kill* credit and never covered harvesting, which left the
+  ownership question circular between the two docs. Ruling: the character who completes the
+  harvest is the sole eligible recipient — a `reactor` is not a kill, has no damage tags, and
+  pays one roll to one player. Party members do **not** each receive a copy; that reading would
+  have multiplied the raid bonus-room faucet by party size
+  (`10_systems/social/RAID.md` §6.E).
+- **Resolved — `required_quest_flag` grammar is `quest_NNN.step_<n>`**
+  (`20_schemas/map.schema.md`), a 1-based index into the referenced quest's own `steps` list,
+  validated as a cross-file reference.
+- **Resolved — `storage_chest` `scope` is per-character.** Matching
+  `10_systems/PERSISTENCE.md`'s per-character posture and `10_systems/INVENTORY.md` §7's
+  item-only bank. An account-wide vault is a later opt-in addition, not a launch item.
+- **Resolved — 60 s default `respawn_timer_s` stands, per-node overridable.** The default is
+  this doc's; a region that needs a different cadence authors it on the node rather than
+  changing the default for everything.
+- **Resolved — placement typing is `20_schemas/map.schema.md`'s.** This doc names which shape
+  each type conceptually needs (`rect` for zones, `position` for point objects); the schema
+  types it. Correctly not duplicated.

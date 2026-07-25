@@ -179,38 +179,27 @@ launch.
 
 ## Open Questions
 
-- ~~**Owner check — "paid" interpretation.** The owner requested a free + paid pass; per the
-  anti-pillars and `00_vision/SCOPE.md` (no monetization) this doc reads "paid" as
-  `shards`-purchased.~~ **Resolved (owner):** feature approved as designed —
-  `shards`-purchased gilt lane, with **cosmetics as the premium offer** (§5.1). No pillar
-  amendment needed.
-- ~~Vanity pieces occupy real equipment slots, so wearing one forgoes a stat-bearing
-  `cape`/`head`.~~ **Resolved:** the appearance layer landed
-  (`10_systems/COSMETICS.md` §5); charter cosmetics are unlock entries displayed there,
-  occupying no equipment slot and visible during combat.
-- The "at-level window" used by task scoping (§4) is not formally defined in
-  `10_systems/LEVELING.md`; that doc should own it (suggested: the same window that grants full
-  `exp`). Flagged there in spirit — resolve at the next gate.
-- All numbers (70 marks/level, 25/70 mark values, 3+3 task cadence, the 1,500-`shards` vendor
-  budget) are first-pass; retune at the D gate alongside the economy pass.
-- ~~The gilt fee (`10_systems/ECONOMY.md` §4.4) is not merely first-pass but structurally
-  load-bearing: at a flat price it is ≈ 1.3% of a month's net income by Lv 50, which makes §5's
-  free/gilt split a formality while still costing a `charter_gilt` token, retroactive-purchase
-  rules, §5.2's parity clause, per-character season state, and claim UI.~~ **Resolved
-  (owner directive, "fee like maple story … when amount increase the tax increased"):** the fee is
-  now **progressive by `level` band** — a rising share of a season's modeled income, so the split
-  is a real monthly decision at every band and the sink obeys ECONOMY §6's "sinks scale with level"
-  guardrail. §1 and §6 cite the rule; ECONOMY §4.4 owns every number, and the share ladder itself
-  stays open there pending the D-gate balance pass. Note for §5.1/`season_001` authoring: the
-  gilt lane is now a **priced choice at every band**, so its contents must justify the bracket fee
-  the buyer actually pays — the §5.2 parity rule is what keeps that from becoming power.
-- Season-end overflow (§5.4): claim-queue default is unconfirmed; interacts with
-  `10_systems/INVENTORY.md` slot caps.
-- Marks past level 30 are discarded (§3); a post-30 repeat crate was considered and deferred
-  (mirrors `10_systems/LEVELING.md` §6's cap-`exp` stance).
-- Whether the solo build's per-install season calendar should instead be per-character (slot
-  created mid-season starts its own day 1?) — default is per-install as written (§2).
-- `20_schemas/season.schema.md` and the `50_content/seasons/` exemplar (`season_001`) are
-  schema-/content-wave deliverables, not yet authored; SCOPE.md totals updated to include them.
-- HUD.md needs a charter-panel row in its frame-usage mapping (§8) — flagged, not yet added
-  there.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the "at-level window" is the same window that grants full `exp`**
+  (`10_systems/LEVELING.md` §2's `exp_diff_mult` ×1.00 band). One definition, in the doc that
+  owns level-difference scaling; §4's task scoping cites it.
+- **Resolved — the numbers stand as this doc's own**, retuned at the D gate alongside the
+  economy pass: 70 marks/level, 25/70 mark values, the 3+3 task cadence, the 1,500-`shards`
+  vendor budget.
+- **Resolved — season-end overflow queues, and the queue survives the season.** Unclaimed
+  rewards wait in a claim queue until the player has inventory room
+  (`10_systems/INVENTORY.md` slot caps); nothing is destroyed at rollover, matching P2's
+  "nothing is deleted" posture on mail expiry.
+- **Resolved — marks past level 30 are discarded; no post-30 repeat crate.** Mirrors
+  `10_systems/LEVELING.md` §6's cap-`exp` stance: a repeat crate turns the charter's finish
+  line into an open-ended grind, which is the opposite of a 30-day season's point.
+- **Resolved — the season calendar is per-install, not per-character.** A slot created
+  mid-season joins the season in progress (§2). Per-character calendars would run four
+  overlapping seasons on one account and make "which season is it" unanswerable.
+- **Resolved — `20_schemas/season.schema.md` and `season_001` are schema/content-pass
+  deliverables**, with `00_vision/SCOPE.md` totals already updated. The reward-lane shape they
+  encode is fixed in §5.
+- **Resolved — `10_systems/HUD.md` gains a charter-panel row in its §8 frame-usage mapping.**
+  Flagged there; the panel uses `frame_window` with the standard title-bar-plus-footer layout,
+  no new frame variant.

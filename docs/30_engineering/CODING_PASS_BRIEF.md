@@ -1,7 +1,7 @@
 # CODING_PASS_BRIEF.md — how the coding pass actually starts
 
 References: `30_engineering/ENGINEERING_STANDARDS.md` (the rules — this doc never restates them),
-`docs/VALIDATION.md`, `20_schemas/*`, `10_systems/PERSISTENCE.md`, `docs/OPEN_QUESTIONS_INDEX.md`.
+`docs/VALIDATION.md`, `20_schemas/*`, `10_systems/PERSISTENCE.md`.
 
 **What this doc owns:** the *order* the game gets built in, and the three concrete surfaces the
 standards name but do not specify — the YAML→`.tres` build step, the autoload APIs, and the
@@ -168,21 +168,22 @@ monsters, UI windows, quests, the social systems that are server-deferred anyway
 
 ## 6. Known entry blockers
 
-From `docs/OPEN_QUESTIONS_INDEX.md` (499 live questions, triaged). Almost none block
-M0–M7 — the slice is deliberately routed around them — but these bite the moment you go wide:
+The design tree carries **no open questions** — every one was ruled and closed in its owner doc,
+and `tools/oq_check.py` fails the build if a new one appears unresolved. What remains is not
+ambiguity but **work whose rules are already fixed**, and these four are the ones that bite when
+the slice goes wide:
 
-- **Raid signature mechanics** (`10_systems/social/RAID.md`): four of five are not expressible with
-  the current interactable set. Blocks raid stage content, not the slice.
-- **Portal state conditions** (`15_maps_system/MAP_INTERACTABLES.md`): no `open_condition` param, so
-  "locked until objective" lives in YAML comments the runtime cannot read. **Hits M7** if any
-  authored portal depends on it — check before starting M7.
-- **Disconnect grace 60 s vs 90 s** (RAID vs `70_integrations/ACCOUNTS_AUTH.md` §4.3): server-era,
-  not slice-era.
-- **`save_version` migration framework** (`PERSISTENCE.md` §8): **hits M6.** Every save written
-  before the framework exists is a save it will have to migrate. Write the version field from the
-  first save even if the migration code is a stub — that stub is cheaper than a format archaeology
-  pass later.
-- **Operational telemetry unowned** (`70_integrations/TELEMETRY_ANALYTICS.md`): backend-pass item.
+- **Raid signature mechanics** (`10_systems/social/RAID.md` §4): the signature table was scoped
+  down to what `moving_platforms` / `reactor` / `quest_object` express. The per-stage numbers are
+  content authoring against that fixed table — not a mechanism to invent.
+- **Portal `open_condition`** (`15_maps_system/MAP_INTERACTABLES.md` §2.1): the param exists and
+  all 21 raid doors are gated with it. **Hits M7** — implement the gate before any authored portal
+  that depends on it, because absent = open and an unimplemented check silently opens every door.
+- **`save_version` migrations** (`10_systems/PERSISTENCE.md` §8, `ENGINEERING_STANDARDS.md`
+  ES-005): **hits M6.** The framework's shape is fixed; write the version field and the v1→v1
+  identity migration from the first save. That stub is cheaper than a format archaeology pass.
+- **`70_integrations/OPERATIONS_RUNBOOK.md`** is a first-milestone backend deliverable — it owns
+  APM and the budget-breach contract `docs/60_agents/AUTONOMOUS_MAINTENANCE.md` §2 consumes.
 
 ## 7. Testing floor
 
@@ -194,19 +195,23 @@ per function — a test per load-bearing number.
 
 ## Open Questions
 
-- **Godot version pin.** The standards say "4.3+"; the coding pass should pin an exact minor
-  version at M0 and record it here, since `4.3` → `4.7` changed animation and IK APIs the later art
-  and animation work will touch. Owner: `30_engineering/ENGINEERING_STANDARDS.md` amendment channel.
-- **Resolved (owner ruling): GDScript only, no C#** — see §0, which also records the
-  already-settled server side (Elixir/OTP + Phoenix, `70_integrations/BACKEND_ARCHITECTURE.md` §2)
-  and the `CombatMath` cross-language consequence (§0.1).
-- **`ENGINEERING_STANDARDS.md`'s "move server-side untouched" wording is inaccurate** now that the
-  server stack is Elixir — `CombatMath` is ported against shared test vectors, not moved (§0.1).
-  The rule it is protecting (one pure stateless home for the formula) is right and unchanged; only
-  the word "untouched" misleads. That file is change-controlled (Law 5), so this is **flagged for
-  its amendment channel**, not edited here.
-- **Does a `player.schema.md` exist?** `40_assets/CHARACTER_COMPOSITING.md` flags this as open. M1
-  needs *some* player data shape; if the answer is "no formal schema," the brief's §3 table stays at
-  eight and player data lives in `GameState`. Flagged there, not decided here.
-- **Where `.tres` artifacts live** (`data/` per the standards' structure) and whether they are
-  gitignored is asserted in §2 as a first-pass; confirm at M0.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the Godot version is pinned at M0, in `ENGINEERING_STANDARDS.md`.** "4.3+" is
+  the floor the design tree targets; the coding pass pins the exact minor it builds against and
+  records it there through that file's amendment channel (Law 5), because the animation and IK
+  API drift between 4.3 and 4.7 is an engineering-standards fact, not a brief detail. This
+  brief cites the pin rather than holding it.
+- **Resolved — the "move server-side untouched" wording is corrected (ES-006).**
+  `30_engineering/ENGINEERING_STANDARDS.md` now reads "ported server-side against shared test
+  vectors", matching §0.1's Elixir server. The rule it protects — one pure stateless home for
+  the formula — was always right; only the verb was wrong.
+- **Resolved — no `player.schema.md`.** Player data lives in `GameState`
+  (`10_systems/PERSISTENCE.md` §5) and its shape is engineering's, not a content schema: no
+  `50_content/` file authors a player, so a content schema would validate nothing. §3's table
+  stays at eight. The `entity_id` half that the art docs need is settled separately at
+  `40_assets/CHARACTER_COMPOSITING.md` §6 (parts carry the IDs, the player as a whole needs
+  none).
+- **Resolved — `.tres` artifacts live in `data/` and are committed, not gitignored.** They are
+  the build output of the content pass and the thing the client actually loads; gitignoring
+  them would make a checkout non-runnable and hide content regressions from review.

@@ -182,25 +182,24 @@ row treatment for §4) goes through `UI_ART_SPEC.md`'s amendment channel, not th
 
 ## Open Questions
 
-- **Set-completion `shards` grants are not yet a blessed faucet.** `10_systems/ECONOMY.md` §1
-  enumerates exactly three faucets and states "no other faucet exists"; §6's own rules assume a
-  closed list for inflation guardrails. This doc's §6 set-completion `shards` idea needs an
-  explicit `10_systems/ECONOMY.md` amendment (a fourth faucet line, one-time and capped like
-  the reallocation-fee treatment) before the content pass wires it. Until then, ship titles only for set
-  completion; the per-species first-kill `exp` grant is unaffected (it is already budgeted inside
-  LEVELING §4's existing Other-5% bucket, not a new faucet).
-- **"Title" as shared vocabulary — consumer landed.** `title` sits in GLOSSARY
-  Provisional (cosmetic categories, owner `10_systems/COSMETICS.md`), and that doc is the
-  character-display consumer this entry waited on: this doc keeps owning **which milestones grant**
-  the 23 titles (§7, as server grant flags), COSMETICS owns the equipped-title slot and display.
-  Remaining: the GLOSSARY promotion itself is a phase-gate call.
-- **Boss/region/global title display strings** are unauthored placeholders (§7); the content pass names
-  all 23 alongside each region's flavor-text pass. Which doc/role owns naming them (region
-  content batch vs. a dedicated title-flavor pass) is unresolved.
-- **Sighting range definition — resolved at the F/G reconciliation:** `sighted` triggers at
-  `max(aggro_radius, 6)` tiles with the standard vertical band (§3) — reuses
-  `10_systems/AI_BEHAVIOR.md` §2's existing tunables, no new per-monster field.
-- **Save-data shape for the three progress flags (§8)** — discovery state, revealed-drop flags,
-  and claimed-reward flags need a concrete field layout inside the `GameState` facade; that
-  layout is `30_engineering/ENGINEERING_STANDARDS.md`'s once authored (per
-  `10_systems/PERSISTENCE.md` §5), not designed here.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — set completion grants titles only, never `shards`.** `10_systems/ECONOMY.md` §1
+  enumerates exactly three faucets and states no other exists; a fourth faucet for a
+  collection milestone would buy a small one-time payout at the cost of the closed-list
+  guardrail every §6 inflation rule leans on. Titles are the right reward here anyway — the
+  prestige is the point. The per-species first-kill `exp` grant is unaffected: it is already
+  budgeted inside `10_systems/LEVELING.md` §4's Other-5% bucket, not a new faucet.
+- **Resolved — `title` is canonical vocabulary owned by `10_systems/COSMETICS.md`.** This doc
+  owns **which milestones grant** the 23 titles (§7, as server grant flags); COSMETICS owns the
+  equipped-title slot and its display.
+- **Resolved — title display strings are named in each region's flavor pass.** The content
+  author writing a region's text names that region's titles, because a title is flavor and
+  should sound like the place it commemorates. No dedicated title pass.
+- **Resolved — `sighted` triggers at `max(aggro_radius, 6)` tiles** with §3's standard vertical
+  band, reusing `10_systems/AI_BEHAVIOR.md` §2's tunables with no new per-monster field.
+- **Resolved — the three progress flags live in `GameState`'s save facade.**
+  `10_systems/PERSISTENCE.md` §5 delegates the field layout to
+  `30_engineering/ENGINEERING_STANDARDS.md`; discovery state, revealed-drop flags and
+  claimed-reward flags are three bitsets keyed by entity id, which is an engineering shape, not
+  a design one.

@@ -129,17 +129,21 @@ may mint items or `shards` or self-assign a drop it was not tagged for
 
 ## Open Questions
 
-- Base slot count (24/tab) and the +8→48 expansion cap are first-pass; if the solo pass should ship
-  more generous (no purchasable gating without a server), default to the 48 max unlocked in solo
-  and gate expansion purchases only on the live server. Owner: this doc with
-  `10_systems/PERSISTENCE.md`.
-- `shards` wallet scope (per-character vs account-shared) and whether the bank ever holds `shards`
-  are `10_systems/PERSISTENCE.md` calls; §3/§7 assume per-character wallet, item-only bank.
-- Auto-loot radius (64 px) and vacuum speed inherit `10_systems/COMBAT_FORMULA.md` §10's tile-scale
-  Open Question; finalize when `40_assets/ART_BIBLE.yaml` locks the scale.
-- Whether a full `equip` tab should offer an **auto-vendor-`common`-on-pickup** opt-in (to avoid
-  ground-clutter at high kill rates) is floated but **off by default** (§5's never-take-without-
-  input rule). Flag if high-level farming proves too slot-pressured.
-- Account-shared vault tab and cross-character mail-based item transfer are deferred to the social
-  pass; if added, mail item-attachment limits belong to `10_systems/social/MAIL.md` (which already
-  owns mail attachment policy), not here.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — 24 slots per tab, expanding to 48; the solo build ships all 48 unlocked.**
+  Expansion purchases gate only on the live server, because a purchasable slot in a solo game
+  with no store is just an artificial cap. The numbers are this doc's own.
+- **Resolved — the `shards` wallet is per-character and the bank is item-only**
+  (`10_systems/PERSISTENCE.md`), matching §3/§7's assumption. An account-shared purse or vault
+  is a later opt-in addition, not a launch item.
+- **Resolved — auto-loot radius is 64 px (4 tiles at the locked 16 px grid).** The tile scale
+  is fixed (`40_assets/ART_BIBLE.yaml` AB-001), so the value is settled, not inherited.
+- **Resolved — no auto-vendor-on-pickup, opt-in or otherwise.** §5's never-take-without-input
+  rule wins: an automatic vendor is a system that destroys the player's property based on a
+  setting they configured once, and a mis-set filter is unrecoverable. Slot pressure at high
+  kill rates is answered by the 48-slot cap and the bank.
+- **Resolved — no account-shared vault and no mail-based item transfer between characters.**
+  Both are deferred with the account-shared storage `10_systems/PERSISTENCE.md` declines to
+  ship; if either lands, mail attachment limits are `10_systems/social/MAIL.md`'s, not this
+  doc's.

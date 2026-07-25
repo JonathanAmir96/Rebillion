@@ -75,5 +75,5 @@ tokens (`COMBAT_FORMULA`, `WORLD_PLAN`), matching each schema's own template.
 
 ## Open Questions
 
-- None currently. Content conventions change only with their owning schema docs; unknowns go to
-  the owning doc's Open Questions per CLAUDE.md Law 4, never resolved here.
+- **None.** Content conventions change only with their owning schema docs; unknowns go to the
+  owning doc's Open Questions per CLAUDE.md Law 4, never resolved here.

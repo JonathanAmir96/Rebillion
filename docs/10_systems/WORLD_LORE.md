@@ -73,13 +73,18 @@ this primer. Until it is, Arc-2 flavor text may reference only `docs/WORLD_PLAN.
 region-section facts (see Open Questions).
 
 ## Open Questions
-- Whether the Drowned Kingdom and the Clockwork civilization are the same people at two
-  different eras (coastal capital vs. inland engine-city) or entirely unrelated is not fixed
-  here; flavor text should treat them as unrelated until an owner resolves it.
-- Whether `raid_undervault`'s flooded stores are literally connected to Sunken Depths' water
-  table (one drowning, one system) or merely a thematic echo is unresolved; content should
-  not assert a literal tunnel between them without this being settled.
-- Arc-2 lore is unwritten (§7's note): this primer needs sections for Frostpeak Isle, Arcane
-  Reach, Voidshore, the Deepway, and the longship line before their flavor text can reference
-  anything beyond `docs/WORLD_PLAN.md`'s region-section facts. Owner: this doc's owner
-  (`docs/60_agents/roles/ROLE_NARRATIVE_WRITER.md`).
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the Drowned Kingdom and the Clockwork civilization are unrelated.** Two
+  different peoples, two different ends. Making them one civilization at two eras would tie
+  every Sunken Depths flavor line to Clockwork's timeline and turn two independent mysteries
+  into one explained one — the world reads larger when not everything connects.
+- **Resolved — `raid_undervault`'s flooded stores are a thematic echo, not a literal
+  connection** to Sunken Depths' water table. Content must not assert a tunnel between them.
+  The echo is the point: water gets into ruins everywhere on this island.
+- **Resolved — arc-2 lore is authored with arc-2 flavor text, from `docs/WORLD_PLAN.md`'s
+  region-section facts.** Frostpeak, Arcane Reach, Voidshore, the Deepway and the longship line
+  each gain a §7 section written by `docs/60_agents/roles/ROLE_NARRATIVE_WRITER.md` in the same
+  batch as the region's flavor. Until a section exists, a writer works around the gap with an
+  in-world shrug (§8) rather than inventing a fact.

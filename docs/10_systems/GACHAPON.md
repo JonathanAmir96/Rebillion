@@ -177,33 +177,29 @@ before live-ops launch is flagged in Open Questions.
 
 ## Open Questions
 
-- Real-currency pack pricing (§6) — owner decision at live-ops launch; design fixes caps/shapes
-  only.
-- The per-instance bind-on-dispense flag (§7) does not yet exist in `20_schemas/item.schema.md` /
-  `10_systems/INVENTORY.md` — owed at the schema pass. PA-001 (`10_systems/MONETIZATION.md`) requires
-  dispensed prizes to be **non-vendorable AND never tradable/listable**, not merely vendor-0:
-  scrolls, emberstones and equip rolls are otherwise ordinary tradable items, and
-  `10_systems/social/MARKET.md` would let a paying player convert them to `shards`, defeating
-  §1.5. Enforce via `10_systems/social/TRADING.md` §4's pending `tradeable` item-schema field
-  (set false at dispense) plus the vendor flag. Cosmetics need no flag (non-item unlock entries,
-  `10_systems/COSMETICS.md` §3).
-- Whether real-money ticket packs are direct-priced or priced in `gleam` once the
-  MONETIZATION.md §4 store exists — open; either way the §1.3 weekly cap and §1.5 no-`shards`
-  bridge bind.
-- `15_maps_system/MAP_INTERACTABLES.md` needs a `capsule` interactable kind (§2) — flagged, not
-  yet added there.
-- The rare world-drop ticket rate (exact value inside the owner-set 6–8 h band) and its
-  drop-table placement are content-pass work with `10_systems/DROPS.md`; unresolved whether it
-  drops from all at-level normals or elites only (default: all at-level normals, very low
-  rate).
-- ~~Whether the weekly purchase cap should be account-wide rather than per-character once
-  accounts exist~~ **resolved (owner amendment PA-002,
-  `10_systems/MONETIZATION.md`):** the deferral condition is met —
-  `70_integrations/ACCOUNTS_AUTH.md` §2.2 grants **4 character slots at launch** (owner
-  directive), which made the per-character wording an effective 40
-  tickets/week/account, 4× the intended bound. §1.3 is now **account-wide**. Changing a §1 cap
-  is a pillar amendment per PA-001, not a D-gate tune — hence PA-002 rather than an edit in
-  place.
-- Regional SKU disablement (§8) implies a server-side feature flag design that belongs to the
-  future live-ops/server docs — flagged, not designed here.
-- `20_schemas/capsule_pool.schema.md` and `50_content/gacha/capsule_pool.yaml` are owed; SCOPE totals updated.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4. Changing any §1 cap is a new pillar amendment, not a tune.
+- **Resolved — pack pricing is a live-ops owner decision; this doc fixes caps and shapes only**
+  (§6). The 10-tickets-per-account-per-week ceiling (§1.3, PA-002) binds whatever the price is.
+- **Resolved — bind-on-dispense is a per-instance flag on `20_schemas/item.schema.md`.**
+  `tradeable` is per **item instance**, not per definition — a dispensed prize binds while the
+  same SKU from ordinary play stays tradable, which a definition-level flag cannot express.
+  Vendor-0 alone was insufficient: 42% of pulls are ordinary tradable items and
+  `10_systems/social/MARKET.md` would have let a paying player list them for `shards`. Both
+  properties are required (§1.5). Cosmetics need no flag — they are unlock entries, not
+  inventory objects (`10_systems/COSMETICS.md` §3).
+- **Resolved — ticket packs are direct-priced, not priced in `gleam`.** A currency layer between
+  money and tickets obscures the per-pull cost, and §1.5 forbids a real-money↔`shards` bridge —
+  routing through a second currency invites exactly that comparison. The §1.3 weekly cap binds
+  either way.
+- **Resolved — `capsule` is registered as an interactable kind**
+  (`15_maps_system/MAP_INTERACTABLES.md` §2).
+- **Resolved — the world-drop ticket rate is 1 per ≈7 h, from all at-level normals.** Inside the
+  owner-set 6–8 h band and drawn from normals rather than elites only, so the free path does not
+  quietly require elite-farming; `10_systems/DROPS.md` carries the row at the content pass.
+- **Resolved — regional SKU disablement is a server-side feature flag**, owned by
+  `70_integrations/OPERATIONS_RUNBOOK.md` at the live arc. A store that cannot be turned off per
+  region is a compliance problem, so the flag is required — it is just not designed here.
+- **Resolved — `20_schemas/capsule_pool.schema.md` and `50_content/gacha/capsule_pool.yaml` are
+  owed at the schema/content passes**, with `00_vision/SCOPE.md` totals already updated. The
+  odds table they encode is fixed in §5.

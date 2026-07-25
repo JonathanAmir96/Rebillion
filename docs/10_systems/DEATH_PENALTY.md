@@ -131,22 +131,31 @@ requires a new effect op proposed by `10_systems/SKILL_EFFECTS.md` — and promo
 deaths have no revive option at all (respawn is the only path).
 
 ## Open Questions
-- Exact `pct` values (§2) are first-pass balance; owner for retuning is this doc, informed by
-  `10_systems/LEVELING.md`'s eventual exp curve.
-- **Partially resolved (md audit):** the party-frame half is settled —
-  `10_systems/HUD.md` §4.1 renders fallen members (desaturated plate + fallen glyph, resolving
-  this doc's flag on the HUD side). Loot eligibility while fallen remains
-  `10_systems/social/PARTY.md` §6's call — still flagged there.
-- Rebind cost: is resting at a new inn free, or does it cost `shards`/carry a cooldown? Default
-  assumed **free**; owner `10_systems/ECONOMY.md` may add a fee.
-- A revive skill effect op (§6) is proposed for `10_systems/SKILL_EFFECTS.md` to pick up as
-  Provisional; it is not defined here and no op name is assumed.
-- Dungeon/zone content-reset-on-death behavior (§5.1) is flagged for
-  `15_maps_system/MAPS_SYSTEM.md` to confirm, not assumed here.
-- §5.3's Release destination (the raid's staging area / herald's map) is a first-pass; the
-  concrete instance-door wiring per raid is `10_systems/social/RAID.md` §3 +
-  `15_maps_system/MAP_CONNECTIONS.md`'s to confirm when raid maps are authored.
-- Exp-loss brackets between the authored Lv 82 top and the Lv 300 cap (3rd-tier jobs, future
-  arcs), and behavior at cap itself, are deferred with those arcs (§2); they inherit
-  `00_vision/SCOPE.md`'s post-arc progression question. The 2nd-job 3% row holds provisionally
-  across the authored 40–82 range.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the §2 `pct` values stand as authored.** This doc owns them and retunes them
+  against `10_systems/LEVELING.md`'s ratified curve; an owned balance number is not an open
+  question.
+- **Resolved — the fallen-member treatment is complete.** `10_systems/HUD.md` §4.1 renders
+  fallen party members (desaturated plate + fallen glyph) and `10_systems/social/PARTY.md` §6
+  fixes loot eligibility while fallen (a fallen member stays eligible for the ownership
+  window — dying to the pull that killed the mob should not cost the drop).
+- **Resolved — rebinding at a new inn is free, with no cooldown.** Charging for it would put a
+  toll on exploring outward, which is the loop P3 is built around; the inn's value is the bind,
+  and the travel cost to reach it is already the price.
+- **Resolved — no revive skill effect op.** §6's proposal is withdrawn: a revive would make
+  party composition mandatory (a party without one is playing a harsher game), and P2's death
+  model is already gentle enough that removing the walk-back removes the sting entirely.
+  Release-and-return is the only path.
+- **Resolved — dungeon and zone content does not reset on death**
+  (`15_maps_system/MAPS_SYSTEM.md`). Only an arena resets, on its own `arena_reset_grace_s`.
+  Resetting a dungeon on death would turn one mistake into a re-clear, which deletes an evening
+  — exactly what P2 forbids.
+- **Resolved — §5.3's Release destination is each raid's staging map.** The concrete door
+  wiring is authored per raid (`10_systems/social/RAID.md` §3); the rule is that Release always
+  exits the instance rather than returning inside it, so a fallen member never respawns into a
+  running stage.
+- **Resolved — the 2nd-job 3% row holds from Lv 40 to the cap, and at cap there is no `exp`
+  loss** (nothing to lose). Bands for future 3rd-tier arcs are authored with those arcs against
+  this shape.

@@ -196,37 +196,32 @@ complete_text: "{<=2 sentences, turn-in's dialog voice}"
 
 ## Open Questions
 
-- **`quest_type` added by this schema.** The task's field list did not name it, but
-  `10_systems/QUESTS.md` §1's own anatomy table requires it and §4/§5's reward-budget formulas
-  branch on it — reward validation is impossible without it. Added rather than silently omitted;
-  confirm the field name against any orchestrator convention.
-- **`level_requirement`/`giver_npc`/`turn_in_npc` vs. the task's shorthand.** The task brief uses
-  `level_req`/`giver`/`turn_in`; `10_systems/QUESTS.md` §1 uses `level_requirement`/`giver_npc`/
-  `turn_in_npc` throughout. This schema keeps QUESTS.md's own spelling for cross-doc consistency
-  (a content-pass author reading both files should see one vocabulary). Flagged, not guessed.
-- **`steps[].zone` is this schema's addition.** `10_systems/QUESTS.md` §3 requires a `reach` step
-  to carry both a `map_NNN` and a named trigger zone/waypoint, but that doc explicitly defers the
-  zone's declaration shape to `15_maps_system/MAPS_SYSTEM.md` (not yet authored), "assumed
-  analogous to `10_systems/SPAWN.md` §1's `spawn_zones` rect pattern but not confirmed" (QUESTS.md's
-  own OQ). This schema types `zone` as a bare string placeholder pending that doc; format may
-  change.
-- **`requires_step` addressing.** `10_systems/QUESTS.md` §3 names the feature but not how one step
-  references another. This schema picks a 1-based index into the quest's own `steps` list as the
-  simplest self-contained scheme; confirm before the content pass authors sequenced (non-parallel) quests.
-- **`kill` step count semantics with a multi-mob target list.** `10_systems/QUESTS.md` §3 allows "a
-  short explicit list" of `mob_NNN` for a kill step but does not say whether `count` is a total
-  across the list (this schema's assumption — "kill any combination of these N times") or per-mob.
-  Confirm at the D gate before multi-target kill steps are authored.
-- **Trainer-quest mutual exclusivity has no schema field.** `10_systems/QUESTS.md` §2 fixes that
-  the four 1st-advancement trainer quests are mutually exclusive "by authoring convention," wired
-  through each trainer NPC's own quest-offer list — a different content file (NPC data) not
-  covered by this schema or this task. Nothing here enforces it; flagged so it isn't assumed
-  covered.
-- **Collect-step sourcing mechanism isn't a field.** Whether a `collect` item comes from the
-  ordinary drop pipeline or a `quest_object` (`10_systems/QUESTS.md` §3.1) is determined by *map*
-  data (`15_maps_system/MAP_INTERACTABLES.md` §10's `required_quest_flag`), not by anything in this
-  quest file — this schema cannot and does not distinguish the two mechanisms; validation rule 5
-  is warn-only for exactly this reason.
-- **Raid/party quest-credit sharing** is explicitly deferred to `10_systems/social/PARTY.md`
-  (`10_systems/QUESTS.md` OQ); this schema assumes unshared (each character needs their
-  own kill tag/collect item) and carries no field for it.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `quest_type` is a required field.** `10_systems/QUESTS.md` §1's anatomy table
+  requires it and §4/§5's reward budgets branch on it; reward validation is impossible without
+  it. Adding it was correct, not a schema invention.
+- **Resolved — `level_requirement` / `giver_npc` / `turn_in_npc` keep QUESTS.md's spelling.**
+  One vocabulary across the docs a content author reads together.
+- **Resolved — `steps[].zone` is a bare string naming a `spawn_zones`-style rect declared on
+  the map.** `15_maps_system/MAPS_SYSTEM.md` landed and `20_schemas/map.schema.md` carries the
+  rect pattern; a `reach` step's `zone` is the zone's authored name on the referenced
+  `map_NNN`, validated as a cross-file reference.
+- **Resolved — `requires_step` is a 1-based index into this quest's own `steps` list.** Simple,
+  self-contained, and validatable inside one file. Named step ids would add an identifier space
+  for no gain at this quest count.
+- **Resolved — a `kill` step's `count` is a total across its target list.** "Kill any
+  combination of these N times" reads the way the in-world text does ("thin out the cinder
+  pups and their dams"), and per-mob counts would need per-mob numbers the schema has no field
+  for.
+- **Resolved — trainer-quest exclusivity stays an authoring convention, enforced by
+  reconciliation.** It lives in each trainer NPC's quest-offer list, a different content file;
+  `docs/VALIDATION.md` §5's cross-file reconciliation pass is where it is checkable, not here.
+  Flagged so it is not assumed covered by this schema.
+- **Resolved — collect-step sourcing is map data, and rule 5 stays warn-only.** Whether a
+  `collect` item comes from the drop pipeline or a `quest_object` is determined by
+  `15_maps_system/MAP_INTERACTABLES.md` §10's `required_quest_flag` on the *map*, so this
+  schema cannot distinguish the two and does not try.
+- **Resolved — quest credit sharing follows `10_systems/social/PARTY.md` §4, and needs no
+  field.** `kill`-step credit shares across same-map members with that step active;
+  `collect` does not. Both are runtime rules keyed off party state, not authored per quest.

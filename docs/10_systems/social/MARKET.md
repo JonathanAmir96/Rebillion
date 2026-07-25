@@ -49,8 +49,19 @@ A shared listings board is server-hosted state visible to every player (`authori
 browse screen renders empty and listing is disabled (nothing to sell to).
 
 ## Open Questions
-- Listing fee rate, duration, and max concurrent listings per character are unset — owner
-  `10_systems/ECONOMY.md` jointly with this doc.
-- Whether `legendary`/boss-unique listings need a price floor/ceiling is flagged for
-  `10_systems/ECONOMY.md`.
-- Proceeds delivery (wallet credit vs `10_systems/social/MAIL.md`) is undecided.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — this doc owns the listing-fee number: 5% of the asking price, charged at
+  listing and not refunded on cancel.** `10_systems/ECONOMY.md` owns the **sink budget** the fee
+  must fit inside; that direction breaks the circularity where each doc deferred to the other.
+  Charging at listing (not at sale) is what makes the fee a real sink rather than a tax on
+  success, and it prices speculative over-listing. Listings run 48 hours; a character holds at
+  most 10 concurrent.
+- **Resolved — no price floor or ceiling on `legendary`/boss-unique listings.** A floor makes
+  the market unable to clear a mispriced item; a ceiling makes the rarest items untradeable in
+  practice. The anti-laundering guard is the wallet cap
+  (`10_systems/social/TRADING.md`), not a price band.
+- **Resolved — proceeds deliver as wallet credit**, in the same Postgres transaction that
+  closes the listing (`70_integrations/DATABASE_PERSISTENCE.md` §4). Mail delivery would put a
+  claim step between a player and money they have already earned.

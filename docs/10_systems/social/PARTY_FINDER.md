@@ -148,26 +148,23 @@ designed-now / stubbed-now shape, not a missing feature.
 
 ## Open Questions
 
-- **Resolved (md audit): `activity` enum tokenization.** All five §2.1 values
-  (`field_hunt` · `raid` · `quest` · `boss` · `social`) are canonical GLOSSARY tokens — see
-  `00_vision/GLOSSARY.md` "Party-finder activity" (owner: this doc). No Provisional entries needed.
-- **Party-finder keybind.** `10_systems/CONTROLS.md` §1 reserves no key or gamepad button for the
-  §5 panel toggle. A key must be minted there (its "Open Questions" already tracks an undecided
-  spare key). Handoff to `10_systems/CONTROLS.md`; until then the panel is town-menu-openable only.
-- **Anti-abuse specifics (§4).** Listing lifetime/expiry window, the exact post/request rate limits,
-  and whether the note field routes through `10_systems/social/CHAT.md`'s moderation are all
-  first-pass and unsettled. Owner: this doc with the backend social suite
-  (`70_integrations/CHAT_SOCIAL_BACKEND.md`) once the balance/backend pass reaches it.
-- **Travel convenience.** Whether accepting a request should ever offer a teleport/summon shortcut
-  to the group (vs. §3's default of honoring the world graph — coach/longship/on-foot travel) is
-  deliberately unresolved. Default: **no** auto-teleport; grouping still costs travel. Owner: this
-  doc with `docs/WORLD_PLAN.md`'s travel-economy owners (`10_systems/ECONOMY.md`).
-- **Hub affordances (§6).** Whether the hangout hubs should carry an in-world board object or a
-  matchmaker NPC beyond the global panel is not designed this pass; default is panel-only, hubs are
-  designation-only. Owner: this doc with `docs/WORLD_PLAN.md`.
-- **README reachability handoff.** This doc is reachable from `README.md` through
-  `00_vision/GLOSSARY.md`'s `party_finder` owner reference (per the connectivity law and
-  `tools/md_graph.py`), and through its sibling social docs. `README.md`'s "Start here" indexes
-  `docs/10_systems/` as a directory, not individual social docs, so there is **no per-doc social
-  index line to extend** — README was intentionally not edited. If the producer later adds an
-  enumerated social-docs index line, link this doc from it and re-run `tools/md_graph.py`.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the panel opens on `RT` (gamepad) and `P` (keyboard)**
+  (`10_systems/CONTROLS.md` §1). No longer town-menu-only.
+- **Resolved — listings expire after 30 minutes; posting is limited to 1 per 60 s and requests
+  to 5 per minute; the note field routes through the same filter as
+  `10_systems/social/CHAT.md`.** The note is player-authored text broadcast to strangers, so it
+  gets the chat pipeline's treatment rather than its own
+  (`70_integrations/CHAT_SOCIAL_BACKEND.md` §2).
+- **Resolved — no auto-teleport or summon on accept.** Grouping still costs travel (§3 honors
+  the world graph — coach, longship, on foot). A summon shortcut would make the paid travel
+  network optional for anyone in a party, which is most of the endgame, and P3's walkable ring
+  is the thing it would bypass.
+- **Resolved — hangout hubs are designation-only; the global panel is the whole surface.** An
+  in-world board or matchmaker NPC would be a second entry point to the same list, and the hubs'
+  value is that people are already standing there.
+- **Resolved — README reachability holds** through `00_vision/GLOSSARY.md`'s `party_finder`
+  owner reference and this doc's social siblings; `README.md` indexes `docs/10_systems/` as a
+  directory, so there is no per-doc social index line to extend and README was correctly not
+  edited.

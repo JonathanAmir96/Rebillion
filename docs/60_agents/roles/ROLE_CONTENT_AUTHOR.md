@@ -28,4 +28,5 @@ outside the assigned ID range; guess a missing manifest value.
 **Escalation:** the batch lead (Sonnet) that issued the manifest.
 
 ## Open Questions
-- None.
+
+- **None.** Role scope changes go through `docs/60_agents/roles/ORG.md`, not this file.

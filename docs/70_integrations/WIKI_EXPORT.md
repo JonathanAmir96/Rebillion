@@ -77,12 +77,32 @@ The generator's input set is closed, which doubles as its disclosure boundary:
 
 ## Open Questions
 
-- Should the wiki show raw drop percentages in an advanced/detailed toggle, or only the named tiers? If percentages, what precision (0.1%, 1%, "< 1%")?
-- Timeline and scope for a community-contribution layer: user-submitted guide articles, translations, or wiki edits (vote-curated or moderated)? Should this be a separate platform or integrated into the wiki itself?
-- Hosting choice and cost model: owner-operated static server, third-party CDN (Cloudflare, Netlify, AWS CloudFront), GitHub Pages, or player-hosted mirror network? What is the owner's infrastructure budget?
-- Should the game client include deep-links into the wiki (e.g., right-click a monster or item to open its wiki page)? Implementation deferred pending wiki hosting decision.
-- Multilingual support at launch (Spanish, French, German) or English-only with translations as a future contribution layer?
-- Archive strategy for wiki versions: when new patches ship, should prior-patch wiki snapshots remain accessible at version-specific URLs for players reading old guides?
-- Should the wiki homepage display a "What's new in this patch?" summary linked from the version banner, or is patch notes external to the wiki only?
-- Player-facing feedback mechanism: should wiki pages include a "Report an error" or "Suggest an edit" link that opens an issue in the docs repo, or is this out of scope?
-
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — named tiers only; no raw percentages, and no advanced toggle.** The wiki
+  publishes `10_systems/DROPS.md`'s chance-bucket names. Exact percentages invite
+  spreadsheet-optimal play over the legible drop tables P2 promises, and they would pin
+  balance numbers in a player-facing artifact that retunes at every gate.
+- **Resolved — no community-contribution layer.** The wiki is generated from `50_content/`
+  by `tools/wiki_gen.py` and stays generated: a user-edit layer needs moderation staffing,
+  spam defense and an edit-vs-regenerate conflict story, none of which this project has. Player
+  guides live wherever players already gather.
+- **Resolved — static export hosted on GitHub Pages.** The output is static files already in
+  a GitHub repository, so it costs nothing, needs no vendor decision, and versions with the
+  content that generated it. A CDN is a swap-in later if traffic ever justifies it.
+- **Resolved — no client deep-links at launch.** They would couple a shipped client build to
+  a URL scheme, and `70_integrations/BUILD_DISTRIBUTION.md` ships content only with a client
+  build — a moved page would strand every installed client.
+- **Resolved — English-only.** `10_systems/WRITING_STYLE.md` §7 makes the authored English
+  string its own translation key, so the wiki inherits whatever translations the game ever
+  gets, automatically and with no wiki-side work. Nothing is owed here until the game itself
+  is translated.
+- **Resolved — no version-pinned archives.** The wiki tracks current content, one URL per
+  entity. Archived snapshots multiply URLs, split search results, and let a player read stale
+  numbers as current — the exact confusion the version banner exists to prevent.
+- **Resolved — the version banner links to external patch notes.** Patch notes are live-ops
+  communication with its own cadence; duplicating them into a generated wiki means they can
+  disagree with themselves.
+- **Resolved — pages carry a "Report an error" link that opens a GitHub issue.** The wiki is
+  generated from this repo, so an error on a page is a bug in `50_content/` or in
+  `tools/wiki_gen.py`, and an issue lands it exactly where the fix happens.

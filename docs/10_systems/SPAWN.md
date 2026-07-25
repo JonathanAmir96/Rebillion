@@ -163,25 +163,19 @@ the instance, per the boss respawn decision in §3 and the re-entry model in
 `10_systems/social/RAID.md` §5.
 
 ## Open Questions
-- **Resolved (contradiction fix):** §2 is re-anchored to a fixed world-space unit
-  (per 20 tiles of walkable extent) instead of "per screen-width," removing the dependency on the
-  undecided default camera zoom (`10_systems/CAMERA.md` §5 Open Question) and covering the full
-  dynamic range of map sizes. If CAMERA later locks a zoom whose visible width differs sharply
-  from ≈20 tiles, revisit the *feel* of the per-unit numbers — the unit itself no longer moves.
-- How the validator computes `walkable_extent_tiles` from a map file (sum of foothold segment
-  lengths at design granularity) is a `20_schemas/map.schema.md` / `tools/` implementation detail;
-  flagged for the validator owner.
-- `target_count`/`max_concurrent` defaults (§2, §4) are first-pass and tunable per region once
-  the content pass populates real zones.
-- **Resolved (owner ruling): the absolute-count spawn model is adopted.** §1 now
-  carries the `20_schemas/map.schema.md` `{mob, count}` shape (target-population maintenance;
-  `target_count` = sum) — the model all minted content-pass maps already use. The old weighted-random
-  sketch is retired.
-- **Resolved:** the town/interior combat-free rule (§2) is confirmed and owned by
-  `15_maps_system/MAPS_SYSTEM.md` §6; if that doc ever allows interior combat, §2's table needs
-  a row.
-- Whether the regional-boss "arena-entry instanced" mechanism (§3) is a true per-player instance
-  or a shared arena that resets on empty is left to `15_maps_system/MAPS_SYSTEM.md`; both satisfy
-  this doc's "no long timer" intent.
-- Raid add-wave count/pacing is not budgeted here — it is authored per-boss in content-pass monster
-  data, not a SPAWN.md rule.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `walkable_extent_tiles` is the summed length of foothold segments at design
+  granularity**, computed by `tools/validate.py` from the map's authored footholds
+  (`20_schemas/map.schema.md`). One definition, in the validator that uses it.
+- **Resolved — the §2/§4 `target_count`/`max_concurrent` defaults stand.** They are this doc's
+  own and tune per region as the content pass populates real zones; a zone that needs a
+  different value authors it, which is what the per-zone field is for.
+- **Resolved — regional boss arenas are shared and reset on empty**, not per-player instances
+  (`15_maps_system/MAPS_SYSTEM.md` §8's `arena_reset_grace_s`). Both satisfied this doc's
+  no-long-timer intent; a shared arena is chosen because a per-player instance would make the
+  eleven world bosses invisible to everyone else, which costs the world its populated feel (P3)
+  for no gain — raids are where instancing earns its keep.
+- **Resolved — raid add-waves are authored per boss in monster data**, not budgeted here. §7
+  is correct that wave spawning is a boss's `phases[].added_abilities`, not a SPAWN concept.

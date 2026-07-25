@@ -163,24 +163,25 @@ enforcement shape as GLOSSARY tokens even though `bgm`/`amb`/`sfx` tags are not 
 
 ## Open Questions
 
-- Footstep/movement SFX (material-dependent, tied to `terrain_chunk`/foothold surface) is not
-  scoped in this pass — flag for a future revision once `15_maps_system/MAP_TRAVERSAL.md`'s
-  foothold-material vocabulary is finalized; no family name is assumed here.
-- Do the raids (roster: `10_systems/social/RAID.md` §2) need bespoke instance `bgm` distinct
-  from their host region's dungeon/arena tags, or do they simply reuse the host region's identity
-  per §3/§8? Default assumed here: reuse host-region tags; flag for
-  `10_systems/social/RAID.md` to confirm or override. `raid_orrery` (added) makes the
-  default cheaper still: its stage maps *are* R10 open dungeons (`RAID.md` §4), so a bespoke
-  instance tag there would need an entry-context switch on one `map_NNN`, not just a new tag.
-- Per-status SFX granularity (§5's `sfx_status_apply`/`cleanse` pair vs. a richer set split by
-  `10_systems/STATUS_EFFECTS.md`'s cleanse-tag families) is deferred to the 40_assets catalog pass;
-  default here is the generic two-family policy unless that pass finds it insufficient.
-- Whether `sfx_ui_navigate` needs a distinct cue per `10_systems/HUD.md` frame variant (e.g.
-  `frame_slot` grid nav vs. chat input) or one shared cue for all UI navigation — default assumed
-  here is one shared cue; flag for a HUD.md-side confirmation if playtesting disagrees.
-- The three arc-2 region rows in §3 (R9–R11, mood words marked first-pass) and §9's
-  Deepway/longship crossing beats are first-pass identities authored against
-  `docs/WORLD_PLAN.md`'s Arc-2 region briefs; the tags match the minted content-pass map files
-  (incl. the `amb_arcane_hum`/`amb_void_hum` textures those files introduced), but the musical
-  descriptions await the `40_assets/` catalog pass — and MAP_CONNECTIONS.md's transit-model
-  answer — before being treated as settled.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — footstep SFX key off the foothold's terrain family, authored in the catalog
+  pass.** `15_maps_system/MAP_TRAVERSAL.md`'s footholds carry a terrain chunk whose biome is
+  already known per map, so the family is `sfx_step_<biome>` — derived from data that exists,
+  with no new foothold-material vocabulary needed.
+- **Resolved — raids reuse their host region's `bgm`/`ambience` tags.** No bespoke instance
+  audio: `raid_orrery`'s stage maps *are* R10 open dungeons (`10_systems/social/RAID.md` §4),
+  so a bespoke tag there would need an entry-context switch on a single `map_NNN` — real
+  runtime surface for one cue. The finale arena's existing boss tag already marks the moment
+  that matters.
+- **Resolved — two status SFX families, `sfx_status_apply` and `sfx_status_cleanse`.** Splitting
+  by `10_systems/STATUS_EFFECTS.md`'s six cleanse-tag families would mint twelve cues to
+  distinguish states the HUD already distinguishes by icon; the generic pair plus the icon is
+  enough to read.
+- **Resolved — one shared `sfx_ui_navigate` cue for every frame variant.** Per-variant cues
+  make navigation sound inconsistent rather than informative; the visual focus ring is what
+  tells the player where they are.
+- **Resolved — the arc-2 region rows and crossing beats stand as authored.** §3's R9–R11 mood
+  words and §9's Deepway/longship beats match the minted content-pass map files, including the
+  `amb_arcane_hum`/`amb_void_hum` textures those files introduced. The musical realization is
+  the catalog pass's craft work against these identities, not a further design decision.

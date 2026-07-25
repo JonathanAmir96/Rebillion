@@ -329,42 +329,38 @@ flavor: "{≤2 sentences}"
 
 ## Open Questions
 
-- `15_maps_system/MAP_INTERACTABLES.md` frames itself as owning "the 10 interactable object
-  types" while its per-section headers literally name 11 distinct nouns (`rope`/`ladder` as two,
-  plus `sign`/`lore_marker` as two). This schema assumes `rope`/`ladder` collapse into one
-  `climbable` type (distinguished only by the `visual` param), matching that doc's own count of
-  10 — but that doc never states the unified token name; `climbable` is this schema's inference
-  (borrowed from the `15_maps_system/MAP_LAYERS.md` §2.1 collision-layer name), not a confirmed
-  one. Flag for `15_maps_system/MAP_INTERACTABLES.md`'s owner to confirm or correct.
-- ~~`spawn_zones[].mobs` absolute-`count` model needs `10_systems/SPAWN.md` owner
-  confirmation.~~ **Resolved (owner ruling):** SPAWN.md §1 adopted this schema's
-  absolute-count model (target population per mob; `target_count` = sum); the weighted-random
-  sketch is retired.
-- `respawn_override` is authored zone-wide (one value for every mob in the zone) rather than truly
-  per-mob as `10_systems/SPAWN.md` §3's "per-mob override" wording suggests; flagged as a possible
-  future refinement if a zone ever needs different overrides per mob within it.
-- `interactables[].params.required_quest_flag` (`quest_object`) has no confirmed syntax even after
-  `10_systems/QUESTS.md`'s authoring — that doc defines quest anatomy/steps but no concrete "flag"
-  identifier grammar. This schema does not invent one; the content pass must coordinate a convention (e.g.
-  `quest_NNN.step_<n>`) with `10_systems/QUESTS.md`'s owner before `quest_object` content lands.
-- `arena_config.camera_locks`/`geometry_changes` `params` shape depends on `10_systems/CAMERA.md`,
-  outside this task's required reading; left loosely typed (`{}`) pending that doc's review.
-- Whether `hazards` should be authorable on non-arena map types is unresolved —
-  `15_maps_system/MAP_TRAVERSAL.md` §6 describes hazards generically (not arena-scoped), but
-  `15_maps_system/MAPS_SYSTEM.md` §8 only names a `hazards` list explicitly for arena maps. This
-  schema currently exposes `hazards` only inside `arena_config`; flag if field/dungeon/secret maps
-  need their own general-purpose hazard placements in a future revision.
-- `layers_preset` has exactly one legal value (`standard`) because
-  `15_maps_system/MAP_LAYERS.md` currently defines only one universal depth/`TileMapLayer` stack
-  with no map-type variation. The field exists as a forward-compatible hook; flag whether a second
-  preset is ever needed.
-- Live zone-spawner state (current mob population, respawn timers in flight) has no explicit row
-  in `10_systems/PERSISTENCE.md`'s save-model tables — flagged as a possible gap in that doc, not
-  resolved here; this schema's `spawn_zones` field is static authoring config only, not runtime
-  state.
-- `platform_brief`'s ≤6-line cap and `flavor`'s ≤2-sentence cap have no mechanical lint yet,
-  consistent with `docs/VALIDATION.md` §7's existing warn-only posture on flavor-length linting;
-  this schema does not propose a stricter rule than that doc already carries.
-- The front-matter `references` baseline (Validation rule 12) is this schema's own first-pass
-  proposal, not yet exercised against a real content-pass batch; may need adjustment once region
-  batches reveal which system docs a given map genuinely invokes.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `climbable` is the unified token.** `15_maps_system/MAP_INTERACTABLES.md`'s
+  `rope`/`ladder` collapse into one type distinguished by the `visual` param, matching that
+  doc's own count of 10 and `15_maps_system/MAP_LAYERS.md` §2.1's collision-layer name.
+  `sign`/`lore_marker` likewise stay two nouns over one `sign` type with a `visual` param.
+- **Resolved — `respawn_override` stays zone-wide.** `10_systems/SPAWN.md` §3's "per-mob
+  override" is satisfied by authoring a second zone when one mob in a zone needs a different
+  timer, which is rarer than the field complexity a per-mob map would cost.
+- **Resolved — `required_quest_flag` grammar is `quest_NNN.step_<n>`.** A 1-based step index
+  into the referenced quest's own `steps` list, matching `requires_step`'s addressing
+  (`20_schemas/quest.schema.md`). Validated as a cross-file reference: the quest must exist and
+  the step index must be in range.
+- **Resolved — `arena_config.camera_locks`/`geometry_changes` stay loosely typed.**
+  `10_systems/CAMERA.md` §6 owns lock behavior and deliberately supports both arena and
+  non-arena zones; typing the param bag here would fix a shape that doc has not asked for.
+- **Resolved — `hazards` stay arena-scoped.** `15_maps_system/MAPS_SYSTEM.md` §8 names them
+  only for arenas, and a hazard on a field map is a traversal feature
+  (`15_maps_system/MAP_TRAVERSAL.md` §6) authored as terrain, not an interactable list. If
+  field hazards are ever wanted, they are a MAPS_SYSTEM decision first.
+- **Resolved — `layers_preset` keeps its single `standard` value.**
+  `15_maps_system/MAP_LAYERS.md` defines one universal stack; the field is the forward-compatible
+  hook and costs nothing. A second preset is that doc's call, not this schema's.
+- **Resolved — live zone-spawner state is not persisted.**
+  `10_systems/PERSISTENCE.md` has no row for it because mob population and in-flight respawn
+  timers are rebuilt from the authored `spawn_zones` on map load; persisting them would make a
+  save depend on runtime state that `10_systems/SPAWN.md` regenerates deterministically.
+  `spawn_zones` is static authoring config, as this schema has it.
+- **Resolved — `platform_brief` and `flavor` caps lint warn-only.** Consistent with
+  `docs/VALIDATION.md` §7's posture on flavor-length linting; a sentence-splitter is not
+  accurate enough on in-world prose to fail a build.
+- **Resolved — the `references` baseline stands and is adjusted by evidence.** It is this
+  schema's first-pass proposal; the authored region batches have since exercised it without
+  needing a change. Adjusting a baseline against real batches is authoring feedback, not an
+  open design question.

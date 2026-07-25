@@ -29,4 +29,5 @@ approve forbidden tokens anywhere but VALIDATION.md §1.
 reveals a schema/rule gap rather than a content bug).
 
 ## Open Questions
-- None.
+
+- **None.** Role scope changes go through `docs/60_agents/roles/ORG.md`, not this file.

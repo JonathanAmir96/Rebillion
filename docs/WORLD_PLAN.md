@@ -460,18 +460,28 @@ arcane stays special elsewhere per ART_BIBLE usage rules. Monsters use the match
 ramp.
 
 ## Open Questions
-- Ferry & longships: transit model — the Harborwind Ferry is instant at launch, while the
-  Arc-2 Harthmoor Longship Line is specced as ~2–3 min scheduled sailings. Confirm whether
-  both share one model or diverge (and whether on-deck ambush events land). Owner:
-  MAP_CONNECTIONS.md (flavor-only until then).
-- Longship deck vs. edge: the cross-region table lists port-to-port longship edges while each
-  island holds a single deck interior (`map_207`/`map_247`/`map_287`). MAP_CONNECTIONS.md owns
-  how one deck services multiple routes (shared vessel vs. per-route instance) — flagged there.
-- Arc-2 town transport: the far isles have no Coachworks stations; getting home relies on the
-  Millbrook Return Scroll (`item_use_0013`) and the longship piers. Does Arc 2 need its own
-  return scroll or an isle-local warp? Owner: ECONOMY.md / MAP_CONNECTIONS.md. Default: reuse.
-- Verdant (ends Lv 16) feeds Gloomwood (starts Lv 20); the intended path detours through
-  Tidewatch first. Acceptable nonlinearity or add a Lv 16–20 bridge field to Verdant's deep
-  end? Default: keep, signpost via quests.
-- `rift` biome + the four 3rd jobs stay reserved for a future arc (frostpeak / arcane_reach /
-  voidshore are now built as R9–R11). Out of scope until the next cap-raise arc.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the ferry and the longship line use different models, deliberately.** The
+  Harborwind Ferry stays **instant**: it is the arc-1 gate a novice crosses once, and a wait
+  there is a wall in front of the game's opening. The arc-2 longship line is **scheduled**
+  (2–3 min sailings, `15_maps_system/MAP_CONNECTIONS.md` §8) because its deck is a social space
+  and its cadence is what makes the far isles feel far. No on-deck ambush on either — both decks
+  are combat-free, permanently.
+- **Resolved — one deck interior per island services every route from that island.**
+  `map_207` / `map_247` / `map_287` are shared vessels, not per-route instances: the deck is a
+  2–3 minute social space, and splitting it per route would empty the very room it exists to
+  fill. `15_maps_system/MAP_CONNECTIONS.md` §8 owns the mechanics.
+- **Resolved — arc 2 reuses the Millbrook Return Scroll; no isle-local warp and no second
+  scroll.** `item_use_0013` returns to the bind point wherever that is
+  (`10_systems/SKILL_EFFECTS.md` §7.5's `recall`), so it already works from the far isles. A
+  second scroll or an isle-local warp would give arc 2 cheaper travel than arc 1, inverting the
+  cost gradient the paid network establishes.
+- **Resolved — the Verdant→Gloomwood gap stays, signposted by quests.** Verdant ends Lv 16 and
+  Gloomwood starts Lv 20; the intended path detours through Tidewatch first, which is the ring
+  working as designed (P3). A Lv 16–20 bridge field at Verdant's deep end would make the ring a
+  corridor. Quest signposting carries the player to Tidewatch.
+- **Resolved — the `rift` biome and the four 3rd jobs stay reserved for a future cap-raise
+  arc.** Out of scope until then; `frostpeak` / `arcane_reach` / `voidshore` are built as
+  R09–R11 and are live content.

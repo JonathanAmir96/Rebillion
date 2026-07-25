@@ -283,32 +283,29 @@ One folder per `mob_NNN`/`npc_NNN` (rather than a flat `monsters/mob_010.png` al
 
 ## Open Questions
 
-- **`ENGINEERING_STANDARDS.md`'s "SPRITE_PIPELINE/SPRITESHEET_SPEC" citation names two docs.**
-  Only this file exists in the tree; whether `SPRITE_PIPELINE` is an alternate/legacy name for this
-  same doc, or a distinct, not-yet-authored companion (e.g., the frames→atlas build tooling of §1,
-  as opposed to this doc's static contract), is unconfirmed. This doc treats itself as satisfying
-  that citation; flagged for `ENGINEERING_STANDARDS.md`'s owner to reconcile the name.
-- **Player has no registered `entity_id`.** Inherits `40_assets/ANIMATION_STATES.md`'s own flagged
-  gap (no ID prefix, no `player.schema.md`). This doc's `player/` folder and manifest `id` use the
-  placeholder literal `player` illustratively only; the real convention (a minted prefix, or the
-  job-line tokens doubling as `entity_id`) is that doc's open question, not resolved here.
-- **Resolved (owner directive, amendment AB-003).** ~~Telegraph/phase_shift/spawn budgets are
-  still proposed.~~ Blessed **unchanged** into `40_assets/ART_BIBLE.yaml` `animation.frame_budgets`,
-  so this doc's §2.3 worked examples need **no recompute** — the blessed numbers equal the
-  proposed ones.
-- **Column-count policy is this doc's own simplicity call.** §2.2's full-width-rows decision (versus
-  tighter ragged packing) trades sheet footprint for a fixed column-equals-frame-index invariant.
-  Flag if a future texture-memory budget pass wants the tighter layout instead.
-- **Per-ability clip granularity does not exist yet.** `20_schemas/monster.schema.md` `abilities[]`
-  rows carry no clip id of their own — every elite/boss ability that plays through `cast` (or
-  `attack`) shares that one state row's `hit_frame`/frame count in this doc's manifest.
-  `40_assets/SKILL_ANIMATION.md` is now authored and covers player skills; whether a parallel
-  per-ability animation-id layer is needed for monster kits is not resolved here.
-- **`docs/VALIDATION.md` has no check for this manifest.** §6 there validates an entity's
-  `animation_states` field and skill `animation` ID naming, but nothing yet checks the atlas
-  manifest sidecar itself (power-of-two dimensions, `hit_frame` present on every `attack`/`cast` row,
-  `states` keys agreeing with the entity's own `animation_states` list). Flagged for
-  `docs/VALIDATION.md`'s owner to extend §6 (or add a check) once this contract is in active use.
-- **Packing tool ownership is unassigned.** Whether the frames→atlas build step (§1) is a content-pass
-  content-authoring tool or a coding-pass utility is not settled by any doc read for this
-  task; flagged for `60_agents/` scoping.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `SPRITE_PIPELINE` never existed and is retired tree-wide** (amendment ES-004,
+  `30_engineering/ENGINEERING_STANDARDS.md`). This doc satisfies that citation; the name is
+  struck rather than left for this file to self-appoint against.
+- **Resolved — the player needs no registered `entity_id`.**
+  `40_assets/CHARACTER_COMPOSITING.md` §6 fixes export naming per **part** (`style_*` /
+  `item_equip_NNNN`), so there is no monolithic player sheet to name. The illustrative `player/`
+  folder and manifest `id` in this doc are exactly that — illustrative.
+- **Resolved — full-width rows stay.** §2.2's column-equals-frame-index invariant is worth more
+  than the footprint a ragged pack would save: it makes a frame addressable by arithmetic
+  instead of a lookup table, and texture memory is not the binding constraint at 32px cells.
+- **Resolved — monster abilities share their state row's clip.** Every elite/boss ability that
+  plays through `cast` (or `attack`) uses that row's `hit_frame` and frame count; no per-ability
+  animation-id layer is added. `40_assets/SKILL_ANIMATION.md`'s per-skill ids exist because
+  player skills are the ones a player composes and reads; a boss kit is authored as a whole.
+- **Resolved — the manifest check is specified here and lands with the first manifest.** No
+  atlas manifest exists in `50_content/` yet (the art pass has not run), so the check has
+  nothing to validate and is deliberately **not** written into `docs/VALIDATION.md` as a
+  documented-but-absent rule. Its content is fixed now so it cannot drift: power-of-two
+  dimensions, `hit_frame` present on every `attack`/`cast` row, and `states` keys agreeing with
+  the entity's own `animation_states` list. It is added to §6 in the same commit as the first
+  manifest, never before.
+- **Resolved — the frames→atlas packer is a coding-pass utility**
+  (`70_integrations/ART_GENERATION_RUNBOOK.md`). Packing is deterministic from the frames plus
+  this contract, so it must be re-runnable without spending generation credit.

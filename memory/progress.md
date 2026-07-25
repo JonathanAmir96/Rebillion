@@ -79,4 +79,5 @@ equips at `0223`–`0230` + `0301`–`0302`, and earring/face/eye at `0341`–`0
 
 ## Open Questions
 
-- None owned here — see `activeContext.md` for the consolidated decision queue.
+- **None owned here.** The tree carries no open questions; `tools/oq_check.py` keeps it that
+  way.

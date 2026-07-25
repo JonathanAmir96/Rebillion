@@ -117,10 +117,16 @@ shrug: "no one rightly knows") until an owner resolves it
 (`docs/60_agents/roles/ROLE_NARRATIVE_WRITER.md` — "Never: invent world facts").
 
 ## Open Questions
-- Item flavor has no schema-fixed length cap yet (no `item.schema.md` was in this doc's
-  reading list); §5 assumes the same ≤2-sentence norm by house style until an item schema
-  owner confirms or overrides it.
-- Whether portrait-less NPCs (`npc.schema.md`'s own Open Question on the `portrait` token's
-  ownership) need a written physical-description convention for artless flavor text is
-  unresolved; default for now is no explicit physical description in `flavor` unless
-  plot-relevant.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — item `flavor` caps at ≤2 sentences**, the same house norm as every other
+  player-facing field. `20_schemas/item.schema.md` carries the cap and
+  `docs/VALIDATION.md` §7 lints it warn-only, matching the other five fields in §5's table.
+- **Resolved — no written physical-description convention for portrait-less NPCs.** `flavor`
+  carries no explicit physical description unless it is plot-relevant. A description written to
+  substitute for missing art competes with the art when it arrives, and §1's voice is about how
+  someone speaks and lives, not how they look.
+- **Resolved — localization: the authored English string is its own translation key** (§7), the
+  gettext `msgid` convention Godot's `TranslationServer` consumes directly. No content changes,
+  no schema changes, no `name_key` field.

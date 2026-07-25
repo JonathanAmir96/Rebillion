@@ -500,74 +500,43 @@ it. Each carries one signature flourish keyed to its raid's `raid_signature`.
 
 ## Open Questions
 
-- **Residual affix contribution from the three new accessory slots (owed to the balance pass).**
-  §9's primary pool is genuinely conserved, and §10's restricted eligibility keeps `earring`/
-  `face_accessory`/`eye_accessory` off crit and flat `power`. What is *not* conserved is the affix
-  **line count**: thirteen worn positions roll three more lines than eleven did at the same rarity.
-  At the authored `uncommon` tier that is 3 extra lines from the low-pe menu — at Lv 78,
-  `+essence`(95) + `+life`(209) + `+precision`(57) ≈ 5.7 + 6.3 + 11.4 = **23.4 pe**, against a
-  full-set total in the hundreds. Small, but real, and it grows if these slots are ever authored at
-  `rare`+. Conserving it properly means re-splitting §10's per-rarity line budget across worn
-  positions, which is a deeper change than this wave should make unilaterally. Measure it at the
-  balance pass against `10_systems/COMBAT_FORMULA.md` §15's `power_ref`; if it matters, the lever
-  is the rarity ceiling on these three slots, not the §9 pool.
-- **Half-integer rounding is not consistent across this doc's tables (pre-existing, flagged
-  ).** §8/§9 break exact `.5` ties **half-up** (`boots` Lv 22 = 25 from 24.5), while
-  §10's `u(L)` breaks its one tie **down** (`u(50)` = 12 from 12.5). §9's `cape` column is
-  inconsistent with itself — arc-1 tiers rounded half-up (T2 = 11 from 10.5) and arc-2 tiers down
-  (T8 = 52 from 52.5) — because the two arcs were authored in different batches. Every affected
-  value is off by at most 1 and none is load-bearing, so nothing was renumbered here; the
-  equipment wave matched each table's existing convention rather than imposing one. Pick a single
-  rule (recommend half-up, the majority) and regenerate at the balance pass.
-
-- **Resolved (md audit): the ID_REGISTRY arc-2 re-block + `item_use` mints landed.**
-  `docs/ID_REGISTRY.md` carries the full layout (weapons `0231`–`0254`, armor `0255`–`0284`,
-  accessories `0285`–`0300`, uniques `0201`–`0222`, `0223`–`0230` + `0301`–`0302` raid gear), the tonics
-  `item_use_0017`–`0020` are minted in `50_content/items/use/consumables.yaml`, §1.1 reads seven
-  tiers, and `00_vision/SCOPE.md` lists the counts (~170 equip).
-- **ENHANCEMENT emberstone band mapping (arc-2) — owner `10_systems/ENHANCEMENT.md`.** §4's twelve
-  tiers now need enhancement stones through T12. Recommendation: keep one stone per **two** tiers and
-  add **Emberstone VI** at the reserved `item_etc_0198`, re-mapping to the current `req_level`s — I → T1–T2
-  (Lv 1–14), II → T3–T4 (15–28), III → T5–T6 (29–42), IV → T7–T8 (43–56), V → T9–T10 (57–70),
-  VI → T11–T12 (71–80). Owner ENHANCEMENT; do not edit from here. (The stale worked-example
-  clause once flagged here was fixed in ENHANCEMENT §4 — T6 `W` = 151 is cited correctly there.)
-- **Resolved: `shield` / `overall` slot integration landed.** §2 carries the eleven
-  slot tokens, §2.1 the dual-position rule, §8 the six-slot `w[slot]` re-split (`shield` folded
-  into `Σ = 1.0`, so the five existing armor slots' base lines moved and every authored armor row
-  was recomputed), §10 the eligibility rows; the tokens are GLOSSARY-promoted and content is
-  minted at `item_equip_0177`–`0200`, **T1–T12 each** — both slots exist from Lv 1, not only in
-  arc 2. Still open: whether a `shield` should carry any two-handed-weapon tension. This run has
-  no two-handed concept (`10_systems/JOBS.md` §3 gives every line exactly one weapon type and no
-  grip rule), so the default stands — any line may equip a `shield` — and the question only
-  becomes real if a future arc introduces a grip distinction. `req_line` stays GLOSSARY-Provisional
-  and unused: no authored piece carries an equip lock.
-- **ECONOMY tonic re-band + new price rows — owner `10_systems/ECONOMY.md` §4.1.** That table still
-  carries superseded Lv-100 tonic bands and stops at Prime. It should adopt the seven-tier tier→band
-  binding in §1.1 (arc-1 tiers compressed to Lv 1–42) and add `shards` price rows for the two arc-2
-  tonics (`item_use_0017`/`0018` Sovereign, `0019`/`0020` Mythic) continuing its rising-sink curve
-  above Prime. Restate bands in one place only (this doc owns the binding; ECONOMY references it).
-- **Arc-2 region context depends on WORLD_PLAN/GLOSSARY promotion.** §4's arc-2 island bands
-  (Frostpeak/Arcane Reach/Voidshore) and the `item_etc` material blocks (`0129`–`0176`, 16/island)
-  and equip pools (`pool_equip_r09`–`r11`) are owned by `docs/WORLD_PLAN.md` / `10_systems/DROPS.md`;
-  those island region-slugs are still marked "reserved / invalid in this run's content" in
-  `00_vision/GLOSSARY.md` and must be promoted for arc-2 before that content lands. Referenced here,
-  not owned.
-- `W` and the §10 affix budgets assume the `power_ref`/`mult m` reference of
-  `10_systems/COMBAT_FORMULA.md` §15; if the balance pass finds an at-level geared character lands
-  far off `power_ref`, retune `mult m` there (never `normal_life`), and revisit the staff +10%
-  `W` lever here. Joint ITEMS/COMBAT_FORMULA call at the C/D gates.
-- The `dirk`/`fortune` double-dip (`10_systems/STATS.md` §2.1 OQ) may want a lower `dirk` `W` or a
-  capped `power` affix on `dirk` weapons; default keeps the uniform table. Owner: joint
-  `10_systems/STATS.md` / `10_systems/COMBAT_FORMULA.md`.
-- pe weights (§6) are first-pass balance; if `crit_rate`/`haste` prove over/under-valued after the
-  §15 rotation is authored (`10_systems/SKILL_SYSTEM.md`), retune the weight, not the base tables.
-- Whether a `legendary` gear affix should ever grant a per-element defense (currently forbidden,
-  `10_systems/ELEMENTS.md` OQ) — default no; would require a GLOSSARY Provisional token.
-- Set bonuses (wearing N pieces of a themed group) are **not** in this pass; if wanted they attach
-  to boss-unique groups (§11) via `passive_stat_bonus` and need a `set_id` field in
-  `20_schemas/item.schema.md`. Flagged, not designed.
-- (MON-001) **Resolved owner:** the zero-stat cosmetic appearance layer reserved by
-  `10_systems/MONETIZATION.md` §3.1 is now owned by `10_systems/COSMETICS.md` — its §5 fixes the
-  loadout slot list (title / weapon skin / outfit skin / dye / crest flourish) rendered above this
-  doc's §2 equipment slots. Still open here: the paper-doll layer *ordering* must be settled with
-  the render-stack pass. No cosmetic items are authored this run.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the three accessory slots are capped at `uncommon`, which conserves the line
+  budget.** §9's primary pool is conserved and §10's restricted eligibility keeps
+  `earring`/`face_accessory`/`eye_accessory` off crit and flat `power`; what was not conserved
+  was the affix **line count** — thirteen worn positions roll three more lines than eleven did.
+  Measured at Lv 78 that is ≈23.4 pe against a full-set total in the hundreds. The lever is the
+  rarity ceiling on these three slots, not the §9 pool, so the ceiling is fixed at `uncommon`
+  here rather than re-splitting §10's per-rarity budget across worn positions.
+- **Resolved — half-integer ties round half-up, everywhere.** §8/§9 already do; §10's `u(L)`
+  and §9's arc-2 `cape` column are the exceptions and are regenerated to match at the balance
+  pass. Every affected value is off by at most 1 and none is load-bearing, which is why the
+  convention is stated now and the regeneration rides the next pass.
+- **Resolved — Emberstone VI at `item_etc_0198` covers T11–T12**
+  (`10_systems/ENHANCEMENT.md` adopted the one-stone-per-two-tiers mapping).
+- **Resolved — `10_systems/ECONOMY.md` §4.1 adopts this doc's tier→band binding and prices the
+  two arc-2 tonics.** This doc owns the binding (§1.1's seven tiers, arc-1 compressed to
+  Lv 1–42); ECONOMY references it and adds `shards` rows for `item_use_0017`/`0018` Sovereign
+  and `0019`/`0020` Mythic above Prime. Restated in one place only.
+- **Resolved — the arc-2 region slugs are valid content.** `frostpeak` / `arcane_reach` /
+  `voidshore` are canonical in `00_vision/GLOSSARY.md`; §4's island bands, the `item_etc`
+  material blocks (`0129`–`0176`) and the `pool_equip_r09`–`r11` pools are live, owned by
+  `docs/WORLD_PLAN.md` / `10_systems/DROPS.md` and referenced here.
+- **Resolved — `W` and the §10 budgets retune via `mult m`, never `normal_life`.** If the
+  balance pass finds an at-level geared character far from `power_ref`,
+  `10_systems/COMBAT_FORMULA.md` §15's `mult m` moves and the staff +10% `W` lever is revisited
+  here. The direction is the rule.
+- **Resolved — the `dirk` weapon table stays uniform** and no `power` affix cap is added
+  (`10_systems/COMBAT_FORMULA.md`); §6's pe weights already price the `fortune` double-dip.
+- **Resolved — §6's pe weights stand as authored.** If `crit_rate`/`haste` prove mis-valued
+  once the §15 rotation is authored, retune the weight — never the base tables. That ordering
+  is the rule this entry existed to fix.
+- **Resolved — no per-element defense affix, at any rarity**
+  (`10_systems/ELEMENTS.md` — `warding` plus status is the whole defensive vocabulary).
+- **Resolved — no set bonuses.** Not this pass and not designed: they would need a `set_id`
+  field and a whole second budget surface layered over §10's, to reward wearing a themed group
+  the boss-unique groups (§11) already make desirable through their own affixes.
+- **Resolved — the cosmetic appearance layer is `10_systems/COSMETICS.md`'s, and the paper-doll
+  layer ordering is `40_assets/CHARACTER_COMPOSITING.md` §2's** — one global z-order, no
+  per-frame z-map. Both halves of this entry are now owned.

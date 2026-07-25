@@ -99,5 +99,5 @@ and the `docs/70_integrations/` backend suite (see `techContext.md`).
 
 ## Open Questions
 
-- None owned here — this file summarizes; every open item lives in its owning doc and
-  is indexed in `activeContext.md`.
+- **None owned here.** This file summarizes; the tree carries no open questions, and
+  `tools/oq_check.py` fails the build if one appears unresolved in any doc.

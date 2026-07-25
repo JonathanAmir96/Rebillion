@@ -251,17 +251,26 @@ position and the always-on-collapsed default (§11).
 
 ## Open Questions
 
-- Whether `boss_bar` should optionally show an exact `life` percentage (accessibility option) vs.
-  staying bar-only is undecided; default is bar + pips only, no number.
-- Whether toasts should get a "reduce frequency"/mute-by-category player preference beyond the
-  fixed 3-stack/4 s timing is unresolved.
-- Fully hiding the chat dock (vs. always-collapsed-visible) is not offered at launch; flag if
-  `10_systems/social/CHAT.md` wants a hide option once authored.
-- HUD scaling for uncommon aspect ratios / safe-area guarantees is not addressed here; the
-  target resolution is locked (`10_systems/DISPLAY.md` — 640x360 render target, integer scale,
-  `ink` letterbox; the HUD draws inside it), so what remains is an
-  engineering/`40_assets/ART_BIBLE.yaml` safe-area call inside that frame.
-- Exact pixel sizes, hex values, and icon art for every element above are
-  `40_assets/UI_ART_SPEC.md`'s; this doc fixes layout and token usage only.
-- Whether the player plate should ever show a portrait/character-icon is not modeled; default is
-  text-only (name/level/job).
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `boss_bar` shows bar and phase pips only, no percentage.** A number turns a
+  boss fight into a spreadsheet read; the pips already communicate the thing that matters
+  (which phase, how far to the next).
+- **Resolved — toasts get a mute-by-category preference**, alongside the fixed 3-stack/4 s
+  timing. It is the accessibility twin of `40_assets/UI_ART_SPEC.md` UA-004 §3's
+  damage-number density control, and the categories already exist for the toast to be routed.
+- **Resolved — the chat dock can be fully hidden.** Collapsed-visible is the default; a full
+  hide is available because at 640×360 the dock is a real fraction of the frame, and a player
+  soloing a boss should be able to reclaim it.
+- **Resolved — the HUD safe area is the full 640×360 render base**
+  (`10_systems/DISPLAY.md` — integer scale with `ink` letterbox means nothing is ever cropped).
+  No inset is needed.
+- **Resolved — pixel sizes, hex values and icon art are `40_assets/UI_ART_SPEC.md`'s.** This
+  doc fixes layout and token usage only, correctly.
+- **Resolved — the player plate is text-only** (name / level / job). A portrait at 640×360
+  costs frame space the always-on set can not spare
+  (`40_assets/UI_ART_SPEC.md` UA-005), and the player already knows what they look like.
+- **Resolved — the nameplate carries the equipped `title` line** (`10_systems/COSMETICS.md`
+  supplies the string), and party plates render fallen members per §4.1.
+- **Resolved — a `dead_end` portal is marked on its interaction prompt**
+  (`15_maps_system/MAP_CONNECTIONS.md`): a one-way door says so before the player commits.

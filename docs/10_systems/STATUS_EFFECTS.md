@@ -150,19 +150,26 @@ apply to DoT ticks exactly as to direct hits.
 
 ## Open Questions
 
-- **Cleanse-group tags — resolved:** `00_vision/GLOSSARY.md` §Status effects lists all six
-  classification tokens (`burn_type`, `poison_type`, `chill_type`, `control_type`, `sense_type`,
-  `curse_type`) as canonical, promoted at the B gate (§2).
-- Buff removal: is a monster **dispel/purge** op needed? `00_vision/GLOSSARY.md`'s skill-effect
-  ops have no `purge`. Default: buffs only expire (no purge); flag if a boss design needs to strip
-  player buffs. Owner: `10_systems/SKILL_EFFECTS.md`.
-- Hard-CC DR window (10 s) and immunity duration (8 s) are first-pass; may need retuning for
-  party-instanced finales. Owner: `10_systems/COMBAT_FORMULA.md` / `10_systems/social/PARTY.md`.
-- **Raid-boss CC-immunity — resolved:** `10_systems/COMBAT_FORMULA.md` §13.2
-  now carries a live raid-boss tier row (full CC immunity via raid entry); §3 aligns with it.
-  Whether the non-CC classes (damage debuffs, DoTs) should also tighten on that row is that
-  doc's call — default keeps the `boss` row scaling for them.
-- **Max simultaneous statuses vs the HUD icon budget — resolved:** `10_systems/HUD.md` §8 specs
-  the status icon row at exactly 12 and states it equals this doc's §1 per-entity cap.
-- `regen` and healing scaling: currently % of receiver max `life`; if healer output should scale
-  on the applier's `spellpower` instead, that is a `10_systems/COMBAT_FORMULA.md` decision.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the six cleanse-group tags are canonical** in `00_vision/GLOSSARY.md`:
+  `burn_type`, `poison_type`, `chill_type`, `control_type`, `sense_type`, `curse_type` (§2).
+- **Resolved — no dispel/purge op; buffs only expire.** A boss that strips player buffs punishes
+  preparation the player cannot re-do mid-fight, and `00_vision/GLOSSARY.md`'s effect-op list
+  stays at 14. A boss that needs to threaten a buffed party does it through damage and
+  telegraphed mechanics.
+- **Resolved — the 10 s hard-CC DR window and 8 s immunity stand.** They are this doc's own; the
+  raid case is already covered because raid bosses are fully CC-immune
+  (`10_systems/COMBAT_FORMULA.md` §13.2), so party-instanced finales never exercise the DR
+  ladder at all.
+- **Resolved — raid bosses are fully CC-immune** via the §13.2 raid tier, and the non-CC classes
+  (damage debuffs, DoTs) keep the `boss` row's scaling.
+- **Resolved — 12 simultaneous statuses per entity**, matching `10_systems/HUD.md` §8's status
+  icon row exactly. The cap is the icon budget on purpose: a status the player cannot see is a
+  status they cannot play around (P1).
+- **Resolved — `regen` and healing scale on the receiver's max `life`, not applier
+  `spellpower`.** Percent-of-max keeps a heal's value the same for the player who needs it, and
+  it is the scale-free form that survives the balance pass (the same reasoning as
+  `10_systems/COMBAT_FORMULA.md` §16.2's recovery rates). `10_systems/SKILL_EFFECTS.md`'s
+  `heal` op supports `spellpower` for skills that want it explicitly; the default is
+  `max_life`.

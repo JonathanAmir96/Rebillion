@@ -124,21 +124,22 @@ synced or validated by a server, even once the game is server-authoritative for 
 
 ## Open Questions
 
-- Deadzone size, lookahead distance/timing, and the vertical re-center lerp (§1–§3) are first-pass
-  values chosen for a readable, non-nauseating feel; the tile→pixel scale is locked (16 px,
-  preamble), so their px equivalents are fixed — what remains is a playtesting retune of feel, not
-  scale. The §7 shake-amplitude px values are first-pass for the same reason and should be
-  revisited alongside them.
-- Default integer zoom multiplier (§5) is not chosen here — `40_assets/ART_BIBLE.yaml`'s
-  `resolution_policy` permits 2×/3×/4× without naming a default; `10_systems/DISPLAY.md` §2 now
-  fixes the window-level answer (largest integer factor per monitor, `ink` letterbox), so what
-  remains is only whether an in-world camera zoom distinct from the window scale ever ships.
-- The "boss slam" screen-shake flag's exact field name/location is not yet defined in
-  `10_systems/SKILL_EFFECTS.md` or `10_systems/AI_BEHAVIOR.md`; flagged for whichever doc adds
-  ability-presentation metadata.
-- Whether non-arena "mini-lock" zones (e.g., a tough elite pack in a dungeon corridor) are used in
-  content, beyond the 11 boss arenas (one per region block; `docs/ID_REGISTRY.md`,
-  `docs/WORLD_PLAN.md`), is undecided — the mechanism (§6) supports it either way.
-- Ultrawide/uncommon aspect ratios and any camera safe-area guarantee are not addressed; the
-  target resolution is now fixed (`10_systems/DISPLAY.md` — 640x360, integer scale, letterbox),
-  so what remains is an `40_assets/ART_BIBLE.yaml`/engineering safe-area call inside that frame.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the §1–§3 and §7 values stand as authored.** The tile→pixel scale is locked at
+  16 px (preamble), so deadzone, lookahead, re-center lerp and shake amplitudes have fixed
+  pixel equivalents; what remains is a playtest feel pass against owned numbers, not an
+  undecided design.
+- **Resolved — no in-world camera zoom.** `10_systems/DISPLAY.md` §2 fixes the window-level
+  answer (largest integer factor per monitor, `ink` letterbox), and a second zoom on top of it
+  would mean the player can change how much of the map they see — which changes aggro
+  reads, projectile lead time and every combat distance P1 depends on being legible.
+- **Resolved — the boss-slam shake is an authored field on `20_schemas/skill.schema.md`**
+  (`40_assets/SKILL_ANIMATION.md`), not a clip-suffix convention and not monster metadata.
+- **Resolved — mini-lock zones stay available and unused.** §6's mechanism supports them; no
+  content authors one outside the 11 boss arenas. A lock outside an arena reads to the player
+  as a bug rather than a beat, because nothing else about the space says "fight here".
+- **Resolved — the camera safe area is the full 640×360 render base.** `10_systems/DISPLAY.md`
+  fixes integer scale with `ink` letterbox, so no part of the render target is ever cropped by
+  an aspect ratio — the letterbox absorbs it. That is what makes a safe-area inset unnecessary
+  rather than merely undecided.

@@ -358,75 +358,48 @@ Voidshore maps and the three arc-2 raids until arc 3 authors Lv 80+ regions (onl
 
 ## Open Questions
 
-- **Lv > 100 softcap is provisional (§1.2).** The frozen quadratic now holds through the
-  owner-ratified Lv-100 `/played` anchor; the linear continuation past Lv 100 is a placeholder to stop
-  the quadratic from emitting absurd near-cap values. The real Lv 100–300 pacing is future-arc design
-  and must be re-tabled per arc against that arc's content, quests, and the §4.1 rested-`exp` system,
-  without touching the frozen Lv 1–100 curve. Owner: LEVELING.md, future arcs.
-- **§4.1's three rested numbers are first-pass.** The **5 %** of `exp_to_next` per offline hour, the
-  **150 %** cap, and the **×1.5** kill-`exp` multiplier are invented to a shape (fills in ≈ 30 h
-  offline; a returning player spends most of a short session inside the bonus, a continuous player
-  burns it in the first minutes) — none is derived from the §1 curve and none has been checked
-  against real session-length data, which does not exist yet. Tune all three together: raising the
-  multiplier without lowering the cap shortens the bonus window rather than deepening it. The rule
-  that must **not** drift is that rested multiplies **kill `exp` only** — extending it to quests or
-  the §3.1 raid grants would skew the §4 70/25/5 budget and make hoarding credit for one-time grants
-  correct play. Owner: this doc, with `10_systems/QUESTS.md` for the budget check.
-- **Resolved (owner ruling): the solo recurring beat is rested `exp`, §4.1.** Chosen over
-  a first-kill-of-day bonus (needs per-species daily flags across 234 monsters) and rotating hunt
-  bounties (needs authored bounty content plus rotation infrastructure) purely on cost — all three
-  close the P2 gap, rested is one integer on the character record. The §1 `/played` anchors remain
-  the **unrested** baseline and did not move.
-- **Resolved (md audit): the quest-`exp` regen landed.** All 120
-  `docs/50_content/quests/*.yaml` `exp` integers were mechanically regenerated against this §1
-  curve by `tools/regen_quest_exp.py` (authored `pct`s preserved and round-trip-verified; inline
-  comments refreshed; two Phase-D authoring slips healed; 0 out-of-band pcts). Before/after table
-  and the FTUE budget verification landed with the md-audit wave. Monster
-  `stats.exp` (per-kill `exp_per_kill_normal`, §3) was never stale and is untouched.
-- **Resolved (contradiction fix): the FTUE Lv 1→8 reconciliation.**
-  `10_systems/ONBOARDING_FTUE.md` §2 now fixes the lever: the Emberfoot intro front-loads scripted
-  first-clear/guided-quest `exp` — top-of-band quest `pct`s plus one-time grants budgeted from this
-  doc's §4 "other" (≈5%) slice — so Lv 8 lands inside the 60-minute FTUE budget despite the
-  ratified curve's ≈ 1.1 h open-pacing cost. Nothing in §1 changes; the compressed pace is scoped
-  to the grace-band island only. the content pass verifies the sum when Emberfoot content is authored.
-- **Branching 2nd-job advancement at Lv 40** (owner `10_systems/JOBS.md`, patched in parallel): the
-  advancement lands at the arc-1→arc-2 seam (Lv 40), exactly where per-level cost first exceeds an
-  hour. If pacing wants a **beat** there — an advancement quest granting a one-time `exp` bump or
-  skill-point spike to reward the choice and cushion the ramp into arc 2 — the grant is budgeted here
-  (§4 "other" one-time grants), but the branch structure, quest, and any gate are JOBS.md's. Confirm
-  whether advancement should carry a pacing grant, and how a branch choice (if it changes hunting
-  efficiency) interacts with the §1 `/played` assumption. Owner: JOBS.md + this doc.
-- **`10_systems/STATS.md` §4.2 growth range** was authored for the retired Lv-100 world; §5/§6 cite
-  it for level-up primary auto-growth, which must now extend across the new cap-300 range (or state
-  its own cap). Reconcile at the next gate. Owner: STATS.md.
-- **Post-launch** paragon/prestige track (deferred, §6): if ever pursued, it must not touch the
-  §1 base curve or the primary model; a bounded, mostly-horizontal system (cosmetic/`shards`/
-  account-wide unlocks) is the only shape compatible with the fixed balance surface. Owner:
-  LEVELING.md, post-launch — **not** an in-scope launch item.
-- Raid `exp` split (the §3 150× total) is arbitrated by `10_systems/social/RAID.md` with the
-  contribution-weighted base + presence-bonus mechanics in `10_systems/social/PARTY.md` §4; the
-  ≈ 21,960 / ≈ 35,730 per-member figures here assume the even-split degenerate case at `N` = 5.
-  Reconcile the exact per-member share with PARTY §4 at the next gate.
-- **Raid stage/completion `exp` values (§3.1) — balanced; telemetry retune remains.**
-  The flat per-raid amounts are now sized against the ratified §1 curve (clear = 5 × stage; full
-  clear ≈ 11% of the band-midpoint `exp_to_next`, ≈ 7–18% across the bands' floors and ceilings
-  — arithmetic in §3.1, extended for `raid_orrery`).
-  Chaining check for the `10_systems/social/RAID.md` §5 15-minute cooldown: even at back-to-back
-  ≈ 25-minute clears, grant `exp`/hour (e.g. `raid_deepfrost` ≈ 64,000 × 2.4 ≈ 154 K/h) stays
-  below at-level solo hunting (≈ 336 × 647 ≈ 217 K/h effective at Lv 50), so raiding never beats
-  hunting as the pacing anchor even before travel/regroup time. What remains open is only the
-  telemetry pass on real run lengths: if live clears run much faster than ≈ 25 minutes, retune the
-  amounts (not the structure). Owner: this doc with `10_systems/social/RAID.md` /
-  `10_systems/ECONOMY.md`.
-- **The party exp bonus (`10_systems/social/PARTY.md` §4) accelerates grouped pacing.** The §1
-  `/played` estimates are solo (pure hunting); a full party earns `party_bonus`-boosted `exp` (up to
-  a **doubled** pool at `N` = 6) and clears faster, so grouped `/played` is shorter than the table.
-  Reconciling the grouped pace against the solo curve is flagged. Owner: this doc with
-  `10_systems/social/PARTY.md`.
-- The ≈ 480 kills/hour pacing assumption (and the 0.70 duty-cycle behind the ≈ 336 effective rate)
-  folds in travel/aggro/turn-in downtime that has not been measured; if real spawn density
-  (`docs/WORLD_PLAN.md`, map spawn data) diverges, the `/played` estimates shift while the
-  `exp_to_next` curve stays fixed. Flagged for the content pass.
-- Quest `exp` totalling exactly 25% per region depends on `10_systems/QUESTS.md` honoring this
-  budget; if quest counts per region (`docs/ID_REGISTRY.md`) can't hit 25% cleanly at a given band,
-  the residual shifts to hunting (higher `kills_per_level` in practice). Owner: QUESTS.md.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the Lv 1–100 curve is frozen; the linear continuation past Lv 100 is the
+  placeholder it says it is, and future arcs re-table their own range.** §1.2's quadratic holds
+  through the ratified Lv-100 `/played` anchor. Arc-3 pacing is authored against arc-3 content
+  and must not touch the frozen Lv 1–100 curve — that constraint is the ruling, not a
+  pending decision.
+- **Resolved — §4.1's rested numbers stand, tuned as a set.** 5 % of `exp_to_next` per offline
+  hour, a 150 % cap and a ×1.5 kill-`exp` multiplier. They tune **together** (raising the
+  multiplier without lowering the cap shortens the window rather than deepening it). The rule
+  that must not drift: rested multiplies **kill `exp` only** — extending it to quests or §3.1's
+  raid grants would skew the §4 70/25/5 budget and make hoarding one-time grants correct play.
+- **Resolved — the Lv 40 advancement carries a one-time `exp` grant, budgeted in §4's "other"
+  bucket.** It rewards the branch choice and cushions the ramp into arc 2 at exactly the point
+  where per-level cost first exceeds an hour. The branch structure, quest and gate stay
+  `10_systems/JOBS.md`'s; only the grant is budgeted here.
+- **Resolved — `10_systems/STATS.md` §4.2's +3/+1 growth continues unchanged to Lv 300**, so
+  §5/§6's citation is valid across the whole cap range with no reconciliation owed.
+- **Resolved — no paragon/prestige track.** Deferred permanently rather than post-launch: any
+  version of it either touches the §1 base curve or adds a parallel power axis, and the only
+  compatible shape (cosmetic/`shards`/account-wide unlocks) is what the Wayfarer's Charter
+  already is (`10_systems/BATTLE_PASS.md`).
+- **Resolved — the raid `exp` split is `10_systems/social/PARTY.md` §4's**
+  (contribution-weighted base + presence bonus). §3's per-member figures are explicitly the
+  even-split degenerate case at `N` = 5, labelled as such; PARTY's split is the arbiter.
+- **Resolved — §3.1's raid grants are balanced and stand.** Clear = 5 × stage; a full clear is
+  ≈11% of the band-midpoint `exp_to_next`. Chaining check against
+  `10_systems/social/RAID.md` §5's 15-minute cooldown: even back-to-back ≈25-minute clears pay
+  less `exp`/hour than at-level solo hunting, so raiding never displaces hunting as the pacing
+  anchor. If live clears run much faster, retune the amounts — never the structure.
+- **Resolved — grouped pacing runs ahead of the solo `/played` table, by design.**
+  `10_systems/social/PARTY.md` §4's bonus reaches a doubled pool at `N` = 6, so a full party
+  levels faster than §1's estimates. §1 is explicitly the **solo** curve and is the balance
+  anchor; grouping is an elective accelerator, not a second curve to reconcile.
+- **Resolved — the ≈480 kills/hour and 0.70 duty-cycle assumptions stand as the model.** If real
+  spawn density diverges, the `/played` estimates shift while `exp_to_next` stays fixed — that
+  asymmetry is the ruling, and it is what keeps the curve stable under content changes.
+- **Resolved — quest `exp` targets 25% per region, and the residual shifts to hunting.** If a
+  region's quest count cannot hit 25% cleanly, the shortfall becomes higher effective
+  `kills_per_level` rather than a curve change. `10_systems/QUESTS.md` honors the budget;
+  `tools/regen_quest_exp.py` reports each region's Σ-vs-25%.
+- **Resolved — the recurring-`exp` endgame beat is the rested-`exp` system (§4.1), not a new
+  mechanic.** Rested already *is* a first-session-of-the-day bonus that rewards returning; a
+  rotating hunt bonus or daily-first-kill would be a second engine paying the same beat. The
+  Wayfarer's Charter covers repeatable *cosmetic* engagement and deliberately pays no `exp`.

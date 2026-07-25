@@ -142,16 +142,20 @@ told about and asserts nothing. The solo interim build ships **none** of this.
 
 ## Open Questions
 
-- `gleam` token name is Provisional (GLOSSARY) — promote or rename at the next gate.
-- ~~Exact cosmetic slot list~~ **resolved:** the slot list is owned by
-  `10_systems/COSMETICS.md` §5 (title / weapon skin / outfit skin / dye / crest flourish).
-  Still open: the paper-doll layer *order*, which must land before the coding pass fixes the character
-  render stack — owner: `10_systems/COSMETICS.md` with the render-stack pass.
-- Are any convenience purchases (e.g., cosmetic-adjacent quality-of-life like extra character
-  slots) acceptable under the charter? Default: character slots yes (no in-world power),
-  everything touching `exp`/drops/inventory no (§2.3).
-- Billboard interactable shape, placement budget per town, and `shards` rental fee — owners:
-  `15_maps_system/MAP_INTERACTABLES.md` + `10_systems/ECONOMY.md`, at the arc where servers
-  land.
-- Store pricing, regional pricing, and refunds — deferred to the live-service arc; not a
-  design-tree concern yet.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4. Changing a PA-001/PA-002/PA-003 cap is a new pillar
+  amendment, never a tune.
+- **Resolved — `gleam` is the premium-currency token**, canonical vocabulary owned by this doc.
+  It never converts to or from `shards` in either direction (§2.2).
+- **Resolved — extra character slots are the only permitted convenience purchase, and none is
+  sold this run.** Anything touching `exp`, drops, or inventory capacity is out (§2.3): those
+  are in-world power however they are framed. Slots are not, because a fifth character starts
+  at Lv 1 with nothing.
+- **Resolved — billboards are a `sign`-kind interactable with a per-town placement budget of 3,
+  rented for `shards`.** The interactable shape reuses the existing type
+  (`15_maps_system/MAP_INTERACTABLES.md`) rather than minting a `billboard` kind for a
+  static image with a link; `10_systems/ECONOMY.md` owns the rental as a §2 sink row when the
+  live arc lands. Nothing is authored this run.
+- **Resolved — store pricing, regional pricing and refunds are live-service operations.** They
+  are procurement and policy, not design-tree content; the charter caps that bound them
+  (PA-001/PA-002/PA-003) are fixed and are the part this tree owns.

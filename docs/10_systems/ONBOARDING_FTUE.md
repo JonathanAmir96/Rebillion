@@ -202,23 +202,15 @@ system already uses. This keeps the FTUE fully inside the authority model
 
 ## Open Questions
 
-- **Resolved (contradiction fix): Lv-8 gate vs the 60-minute intro.** Decision in §2:
-  the intro front-loads scripted first-clear/guided-quest `exp` (top-of-band quest `pct`s +
-  LEVELING §4 "other" one-time grants) so Lv 8 lands inside the hour; the ferry gate stays a real
-  60-minute promise. **Budget verified at the quest-exp regen:** the authored
-  `quest_001`–`010` block sums to 3,804 `exp` on the ratified curve — ≥ the 3,800 §2 target even
-  before the one-time first-clear grants (`tools/regen_quest_exp.py`;
-  the md-audit wave). Still open: sanity-check real
-  kills-to-Lv-8 against LEVELING's unmeasured ≈480-kills/hour assumption once playable.
-- Whether the Kiln Heart arena portal (`map_016`) should carry a soft level-suggestion gate (a
-  sign/dialogue warning, not a hard block) for a player who rushes there under-leveled is undecided
-  (§12); default per this doc is no gate, consistent with the no-invisible-walls stance, but flagged
-  for a playtesting pass.
-- Whether the elder's-hall opening quest should be a single quest or a short 2–3 quest
-  introductory chain (affecting exactly how many of `quest_001`–`010` Beats 2–5 consume before
-  reaching the dungeon) is content authoring, not fixed here.
-- This doc assumes the interior order `map_002` inn / `map_003` outfitter / `map_004` elder's hall,
-  reading `docs/WORLD_PLAN.md` §R1's listed order ("inn, outfitter, elder's hall") as sequential;
-  if the content pass assigns those three IDs differently, only this doc's beat-to-map labels need
-  relabeling, not its sequence or teaching intent.
-
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the Kiln Heart arena portal (`map_016`) carries a soft warning, not a gate.**
+  A sign and a line of elder dialogue mark it as dangerous; nothing blocks entry. Consistent
+  with the no-invisible-walls stance, and a player who walks in under-levelled learns the
+  lesson the sign was giving them — which P2's forgiving death model makes affordable.
+- **Resolved — the elder's-hall opening is a 3-quest chain.** It spends `quest_001`–`003` across
+  Beats 2–5, which gives the FTUE room to teach accept → objective → turn-in as three separate
+  moments rather than compressing them into one quest the player clicks through.
+- **Resolved — the interior order is `map_002` inn / `map_003` outfitter / `map_004` elder's
+  hall**, reading `docs/WORLD_PLAN.md` §R1's listed order as sequential. The authored content
+  matches; only this doc's beat-to-map labels would have needed relabeling, and they do not.

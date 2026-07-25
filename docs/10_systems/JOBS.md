@@ -540,39 +540,40 @@ per line when authored.
 
 ## Open Questions
 
-- **Resolved (md audit): the skill-block re-block and spec-token promotion both
-  landed.** `docs/ID_REGISTRY.md` carries the `skill_<line>_001`–`060` layout exactly as §1
-  specifies, and all six specialization tokens are canonical in `00_vision/GLOSSARY.md`'s
-  Job-lines table.
-- **`00_vision/SCOPE.md` linear-advancement / 56-skills lines — resolved:** SCOPE's revision
-   now states branching at Lv 40 (10 specs) and 98 authored skills, matching this doc.
-- **3rd-tier mapping.** The four reserved 3rd-job names (Aegis/Skypiercer/Highweaver/Nightdancer)
-  stay named-and-reserved. Whether each maps as **one capstone per line** (all of a line's specs
-  converge on the single reserved name) or as **per-spec capstones** (each spec earns its own,
-  needing new reserved names for the sibling specs) is a **future-arc** decision — not made here.
-  Default 3rd gate Lv 80; `028`–`045` reserves 18 IDs/line, enough for either model.
-- **Specialization permanence.** Spec is permanent like line (§1). Whether a **paid** spec-reset
-  (distinct from the free skill respec, `10_systems/SKILL_SYSTEM.md` §3) is ever offered is an
-  `10_systems/ECONOMY.md` call; default is no reset (permanent). Skill-point respec **within** the
-  chosen spec + first-job + novice stays free (`10_systems/SKILL_SYSTEM.md` §3).
-- **Skill-point economy vs the cap-300 branch.** `10_systems/SKILL_SYSTEM.md` §1 owns the +1/level
-  total; a character now accesses 13 line skills (6 first-job + one spec's 7) + 4 novice, so the
-  point-vs-rank ratio changed from the earlier 21-skill assumption. `10_systems/SKILL_SYSTEM.md` §1 is
-  patched to reflect branching; the exact end-state (Lv 300) point budget is flagged there.
-- Trainer NPC IDs and the 1st/2nd advancement quest IDs are **minted** (§1.1 lists them); the
-  3rd-advancement line is reserved (`quest_121`–`132`, unauthored) — author it with the
-  3rd-tier arc. The Lv 40 trial-ground **gauntlet scripting mechanism** (wave-spawns + the
-  tier-II chain check gating the `reach` zone, §1.1) has no owner mechanism yet in
-  `15_maps_system/MAP_INTERACTABLES.md`/`10_systems/AI_BEHAVIOR.md`; it must land there (or in
-  `10_systems/SPAWN.md`'s scripted-spawn vocabulary) before the coding pass implements the
-  trials.
-- Whether a small `shards` cost or item gate should accompany the trainer quests (beyond the quest
-  itself) is an `10_systems/ECONOMY.md`/`10_systems/QUESTS.md` call; default is quest-only.
-- Prerequisite chains among a spec's skills (e.g., a passive feeding off an earlier skill's rank)
-  are owned by `10_systems/SKILL_SYSTEM.md`; concrete prereq edges are authored in content-pass skill
-  YAML. This roster fixes tier order only. Prereqs reference **same-spec** (or first-job) skills —
-  never a sibling spec (`10_systems/SKILL_SYSTEM.md` §2 line/spec gate).
-- Summon caps here (`Falcon` 1, `Battle Standard` 1) assume the `10_systems/SKILL_EFFECTS.md` /
-  `20_schemas/monster.schema.md` cap of 1–2; confirm at the C gate.
-- Balance of the `flicker`/`dirk` `fortune` double-dip inherits the open `10_systems/STATS.md` §2.1
-  question; if a `power`-coefficient cut lands there, no name/roster change is needed here.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `00_vision/SCOPE.md` matches this doc:** branching at Lv 40 into 10 specs, 98
+  authored skills.
+- **Resolved — 3rd-tier is one capstone per line.** Aegis / Skypiercer / Highweaver /
+  Nightdancer stay named-and-reserved, and all of a line's specs converge on the single
+  reserved name — the alternative (a capstone per spec) needs six more reserved names and
+  makes the 3rd advancement a second branch on top of the first, doubling the kit surface a
+  future arc must author. Default 3rd gate Lv 80; `028`–`045` reserves 18 IDs/line, comfortably
+  enough.
+- **Resolved — specialization is reversible for a fee, with a 7-day cooldown.** Spec is
+  permanent by default (§1); the paid re-choice exists so a player who mis-picked at Lv 40 is
+  not stuck for 40 levels. `10_systems/ECONOMY.md` owns the price
+  (`respec_spec_fee(L) = round(1000 · L)`) and the cooldown is this doc's anti-per-boss-swap
+  guard, not a price lever. Skill-point respec within the chosen spec stays free
+  (`10_systems/SKILL_SYSTEM.md` §3).
+- **Resolved — the skill-point economy holds at flat +1/level.** A character accesses 13 line
+  skills (6 first-job + one spec's 7) + 4 novice; `10_systems/SKILL_SYSTEM.md` §1 owns the
+  total and is patched for branching. If playtest shows starvation or surplus against the
+  branched 13-skill kit, that doc and `10_systems/LEVELING.md` retune jointly.
+- **Resolved — the Lv 40 trial gauntlet is authored with `10_systems/SPAWN.md`'s scripted-spawn
+  vocabulary plus a `reach` zone gated by `open_condition`**
+  (`15_maps_system/MAP_INTERACTABLES.md` §2.1 — the same param that gates raid stage exits).
+  No new mechanism: wave spawns are SPAWN's, the tier-II chain check is a quest step
+  (`20_schemas/quest.schema.md`), and the gate is the portal param that already exists. The
+  3rd-advancement line (`quest_121`–`132`) stays reserved for its arc.
+- **Resolved — trainer quests are quest-only, with no `shards` or item gate.** The advancement
+  is a skill check and a story beat; a fee would make the moment a purchase.
+- **Resolved — prereq edges are authored in content-pass skill YAML, same-spec or first-job
+  only** (`10_systems/SKILL_SYSTEM.md` §2's line/spec gate). Never a sibling spec. This roster
+  fixes tier order only.
+- **Resolved — summon caps are 1** (Pathstalker's Falcon, Warcaller's Battle Standard), inside
+  `10_systems/SKILL_EFFECTS.md`'s 1–2 range. One is the readable number: two standards on
+  screen is a clarity cost with no design gain.
+- **Resolved — the `flicker`/`dirk` `fortune` double-dip needs no roster change.**
+  `10_systems/COMBAT_FORMULA.md` kept the uniform coefficient, so no name or roster edit
+  follows.

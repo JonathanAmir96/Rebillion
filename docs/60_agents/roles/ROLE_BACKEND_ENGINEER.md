@@ -59,10 +59,17 @@ ROLE_INTEGRATION_ENGINEER for design-doc discrepancies and spec gaps; the owner 
 hosting/vendor/cost decisions and ledger-data corrections.
 
 ## Open Questions
-- The APM/operational-telemetry gap flagged in TELEMETRY_ANALYTICS.md Open Questions (the
-  budget-breach trigger class of AUTONOMOUS_MAINTENANCE §2) is unowned; this role is its
-  consumer and should have it scheduled early in the coding pass, but does not own the doc.
-- Where this role's future ops docs and the incident-history log (AUTONOMOUS_MAINTENANCE's
-  proposed root `INCIDENTS.md`) live in the tree is a ROLE_PRODUCER placement call, unresolved.
-- The per-role connection-pool limits BACKEND_ARCHITECTURE §3 leaves owner-priced affect this
-  role's pooling-layer implementation choices; awaiting that decision.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — APM is owned by `70_integrations/OPERATIONS_RUNBOOK.md`.** That doc is a
+  first-milestone deliverable of the backend coding pass (ruled at
+  `70_integrations/TELEMETRY_ANALYTICS.md`), and this role authors it. The dependency is
+  scheduled, not unowned.
+- **Resolved — ops docs and the incident log live under `70_integrations/`.** The runbook
+  above sits beside `BACKEND_ARCHITECTURE.md`, and the incident history is
+  `docs/70_integrations/INCIDENTS.md`, not a repo-root file — the tree keeps its docs under
+  `docs/` and reachable from `README.md` (CLAUDE.md connectivity law).
+- **Resolved — pooling is per-role PgBouncer transaction pools.** Caps are sized at the
+  coding pass against measured concurrency (`70_integrations/DATABASE_PERSISTENCE.md` §4);
+  the *discipline* is fixed, only the numbers are measured.

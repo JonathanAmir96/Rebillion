@@ -98,5 +98,26 @@ coding passes:
 
 ## Open Questions
 
-Original vs licensed pixel font (check shipping license); lock guild
-shape/symbol counts; window title-bar draggable vs fixed; which HUD elements always-on vs toggle.
+- **None.** This spec is change-controlled (CLAUDE.md Law 5); questions route through its
+  amendment channel and every landed change is logged as a `UA-` amendment above. Every entry
+  below is a landed ruling, kept for provenance.
+- **Resolved (UA-005) — the bitmap font is original, not licensed.** "GameSans-Pixel" is
+  authored for this project, which removes a shipping-license dependency entirely and is the
+  only option consistent with P7's original-identity pillar. A licensed font would also put a
+  redistribution clause between the project and every build
+  (`70_integrations/BUILD_DISTRIBUTION.md`).
+- **Resolved (UA-005) — guild crest counts are locked at 5 shapes × 24 symbols.** Exactly the
+  sets enumerated above; `00_vision/GLOSSARY.md` carries the shape enum and this spec owns the
+  symbol list. Locking them makes the crest a fixed-size composite the server can store as four
+  fields (`10_systems/social/GUILD.md` §5) rather than an open-ended asset space.
+- **Resolved (UA-005) — windows use fixed anchors, not dragging.** At a 640×360 render base
+  (`10_systems/DISPLAY.md` §2) there is no screen room for a player to arrange windows usefully,
+  and draggable windows need saved positions, an occlusion order and a reset affordance — real
+  cost for no gain at this resolution. `10_systems/UI_WINDOWS.md` already assumes fixed anchors.
+- **Resolved (UA-005) — the always-on HUD set is life/essence, the skill bar, the minimap and
+  the chat dock; everything else is contextual or toggled.** `10_systems/HUD.md` owns which
+  element sits where; this spec fixes only that the always-on set stays this small, because
+  every permanent element spends the same scarce 640×360 frame the game is played in.
+- **Resolved — accessibility floor (UA-004).** Colour is never the only channel, reduced
+  motion, damage-number density, and the stated consequence that text size is fixed — see the
+  section above.

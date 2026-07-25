@@ -15,7 +15,10 @@ current generation state.
 3. **IDs are immutable** and must sit inside their `docs/ID_REGISTRY.md` block. Extend
    ranges in a new commit if needed; never renumber.
 4. **Flag, don't guess.** Unknown token/rule/number → add to the owning doc's
-   `## Open Questions` (every doc ends with that section).
+   `## Open Questions` (every doc ends with that section). The backlog is currently **empty**
+   — every question was ruled and closed (owner directive), closed entries kept as
+   `- **Resolved — ...**` bullets — and `tools/oq_check.py` fails the build on any bullet that
+   is not a landed ruling. Flagging is still correct; it is just no longer silent.
 5. **Change-controlled files:** `docs/40_assets/ART_BIBLE.yaml`,
    `docs/40_assets/UI_ART_SPEC.md`, `docs/30_engineering/ENGINEERING_STANDARDS.md`
    (owner Agent-3 / master brief). Agents do not edit them on their own initiative —
@@ -79,7 +82,8 @@ Standing commitments that constrain every wave:
   `main` when done. One concern per commit; content commits separate from doc/rule commits.
 - Generation runs in gated waves: vision → systems → schemas/assets → content → coding-pass
   briefs. A wave lands its *rules* in the owning doc and its *state* in the `memory/` Bank;
-  whatever it could not decide goes to the owning doc's `## Open Questions`. No wave report
+  whatever it could not decide goes to the owning doc's `## Open Questions` — where
+  `tools/oq_check.py` will fail the build until it is ruled. No wave report
   is required.
 - Live generation state — what has landed, what is next — lives in the `memory/` Memory Bank;
   read it there rather than a copy here. **Wave history is `git log`, and nothing else.** There

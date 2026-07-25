@@ -263,27 +263,22 @@ client may re-roll a table or self-assign a rarity.
 
 ## Open Questions
 
-- Chance-bucket anchors (§2), the §3 `shards` formula, and §5.5 rarity weights are first-pass;
-  balance against `10_systems/ECONOMY.md` §5 (income vs sinks) and `10_systems/COMBAT_FORMULA.md`
-  §14 (kills/hour) at the D gate. If income drifts, tune §3, not the item budgets.
-- The `fortune` cap (+100%, §4) and whether it should also nudge `shards` slightly are open;
-  default keeps `shards` `fortune`-free for steady income. Owner: this doc with
-  `10_systems/ECONOMY.md`.
-- **`party_drop_bonus` (§4.1) — locked.** The table (1.00/1.05/1.10/1.16/1.22/1.30) and
-  its multiplication with `m` and `guild_drop_buff` under the ≤ 0.95 clamp are final (ceiling
-  arithmetic in §4.1). Remaining open only for telemetry: whether per-member duplication plus the
-  +30% party lift over-supplies any *specific* material once real hunting data exists — if so, tune
-  that material's row `chance`, never this table. Owner: this doc with `10_systems/ECONOMY.md`.
-- **Resolved (contradiction fix): concrete raid-token IDs.** The five tokens are
-  committed in §5.4 (`item_etc_0177` Undervault Seal · `0178` Mainspring Cog · `0179` Deepfrost
-  Shard · `0181` Orrery Bearing · `0180` Voidtide Pearl) and minted in `docs/ID_REGISTRY.md`; the
-  rest of the reserved raid-token block (`item_etc_0182`–`0192`) stays open for future raids. The token → raid-gear
-  exchange catalog/prices remain `10_systems/ITEMS.md`'s (`10_systems/social/RAID.md` §6.B–C); this
-  doc fixes only that the `guaranteed` raid-entry token grant exists (§5.4, a runtime entry-context
-  grant per `20_schemas/drop_table.schema.md` rule 4 — never extra static rows).
-- Ownership-timer values (60 s / 120 s) and whether dungeons/arenas shorten them are first-pass;
-  confirm against `10_systems/social/PARTY.md` loot rules and `15_maps_system/MAPS_SYSTEM.md` zone
-  behavior.
-- Per-slot pool weighting (§6) — uniform vs weighting toward the player's line's weapon — is a
-  `pools.yaml` authoring choice; default uniform-across-slots so all lines share a pool. Flag if
-  weapon drops feel too diluted across four types.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the §2 anchors, §3 `shards` formula and §5.5 rarity weights stand as authored.**
+  This doc owns them; they balance against `10_systems/ECONOMY.md` §5 and
+  `10_systems/COMBAT_FORMULA.md` §14 at the D gate. The standing rule, which is the part that
+  matters: if income drifts, tune §3 — never the item budgets.
+- **Resolved — `fortune` never touches `shards`.** The +100% cap (§4) applies to item rolls
+  only. `shards` is the steady-income faucet the whole §5 model is anchored on, and letting a
+  stat multiply it would make income a gear decision.
+- **Resolved — `party_drop_bonus` is locked.** The table (1.00/1.05/1.10/1.16/1.22/1.30) and
+  its multiplication with `m` and `guild_drop_buff` under the ≤ 0.95 clamp are final. If a
+  specific material over-supplies once real hunting data exists, tune that material's row
+  `chance` — never this table.
+- **Resolved — ownership timers are 60 s solo / 120 s party everywhere.** No per-zone
+  shortening: a shorter timer in dungeons would punish the fights where a player most often
+  needs a moment before looting.
+- **Resolved — per-slot pools are uniform across slots.** All four weapon types share one pool
+  so every line draws from the same table; weighting toward the player's line would quietly
+  make drops a function of class, and the §6 pool is meant to be legible.

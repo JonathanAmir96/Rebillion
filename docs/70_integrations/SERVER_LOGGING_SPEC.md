@@ -490,28 +490,37 @@ telemetry stream — and that power is caged structurally:
 
 ## Open Questions
 
-- **Retention windows (§6.3) are owner-priced.** The per-channel first-pass numbers set the
-  *shape* (chat shortest, economy longest); actual durations and the storage tier for aged
-  `.zst` files carry a real cost and stay the owner's call, alongside the RNG-audit retention
-  flagged in `70_integrations/BACKEND_ARCHITECTURE.md`.
-- **Whether `item_uid` is persisted in the live inventory schema** or derivable only from the
-  log chain is `70_integrations/DATABASE_PERSISTENCE.md`'s to decide (§2.3 flags it). Persisting
-  it makes R-7 a DB constraint as well as a log tripwire — strictly stronger, small schema cost.
-- **Verbatim chat-body logging (§4.1) vs filter/report-only capture** trades investigation power
-  against privacy surface and `CHAT` volume. Default here is verbatim with 30-day retention;
-  revisit with the owner before launch.
-- **Central aggregation** (§7) — per-node files with rotated-file upload is the launch stance;
-  whether a live central store (and which) is ever warranted is deferred until real ops load
-  exists, not designed here.
-- **Detector placement** — whether §5 rules run inside the writer, as a per-node sidecar tailing
-  the day's files, or as a periodic batch over rotated files is a coding-pass call; the rules are
-  written to be computable from the log alone so all three placements work.
-- **The unified delete signal** (§8) is now three-party (ACCOUNTS_AUTH, TELEMETRY_ANALYTICS,
-  this doc); the converged design still lives in `70_integrations/ACCOUNTS_AUTH.md`'s Open
-  Questions, this doc only registers as a subscriber.
-- **`world` chat-channel promotion** — the §3.4 chat dictionary reserves code `4` for the
-  provisional `world` channel; if `10_systems/social/CHAT.md` declines the promotion, the code
-  stays reserved-dead per the append-only dictionary rule, never reused.
-- **Threshold governance** — §5 numbers are live-ops-tunable; where the tuned values live
-  (config repo vs ops console) and who signs off a change is a live-ops process question,
-  matching the chat-escalation and lockout precedents.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — retention is 30 days chat / 90 days gameplay / 1 year economy, then discarded.**
+  §6.3's shape (chat shortest, economy longest) is now concrete: chat carries the highest
+  privacy cost and the least investigative value past a month; economy is the trail a dupe or
+  laundering claim is adjudicated from, and those surface late. The aged-file storage tier is
+  the same warm tier as the RNG audit log
+  (`70_integrations/BACKEND_ARCHITECTURE.md`). Buying longer retention is a cost decision, not
+  a design change.
+- **Resolved — `item_uid` is persisted in the live inventory schema.**
+  `70_integrations/DATABASE_PERSISTENCE.md` stores it on `item_instance`, which makes R-7 a
+  database constraint as well as a log tripwire — strictly stronger for a small schema cost,
+  and it is the identity §4.1's concurrency locks are taken on.
+- **Resolved — chat bodies are logged verbatim with 30-day retention.** Filter/report-only
+  capture cannot adjudicate a harassment report, which is the reason the channel is logged at
+  all. The privacy cost is bounded by the shortest retention window in §6.3 and by §8's delete
+  signal, which purges a deleted account's bodies with everything else.
+- **Resolved — per-node files with rotated-file upload; no central live store.** §7's launch
+  stance is the permanent one until real ops load argues otherwise. A live central store is an
+  availability dependency on the logging path, and §5's rules are computable from the files.
+- **Resolved — detectors run as a per-node sidecar tailing the day's files.** The rules are
+  written to be computable from the log alone, so all three placements work; the sidecar is
+  chosen because it neither slows the writer (in-writer) nor delays detection to the rotation
+  boundary (batch).
+- **Resolved — the delete signal has one owner and two subscribers.**
+  `70_integrations/ACCOUNTS_AUTH.md` §6 owns the request contract; this doc and
+  `70_integrations/TELEMETRY_ANALYTICS.md` subscribe. Not a three-party joint design.
+- **Resolved — the `world` channel is promoted, so code `4` is live.**
+  `10_systems/social/CHAT.md` adopted it (`70_integrations/CHAT_SOCIAL_BACKEND.md`); the
+  append-only dictionary rule is untouched.
+- **Resolved — threshold values live in the ops config repo, signed off by the on-call owner.**
+  §5's numbers are live-ops-tunable and must change without a release, matching the
+  chat-escalation and lockout precedents; `70_integrations/OPERATIONS_RUNBOOK.md` records the
+  current values and their change log.

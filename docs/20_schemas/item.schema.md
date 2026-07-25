@@ -309,53 +309,43 @@ items:
 
 ## Open Questions
 
-- **`stats` field naming.** The task's field list names this `stats{}`; `10_systems/ITEMS.md` §12's
-  own illustrative row instead uses two top-level siblings, `base:`/`affixes:`. This schema nests
-  them as `stats.base`/`stats.affixes` to satisfy the task's field name while preserving the
-  base/affix split ITEMS.md's budget math and ENHANCEMENT's "+ scales base, never affixes" rule
-  (`10_systems/ENHANCEMENT.md` §4) depend on. Confirm before the content pass authors at scale.
-- **`req_level` vs. task's `level_req`.** `10_systems/ITEMS.md`, `10_systems/ENHANCEMENT.md`, and
-  `docs/ID_REGISTRY.md` all use `req_level` consistently; this schema keeps that spelling for
-  cross-doc consistency rather than the task brief's `level_req` shorthand. Flagged, not guessed.
-- **Redundant-but-explicit fields.** `tier` (↔ `req_level` via ITEMS §4), `line_hint` (↔
-  `weapon_type` via ITEMS §3), `stack` (↔ category via INVENTORY §2), and `enhance_max` (↔
-  ENHANCEMENT §2's uniform 9) are each fully determined by another field or a fixed constant. They
-  are kept as explicit authored/validated fields for the content pass and tooling legibility rather than
-  derived at load time; flag if the content pipeline would rather compute them instead.
-- **`etc` price has no ECONOMY.md owner.** `10_systems/ECONOMY.md` §4 prices only `use` (§4.1) and
-  `equip` (§4.2); no table or formula prices `item_etc` materials or emberstones. `etc` rows'
-  `price.sell` is therefore the content pass's first-pass number against no cited band — flagged for
-  `10_systems/ECONOMY.md` to adopt an etc price section, not guessed here.
-- **`use_cooldown` has no owning pacing doc.** `10_systems/SKILL_SYSTEM.md` §5 fixes "no GCD" for
-  *skills*; no doc says whether consumables share an analogous per-item or shared cooldown, or
-  what the number should be. First-pass field only; flagged for `10_systems/ECONOMY.md` or a
-  future combat-pacing doc to own.
-- **Resolved (owner directive).** ~~Scrolls (utility/return) have no representable mechanic.~~
-  `10_systems/SKILL_EFFECTS.md` §7.5 mints `recall` — an item-only op, `destination: bind_point`
-  with a channel — and `item_use_0013` now carries it instead of `effects: []`. This entry was
-  right that the gap was unowned and unflagged elsewhere, and it was load-bearing:
-  `00_vision/PILLARS.md` locks the return scroll as the way home ("no free warps"),
-  `10_systems/ECONOMY.md` prices it, `quest_010` awards it, and `docs/WORLD_PLAN.md` makes arc 2's
-  return-travel story depend on it — a shipped, priced, quest-rewarded item that did nothing.
-- **Rarity's mechanical scope on `use`/`etc`.** The task's common-field list requires `rarity` on
-  every row, but `10_systems/ITEMS.md` §5 defines its mechanical meaning (affix-line count) only
-  for `equip`. For `use`/`etc` this schema treats `rarity` as cosmetic-only; confirm this is
-  intended, or whether those categories should omit it.
-- **`item_cosmetic` rows are registered but not yet formalized.** `10_systems/COSMETICS.md` §3
-  owns the row shape (`id`/`name`/`category`/`applies_to`/`source`/`flavor` — deliberately no
-  `price`, `stats`, `effects`, or `stack`: a cosmetic is an unlock entry, not an inventory
-  object). When the first cosmetic content batch is authored, this schema adds the `cosmetic`
-  row section (field table + validation, including COSMETICS §1's proposed zero-stat check)
-  citing that doc; until then `cosmetics.yaml` stays reserved in the file list above. Owner:
-  this schema with `10_systems/COSMETICS.md`.
-- **Equip visual fields (`covers`/`hides`) pending from the compositing wave.**
-  `40_assets/CHARACTER_COMPOSITING.md` §2/§8 defines the worn-sprite layer model (a visible-slot
-  equip's part sheets are keyed by the item's own `item_equip_NNNN` — no extra ref field needed)
-  and hands this schema the optional visual fields it names: `covers` (a `body` item spanning
-  torso-to-ankle, skipping the `legs`/`boots` layers) and `hides` (a full helm hiding `hair`).
-  Field shape/validation land here in that wave's follow-up; not authored yet.
-- **Boss-unique region-order table — resolved.** `docs/ID_REGISTRY.md` now tabulates the 11
-  boss-order→unique pairs by name (Cindermaw `0201`–`0202` … Nyxaris `0221`–`0222`), so
-  `unique_of` validation reads the mapping directly instead of recomputing it from
-  `docs/WORLD_PLAN.md`'s region order. There are exactly 11 pairs — raid finale bosses are region
-  bosses and add none (`10_systems/social/RAID.md` §2).
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `stats.base` / `stats.affixes` is the authored shape.** The nested form satisfies
+  the field name while preserving the base/affix split that `10_systems/ITEMS.md`'s budget math
+  and `10_systems/ENHANCEMENT.md` §4's "+ scales base, never affixes" both depend on. Flattening
+  it would make that rule unexpressible.
+- **Resolved — `req_level`, not `level_req`.** `10_systems/ITEMS.md`,
+  `10_systems/ENHANCEMENT.md` and `docs/ID_REGISTRY.md` all spell it `req_level`; one vocabulary
+  across the docs a content author reads together beats matching a brief's shorthand.
+- **Resolved — the redundant-but-explicit fields stay authored.** `tier`, `line_hint`, `stack`
+  and `enhance_max` are each derivable, and each stays a real validated field: deriving them at
+  load moves four rules out of `tools/validate.py`'s reach and into engine code, where a content
+  error becomes a runtime surprise instead of a build failure (P5).
+- **Resolved — `etc` prices are `10_systems/ECONOMY.md`'s, as a new §4.3.** Materials and
+  emberstones need a `sell` band like every other vendorable; that doc owns pricing and gains
+  the section. This schema validates the field's presence and type, never its value.
+- **Resolved — `use_cooldown` is a per-item cooldown owned by `10_systems/ITEMS.md` §1.1.**
+  Not a shared consumable GCD: a shared cooldown would make the `life`/`essence` tonic pair
+  mutually exclusive in a burst window, which is exactly when both are wanted
+  (`10_systems/COMBAT_FORMULA.md` §16). Per-item, authored per row, default absent = no
+  cooldown.
+- **Resolved — `rarity` is cosmetic-only on `use`/`etc`, and stays required.** Its mechanical
+  meaning (affix-line count) is `equip`-only per `10_systems/ITEMS.md` §5; on the other two
+  categories it drives tooltip color and nothing else. Keeping it required keeps one common row
+  shape across all categories.
+- **Resolved — the `cosmetic` row section lands with the first cosmetic content batch.**
+  `10_systems/COSMETICS.md` §3 owns the shape (`id`/`name`/`category`/`applies_to`/`source`/
+  `flavor`, deliberately no `price`/`stats`/`effects`/`stack`); this schema adds the field table
+  and the zero-stat check when content exists to validate. `cosmetics.yaml` stays reserved.
+- **Resolved — `covers`/`hides` are optional boolean-ish visual fields on `equip`, and
+  `tradeable` is a per-instance flag.** `40_assets/CHARACTER_COMPOSITING.md` §2/§8 fixes what
+  `covers` (a `body` item spanning torso-to-ankle, skipping `legs`/`boots`) and `hides` (a full
+  helm hiding `hair`) mean; both default absent = false. `tradeable`
+  (`10_systems/social/TRADING.md` §4) is **per item instance, not per definition** — PA-001
+  binds a dispensed capsule prize while the same SKU obtained by ordinary play stays tradable,
+  so a definition-level flag cannot express it.
+- **Resolved — the boss-unique region-order table is tabulated in `docs/ID_REGISTRY.md`.**
+  `unique_of` validation reads the 11 boss-order→unique pairs directly instead of recomputing
+  them from `docs/WORLD_PLAN.md`'s region order. Raid finale bosses are region bosses and add
+  none.

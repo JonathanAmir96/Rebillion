@@ -538,32 +538,30 @@ to come from the acting character.
 
 ## Open Questions
 
-Tick rates (§1), the reconciliation cadence and envelope (§2), the queued combat-drain call (§1.2), and
-timer resolution (§1.4) are **decided** here, not open. Only game-design residue and cross-doc
-confirmations remain:
-
-- **Reconciliation tolerance tuning.** The ½-tile + speed-margin envelope and the soft-blend/hard-snap
-  thresholds (§2) are first-pass and want playtest tuning against real Godot 4.3 client feel and the
-  `10_systems/COMBAT_FORMULA.md` §10 `base_move_speed`; the *shape* (accept-if-plausible, forward
-  correct, no rollback) is fixed, the numbers are tunable. Owner: this doc with the client movement pass.
-- **Anti-cheat posture beyond reconciliation** — repeated out-of-envelope reports (§2) or gate-failing
-  requests (§14) are a signal a live-ops fraud/telemetry system should consume
-  (`70_integrations/TELEMETRY_ANALYTICS.md`); what threshold trips a flag or a kick is an operational
-  policy, not a simulation rule, and is not decided here.
-- **Out-of-combat `life`/`essence` regen (resting)** is still unowned across
-  `10_systems/STATS.md`/`10_systems/COMBAT_FORMULA.md` (their shared Open Question); when a rest rule
-  lands it will tick on the §1 simulation loop like any other timer, but this doc cannot site a rule that
-  does not yet exist. Flagged, not resolved.
-- **Snapshot interest management** — whether a busy population channel needs per-client area-of-interest
-  filtering on the 10 Hz snapshot (§1.1) rather than whole-map broadcast is a capacity question owned by
-  `70_integrations/WORLD_CHANNELS.md`; this doc fixes the cadence, that doc fixes who receives which
-  entities. Confirm at their authoring.
-- **Party reward-arbitration handoff** — §8/§11 compute the total exp reward and roll the drop, then hand
-  the split to `70_integrations/CHAT_SOCIAL_BACKEND.md` (`10_systems/social/PARTY.md` §4/§5). The exact
-  request/response boundary between the world process and the party service is that sibling's to finalize;
-  named here, not designed.
-- **`round(raw)` rounding convention** — `10_systems/COMBAT_FORMULA.md` never states a rounding
-  convention for its damage-pipeline `round(raw)` step (`10_systems/SKILL_SYSTEM.md` §4's round-half-up
-  covers rank interpolation only). §3's parity vectors pin **round-half-up** so the two implementations
-  cannot diverge; flagged to `10_systems/COMBAT_FORMULA.md`'s owner (ROLE_SYSTEMS_ARCHITECT) to confirm
-  and state it in that doc, at which point §3 cites it instead of pinning it.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — §2's reconciliation envelope stands as the launch value.** The *shape* —
+  accept-if-plausible, forward-correct, no rollback — is fixed and is the load-bearing part;
+  the ½-tile + speed-margin numbers are this doc's own and tune against real client feel at
+  the movement pass. An owned number under measurement is not an open question.
+- **Resolved — anti-cheat thresholds are `70_integrations/OPERATIONS_RUNBOOK.md`'s.**
+  Repeated out-of-envelope reports (§2) and gate-failing requests (§14) emit a telemetry
+  signal with a stable name; what threshold trips a flag or a kick is live-ops policy that
+  must be tunable without a client build. This doc owns the signal, not the response.
+- **Resolved — out-of-combat regen is owned and specified.**
+  `10_systems/COMBAT_FORMULA.md` §16.2 carries the rates (`life` 6%/s out of combat, 0% in;
+  `essence` 2.5%/s in combat). It ticks on the §1 simulation loop like any other timer. The
+  rule this entry waited on exists.
+- **Resolved — area-of-interest filtering is adopted, and it is a security fix, not only
+  capacity.** Whole-map broadcast lets a modified client render entities the player has not
+  scouted (map-radar tooling), so per-client interest filtering on the 10 Hz snapshot is the
+  structural answer to both problems at once. `70_integrations/WORLD_CHANNELS.md` owns the
+  capacity sizing; this doc keeps the cadence.
+- **Resolved — the world-process↔party-service boundary is a synchronous call with the world
+  process as caller.** §8/§11 compute the total and hand the split to the party service, which
+  returns per-member awards; the world process then commits. The alternative (party service
+  writes directly) would give two processes write authority over the same reward, which is the
+  shape every dupe race takes.
+- **Resolved — `round(raw)` is round-half-up, and `10_systems/COMBAT_FORMULA.md` states it.**
+  §3's parity vectors pinned it so the two implementations could not diverge; the owning doc
+  now carries the convention, and §3 cites it rather than pinning it.

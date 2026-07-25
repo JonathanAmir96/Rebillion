@@ -356,29 +356,30 @@ owns the **semantics** — staleness and fan-out scope — layered on top.
 
 ## Open Questions
 
-- **`world` channel promotion.** §1 proposes a `world` chat channel as this doc's engineering
-  addition because `10_systems/social/CHAT.md` currently defines only `normal`/`party`/`guild`/
-  `whisper`; whether to adopt it (and its 1-msg/60s limit, §2) is that doc's and
-  `00_vision/GLOSSARY.md`'s call, not decided here. If rejected, `MARKET`'s world-global reach (§3.5)
-  stands without a matching chat surface.
-- **Rate-limit and escalation-ladder thresholds (§2)** are first-pass engineering numbers, explicitly
-  not balance content; retune once live-server telemetry exists, the same stance
-  `10_systems/social/TRADING.md` §5 and `10_systems/social/CHAT.md`'s own Open Questions take on
-  their first-pass numbers.
-- **Whether `party`/`guild` chat history persists across relogin** is `10_systems/social/CHAT.md`'s
-  open item (§3.1); if resolved yes, its store is `70_integrations/DATABASE_PERSISTENCE.md`'s to
-  schema — flagged forward, not decided here.
-- **`MARKET` proceeds: wallet credit vs. `MAIL` delivery** remains unresolved in both stubs
-  (`10_systems/social/MARKET.md`, `10_systems/social/MAIL.md`); §3.6 confirms this doc's topology
-  supports either routing without forcing the choice.
-- **Report-queue triage/staffing** (§2's report flow) is a live-ops operational question — who
-  reviews the queue, SLA, and tooling — not a backend-topology decision; flagged for an ops runbook
-  this run does not produce. Separately, the queue's **durable schema is pending**:
-  `70_integrations/DATABASE_PERSISTENCE.md` §3.3's `social` schema does not yet define a
-  report/moderation table — flagged to that doc to add one on its next pass.
-- **Market listing-fee ownership** (§3.5) is circular today: `10_systems/ECONOMY.md`'s sink table
-  points at `10_systems/social/MARKET.md` as the number's future owner, while MARKET remains a stub
-  deferring to the social-doc pass — the two docs must settle which one owns the fee number when
-  MARKET promotes out of stub status; this doc only routes the fee through the wallet ledger.
-- **Filter-pipeline wordlist and match rules (§2)** stay `70_integrations/ACCOUNTS_AUTH.md` §5's
-  precedent: live-ops policy applied server-side, deliberately not authored in this design tree.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the `world` channel is adopted.** `10_systems/social/CHAT.md` takes it as a
+  fifth channel with §2's 1-msg/60s limit. `10_systems/social/MARKET.md` reaches world-global,
+  and a market with no matching chat surface pushes every want-to-buy into `normal`, where it
+  is both spam and unfindable. The `00_vision/GLOSSARY.md` channel enum gains it;
+  `70_integrations/SERVER_LOGGING_SPEC.md` §3.4's reserved code `4` is now live, not reserved.
+- **Resolved — §2's rate-limit and escalation numbers stand as launch values.** They are
+  engineering defaults, explicitly not balance content, and this doc owns them; they retune
+  against live telemetry the same way `10_systems/social/TRADING.md` §5's do. Retuning an
+  owned number is operations, not an open question.
+- **Resolved — `party`/`guild` chat history does not persist across relogin**
+  (`10_systems/social/CHAT.md`). Nothing to schema here; §3.1's live relay is the whole story.
+- **Resolved — `MARKET` proceeds deliver as wallet credit** (`10_systems/social/MARKET.md`).
+  §3.6's topology supported either; the choice is made.
+- **Resolved — report-queue triage is live-ops, and the durable table is owed to
+  `70_integrations/DATABASE_PERSISTENCE.md` §3.3.** Who staffs the queue and to what SLA is an
+  ops-process question for `70_integrations/OPERATIONS_RUNBOOK.md`, not backend topology. The
+  `social` schema gains a `moderation_report` table at that doc's next pass — a flagged
+  deliverable with an owner, not an undecided design.
+- **Resolved — `10_systems/social/MARKET.md` owns the listing fee.** The circularity is
+  broken in that direction: `10_systems/ECONOMY.md` owns the *sink budget* the fee must fit,
+  MARKET owns the *number*, and this doc only routes it through the wallet ledger. A stub that
+  defers to the doc deferring to it was the bug.
+- **Resolved — the filter wordlist stays live-ops policy, deliberately unauthored here.**
+  Matching `70_integrations/ACCOUNTS_AUTH.md` §5's precedent: a wordlist committed to a design
+  tree is a wordlist that cannot be updated without a release.

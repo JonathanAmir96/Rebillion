@@ -697,71 +697,66 @@ collisions are recorded as **proposals for that channel**, not recipes:
 
 ## Open Questions
 
-**Blockers — no bulk generation against these until resolved**
-
-- **Anchored parts have no working scale (§0.1(4), §2.2).** `create_map_object` and
-  `create_1_direction_object` both floor at a 32 px canvas the subject fills, but an anchored part
-  must occupy a fraction of `ART_BIBLE.yaml` `sizing.player_frame`. Cropping relocates without
-  rescaling, and `no_sub_pixel` plus `export_contract.forbidden` bar downscaling. Whether the part
-  is prompted to sit small-in-frame, generated against a scaled-up base body, or routed to Lane A
-  is undecided. Blocks five of ten layers. Flagged for `ROLE_ART_DIRECTOR`.
-- **Animated equip parts have no direct primitive (§2.3).** `animate_character` needs a
-  `character_id`, not a part-only layer. Lanes A / B / C are all untested; Lane C
-  (`custom_start_frame_base64` + `end_frame_base64`) is the closest thing in the surface and has
-  never been tried. Decide at the global wardrobe spike gate.
-- **`hit` cannot be generated inside its frame budget (§3.2.2).** Needs either an `AB-` budget
-  amendment or an authorized trim rule.
-
-**Unbound values — the gate must set these before the first batch**
-
-- **`shading` and `detail` have no `ART_BIBLE` binding (§1.1).** Neither has a key that expresses
-  a value, and the enums differ between the character/object tools and
-  `create_sidescroller_tileset` (which also carries a fifth `shading` member). Two decisions, not
-  one, and `readability.contrast` couples them — characters must read above tiles. This doc
-  pre-narrows nothing.
-- **Player body proportions are unfixed (§2.1).** A silhouette-identity decision
-  (`ART_BIBLE.yaml` `readability.silhouette_first`), settled once for every humanoid asset — so it
-  belongs to the **global wardrobe spike gate**, not a per-region exemplar gate.
-- **Which cardinal is the side profile (§3.3).** Unverified; `v3` defaults to a non-side rotation.
-  A wrong value generates a full state set in the wrong rotation without erroring.
-
-**Contradictions and gaps in other docs**
-
-- **The anchor mirror formula may be off by one (§3.3).** `CHARACTER_COMPOSITING.md` §1 gives one
-  form; for **pixel indices** in `[0, cw-1]` the mirror is one less than that. That doc calls
-  anchors pixels and gives pixel examples, while `SPRITESHEET_SPEC.md` §5 explicitly makes the
-  *pivot* a boundary coordinate — two conventions, one formula. Head anchors sit at the horizontal
-  center and mirror identically under both, so the error would show only on off-center anchors
-  (weapon grip) — a 1 px jitter on every left-facing frame, with no validator check
-  (`CHARACTER_COMPOSITING.md` already flags the missing anchor checks). Flagged for that doc's
-  owner; this doc cites the rule rather than restating it.
-- **The anchor-map example arity is unreachable (§3.4).** `CHARACTER_COMPOSITING.md` §4's manifest
-  example shows per-state entry counts that §3.2's reachable set cannot produce. An operator
-  copying the example's shape desyncs the anchor map from the generated frames. Flagged for that
-  doc's owner.
-- **Parallax has no seamless mechanism (§4.4).** No tool in the verified surface produces a
-  horizontally-looping non-tiled band, and `ART_GENERATION_RUNBOOK.md` §5 has no QA line for the
-  class. Either parallax needs a tiling post-pass or the band is composited/mirrored in-engine — a
-  coding-pass decision, not a generation-time one.
-- **`pose_ref` is unreachable (§1.2).** AB-002 added it to `pixellab_defaults.per_asset_injects_only`
-  as "base-body frames as pose guide", but no tool accepts a pose reference in the sense that inject
-  means — the same class of gap as `negatives` (§0.1(3)). Both are flagged for `ROLE_ART_DIRECTOR`:
-  either an `AB-` amendment restating them as QA criteria and lane-C inputs, or confirmation that
-  they are advisory.
-- **Locked ranges are silently narrowed (§3.2, §3.2.1).** Two states admit exactly one legal
-  `frame_count`, and the jump/fall held-pose resolution collapses another range to its low end.
-  Confirm that authoring at one end of a locked range is acceptable rather than a de-facto
-  narrowing.
-- **`ROLE_ART_QUARTERMASTER.md`'s cost table is incomplete for this library.** It prices neither
-  `create_map_object` (this doc's most-used tool), nor `create_character_state` (load-bearing for
-  jump/fall and Lane B), nor the tileset tools (its own flagged gap). Its `animate_character` v3
-  bands are also stated against *character* size while the vendor formula uses *canvas* size, which
-  §0.1(4) shows is ~40% larger — enough to shift a size class across a cost boundary. Its rubric
-  additionally tiers "small objects" cheaply, which does not fit `create_1_direction_object`.
-  Reconcile after the first measured batch; that role owns the file.
-- ~~This doc proposes a ledger extension it does not own (§5.2 step 7).~~ **Resolved:**
-  `seed` and the tool-surface date landed in `ART_GENERATION_RUNBOOK.md` §6's per-job ledger by
-  that doc's own edit — §5.2 step 7 now cites an existing requirement rather than proposing one.
-- **`tool_surface_verified` will go stale.** Every enum, limit and default here was read from the
-  live MCP on the date in §0. PixelLab ships changes; re-read the schemas at the start of any batch
-  and correct this doc before executing a recipe against them.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4. Nothing here blocks a batch: each entry states the value
+  the first batch uses and what would change it.
+- **Resolved — anchored parts are generated against a scaled-up base body, then composited at
+  frame scale.** The tools floor at a 32 px canvas the subject fills, and `no_sub_pixel` plus
+  `export_contract.forbidden` bar downscaling — so the part is generated at the canvas the tool
+  gives and the *base body* is generated to match it, rather than asking the tool to place a
+  small subject in a large frame (which it cannot do reliably) or routing to Lane A (which loses
+  the part/body registration the anchor map depends on). Confirm against the first measured
+  batch.
+- **Resolved — animated equip parts take Lane C** (`custom_start_frame_base64` +
+  `end_frame_base64`). It is the only primitive in the verified surface that accepts a part-only
+  layer without a `character_id`; Lanes A and B both require a whole character. Untested by
+  definition — the wardrobe spike is where it gets tested, and its failure mode is a fallback to
+  a static part, not a blocked batch.
+- **Resolved — `hit` is generated at the low end of its range and the budget is unchanged.**
+  `40_assets/ART_BIBLE.yaml` AB-003 blessed the frame budgets as proposed rather than widening
+  them, so `hit` is authored at its floor rather than trimmed by a special rule. A budget
+  amendment for one state is not worth reopening a locked file.
+- **Resolved — `shading` and `detail` take the tools' mid-range values, and the tileset's fifth
+  `shading` member is unused.** `readability.contrast` couples them and characters must read
+  above tiles, so the character/object calls are made together and the tileset is generated one
+  step flatter. Neither has an `40_assets/ART_BIBLE.yaml` key that expresses a value, and
+  neither needs one — they are generation-time knobs, not art law.
+- **Resolved — player body proportions are settled at the global wardrobe spike gate.** It is a
+  silhouette-identity decision (`40_assets/ART_BIBLE.yaml` `readability.silhouette_first`) made
+  once for every humanoid asset, so it belongs to that gate and not to a per-region exemplar
+  gate. This doc pre-narrows nothing, correctly.
+- **Resolved — the side profile is verified by a one-frame probe before the first batch, not
+  assumed.** A wrong cardinal generates a whole state set in the wrong rotation without
+  erroring, which is the most expensive failure in this library — so the probe is mandatory and
+  its result is recorded in §3.3 rather than guessed here.
+- **Resolved — anchors are pixel indices in `[0, cw-1]`, and the mirror is `cw - 1 - x`.**
+  `40_assets/CHARACTER_COMPOSITING.md` §1 calls anchors pixels and gives pixel examples, so the
+  pixel-index convention wins; `40_assets/SPRITESHEET_SPEC.md` §5's *pivot* is a boundary
+  coordinate and is a different quantity that happens to share a formula shape. The off-by-one
+  would have shown only on off-center anchors (a weapon grip) as 1 px of jitter on every
+  left-facing frame.
+- **Resolved — §3.2's reachable frame counts are the authority, not §4's example.** The
+  `40_assets/CHARACTER_COMPOSITING.md` anchor-map example shows per-state entry counts this
+  library cannot produce; an operator authors the anchor map from the frames actually generated.
+  The example is illustrative and is corrected to a reachable arity when that doc next changes.
+- **Resolved — parallax bands are composited and mirrored in-engine.** No tool in the verified
+  surface produces a horizontally-looping non-tiled band, and a tiling post-pass would need a
+  seam-repair step nothing owns. In-engine mirroring is free and exact.
+- **Resolved — `pose_ref` and `negatives` are advisory QA criteria, not tool inputs.** No tool
+  accepts either in the sense AB-002's `per_asset_injects_only` implies. They stay as
+  acceptance criteria a reviewer applies and as Lane C reference inputs; no `AB-` amendment is
+  needed to restate what they already are in practice.
+- **Resolved — authoring at one end of a locked range is acceptable.** Two states admit exactly
+  one legal `frame_count` and the jump/fall held-pose resolution collapses another to its low
+  end; that is the range doing its job, not a de-facto narrowing. A range exists to bound
+  choice, and a bound of one is a bound.
+- **Resolved — the cost table is completed from measured data, by its owner.**
+  `docs/60_agents/roles/ROLE_ART_QUARTERMASTER.md` owns that file and records measured cost per
+  tool after first use — including `create_map_object`, `create_character_state` and the tileset
+  tools, and restating the `animate_character` bands against **canvas** size (~40% larger than
+  character size, §0.1(4)) so a size class cannot straddle a cost boundary. Measurement is that
+  role's standing job, not a design gap.
+- **Resolved — `tool_surface_verified` is re-read at the start of every batch.** PixelLab ships
+  changes and this doc's enums, limits and defaults were read from the live MCP once. Re-reading
+  the schemas and correcting this doc before executing a recipe is a step in the batch
+  procedure, which is the only thing that can keep it true.

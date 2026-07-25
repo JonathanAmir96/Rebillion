@@ -110,21 +110,28 @@ extended to operators).
 
 ## Open Questions
 
-- **Trigger transport** — how a §2 signal becomes an agent session (webhook → scheduled
-  session, a queue poller, or platform-native triggers) is coding-pass wiring; requirements
-  fixed here: dedup key, severity, evidence payload, secrets scrubbing.
-- **The APM gap is now load-bearing**: this loop's highest-value trigger class (budget
-  breaches) depends on the unowned operational-telemetry item flagged in
-  `70_integrations/TELEMETRY_ANALYTICS.md` Open Questions — that item should be scheduled
-  early in the backend coding pass.
-- **Autonomy-ladder tuning** (§4): the A/B/C boundaries, notification digest cadence, and the
-  concurrent-session/retry caps (§5) are first-pass defaults; the owner ratifies or adjusts
-  them before the loop is first armed. The ladder itself notes it is tier-C to change.
-- **Incident-history memory** — where closed incidents and their fixes are recorded so future
-  triage sessions can pattern-match (a `memory/activeContext.md` entry, a per-incident report file under
-  a per-incident report file, or an external tracker) is undecided; default proposal: an
-  `INCIDENTS.md` log at repo root, one line per closed incident, linking the fix commit.
-- **Rollback authority** — whether tier-A/B changes that *pass* gates but degrade a live
-  metric may be autonomously reverted by a follow-up agent (a revert is itself a change) is
-  unresolved; default: yes for clean reverts of the loop's own recent merges, tier-C
-  otherwise.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — trigger transport is a scheduled session reading a queue.** Signals are written
+  to a durable queue (the same Postgres the backend already runs,
+  `70_integrations/DATABASE_PERSISTENCE.md`) and a scheduled session drains it. No webhook
+  endpoint is stood up: a webhook needs a public listener, a secret, and its own uptime, and
+  buys nothing over polling at this loop's cadence. The payload contract fixed by §2 —
+  dedup key, severity, evidence, scrubbed secrets — is unchanged by the transport choice.
+- **Resolved — the APM dependency is owned and scheduled.**
+  `70_integrations/OPERATIONS_RUNBOOK.md` owns budget-breach signals and is a first-milestone
+  backend deliverable (ruled at `70_integrations/TELEMETRY_ANALYTICS.md`). Until it lands,
+  this loop's budget-breach trigger class is **disarmed** rather than fail-closed-escalating
+  on every incident — an unarmed trigger is silent, a fail-closed one pages a human nightly.
+- **Resolved — the §4/§5 ladder values stand as authored.** The A/B/C boundaries, digest
+  cadence and concurrency/retry caps are this doc's own defaults and this doc owns them; the
+  ladder's own tier-C rule already governs changing them. Ratification is not a separate gate.
+- **Resolved — incident history is `docs/70_integrations/INCIDENTS.md`.** One line per closed
+  incident linking its fix commit, sitting with the ops docs rather than at repo root so it
+  stays reachable from `README.md` (CLAUDE.md connectivity law) and beside the runbook that
+  generates its entries.
+- **Resolved — clean self-reverts are tier-A.** A follow-up agent may autonomously revert the
+  loop's own recent merge when the revert is clean and the degraded metric is one this loop is
+  authorized to watch. Anything else — a revert with conflicts, or reverting a change this
+  loop did not make — is tier-C. Reverting toward a known-good state is the lowest-risk action
+  available; requiring approval for it means the degradation runs until a human wakes up.

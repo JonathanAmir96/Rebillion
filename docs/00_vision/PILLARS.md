@@ -65,14 +65,14 @@ would read as another game's asset, term, or map is out — homage yes, clone ne
 - No silent invention: unknown token, rule, or number → Open Question, not a guess.
 
 ## Open Questions
-- None. (Pillars locked at the vision pass; changes require an orchestrator amendment. Amendment
-  log: **MON-001**, owner — anti-pillar "no pay-style economy" refined to
-  "no pay-to-win"; cosmetic-only monetization direction fixed in
-  10_systems/MONETIZATION.md. **PA-001**, owner — one bounded exception to
-  MON-001 §2.1/§2.3/§2.4 for the Cogwork Capsule gacha SKU; caps live in
-  10_systems/GACHAPON.md §1, and changing any cap is a new amendment, not a tune.
-  **PA-002**, owner, 2026-07-24 — the purchase cap becomes account-wide (10/week, not
-  10/character/week, which 4 character slots had made 40). **PA-003**, owner — the bind
-  propagates to the target of a capsule consumable; PA-001 bound the prize but not the value it
-  was spent into, which left §2.2's "no real-money → `shards` path" false. Both tighten PA-001
-  and loosen nothing.)
+
+- **None.** Pillars are locked; changes require an orchestrator amendment. Amendment log:
+  **MON-001**, owner — anti-pillar "no pay-style economy" refined to "no pay-to-win";
+  cosmetic-only monetization direction fixed in 10_systems/MONETIZATION.md.
+  **PA-001**, owner — one bounded exception to MON-001 §2.1/§2.3/§2.4 for the Cogwork
+  Capsule gacha SKU; caps live in 10_systems/GACHAPON.md §1, and changing any cap is a new
+  amendment, not a tune. **PA-002**, owner — the purchase cap becomes account-wide (10/week,
+  not 10/character/week, which 4 character slots had made 40). **PA-003**, owner — the bind
+  propagates to the target of a capsule consumable; PA-001 bound the prize but not the value
+  it was spent into, which left §2.2's "no real-money → `shards` path" false. All three
+  tighten PA-001 and loosen nothing.

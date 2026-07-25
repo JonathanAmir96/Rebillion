@@ -183,29 +183,27 @@ never shipped "close enough" to a failed checklist line.
 
 ## Open Questions
 
-- **Frames→atlas packing tool ownership is unassigned** (`40_assets/SPRITESHEET_SPEC.md` Open
-  Questions): whether this runbook's "bulk" stage includes atlas packing, or only raw named-frame
-  export with packing left to a later coding-pass tool, is not settled here.
-- **Resolved (owner directive, amendment AB-003).** ~~`telegraph`/`phase_shift`/`spawn` frame
-  budgets are still a proposal.~~ They are landed in `ART_BIBLE.yaml` `animation.frame_budgets`
-  (`40_assets/ANIMATION_STATES.md` §2.2 restates them as blessed). **The hold is lifted** — this
-  runbook may batch-generate those three states.
-- **No brief exists yet for projectiles/fx** (§4's last row) — flagged for
-  `docs/60_agents/roles/ROLE_ART_DIRECTOR.md` to either author a dedicated spec or confirm the
-  general `ART_BIBLE.yaml` rules suffice.
-- **Headless/scheduled runs may have no connector (§2).** The claude.ai PixelLab connector is
-  authorized interactively against the owner's login; an unattended run (cron, CI, a background
-  agent) may find the MCP absent, and there is no token fallback to substitute. Whether the art
-  pass is therefore attended-only, or needs a separate unattended credential path from PixelLab,
-  is unresolved — flagged for `docs/60_agents/roles/ROLE_INTEGRATION_ENGINEER.md`. Until settled,
-  treat every batch as attended and let §2's halt rule fire rather than seeking a workaround.
-- **PixelLab job concurrency/credit-cost model** is unknown at doc-authoring time (no owner
-  pricing data was available for this task); regional batch sizing may need revisiting once real
-  quota/cost figures are known.
-- **Destination path in the future game project repo** for generated assets (exact `assets/`
-  mount point relative to that repo's root) is `docs/70_integrations/BUILD_DISTRIBUTION.md`'s
-  concern once that repo exists; not fixed here.
-- **UI's "enough regions exist" trigger (§3)** — the exact region-count threshold before the
-  global UI batch starts is not fixed; default is after Emberfoot + Millbrook (enough rarity/
-  element variety to exercise the icon/rarity-ring rules) but this is a first-pass guess, not a
-  rule.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the bulk stage exports raw named frames only; packing is a coding-pass tool.**
+  Packing is deterministic from the frames plus `40_assets/SPRITESHEET_SPEC.md`'s contract, so
+  it belongs where it can be re-run without spending generation credit. A regenerated atlas
+  must never cost a PixelLab call.
+- **Resolved — projectiles/fx are covered by `40_assets/SKILL_ANIMATION.md`.** That doc
+  landed and owns fx clip families, naming and per-skill ids; §4's last row cites it. No
+  separate brief is owed.
+- **Resolved — the art pass is attended-only.** The claude.ai PixelLab connector authorizes
+  interactively against the owner's login and there is no token fallback, so an unattended run
+  has no credential path — by design, not by omission (CLAUDE.md records that no MCP tool
+  consumes an API token). Scheduled/CI art generation is out of scope; §2's halt rule fires
+  and the batch waits for an operator.
+- **Resolved — batch sizing is measured, not predicted.** PixelLab publishes no
+  concurrency or credit-cost model in the MCP surface, so
+  `docs/60_agents/roles/ROLE_ART_QUARTERMASTER.md` records measured cost per tool after each
+  first use and sizes the next batch from it. Measurement is that role's standing job.
+- **Resolved — the destination path is `70_integrations/BUILD_DISTRIBUTION.md`'s, fixed when
+  the game repo exists.** Generated assets land under that repo's `assets/`; this runbook
+  exports to a staging directory and never writes into a repo it does not own.
+- **Resolved — the global UI batch starts after Emberfoot + Millbrook.** Those two regions
+  exercise the full rarity ramp and enough element variety to prove the icon and rarity-ring
+  rules, which is the trigger's actual purpose. It is a threshold with a reason, not a guess.

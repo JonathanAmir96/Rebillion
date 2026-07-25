@@ -134,26 +134,30 @@ progression behind luck (pity, §3, bounds the material and fee cost).
 
 ## Open Questions
 
-- Success rates (§2) and per-level stat gains (§4) are first-pass balance. If the +6..+9 band
-  proves too swingy or too safe against the §5 fee, tune the odds and the soft-pity step (§3)
-  before touching the stat-gain %s. Owner: this doc with `10_systems/ECONOMY.md`.
-- Should a **transfer** exist to move an `enhance_level` (or its cost) from an outgrown item to its
-  tier-up replacement, so the enhancement grind is not fully repeated each tier? Default: no
-  transfer at launch (each item enhanced from +0). Flag as a possible cozy addition; would need an
-  op in the enhancement NPC UI and a rule here.
-- **T11–T12 emberstone coverage (§1).** The five stones map to T1–T10; the Voidshore tiers
-  T11–T12 (`req_level` 71–78) are uncovered. `10_systems/ITEMS.md`'s Open Questions propose an
-  **Emberstone VI** at the reserved `item_etc_0198` (VI → T11–T12, Lv 71–80) — not minted here;
-  adopting it needs an `docs/ID_REGISTRY.md` commit. Owner: this doc with `10_systems/ITEMS.md`.
-- §4's by-slot table still lists `shield` and `overall` rows — slots outside
-  `10_systems/ITEMS.md` §2's nine (accepted debt, tracked in `docs/ID_REGISTRY.md`'s Open
-  Questions); reconcile if the slot set is ever revisited.
-- Emberstone vendor purchase / crafting from region materials (`item_etc` per region) is deferred;
-  if added it belongs to `10_systems/ECONOMY.md` (a `shards`/material sink) referencing this doc's
-  tier mapping (§1), not a new drop rule.
-- Whether the arc-2 raids (`10_systems/social/RAID.md` §2's roster) drop a
-  distinct high-tier emberstone or reuse Emberstone V is deferred (`10_systems/DROPS.md`);
-  default reuses V (and VI if adopted).
-- Enhancement above +9 (e.g., a +10..+12 "starforce" extension) is explicitly **not** in scope this
-  pass; if ever added it must not break the `10_systems/COMBAT_FORMULA.md` §13/§15 balance surface
-  (the anti-power-creep concern of `00_vision/PILLARS.md`).
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the §2 success rates and §4 stat gains stand as authored.** If the +6..+9 band
+  proves too swingy against the §5 fee, the levers in order are the odds and the §3 soft-pity
+  step, and only then the stat-gain percentages. That ordering is the rule; the numbers are
+  this doc's own.
+- **Resolved — no enhancement transfer between items.** Each item is enhanced from +0. A
+  transfer would make the tier-up moment free, and the per-tier regrind is the sink the whole
+  §5 fee model is built on — removing it removes the system's economic purpose, not just its
+  friction.
+- **Resolved — Emberstone VI is adopted at `item_etc_0198`, mapping to T11–T12 (Lv 71–80).**
+  One stone per two tiers throughout: I → T1–T2 · II → T3–T4 · III → T5–T6 · IV → T7–T8 ·
+  V → T9–T10 · VI → T11–T12. `docs/ID_REGISTRY.md` mints it with the arc-2 content batch.
+- **Resolved — §4's `shield` and `overall` rows are correct.** They were never debt:
+  `10_systems/ITEMS.md` §2 now names fourteen slot tokens over thirteen worn positions,
+  including both. Nothing to reconcile.
+- **Resolved — no emberstone vendor or crafting.** Stones drop, and that is their only source.
+  A vendor would turn a chase material into a `shards` conversion and flatten the drop's
+  meaning; a crafting recipe would need a materials sink `10_systems/ECONOMY.md` has not
+  budgeted.
+- **Resolved — arc-2 raids drop Emberstone V and VI, not a distinct high-tier stone.**
+  The six-stone ladder covers T1–T12 with no gap, so a seventh raid-only stone would be a
+  parallel currency for the same operation.
+- **Resolved — enhancement stops at +9, permanently.** No +10..+12 extension. The
+  `10_systems/COMBAT_FORMULA.md` §13/§15 balance surface is built on a bounded enhancement
+  contribution, and an extension is the standard route to the power creep
+  `00_vision/PILLARS.md` names as an anti-pillar.

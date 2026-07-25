@@ -29,4 +29,5 @@ ROLE_ART_DIRECTOR's amendment channel); let a failing file land "to fix later."
 producer's call, logged in the `memory/` Bank.
 
 ## Open Questions
-- None.
+
+- **None.** Role scope changes go through `docs/60_agents/roles/ORG.md`, not this file.

@@ -214,50 +214,34 @@ is assumed safe by default.
 
 ## Open Questions
 
-- **`save_version`'s migration framework (§8) is deferred to the coding pass — but every save
-  written before it exists is a save it will have to migrate. Proposal below; owner decides.**
-  The ordering is the whole problem: the solo build ships and writes real player saves at
-  `save_version: 1` while the framework that would upgrade them is still unwritten, so the
-  first schema change after launch is also the first migration ever attempted, on data with
-  no test corpus behind it.
-
-  **Proposal — land three cheap things now, defer the framework itself.** (a) **Refuse, never
-  guess:** a save whose `save_version` is *newer* than the running build must fail closed with
-  a clear message, never load-and-truncate — this is one comparison and it prevents the
-  silent-data-loss class entirely. (b) **Freeze a fixture corpus:** commit a handful of
-  representative saves (fresh character, mid-arc-1, post-2nd-job, full inventory, maxed
-  charter) as test data *before* launch, so the first migration has something to run against;
-  they cost nothing to author now and are impossible to reconstruct later. (c) **Write the
-  no-op migration first:** a v1→v1 identity migration proves the runner's shape — discover,
-  order, apply, record — while the stakes are zero.
-
-  What stays deferred: the actual per-version transform code, which genuinely belongs to the
-  coding pass. **Owner call:** whether saves are forward-compatible at all (refuse vs
-  best-effort), and whether migration runs on load or as an explicit one-time upgrade step.
-- The offline→online import's validation pass is the most important open item here: does it (a)
-  re-derive `level` from raw cumulative `exp` and re-simulate stat growth rather than trusting
-  stored derived values, (b) range-check every item ID/`enhance_level`/`rarity` against
-  `docs/ID_REGISTRY.md` and `10_systems/ITEMS.md`/`10_systems/ENHANCEMENT.md` legal bounds, or (c)
-  restrict import to a subset (e.g., cosmetic/account state only, character re-leveled live)?
-  Not decided — owner: this doc, jointly with whatever future server-onboarding doc exists.
-- ~~Position/velocity reconciliation algorithm (§4) is explicitly deferred — out of this run's
-  scope per `00_vision/SCOPE.md`; do not design it prematurely here.~~ **Resolved:**
-  owned by `70_integrations/GAMEPLAY_SIMULATION.md` §2 (accept-if-plausible tolerance envelope,
-  error-blend vs hard-snap correction, speed-cap displacement margin — backend wave).
-- Whether the `shards` wallet and bank are per-character (assumed, matching
-  `10_systems/INVENTORY.md` §3/§7's default) or ever account-shared is confirmed here as
-  **per-character** for the solo build and the interim server; an account-shared purse/vault is a
-  later, explicitly opt-in addition, not a launch item.
-- **Resolved (owner directive, amendment ES-005).** ~~`save_version`'s migration framework (§8)
-  has no concrete implementation yet.~~ Its **minimum shape** is now fixed in
-  `30_engineering/ENGINEERING_STANDARDS.md` — that file had never mentioned `migration` or
-  `save_version` despite owning it, while every save written before the framework existed would
-  have had to be migrated by it. The concrete per-version migrations remain coding-pass work, but
-  the ordering hazard is closed: no save can be written before its migration exists.
-- Cloud-save / multi-device sync for the solo build is not addressed; assumed local-disk-only
-  until a server exists.
-- **Resolved (owner directive).** ~~Whether a corrupted/unreadable save slot should attempt partial
-  recovery or hard-fail.~~ §6 now rules: atomic `slot_N.tmp` + rename so a torn write cannot
-  destroy the good save; an unreadable slot shows as **"Corrupted — cannot load"**, never as an
-  empty slot, never auto-deleted; no partial recovery, since §8 already forbids silently dropping
-  an unrecognized field.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved (amendment ES-005) — `save_version`'s migration framework has its shape, and the
+  three cheap things land now.** `30_engineering/ENGINEERING_STANDARDS.md` fixes the minimum
+  shape (version starts at 1, ordered pure `v(n) -> v(n+1)` functions, migration ships in the
+  same commit as the shape change, atomic `.tmp`-then-rename writes). The ordering hazard this
+  entry named is closed by three rules: **(a) refuse, never guess** — a save whose
+  `save_version` is newer than the running build fails closed with a clear message rather than
+  load-and-truncating, which eliminates the silent-data-loss class in one comparison;
+  **(b) a frozen fixture corpus** — fresh character, mid-arc-1, post-2nd-job, full inventory,
+  maxed charter — committed before launch, because those saves cost nothing to author now and
+  are impossible to reconstruct later; **(c) the v1→v1 identity migration written first**, so
+  the runner's shape is proven while the stakes are zero. Migrations run **on load**, not as a
+  separate upgrade step: a player who never opts in is exactly the player whose save silently
+  rots. Concrete per-version transforms remain coding-pass work.
+- **Resolved — the offline→online import re-derives and range-checks; it does not trust stored
+  derived values.** `70_integrations/ACCOUNTS_AUTH.md` §2.4 carries the algorithm: `level` is
+  re-derived from raw cumulative `exp` and stat growth re-simulated, and every item
+  ID/`enhance_level`/`rarity` is range-checked against `docs/ID_REGISTRY.md` and
+  `10_systems/ITEMS.md`/`10_systems/ENHANCEMENT.md` bounds. Option (c) — restricting import to
+  a subset — is rejected: it discards the character the player actually played, which is the
+  only thing import exists to preserve.
+- **Resolved — the `shards` wallet and bank are per-character**, for the solo build and the
+  interim server. An account-shared purse or vault is a later, explicitly opt-in addition.
+- **Resolved — local-disk only; no cloud save or multi-device sync** until a server exists.
+  Sync without a server means conflict resolution between two local files with no authority to
+  arbitrate, which is how saves get lost.
+- **Resolved — §2.2 carries a location row**, so a character's current map and spawn point are
+  persisted truth rather than an assumption; login resolves an instanced or missing map to the
+  character's bind point rather than into a dissolved instance
+  (`10_systems/social/RAID.md`).

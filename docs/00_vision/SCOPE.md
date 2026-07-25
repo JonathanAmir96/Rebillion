@@ -87,7 +87,12 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
 - **E** Coding-pass briefs: 60_agents/*, VALIDATION.md finalized with Open Questions rollup.
 
 ## Open Questions
-- Should secret maps count toward region completion metrics used by quests? Default: no.
-- The systems-revision wave landed; the straggler sync completed with the full-tree
-  sync audit — flag any remaining straggler
-  references there.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — secret maps do not count toward region completion.** Completion metrics used
+  by quests count `field` / `dungeon` / `town` maps only, so a hidden map never becomes a
+  hidden completion requirement (P1: a player should know why). Secret maps carry their own
+  discovery rewards (`10_systems/COLLECTIONS.md`).
+- **Resolved — the straggler sync is closed.** The systems-revision wave and its full-tree
+  sync audit both landed; no straggler references remain.

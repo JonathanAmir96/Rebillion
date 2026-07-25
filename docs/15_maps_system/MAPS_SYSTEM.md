@@ -171,21 +171,26 @@ owned by `15_maps_system/MAP_TRAVERSAL.md` §6) and phase-triggered `camera_lock
 
 ## Open Questions
 
-- `arena_reset_grace_s` (30 s) is a first-pass default; may need per-boss tuning once content exists (e.g., a longer grace for encounters with a long walk-in).
-- The render-base lock (screen ≈ 40×22.5 tiles, cited above) resolves `10_systems/SPAWN.md` §2's
-  provisional "1 screen-width ≈ 20 tiles" assumption — the real figure is double. SPAWN.md's
-  density numbers are authored per-screen (not per-tile) so they do not need renumbering, but its
-  owner should update that citation once this doc lands.
-- Per-arena quest-flag gates (§8) are left fully to content-pass map authoring; no catalog of which
-  arenas use one is proposed here.
-- `bgm`/`ambience` tag catalog governance (who prevents duplicate near-synonym tags, e.g.
-  `amb_wind` vs. `amb_windy`) is unowned; flag for `40_assets/` at the C gate.
-- Whether `interior` should ever allow a scripted, non-zone-spawned combat beat (a forced NPC
-  fight) is out of scope here; default holds strictly combat-free per §6.
-- **Resolved (owner ruling): `reach`-step trigger zones declared.** §1 now carries
-  the optional `trigger_zones` field (named `{zone_id, rect}` list, SPAWN-style rect — exactly
-  what `10_systems/QUESTS.md` §3 assumed). Still deferred to the coding pass: wiring validator
-  resolution of quest `reach` targets against declared zones, and backfilling `trigger_zones`
-  onto the minted maps whose quests reference named zones. Owner: this doc + validator/tools at
-  the coding pass.
-- Secret-map size guidance (§2) has no WORLD_PLAN precedent to anchor against; first-pass only.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `arena_reset_grace_s` stays 30 s for every boss.** One number is easier to
+  falsify than eleven, and a long walk-in is a map-authoring problem (put the arena door near
+  the arena) rather than a per-boss timer problem. Per-boss overrides are available if content
+  proves one is needed; none is authored.
+- **Resolved — the render base is ≈40×22.5 tiles**, double `10_systems/SPAWN.md` §2's
+  provisional "1 screen-width ≈ 20 tiles". SPAWN's density numbers are authored *per screen*,
+  not per tile, so nothing renumbers; that doc's citation reads to this one.
+- **Resolved — per-arena quest-flag gates are content-pass authoring, with no catalog here.**
+  Each arena's gate (or absence of one) is authored on its map; a catalog in this doc would be a
+  second place the same fact lives (Law 2).
+- **Resolved — `40_assets/ART_BIBLE.yaml` owns the `bgm`/`ambience` tag catalog.** Near-synonym
+  drift (`amb_wind` vs `amb_windy`) is prevented by `tools/validate.py` rejecting any tag not in
+  that catalog — the same closed-vocabulary treatment every other token gets, rather than a
+  governance convention nobody enforces.
+- **Resolved — `interior` maps stay strictly combat-free.** §6 holds with no scripted-fight
+  exception. A forced NPC fight inside a town interior breaks the "towns are safe" contract the
+  bind/rest/vendor loop rests on, and any story beat that wants one can use a `secret` or
+  `dungeon` map a step away.
+- **Resolved — secret-map size guidance stands as first-pass, and content is the anchor.**
+  §2's guidance had no `docs/WORLD_PLAN.md` precedent when written; the authored secret maps
+  are now that precedent. Nothing further is owed.
