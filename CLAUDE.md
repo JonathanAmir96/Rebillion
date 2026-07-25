@@ -103,7 +103,7 @@ code, no generated art. Read `README.md` for the tree map and
   Raid-exclusive gear is authored too (`0223`–`0230` + `0301`–`0302`, ten non-weapon slots,
   `req_level` = each raid's band floor — two raids sit under Lv 40).
 - **One canon, no versioned editions.** `v2`/`v3` tags were stripped from every living doc
-  (2026-07-25); where they survive in `docs/phase_reports/` and `memory.md` they are
+  (2026-07-25); where they survive in `docs/wave_reports/` and `memory.md` they are
   *generation-wave vintages in a dated record*, never document versions. Do not reintroduce them —
   use dates and owner directives as change markers. (PixelLab's `mode: "v3"` and MAP_TRAVERSAL's
   `v0` are real values, not tags.)

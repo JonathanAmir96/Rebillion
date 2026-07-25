@@ -116,7 +116,7 @@ meaning it was reworded rather than dropped (`pre-v3 numbers` → `superseded nu
 merge` → a date, `the v3 rename` → `the raid rename`). **Deliberately kept:** PixelLab's
 `mode: "v3"` and `create_character`/`animate_character` v3 (real vendor API values),
 MAP_TRAVERSAL's `v0` (jump velocity), BUILD_DISTRIBUTION's product `v1`, and the dated history in
-`docs/phase_reports/` + this file — a log is a record, not a stale doc. `SYNC_AUDIT_v3_2026-07-23.md`
+`docs/wave_reports/` + this file — a log is a record, not a stale doc. `SYNC_AUDIT_v3_2026-07-23.md`
 → `SYNC_AUDIT_2026-07-23.md` (all inbound links fixed). README now states the one-canon rule and
 explains what a "v3" in the history means, so the question does not come back.
 
