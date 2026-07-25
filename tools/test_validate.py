@@ -209,8 +209,8 @@ def test_open_condition_gates():
         V.check_world_graph(rep, present, "map_001", None)
         return [i[4] for i in rep.items if i[1] == "FAIL"]
 
-    def mp(*portals):
-        return {"spawn_points": [{"id": "main"}], "portals": list(portals)}
+    def mp(*portals, **kw):
+        return dict({"spawn_points": [{"id": "main"}], "portals": list(portals)}, **kw)
 
     def door(pid, tgt, cond=None, dead=True):
         p = {"id": pid, "kind": "door", "target_map": tgt, "target_spawn": "main",
@@ -219,11 +219,19 @@ def test_open_condition_gates():
             p["open_condition"] = cond
         return p
 
-    # a bonus-room door with no gate is the solo-farm hole: must fail
+    # a bonus-room door with no gate is the solo-farm hole: must fail. The bonus room is
+    # DERIVED (a `secret` map whose every inbound edge starts in a finale arena), not a
+    # hardcoded map-number range, so a new raid stage at a different number cannot escape.
     world = {"map_001": mp(door("a", "map_042", dead=False)),
              "map_042": mp(door("b", "map_001", dead=False), door("c", "map_325")),
-             "map_325": mp()}
+             "map_325": mp(map_type="secret")}
     assert fires(graph(world), "needs open_condition: raid_finale_cleared")
+
+    # map_type is load-bearing in that derivation: a finale arena's ordinary return edge
+    # into its dungeon also has finale-only inbound, and must NOT demand the raid gate.
+    ordinary = dict(world)
+    ordinary["map_325"] = mp(map_type="dungeon")
+    assert not graph(ordinary), graph(ordinary)
 
     # ...and with the right gate, clean
     world["map_042"] = mp(door("b", "map_001", dead=False),
