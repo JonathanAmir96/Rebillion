@@ -101,13 +101,18 @@ Exactly one per monster, number matching its `mob_NNN`. Region equip pools:
 
 ## Items — `item_equip_0001`–`0500`
 
+**The `Authored` column is a count of rows that exist on disk, not of rows that are designed.**
+A range marked *reserved, unauthored* is fully specified — block, level ladder, `W` column, affix
+rules — and simply has no content file yet; it must never be re-used for something else (Law 3).
+Total minted today is **232**; `00_vision/SCOPE.md` carries the same split.
+
 | Sub-block | Range | Authored |
 |---|---|---|
 | Weapons, arc 1 — the 4 original types × T1–T6 (weapon ladder Lv 8/15/22/29/36/42, ITEMS §7) | `0001`–`0040` | 24 |
 | Armor, arc 1 (head/body/legs/boots/gloves × T1–T6) | `0041`–`0140` | 30 |
 | Accessories, arc 1 (cape/ring/amulet) | `0141`–`0176` | 16 |
 | Shield — `buckler` class, all lines (`shield` slot, **both arcs**: T1–T12 = Lv 1/8/15/22/29/36/43/50/57/64/71/78) | `0177`–`0188` | 12 |
-| Shield — `tower` class, `bulwark` only (same T1–T12 ladder; 10_systems/ITEMS.md §2.3) | `0473`–`0484` | 12 |
+| Shield — `tower` class, `bulwark` only (same T1–T12 ladder; 10_systems/ITEMS.md §2.3) | `0473`–`0484` | **0 — reserved, unauthored** |
 | Overall (`overall` slot, **both arcs**: T1–T12, same level ladder) | `0189`–`0200` | 12 |
 | Boss uniques (2 per boss, boss order #1–#11) | `0201`–`0222` | 22 |
 | Raid-exclusive equipment, first four raids (2 per raid, token-bought; undervault 0223–24 · mainspring 0225–26 · deepfrost 0227–28 · voidtide 0229–30) | `0223`–`0230` | 8 |
@@ -115,7 +120,7 @@ Exactly one per monster, number matching its `mob_NNN`. Region equip pools:
 | Armor, arc 2 (5 slots × T7–T12) | `0255`–`0284` | 30 |
 | Accessories, arc 2 | `0285`–`0300` | 16 |
 | Raid-exclusive equipment, fifth raid (`raid_orrery`, 2 token-bought) | `0301`–`0302` | 2 |
-| Weapons, the **6 new types** (`spear`/`crossbow`/`armbow`/`wand`/`claw`/`knuckle`) × **T1–T12**, contiguous per type | `0401`–`0472` | 72 |
+| Weapons, the **6 new types** (`spear`/`crossbow`/`armbow`/`wand`/`claw`/`knuckle`) × **T1–T12**, contiguous per type | `0401`–`0472` | **0 — reserved, unauthored** |
 | Earring (`earring` slot, **both arcs**: T1–T12) | `0341`–`0352` | 12 |
 | Face accessory (`face_accessory` slot, **both arcs**: T1–T12) | `0353`–`0364` | 12 |
 | Eye accessory (`eye_accessory` slot, **both arcs**: T1–T12) | `0365`–`0376` | 12 |
@@ -136,15 +141,15 @@ IDs against 54 free across the scattered reserves**, so the category range was *
 `0400` → `0500` (Law 3: extend, never renumber — the same move that took `0340` → `0400` for the
 accessory slots) and the whole batch blocked **contiguously**:
 
-| Family | Range | Count |
-|---|---|---|
-| `spear` (`bulwark`), T1–T12 | `0401`–`0412` | 12 |
-| `crossbow` (`keeneye`), T1–T12 | `0413`–`0424` | 12 |
-| `armbow` (`keeneye`), T1–T12 | `0425`–`0436` | 12 |
-| `wand` (`weaver`), T1–T12 | `0437`–`0448` | 12 |
-| `claw` (`flicker`), T1–T12 | `0449`–`0460` | 12 |
-| `knuckle` (`ironfist`), T1–T12 | `0461`–`0472` | 12 |
-| `shield`, `tower` class (`bulwark` only), T1–T12 | `0473`–`0484` | 12 |
+| Family | Range | Count | Status |
+|---|---|---|---|
+| `spear` (`bulwark`), T1–T12 | `0401`–`0412` | 12 | reserved |
+| `crossbow` (`keeneye`), T1–T12 | `0413`–`0424` | 12 | reserved |
+| `armbow` (`keeneye`), T1–T12 | `0425`–`0436` | 12 | reserved — **placement under owner ruling**, see below |
+| `wand` (`weaver`), T1–T12 | `0437`–`0448` | 12 | reserved |
+| `claw` (`flicker`), T1–T12 | `0449`–`0460` | 12 | reserved |
+| `knuckle` (`ironfist`), T1–T12 | `0461`–`0472` | 12 | reserved — **placement under owner ruling**, see below |
+| `shield`, `tower` class (`bulwark` only), T1–T12 | `0473`–`0484` | 12 | reserved |
 
 `0485`–`0500` is the new growth tail. **One contiguous run was chosen over filling the four small
 reserves** (`0037`–`0040`, `0303`–`0340`, `0377`–`0400`): scattering six ladders across them would
@@ -152,6 +157,20 @@ have split most types across two or three non-adjacent ranges, and the arc-1/arc
 four original weapon types already carry is exactly the discontiguity that keeps needing explanatory
 prose. The pre-existing reserves are therefore left **untouched and still reserved** —
 `0037`–`0040`, `0303`–`0340` and `0377`–`0400` are unchanged by this directive.
+
+**None of these 84 IDs is authored.** They are the tree's largest reserved block and the only
+range where a summary doc claimed content that does not exist; the honest state is recorded here so
+`00_vision/SCOPE.md`'s equip count and any count check can agree with disk. Authoring them is a
+content batch with a fixed recipe (`50_content/items/equip/weapons.yaml`'s STILL-TO-AUTHOR header),
+not a design question — with one exception, below.
+
+**⚠️ `knuckle` and `armbow` placement is under owner ruling — do not author those two ladders.**
+`10_systems/ITEMS.md` §4 describes the same two ladders at two other blocks (`0025`–`0036` as arc-1
+halves, `0303`–`0314` as arc-2 halves) against this file's `0425`–`0436` / `0461`–`0472`. Nothing is
+minted in any of the three, so the conflict is still free to resolve — but under Law 3 whichever is
+authored **first** permanently forecloses the others, so the ruling must land before a row does. The
+other four new types and the `tower` ladder are unaffected and may be authored at any time. Once
+ruled, ITEMS §4 and this file are reconciled to the single ruled placement in one commit.
 
 Each new type is one contiguous T1→T12 run, so unlike the original four it is **not** arc-split.
 `req_level` follows ITEMS §7's **weapon** column (`8/15/22/29/36/42` then `43`…`78` — weapons start
