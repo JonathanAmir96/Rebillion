@@ -99,7 +99,7 @@ Exactly one per monster, number matching its `mob_NNN`. Region equip pools:
 `pool_equip_r01`–`pool_equip_r11` (semantics in 10_systems/DROPS.md; contents authored in
 `50_content/drop_tables/pools.yaml`).
 
-## Items — `item_equip_0001`–`0340`
+## Items — `item_equip_0001`–`0400`
 
 | Sub-block | Range | Authored |
 |---|---|---|
@@ -114,6 +114,9 @@ Exactly one per monster, number matching its `mob_NNN`. Region equip pools:
 | Armor, arc 2 (5 slots × T7–T12) | `0255`–`0284` | 30 |
 | Accessories, arc 2 | `0285`–`0300` | 16 |
 | Raid-exclusive equipment, fifth raid (`raid_orrery`, 2 token-bought) | `0301`–`0302` | 2 |
+| Earring (`earring` slot, **both arcs**: T1–T12) | `0341`–`0352` | 12 |
+| Face accessory (`face_accessory` slot, **both arcs**: T1–T12) | `0353`–`0364` | 12 |
+| Eye accessory (`eye_accessory` slot, **both arcs**: T1–T12) | `0365`–`0376` | 12 |
 
 **Fifth-raid equip append (2026-07-24):** the raid-exclusive sub-block `0223`–`0230` was
 exactly full at 2 per raid × 4 raids, and `0231`–`0300` are **minted** arc-2 content, so
@@ -121,6 +124,14 @@ exactly full at 2 per raid × 4 raids, and `0231`–`0300` are **minted** arc-2 
 than renumbering anything (Law 3: extend, never renumber). The raid-exclusive family is
 therefore deliberately discontiguous — `0223`–`0230` + `0301`–`0302`. `0303`–`0340` stay
 reserved growth.
+
+**Accessory-slot extension (owner directive 2026-07-25).** `earring` / `face_accessory` /
+`eye_accessory` joined the roster (`10_systems/ITEMS.md` §2.2) and, like `shield`/`overall`, are
+authored across the **whole T1–T12 ladder** rather than one arc — 36 IDs. Rather than squeeze them
+into the scattered growth tails, the **category range was extended** `0340` → `0400` in this commit
+and the three slots blocked contiguously at `0341`–`0376` (Law 3: extend ranges, never renumber —
+this is the extension case, and nothing existing moved). `0377`–`0400` is the new growth tail;
+`0303`–`0340` is untouched. `tools/validate.py`'s `ID_RANGES` carries the same cap.
 
 Boss unique mapping: boss #n (region order) owns `item_equip_{0199+2n}` and `{0200+2n}`
 (Cindermaw 0201–0202, Cellar King 0203–0204, Thornback 0205–0206, Morva 0207–0208, Gloam

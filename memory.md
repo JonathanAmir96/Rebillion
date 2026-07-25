@@ -5,6 +5,55 @@ Companion Memory Bank (distilled current state, coding-pass context):
 `memory/projectbrief.md` → `memory/systemPatterns.md` → `memory/techContext.md` →
 `memory/activeContext.md` → `memory/progress.md`.
 
+## 2026-07-25 — earring / face / eye accessory slots (owner-directed, same branch)
+
+Owner: "i want earrings/face/eye inspire like maplestory, need update the mockup too." Landed as
+three real equipment slots, not cosmetics.
+
+**Roster: fourteen tokens over thirteen worn positions.** ITEMS §2 adds `earring` (the pair is one
+item), `face_accessory`, `eye_accessory`. New **§2.2** records the whole genre-roster mapping in one
+place so it stops being re-argued per wave: what maps by name, what was added (`overall`, `shield`,
+these three), and what was **not** — extra `ring` slots (they multiply an existing line rather than
+adding a decision) and belt/shoulder/medal/badge/pocket/android/totem (each needs a rule of its own
+and none has one here; future-arc candidates, not refusals on principle).
+
+**Owner call: small stats, folded into the existing budget.** §9's accessory primary is now a
+**fixed pool** — `acc_primary_pool(L) = round(4 + 0.70·L)`, exactly what `ring` + `amulet` paid on
+their own before — split `a[slot]`: ring .30 · amulet .30 · earring .20 · face .10 · eye .10, with a
+`max(1, …)` floor so the two 0.10 slots aren't blank at T1. So **every ring and amulet base primary
+was recomputed** (24 rows; T12 primary 29 → 18). Thirteen worn positions and eleven carry the same
+accessory primary total. The three new slots carry **only** a primary — crit/evasion stay with
+ring/amulet/cape, which is what those older slots buy with the larger share — and their §10 affix
+eligibility is restricted to primary/`precision`/`essence`/`life`, no crit and no flat `power`, so
+three more worn items can't multiply the high-leverage stats.
+
+**Content:** 36 rows at `item_equip_0341`–`0376` (earring `0341`–`0352`, face `0353`–`0364`, eye
+`0365`–`0376`), **T1–T12 each** per the standing rule that no slot is arc-2-only, in
+`accessories.yaml`; 51 rows added to the drop pools so all three have a field faucet from Lv 1. IDs:
+the category range was **extended** `0340` → `0400` (Law 3's extension case — nothing moved) and the
+three slots blocked contiguously at `0341`–`0376`; `0377`–`0400` is the new growth tail.
+
+**At 32px they are UI slots, not sprite layers.** A face or eye accessory is 1–3 px at ART_BIBLE's
+locked `sizing.player_frame`; an earring is smaller. All three render **no layer** — the treatment
+`ring`/`amulet` already get. Making them visible means enlarging the player frame, an ART_BIBLE
+amendment and the owner's call (Law 5) — flagged in CHARACTER_COMPOSITING, not taken.
+
+**Mockup rebuilt** (`inventory_character_windows_mockup.html`): the paper-doll now rings **13 worn
+positions** (7 left rail, 6 right) with five new wireframe glyphs, and demonstrates the §2.1 rule
+live — an `overall` occupies the body square while the legs square renders **disabled, not hidden**.
+The old dashed "shield/overall reserved (provisional)" stub is gone. UI_WINDOWS §3's ASCII diagram
+and slot list follow.
+
+**Two Open Questions filed rather than guessed** (ITEMS): the residual **affix line-count** growth
+(the primary pool is conserved but three more worn items roll three more lines — ≈23 pe at Lv 78 at
+`uncommon`; the lever if it matters is a rarity ceiling on these slots, not the §9 pool), and a
+pre-existing **half-integer rounding inconsistency** found while regenerating — §8/§9 break `.5`
+ties half-up, §10's `u(50)` breaks down, and §9's `cape` column disagrees with itself across arcs
+because the two arcs were authored in different batches. Every affected value is off by at most 1;
+this wave matched each table's existing convention rather than imposing one.
+
+`validate.py` 0/0; `md_graph` one component, 124/124.
+
 ## 2026-07-25 — four design holes closed + the coding-pass brief (owner-directed)
 
 Branch `worktree-design-holes-and-coding-brief`. Owner asked whether the design is well-defined

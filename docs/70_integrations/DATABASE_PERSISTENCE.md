@@ -175,7 +175,7 @@ item_instance(
   tradeable         bool )         -- untradeable policy (TRADING §4; schema field pending, that doc's OQ)
 
 -- Equipment worn, keyed by slot token (ITEMS §2 roster: weapon/head/body/legs/boots/gloves/cape/
--- ring/amulet + shield/overall, 11 slot tokens over 10 worn positions per ITEMS §2)
+-- ring/amulet/earring/face/eye + shield/overall, 14 slot tokens over 13 worn positions, ITEMS §2)
 equipment_worn(
   character_id fk, slot enum, instance_id fk item_instance,
   primary key (character_id, slot) )

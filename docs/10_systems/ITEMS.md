@@ -7,7 +7,7 @@ References: 00_vision/GLOSSARY.md, 00_vision/PILLARS.md, 00_vision/SCOPE.md,
 10_systems/social/RAID.md, 20_schemas/item.schema.md, 40_assets/ART_BIBLE.yaml,
 docs/ID_REGISTRY.md, docs/WORLD_PLAN.md
 
-Owner doc for **items**: the three categories, the nine equipment slots and four weapon types
+Owner doc for **items**: the three categories, the fourteen equipment slot tokens and four weapon types
 (semantics for the GLOSSARY tokens whose owner is this doc), the `rarity` ladder, and — the
 load-bearing part — the **equip stat-line budget** every equip is built from and that content-pass
 copies verbatim. Stat *definitions* and the formulas that sum gear into derived values are
@@ -56,10 +56,10 @@ prices only through Prime, and must follow this binding and add price rows for S
 (Open Questions). Cleanses, scrolls, and foods (`item_use_0011`–`0016`, plus content-pass specialties in
 `0021`–`0060`) are un-tiered and not on this ladder.
 
-## 2. Equipment slots (eleven tokens, ten worn positions)
+## 2. Equipment slots (fourteen tokens, thirteen worn positions)
 
-**Eleven slot tokens across ten worn positions** — an `overall` occupies **two** positions
-(`body`+`legs`), so at most ten items are worn but eleven distinct slot tokens exist. One item
+**Fourteen slot tokens across thirteen worn positions** — an `overall` occupies **two** positions
+(`body`+`legs`), so at most thirteen items are worn but fourteen distinct slot tokens exist. One item
 per worn position. Each slot carries a fixed **base line** set (§6). Ordering used for the armor
 budget is `body > legs > head > shield > boots = gloves` (torso protects most; §8).
 
@@ -76,6 +76,9 @@ budget is `body > legs > head > shield > boots = gloves` (torso protects most; �
 | `cape` | back | `warding` + `evasion` | `req_level` |
 | `ring` | finger (×1) | one primary + `crit_rate` | `req_level` |
 | `amulet` | neck | one primary + `crit_power` | `req_level` |
+| `earring` | ears (the pair is one item) | one primary (§9) | `req_level` |
+| `face_accessory` | face | one primary (§9) | `req_level` |
+| `eye_accessory` | eyes | one primary (§9) | `req_level` |
 
 Armor, `shield`, `overall`, and accessory slots are **class-agnostic** (`00_vision/SCOPE.md`):
 any line may wear any piece that meets `req_level` — including a `bulwark` blade and a `weaver`
@@ -85,8 +88,8 @@ not from a class lock.
 
 ### 2.1 The `overall` dual-position rule
 
-An `overall` is a single equip that fills **both** the `body` and `legs` worn positions — the
-eleventh slot **token**, adding **no** eleventh worn position. Swaps are automatic and reciprocal:
+An `overall` is a single equip that fills **both** the `body` and `legs` worn positions — it is a
+slot **token** that adds **no** worn position of its own. Swaps are automatic and reciprocal:
 
 - Equipping an `overall` auto-unequips any worn `body` **and** `legs` to inventory, space
   permitting per `10_systems/INVENTORY.md`'s full-tab rules (if the tab cannot hold the returned
@@ -98,6 +101,39 @@ An `overall` therefore competes with a **two-item** `body`+`legs` loadout. Its *
 identity**: one strong two-position base (`w = 0.44`, §8) paired with **one** item's worth of
 affix lines — it does **not** get double affix budget. That is the deliberate trade (one large
 base vs two separate items' affix rolls), restated in §8 and §10.
+
+### 2.2 Roster expansion — what the worn set borrows from the genre, and what it does not
+
+The roster is deliberately MapleStory-shaped (`00_vision/PILLARS.md`), and this section records
+which of that genre's worn slots Rebillion adopts, so the question is settled in one place rather
+than re-argued per wave. **Name-only** mappings reuse an existing token; the rest are additions or
+refusals.
+
+| Genre slot | Disposition | Why |
+|---|---|---|
+| cap / topwear / bottomwear / shoes / gloves / cape | map to `head` / `body` / `legs` / `boots` / `gloves` / `cape` | existing tokens, semantics unchanged |
+| pendant | maps to `amulet` | name mapping only |
+| overall | **`overall`** | one piece over `body`+`legs` (§2.1) |
+| shield | **`shield`** | silhouette-bearing off-hand, folded into the §8 armor budget |
+| earrings | **`earring`** (owner directive 2026-07-25) | the pair is one item, one worn position |
+| face accessory | **`face_accessory`** (owner directive 2026-07-25) | — |
+| eye accessory | **`eye_accessory`** (owner directive 2026-07-25) | — |
+| 2nd / 3rd / 4th ring slots | **not adopted** | `ring` stays ×1. Extra copies of an existing slot multiply the same lines rather than adding a decision; if wanted later they are a pure §9 re-split, not new design |
+| belt / shoulder / medal / badge / pocket / android / totem | **not adopted** | each needs a rule of its own to be interesting, and none has one here. Future-arc candidates, not refusals on principle |
+
+**The three new accessory slots carry stats, and cost the older ones to do it.** They are not
+free stat rows bolted onto the character: §9's accessory primary is now a **fixed pool** split
+across the five primary-bearing accessory slots, so `ring` and `amulet` gave up share to make
+room. Thirteen worn positions and eleven, at level, carry the same accessory primary total.
+Their affix eligibility is also deliberately narrow (§10) — no `crit_rate`, `crit_power`,
+`power`, or `spellpower` — so three more worn items cannot multiply the high-leverage stats.
+
+**At 32px they are UI slots, not sprite layers.** A face or eye accessory is 1–3 px at
+`40_assets/ART_BIBLE.yaml`'s locked `sizing.player_frame` (`small`, `[32,32]`); an earring is
+smaller still. All three therefore render **no layer** — the same treatment `ring`/`amulet`
+already get (`40_assets/CHARACTER_COMPOSITING.md` §2) — and live entirely in the equip window
+and the stat sheet. Making them visible means enlarging the player frame, which is an ART_BIBLE
+amendment and the owner's call (Law 5), not a decision this doc may take.
 
 ## 3. Weapon types (four)
 
@@ -156,9 +192,10 @@ the single unminted tail `0025`–`0040` — intra-line growth, nothing minted t
 `docs/ID_REGISTRY.md`); armor `0041`–`0140` = 5 slots
 × 6 tiers (`head`, `body`, `legs`, `boots`, `gloves`, then reserved growth for intermediate/
 region-variant pieces); accessories `0141`–`0176` = `cape`/`ring`/`amulet` × tiers plus growth.
-**Both arcs, one block:** `shield` `0177`–`0188` and `overall` `0189`–`0200`, each **T1–T12**
-in one contiguous run rather than split by arc — the two slots joined the roster after both
-arcs were authored, so their ladders were minted whole (`docs/ID_REGISTRY.md`). **Arc 2
+**Both arcs, one block:** `shield` `0177`–`0188` and `overall` `0189`–`0200`, then `earring`
+`0341`–`0352`, `face_accessory` `0353`–`0364`, `eye_accessory` `0365`–`0376` — each **T1–T12**
+in one contiguous run rather than split by arc, because these five slots joined the roster after
+both arcs were authored, so their ladders were minted whole (`docs/ID_REGISTRY.md`). **Arc 2
 (`0231`–`0300`, re-blocked from the old `0231`–`0300` growth reserve — no content was ever minted
 there, so re-blocking is legal; proposed to `docs/ID_REGISTRY.md`, see Open Questions):** weapons
 `0231`–`0254` (4 lines × T7–T12), armor `0255`–`0284` (5 slots × T7–T12), accessories `0285`–`0300`
@@ -256,40 +293,54 @@ arc-2 top); intermediate tiers interpolate on the same formula.
 | body `armor`/`warding` | 6 / 4 | 39 / 27 | 62 / 43 | 84 / 59 | 106 / 74 | 129 / 90 |
 | legs | 5 / 4 | 33 / 23 | 51 / 36 | 70 / 49 | 89 / 62 | 107 / 75 |
 | head | 4 / 3 | 26 / 18 | 41 / 29 | 56 / 39 | 71 / 50 | 86 / 60 |
-| shield | 3 / 2 | 23 / 16 | 36 / 25 | 49 / 34 | 62 / 43 | 75 / 52 |
+| shield | 3 / 2 | 23 / 16 | 36 / 25 | 49 / 34 | 62 / 43 | 75 / 53 |
 | boots | 3 / 2 | 21 / 15 | 33 / 23 | 46 / 32 | 58 / 41 | 70 / 49 |
 | gloves | 3 / 2 | 21 / 15 | 33 / 23 | 46 / 32 | 58 / 41 | 70 / 49 |
 | **6-set `armor`** | **24** | **163** | **256** | **351** | **444** | **537** |
-| `overall` (in place of `body`+`legs`) | 10 / 7 | 72 / 50 | 113 / 79 | 154 / 108 | 195 / 136 | 236 / 165 |
+| `overall` (in place of `body`+`legs`) | 10 / 7 | 72 / 50 | 113 / 79 | 154 / 108 | 195 / 137 | 236 / 165 |
 
 ## 9. Accessory base by tier
 
 Accessories give primaries and crit (`cape` is the defensive outlier: `warding` + `evasion`).
-`ring`/`amulet` each roll **one** primary of the wearer's choosing at author time (any of the four
-— the accessory stat lean).
+Each primary-bearing accessory rolls **one** primary of the wearer's choosing at author time (any
+of the four — the accessory stat lean).
+
+**The primary is a fixed pool, split by slot** — the same principle §8 applies to `shield`. The
+pool is exactly what `ring` + `amulet` paid on their own before `earring`/`face_accessory`/
+`eye_accessory` joined the roster (§2.2), so adding three worn positions redistributed the
+accessory primary rather than inflating it:
 
 ```
-primary_base(L) = round( 2 + 0.35·L )     # ring & amulet primary
-cape_warding(L) = round( 0.15 · K(L) / 3 )     # K(L) per COMBAT_FORMULA §5
+acc_primary_pool(L)   = round( 4 + 0.70·L )                        # = the old ring+amulet sum
+primary_base(slot, L) = max( 1, round( a[slot] · (4 + 0.70·L) ) )  # floor 1: no dead T1 piece
+a[slot]: ring 0.30 · amulet 0.30 · earring 0.20 · face_accessory 0.10 · eye_accessory 0.10
+         (Σ = 1.0; the per-slot rows may sum ±3 off the pool at a given level, pure rounding —
+          the pool line is the authority, the table below is the checksum)
+cape_warding(L) = round( 0.15 · K(L) / 3 )     # K(L) per COMBAT_FORMULA §5, unchanged
 ```
+
+`earring`/`face_accessory`/`eye_accessory` carry **only** the primary — no second base line. The
+crit and evasion lines stay with `ring`/`amulet`/`cape`, which is what those three older slots buy
+with their larger share of the pool. The `max(1, …)` floor exists so the two 0.10-weight slots are
+never blank at T1; it is the only place the split is not pure arithmetic.
 
 `crit_rate`/`evasion` step +0.5% every two tiers (1.0% → 3.5%); `crit_power` steps
 +0.03/+0.05/+0.07/+0.09/+0.12/+0.15 by tier pair.
 
-| Tier band | `ring` primary / `crit_rate` | `amulet` primary / `crit_power` | `cape` `warding` / `evasion` |
-|---|---|---|---|
-| T1 (Lv 1) | 2 / 1.0% | 2 / +0.03 | 4 / 1.0% |
-| T2 (Lv 8) | 5 / 1.0% | 5 / +0.03 | 11 / 1.0% |
-| T3 (Lv 15) | 7 / 1.5% | 7 / +0.05 | 18 / 1.5% |
-| T4 (Lv 22) | 10 / 1.5% | 10 / +0.05 | 25 / 1.5% |
-| T5 (Lv 29) | 12 / 2.0% | 12 / +0.07 | 32 / 2.0% |
-| T6 (Lv 36) | 15 / 2.0% | 15 / +0.07 | 39 / 2.0% |
-| T7 (Lv 43) | 17 / 2.5% | 17 / +0.09 | 46 / 2.5% |
-| T8 (Lv 50) | 20 / 2.5% | 20 / +0.09 | 52 / 2.5% |
-| T9 (Lv 57) | 22 / 3.0% | 22 / +0.12 | 59 / 3.0% |
-| T10 (Lv 64) | 24 / 3.0% | 24 / +0.12 | 66 / 3.0% |
-| T11 (Lv 71) | 27 / 3.5% | 27 / +0.15 | 73 / 3.5% |
-| T12 (Lv 78) | 29 / 3.5% | 29 / +0.15 | 80 / 3.5% |
+| Tier band | `ring` primary / `crit_rate` | `amulet` primary / `crit_power` | `earring` / `face_accessory` / `eye_accessory` primary | `cape` `warding` / `evasion` |
+|---|---|---|---|---|
+| T1 (Lv 1) | 1 / 1.0% | 1 / +0.03 | 1 / 1 / 1 | 4 / 1.0% |
+| T2 (Lv 8) | 3 / 1.0% | 3 / +0.03 | 2 / 1 / 1 | 11 / 1.0% |
+| T3 (Lv 15) | 4 / 1.5% | 4 / +0.05 | 3 / 1 / 1 | 18 / 1.5% |
+| T4 (Lv 22) | 6 / 1.5% | 6 / +0.05 | 4 / 2 / 2 | 25 / 1.5% |
+| T5 (Lv 29) | 7 / 2.0% | 7 / +0.07 | 5 / 2 / 2 | 32 / 2.0% |
+| T6 (Lv 36) | 9 / 2.0% | 9 / +0.07 | 6 / 3 / 3 | 39 / 2.0% |
+| T7 (Lv 43) | 10 / 2.5% | 10 / +0.09 | 7 / 3 / 3 | 46 / 2.5% |
+| T8 (Lv 50) | 12 / 2.5% | 12 / +0.09 | 8 / 4 / 4 | 52 / 2.5% |
+| T9 (Lv 57) | 13 / 3.0% | 13 / +0.12 | 9 / 4 / 4 | 59 / 3.0% |
+| T10 (Lv 64) | 15 / 3.0% | 15 / +0.12 | 10 / 5 / 5 | 66 / 3.0% |
+| T11 (Lv 71) | 16 / 3.5% | 16 / +0.15 | 11 / 5 / 5 | 73 / 3.5% |
+| T12 (Lv 78) | 18 / 3.5% | 18 / +0.15 | 12 / 6 / 6 | 80 / 3.5% |
 
 `crit_rate`/`crit_power`/`evasion` from accessories feed `10_systems/STATS.md` §2 and are
 soft-capped there (§6) — stacking beyond the band is self-limiting, no special rule here.
@@ -333,7 +384,9 @@ pe cap; total = count × cap):
 `boots`/`gloves` plus `shield` and `overall` — rolls primary/`life`/`armor`/`warding`/`haste`;
 `gloves` may also roll `crit_rate`/`precision`;
 `cape` rolls `evasion`/`warding`/`haste`; `ring`/`amulet` roll primary/`crit_rate`/`crit_power`/
-`power`/`spellpower`. Armor rolling a primary is the "stat lean" (§2). An `overall` rolls the
+`power`/`spellpower`; `earring`/`face_accessory`/`eye_accessory` roll **only**
+primary/`precision`/`essence`/`life` — the low-leverage lines, deliberately (§2.2), so three extra
+worn items cannot stack crit or flat `power`. Armor rolling a primary is the "stat lean" (§2). An `overall` rolls the
 **armor line count for its rarity like any single item** — never the two-item sum it replaces
 (§2.1); that, not its base, is what the dual-position piece pays.
 
@@ -446,6 +499,26 @@ class-agnostic catalog is what makes every piece useful to every member of the p
 it. Each carries one signature flourish keyed to its raid's `raid_signature`.
 
 ## Open Questions
+
+- **Residual affix contribution from the three new accessory slots (owed to the balance pass).**
+  §9's primary pool is genuinely conserved, and §10's restricted eligibility keeps `earring`/
+  `face_accessory`/`eye_accessory` off crit and flat `power`. What is *not* conserved is the affix
+  **line count**: thirteen worn positions roll three more lines than eleven did at the same rarity.
+  At the authored `uncommon` tier that is 3 extra lines from the low-pe menu — at Lv 78,
+  `+essence`(95) + `+life`(209) + `+precision`(57) ≈ 5.7 + 6.3 + 11.4 = **23.4 pe**, against a
+  full-set total in the hundreds. Small, but real, and it grows if these slots are ever authored at
+  `rare`+. Conserving it properly means re-splitting §10's per-rarity line budget across worn
+  positions, which is a deeper change than this wave should make unilaterally. Measure it at the
+  balance pass against `10_systems/COMBAT_FORMULA.md` §15's `power_ref`; if it matters, the lever
+  is the rarity ceiling on these three slots, not the §9 pool.
+- **Half-integer rounding is not consistent across this doc's tables (pre-existing, flagged
+  2026-07-25).** §8/§9 break exact `.5` ties **half-up** (`boots` Lv 22 = 25 from 24.5), while
+  §10's `u(L)` breaks its one tie **down** (`u(50)` = 12 from 12.5). §9's `cape` column is
+  inconsistent with itself — arc-1 tiers rounded half-up (T2 = 11 from 10.5) and arc-2 tiers down
+  (T8 = 52 from 52.5) — because the two arcs were authored in different batches. Every affected
+  value is off by at most 1 and none is load-bearing, so nothing was renumbered here; the 2026-07-25
+  equipment wave matched each table's existing convention rather than imposing one. Pick a single
+  rule (recommend half-up, the majority) and regenerate at the balance pass.
 
 - **Resolved (2026-07-24 md audit): the ID_REGISTRY arc-2 re-block + `item_use` mints landed.**
   `docs/ID_REGISTRY.md` carries the full layout (weapons `0231`–`0254`, armor `0255`–`0284`,

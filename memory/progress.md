@@ -44,10 +44,10 @@
 | Maps | 324 | NPCs | 120 |
 | Monsters | 234 (178N/45E/11B) | Quests | 120 (exp regenerated 2026-07-24) |
 | Drop tables | 235 (+11 pools) | Skills | 98 (5 line files) |
-| Items | ~206 equip (T1–T12 ladder incl. `shield`/`overall`, uniques, raid gear), consumables | Schemas | 8, all authored |
+| Items | ~242 equip (T1–T12 ladder incl. `shield`/`overall`/`earring`/`face`/`eye`, uniques, raid gear), consumables | Schemas | 8, all authored |
 
-Shields/overalls minted 2026-07-25 at `item_equip_0177`–`0200` (T1–T12 each, Lv 1–78) and raid
-equips at `0223`–`0230` + `0301`–`0302`. Not minted (reserved blocks): scrolls
+Shields/overalls minted 2026-07-25 at `item_equip_0177`–`0200` (T1–T12 each, Lv 1–78), raid
+equips at `0223`–`0230` + `0301`–`0302`, and earring/face/eye at `0341`–`0376` (T1–T12 each). Not minted (reserved blocks): scrolls
 `item_use_0061`–`0100`, Emberstone VI `item_etc_0198`, raid cosmetics/titles.
 
 ## Phases & milestones

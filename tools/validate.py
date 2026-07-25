@@ -63,7 +63,7 @@ REGISTRY = {
     "map_type": _s("field", "dungeon", "town", "interior", "arena", "secret"),
     # owner: 10_systems/ITEMS.md (GLOSSARY Equipment slots)
     "slot": _s("weapon", "shield", "head", "body", "legs", "overall", "boots", "gloves",
-               "cape", "ring", "amulet"),
+               "cape", "ring", "amulet", "earring", "face_accessory", "eye_accessory"),
     # owner: 10_systems/ITEMS.md (GLOSSARY Weapon types)
     "weapon_type": _s("blade", "bow", "staff", "dirk"),
     # owner: 10_systems/JOBS.md (GLOSSARY Job lines) — no novice weapon line
@@ -143,7 +143,7 @@ MOB_BLOCKS = [
 ID_RANGES = {
     "map": (1, 333, 3), "mob": (1, 234, 3), "drop_mob": (1, 234, 3),
     "npc": (1, 120, 3), "quest": (1, 120, 3),
-    "item_equip": (1, 340, 4), "item_use": (1, 100, 4), "item_etc": (1, 200, 4),
+    "item_equip": (1, 400, 4), "item_use": (1, 100, 4), "item_etc": (1, 200, 4),
     "skill": (1, 60, 3),  # per line; novice caps at 10 but 1-60 is the block
     "pool_equip": (1, 11, 2),
 }

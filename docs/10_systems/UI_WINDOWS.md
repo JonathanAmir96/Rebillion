@@ -80,22 +80,29 @@ just works.
 │ [Character] [Skills]                │
 │        ┌────────┐      ┌─ stats ─┐ │
 │ [head] │        │ [amulet]        │ │
-│ [cape] │ idle   │ [ring ]  might  │ │
-│ [weap] │ preview│ [body ]  finesse│ │
-│ [glove]│        │ [legs ]  focus  │ │
-│        └────────┘ [boots]  fortune│ │
+│ [face] │        │ [ring ]  might  │ │
+│ [eye ] │ idle   │ [shield] finesse│ │
+│ [ear ] │ preview│ [body ]  focus  │ │
+│ [cape] │        │ [legs ]  fortune│ │
+│ [weap] │        │ [boots]         │ │
+│ [glove]└────────┘                 │ │
 │  Lv NN · Job · exp ▓▓░ NN%        │ │
 └─────────────────────────────────────┘
 ```
 
 - **Paper-doll**: the character's idle animation renders center (the same composited layer
   stack as in-world — `40_assets/CHARACTER_COMPOSITING.md` §2 z-order — with cosmetic overrides
-  per `10_systems/COSMETICS.md` §5–§6), ringed by one `frame_slot` per
-  GLOSSARY equipment slot — `weapon` · `head` · `body` · `legs` · `boots` · `gloves` · `cape` ·
-  `ring` · `amulet` (`10_systems/ITEMS.md` owns slot semantics and equip legality; empty slots
-  show the slot-type glyph per `40_assets/UI_ART_SPEC.md`). The provisional `shield` / `overall`
-  slots (`00_vision/GLOSSARY.md` Provisional) get doll positions when their integration wave
-  lands — the doll reserves the space, nothing more.
+  per `10_systems/COSMETICS.md` §5–§6), ringed by one `frame_slot` per **worn position** —
+  thirteen of them: `weapon` · `shield` · `head` · `body` · `legs` · `boots` · `gloves` · `cape` ·
+  `ring` · `amulet` · `earring` · `face_accessory` · `eye_accessory` (`10_systems/ITEMS.md` §2 owns
+  slot semantics and equip legality; empty slots show the slot-type glyph per
+  `40_assets/UI_ART_SPEC.md`). `overall` is the fourteenth **token** but gets **no square of its
+  own** — an equipped `overall` fills the `body` square and the `legs` square renders disabled,
+  which is the UI reading of ITEMS §2.1's dual-position rule. `earring`/`face_accessory`/
+  `eye_accessory` are the slots that exist **only** here and on the stat sheet: they render no
+  sprite layer at the 32px player frame (`40_assets/CHARACTER_COMPOSITING.md` §2), so this window
+  is where the player sees them at all. Layout: seven squares down the left rail, six down the
+  right (mock-up: `docs/mockups/inventory_character_windows_mockup.html`).
 - **Equip/unequip**: drag between doll and inventory grid, or context-action equip from the
   inventory (`10_systems/CONTROLS.md` §6). Equip legality (level, `req_line`) is
   `10_systems/ITEMS.md`'s; an illegal drag shows the deny cursor (`40_assets/UI_ART_SPEC.md`),

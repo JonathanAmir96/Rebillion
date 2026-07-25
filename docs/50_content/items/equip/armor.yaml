@@ -361,7 +361,7 @@ items:
     req_level: 15
     rarity: uncommon
     stats:
-      base: { armor: 15, warding: 10 }   # ITEMS §8 boots T3 (w=0.13, K(15)=350)
+      base: { armor: 15, warding: 11 }   # ITEMS §8 boots T3 (w=0.13, K(15)=350)
       affixes:
         - { stat: haste, value: 2 }     # +haste affix; pe 3.0 <= cap(15)=7
     enhance_max: 9
@@ -453,7 +453,7 @@ items:
     req_level: 15
     rarity: uncommon
     stats:
-      base: { armor: 15, warding: 10 }   # ITEMS §8 gloves T3 (w=0.13, K(15)=350)
+      base: { armor: 15, warding: 11 }   # ITEMS §8 gloves T3 (w=0.13, K(15)=350)
       affixes:
         - { stat: precision, value: 15 }     # +precision affix; pe 3.0 <= cap(15)=7
     enhance_max: 9
@@ -636,7 +636,7 @@ items:
     req_level: 57
     rarity: uncommon
     stats:
-      base: { armor: 95, warding: 66 }  # ITEMS §8 body T9 (w=0.24, K(57)=1190)
+      base: { armor: 95, warding: 67 }  # ITEMS §8 body T9 (w=0.24, K(57)=1190)
       affixes:
         - { stat: life, value: 154 }     # +life 11*u(57)=154; pe 4.62 <= cap 20
     enhance_max: 9
@@ -1124,7 +1124,7 @@ items:
     req_level: 78
     rarity: uncommon
     stats:
-      base: { armor: 75, warding: 52 }   # ITEMS §8 shield T12 (w=0.14, K(78)=1610)
+      base: { armor: 75, warding: 53 }   # ITEMS §8 shield T12 (w=0.14, K(78)=1610)
       affixes:
         - { stat: warding, value: 76 }   # pe 7.60 <= cap(78)=27
     enhance_max: 9
@@ -1266,7 +1266,7 @@ items:
     req_level: 64
     rarity: uncommon
     stats:
-      base: { armor: 195, warding: 136 }   # ITEMS §8 overall T10 (w=0.44, K(64)=1330)
+      base: { armor: 195, warding: 137 }   # ITEMS §8 overall T10 (w=0.44, K(64)=1330)
       affixes:
         - { stat: life, value: 176 }   # pe 5.28 <= cap(64)=22
     enhance_max: 9

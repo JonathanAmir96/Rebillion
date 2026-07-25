@@ -16,7 +16,7 @@ machine-loadable YAML content. No game code, no generated art, no backend. A lat
 | Drop tables | 234 + 5 + 11 pools | One per monster, 5 raid bonus-room tables (`10_systems/social/RAID.md` §6.E), plus one equip pool per region |
 | Job lines | 4 | One per primary stat; novice → 1st (Lv 8) → 2nd (Lv 40, **branching: choose 1 of 2–3 specializations**, 10 specs total); 3rd tier deferred to future arcs |
 | Skills | 98 | Per line: 6 first-job + 7 per specialization (bulwark/weaver ×3, keeneye/flicker ×2) + 4 novice |
-| Items — equip | ~206 | 48 weapons, 60 armor, 12 `shield` + 12 `overall` (T1–T12 each, Lv 1–78), 32 accessories, 22 boss uniques, 10 raid exclusives (batched tables) |
+| Items — equip | 232 | 48 weapons · 60 armor · 12 `shield` + 12 `overall` · 32 accessories (`ring`/`amulet`/`cape`) + 12 `earring` + 12 `face_accessory` + 12 `eye_accessory` · 22 boss uniques · 10 raid exclusives. Every ladder slot is authored T1–T12 (Lv 1–78) — no slot is arc-2-only |
 | Items — use | ~34 | Tonics (7 tiers), cleanses, scrolls, foods (batched table) |
 | Items — etc | ~185 | 16 materials per region (×11) + 5 raid tokens + emberstone tiers (batched tables) |
 | NPCs | 120 | Town-weighted; see ID_REGISTRY.md |

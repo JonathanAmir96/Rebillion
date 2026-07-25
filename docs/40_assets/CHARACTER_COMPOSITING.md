@@ -44,7 +44,7 @@ everything here inherits it unchanged).
 
 Eleven layers, fixed back-to-front order. Layer tokens are GLOSSARY law ("Player sprite
 layers"); the eight visible equipment layers **reuse the `10_systems/ITEMS.md` slot tokens
-verbatim** — no parallel naming. `ring`/`amulet` render no layer (invisible slots), and
+verbatim** — no parallel naming. `ring`/`amulet`/`earring`/`face_accessory`/`eye_accessory` render no layer (invisible slots), and
 `overall` renders through the `body` layer's `covers` mechanism rather than a layer of its own.
 
 | z | Layer token | Part source | Part class (§3) |
@@ -78,6 +78,15 @@ verbatim** — no parallel naming. `ring`/`amulet` render no layer (invisible sl
   have been the single most expensive line in §9's token economy. Its z sits directly under
   `weapon` — the off-hand reads in front of the torso, the swung weapon still reads over
   everything — and it is hidden during `climb`, the same rule `weapon` already follows.
+- **`earring` / `face_accessory` / `eye_accessory` (added to the roster 2026-07-25) render no
+  layer.** Not an oversight and not a deferral: at `40_assets/ART_BIBLE.yaml`'s locked
+  `sizing.player_frame` (`small`, `[32,32]`) an eye or face accessory is 1–3 px and an earring
+  less than that, so a layer for them would cost real generation budget to draw something that
+  cannot read — the same reason the pre-existing note below rejects a separate mouth layer at this
+  scale. They are equip-window and stat-sheet slots (`10_systems/UI_WINDOWS.md` §3), where icon
+  scale makes them legible. Giving them sprite presence means enlarging the player frame, which is
+  an ART_BIBLE amendment and the owner's call (CLAUDE.md Law 5) — flagged, not taken. If that ever
+  happens they become anchored parts on the existing `head_px`, no new anchor needed.
 - This fixed global z-order is deliberately state-independent (no per-frame z-map) — one
   invariant, no downstream reorder tables. If a specific clip proves to need a weapon-behind-
   body frame, that is an Open Question, not a silent exception.

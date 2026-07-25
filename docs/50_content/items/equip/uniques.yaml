@@ -388,7 +388,7 @@ items:
     req_level: 38
     rarity: epic
     stats:
-      base: { armor: 35, warding: 24 }   # ITEMS §8 boots L38 (w=0.13, K(38)=810)
+      base: { armor: 35, warding: 25 }   # ITEMS §8 boots L38 (w=0.13, K(38)=810)
       affixes:
         - { stat: haste, value: 3 }   # pe 4.5 <= cap(38)=14
         - { stat: life, value: 110 }   # pe 3.3 <= cap(38)=14
@@ -607,7 +607,7 @@ items:
     req_level: 15
     rarity: epic
     stats:
-      base: { armor: 15, warding: 10 }   # ITEMS §8 boots at Lv 15 (w=0.13, K(15)=350)
+      base: { armor: 15, warding: 11 }   # ITEMS §8 boots at Lv 15 (w=0.13, K(15)=350)
       affixes:
         - { stat: might, value: 5 }   # pe 5.00 <= cap(15)=7
         - { stat: life, value: 55 }   # pe 1.65 <= cap(15)=7
@@ -628,7 +628,7 @@ items:
     req_level: 15
     rarity: epic
     stats:
-      base: { armor: 15, warding: 10 }   # ITEMS §8 gloves at Lv 15 (w=0.13, K(15)=350)
+      base: { armor: 15, warding: 11 }   # ITEMS §8 gloves at Lv 15 (w=0.13, K(15)=350)
       affixes:
         - { stat: precision, value: 15 }   # pe 3.00 <= cap(15)=7
         - { stat: finesse, value: 5 }   # pe 5.00 <= cap(15)=7

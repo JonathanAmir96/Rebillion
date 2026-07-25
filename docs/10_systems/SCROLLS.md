@@ -123,7 +123,7 @@ slot count, which is why the §2 roster gaining `shield`/`overall` needed no cha
 |---|---|
 | `weapon_family` | `weapon` |
 | `armor_family` | `head`, `body`, `legs`, `boots`, `gloves`, `shield`, `overall` |
-| `accessory_family` | `cape`, `ring`, `amulet` |
+| `accessory_family` | `cape`, `ring`, `amulet`, `earring`, `face_accessory`, `eye_accessory` |
 
 A family mismatch is UI-blocked (an `armor_family` scroll cannot be applied to a `weapon`). Within a
 family, the reroll/temper menu is still the **per-slot** §10 eligibility set (a `cape` and a `ring`

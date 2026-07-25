@@ -88,9 +88,9 @@ Cleanse tags (promoted at B gate): `burn_type` · `poison_type` · `chill_type` 
 
 ## Equipment slots (owner: 10_systems/ITEMS.md)
 `weapon` · `shield` · `head` · `body` · `legs` · `overall` · `boots` · `gloves` · `cape` ·
-`ring` · `amulet`
+`ring` · `amulet` · `earring` · `face_accessory` · `eye_accessory`
 
-Eleven slot tokens across ten worn positions — an `overall` fills the `body` **and** `legs`
+Fourteen slot tokens across thirteen worn positions — an `overall` fills the `body` **and** `legs`
 positions at once (rule: 10_systems/ITEMS.md §2.1).
 
 ## Weapon types (owner: 10_systems/ITEMS.md; one per job line)
@@ -120,9 +120,9 @@ this run authors two arcs to Lv 80 (Voidshore elites overshoot to 82); the game 
 ## Player sprite layers (owner: 40_assets/CHARACTER_COMPOSITING.md; owner directive 2026-07-24)
 `base` · `face` · `hair`, plus the eight visible equipment-slot tokens (`weapon` · `shield` ·
 `head` · `body` · `legs` · `boots` · `gloves` · `cape`) reused verbatim as layer names;
-`ring`/`amulet` render no layer, and `overall` renders through the `body` layer's `covers`
-mechanism rather than a layer of its own. Z-order and part classes live in the owner doc,
-never restated.
+`ring`/`amulet`/`earring`/`face_accessory`/`eye_accessory` render no layer (too small to read at
+the locked 32px player frame), and `overall` renders through the `body` layer's `covers` mechanism
+rather than a layer of its own. Z-order and part classes live in the owner doc, never restated.
 
 ## ID prefixes (ranges owned by docs/ID_REGISTRY.md)
 `map_NNN` · `mob_NNN` · `item_equip_NNNN` · `item_use_NNNN` · `item_etc_NNNN` ·
