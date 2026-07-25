@@ -1,0 +1,39 @@
+id: skill_weaver_030
+schema: 20_schemas/skill.schema.md
+references: [SKILL_SYSTEM, SKILL_EFFECTS, SKILL_ANIMATION, STATUS_EFFECTS, ELEMENTS]
+name: Shade Servant               # exact JOBS.md §4.5 roster name (skill.schema rule 1)
+line: weaver
+tier: second
+kind: active
+targeting: self                     # summons spawn near the caster (SKILL_SYSTEM §6 `self`; SKILL_EFFECTS §12)
+cost: { essence: 20 }
+cooldown: 22.0
+max_level: 10
+# The weaver line's ONLY summon (JOBS §4.5/§8) — one of the three firsts that earn this spec a slot.
+# OPEN QUESTION (flag, don't guess): summon_entity.entity_ref needs a summon-template entity id and
+# no ID block for summon templates exists yet — same unresolved item as skill_keeneye_010
+# (20_schemas/monster.schema.md + skill.schema.md Open Questions). The token below is NOT a mob_NNN
+# and must not be treated as one; swap for the real template id once that block lands.
+level_data:                        # rows at 1/4/7/10; intervening ranks interpolate (SKILL_SYSTEM §4)
+  - level: 1
+    essence_cost: 20
+    cooldown: 22.0
+    effects:
+      - { op: summon_entity, entity_ref: summon_tmpl_weaver_shade, count: 1, dur: 30, inherit_scaling: spellpower }   # cap 1 (SKILL_EFFECTS §12)
+  - level: 4
+    essence_cost: 24
+    cooldown: 20.0
+    effects:
+      - { op: summon_entity, entity_ref: summon_tmpl_weaver_shade, count: 1, dur: 45, inherit_scaling: spellpower }
+  - level: 7
+    essence_cost: 26
+    cooldown: 18.0
+    effects:
+      - { op: summon_entity, entity_ref: summon_tmpl_weaver_shade, count: 1, dur: 60, inherit_scaling: spellpower }
+  - level: 10
+    essence_cost: 28
+    cooldown: 16.0
+    effects:
+      - { op: summon_entity, entity_ref: summon_tmpl_weaver_shade, count: 1, dur: 90, inherit_scaling: spellpower }
+animation: skill_weaver_030_cast
+flavor: "Someone who does not mind being asked. The Gravecall borrows a shape from the unlit and sends it in first."

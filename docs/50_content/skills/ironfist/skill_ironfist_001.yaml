@@ -1,0 +1,37 @@
+id: skill_ironfist_001
+schema: 20_schemas/skill.schema.md
+references: [SKILL_SYSTEM, SKILL_EFFECTS, SKILL_ANIMATION, STATUS_EFFECTS, ELEMENTS]
+name: Jab Chain                   # exact JOBS.md §6.1 roster name (skill.schema rule 1)
+line: ironfist
+tier: first
+kind: active
+targeting: { shape: melee_arc, arc_degrees: 90, radius: 1.25 }   # contact range — the line authors no ranged shape at any tier (JOBS §6)
+cost: { essence: 5 }
+cooldown: 1.6
+max_level: 10
+# 3 hits: the most of any first-job skill (JOBS §6.1), because COMBO_SYSTEM §3-§4 multipliers are
+# per damage instance and hit count is this line's whole engine. Also satisfies JOBS §8.1
+# invariant 2 for the first-job tier — multi-target `melee_arc` without leaving contact range.
+level_data:                        # rows at 1/4/7/10; intervening ranks interpolate (SKILL_SYSTEM §4)
+  - level: 1
+    essence_cost: 5
+    cooldown: 1.6
+    effects:
+      - { op: deal_damage, element: neutral, mult: 0.45, hits: 3 }
+  - level: 4
+    essence_cost: 7
+    cooldown: 1.5
+    effects:
+      - { op: deal_damage, element: neutral, mult: 0.55, hits: 3 }
+  - level: 7
+    essence_cost: 10
+    cooldown: 1.4
+    effects:
+      - { op: deal_damage, element: neutral, mult: 0.65, hits: 3 }
+  - level: 10
+    essence_cost: 12
+    cooldown: 1.3
+    effects:
+      - { op: deal_damage, element: neutral, mult: 0.75, hits: 3 }
+animation: skill_ironfist_001_cast
+flavor: "Three knuckles in the time most fighters throw one. Nothing clever — it just does not stop."
