@@ -19,8 +19,11 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def find_md_files():
     out = []
     for root, dirs, files in os.walk(REPO):
-        if ".git" in root.split(os.sep):
-            continue
+        # Prune .git and any nested checkout. A linked worktree's .git is a *file*,
+        # not a dir, so a name-only skip walks straight into .claude/worktrees/ and
+        # counts every doc once per worktree.
+        dirs[:] = [d for d in dirs
+                   if d != ".git" and not os.path.exists(os.path.join(root, d, ".git"))]
         for f in files:
             if f.endswith(".md"):
                 out.append(os.path.relpath(os.path.join(root, f), REPO))
