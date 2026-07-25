@@ -7,9 +7,11 @@ Open Questions rollup.
 
 ## 1. No forbidden tokens
 The legacy-genre terms below may appear **in this file only** (it is the canonical banned
-list; the validator exempts `VALIDATION.md` and nothing else). Anywhere else — docs, schemas,
-content, comments — their presence makes the file invalid. Matching is case-sensitive on
-whole words:
+list; the validator exempts this file and `tools/validate.py`, which must spell the tokens to
+define them, and nothing else). Anywhere else — docs, schemas, content, comments, **and
+`tools/`** — their presence makes the file invalid. `tools/` was outside the scan set until the
+generators were found emitting a banned token into player-facing wiki output. Matching is
+case-sensitive on whole words:
 
 `STR` · `DEX` · `INT` · `LUK` · `HP` · `MP` · `meso` · `mesos`
 
@@ -34,18 +36,36 @@ ID_REGISTRY.md (including tier layout for mobs — e.g., a boss ID slot may not 
 
 ## 5. World-graph soundness
 Every portal targets an existing map **and** an existing spawn point on that map; every map is
-reachable from `map_001`; no dead-end portals. One-way or intentionally terminal exits must be
-marked `dead_end: true` in the map file. Cross-region edges must match the **authorized edge
-set** exactly: WORLD_PLAN.md's edge tables (arc 1 + arc 2).
+reachable from `map_001`. **`dead_end` reconciliation:** a portal whose destination carries no
+return portal must set `dead_end: true`, and a paired portal must not — checked across the whole
+graph, so a `--scope` run skips it (it would see only one half of a border pair). `door`/`edge`
+fail; `coach`/`longship`/`ferry` only **warn**, because their pairing is a property of the
+transport network rather than of a portal object (the return leg is another station's menu entry,
+and one deck serves several routes — MAP_CONNECTIONS.md's own open question).
+**`open_condition` coverage:** a portal crossing into raid-instance content must carry the right
+state gate (`15_maps_system/MAP_INTERACTABLES.md` §2.1, `20_schemas/map.schema.md` rule 3) —
+`party_raid_entry` entering a stage chain from outside, `stage_objective_complete` on a stage exit
+or finale-arena arrival, `raid_finale_cleared` on a bonus-room door. The **wrong** value fails as
+loudly as a missing one. A side-room whose every inbound edge originates inside the chain is
+instance-internal and needs no gate. Cross-region edges must match the **authorized edge set**
+exactly: WORLD_PLAN.md's edge tables (arc 1 + arc 2) — *not yet implemented; nothing in
+`tools/validate.py` reads WORLD_PLAN.md.*
 **Warn-only:** spawn-zone monster levels rise monotonically along ascending field-map ID order
 on a region's main path (WORLD_PLAN.md §"Map order & monster gradient law") — a violation
-warns, never fails.
+warns, never fails. *Not yet implemented.*
 
 ## 6. Asset contract
 Animated entities declare `animation_states` using only ANIMATION_STATES.md tokens and include
-every state required for their entity class (e.g., elites/bosses must include `telegraph`).
-Skill `animation` IDs follow 40_assets/SKILL_ANIMATION.md naming (`<skill_id>_cast`, actives
-only); icon **assets** are named by 1:1 derivation from the entity `id` — skill
+every state required for their entity class — the full six-row matrix in ANIMATION_STATES.md §5,
+not just the elite/boss `telegraph` line. Two rows are conditional and applied in code: the
+offensive clip is `attack` **or** `cast` (caster profiles author `cast` alone), and `walk` does
+not apply to an immobile `ai_profile`. `kamikaze_burster` requires `telegraph` at normal tier;
+`phase_shift` is required on a `boss` that authors `phases`, following
+20_schemas/monster.schema.md rule 8 (the narrower of the two live readings — ANIMATION_STATES.md
+§5.4 requires it of every boss unconditionally, and that contradiction is open in both docs).
+No element may appear in more than one of `weak_to`/`resists`/`immune_to` (monster.schema rule 3).
+Skill `animation` IDs follow 40_assets/SKILL_ANIMATION.md naming (`<skill_id>_cast`, **actives
+only** — a passive carrying one fails); icon **assets** are named by 1:1 derivation from the entity `id` — skill
 `ui_icon_skill_<line>_<NNN>`, item `ui_icon_item_<id stem>` — and content files store **no**
 `icon` field (owner ruling; 20_schemas/skill.schema.md rule 10 /
 20_schemas/item.schema.md rule 16; asset naming 40_assets/SKILL_ANIMATION.md §5 /
@@ -68,11 +88,15 @@ landed "to fix later."
 ## Open Questions
 - Should the CI validator also lint flavor-text length (≤2 sentences) mechanically?
   Default: yes, warn-only.
-- tools/validate.py's `item_use` ID ceiling (0060) predates the scroll block
-  `item_use_0061`–`0100` (ID_REGISTRY.md) — raise it when scroll content mints (owner:
-  validator/tools).
+- **Resolved.** ~~tools/validate.py's `item_use` ID ceiling (0060) predates the scroll
+  block.~~ `ID_RANGES` already read `item_use: (1, 100, 4)`; this entry was stale debt-ledger
+  noise pointing at a fixed item, and it made the genuinely-stale `quest` ceiling (since raised
+  120 -> 134 to admit the registry-reserved `quest_133`-`134`) easier to overlook.
 - **Resolved (owner ruling): the icon field is derived-implicit — option (b).**
   Content stores no `icon` field; the asset id derives 1:1 from the entity `id` (schemas'
   rules 10/16, §6 above). Minted content was already compliant (zero stored fields), and
-  tools/validate.py's unknown-field gate now correctly *enforces* the ruling by rejecting any
-  stored `icon:`. No backfill needed.
+  tools/validate.py's unknown-field gate enforces the ruling by rejecting any stored `icon:`.
+  **Correction:** that gate iterated *top-level* keys only, so until the row-level allowlist
+  landed, item **rows** — where nearly every icon lives — accepted `icon:` and arbitrary typos
+  silently. It is enforced at row level now, with a fixture in `tools/test_validate.py`.
+  No backfill needed; minted content was already compliant.

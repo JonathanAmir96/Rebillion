@@ -30,6 +30,7 @@ portals:
     at: { tile: [50, 40] }
     target_map: map_320
     target_spawn: main
+    open_condition: party_raid_entry   # herald door: opens only for a party holding a live raid claim (RAID.md §3)
     level_gate: 70
 spawn_zones:
   - id: umbral_depth_3

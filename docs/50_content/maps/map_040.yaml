@@ -19,6 +19,7 @@ portals:
     at: { tile: [48, 10] }
     target_map: map_042
     target_spawn: main
+    open_condition: stage_objective_complete   # locked stage exit: opens when this stage's objective completes (RAID.md §4)
     dead_end: true       # raid finale entry; one-way into the party's own finale instance (RAID.md §3-§4: private per party, SPAWN §7)
 spawn_zones:
   - id: grain_kings_approach_zone

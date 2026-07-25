@@ -434,7 +434,12 @@ shared stage maps, §4, stay fully walkable as ordinary R10 dungeons). The `Game
 first-clear-of-the-day flags, cooldown timers) so the live server swap changes no calling code.
 The stage chain, the run clock, and the bonus rooms (`map_325`–`map_329`) are dormant with the rest
 of the raid — the five bonus-room maps ship authored and unreachable, since the only door into one
-is a raid-entry boss kill (§6.E) and no raid entry can succeed. They need no `GameState` field:
+carries `open_condition: raid_finale_cleared` (`15_maps_system/MAP_INTERACTABLES.md` §2.1) and no
+raid entry can succeed. That gate is now a real, server-evaluated portal param rather than a YAML
+comment: before it existed, every bonus-room door was an ordinary walk-in off a **public** arena,
+so a solo player could farm `perilous`-tier scrolls and `raid_token` with no party and no raid.
+The herald doors and the locked stage exits carry `party_raid_entry` and
+`stage_objective_complete` from the same vocabulary. They need no `GameState` field:
 both clocks and the bonus roll are per-instance transient state that exists only inside a live run,
 never across a save.
 
@@ -577,16 +582,15 @@ never across a save.
   the boss with ≈5 minutes, the 12-minute enrage almost never binds — two clocks are documented and
   one is nearly always inert. `10_systems/COMBAT_FORMULA.md` §13.3's "the floor needs no retune"
   conclusion is argued against 12 minutes and has not been re-argued against the effective figure.
-- **Bonus-room and stage-map portals have no state gate, so §8's "unreachable" is not enforceable.**
-  §8 says the bonus rooms ship unreachable because the only door opens on a raid-entry kill. But
-  `15_maps_system/MAP_INTERACTABLES.md` §2's portal params offer no state/flag/context condition —
-  only `level_gate` — so the rule lives in a YAML comment on
-  `map_042`/`map_200`/`map_244`/`map_284`/`map_324`
-  and in nothing the validator or the runtime can read. The same gap already covers the herald door
-  (`map_037` says so in its own comment) and every stage exit "locked until the objective
-  completes." One optional portal param (an `open_condition`) would close all three; it belongs to
-  MAP_INTERACTABLES, not here. Until then the world graph certifies the bonus rooms as ordinary
-  doors off public arenas.
+- **Resolved (owner directive).** ~~Bonus-room and stage-map portals have no state gate, so §8's
+  "unreachable" is not enforceable.~~ `15_maps_system/MAP_INTERACTABLES.md` §2.1 adds the optional
+  `open_condition` param this entry asked for, with exactly the three values the authored world
+  needs — `party_raid_entry` (herald doors), `stage_objective_complete` (locked stage exits),
+  `raid_finale_cleared` (bonus rooms). All 21 affected portals now carry it,
+  `20_schemas/map.schema.md` rule 3 requires it, and `docs/VALIDATION.md` §5 fails a raid door
+  without the right value. The gap was worse than this entry stated: the doors were not merely
+  ungated in principle, they were authored as ordinary walk-ins in shipped content, and the
+  world-graph BFS actively certified them as correct.
 - **Reactor loot has no eligibility rule, and the per-member reading may multiply the faucet by `N`.**
   §6.E can no longer claim PARTY §5 / DROPS §7 are "consumed unchanged" — §5 arbitrates only a
   discrete *equip* drop and this table has none, while §7's tag-eligibility is defined by dealing or

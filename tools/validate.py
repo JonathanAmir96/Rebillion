@@ -247,6 +247,18 @@ MONSTER_STATE_FLOOR = {
 }
 IMMOBILE_PROFILES = {"stationary_turret"}
 
+# 15_maps_system/MAP_INTERACTABLES.md §2.1 — runtime state gates on a portal.
+OPEN_CONDITIONS = {"always", "party_raid_entry", "stage_objective_complete",
+                   "raid_finale_cleared"}
+# Maps that must never be entered through an ungated door (20_schemas/map.schema.md rule 3).
+# Bonus rooms hang off PUBLIC arenas, so an ungated door there is a solo farm of perilous-tier
+# scrolls and raid_token. raid_orrery's stages (map_277-279) are deliberately ABSENT: they are
+# shared open-world dungeons whose authored portals are the ordinary ones (RAID.md §4).
+RAID_BONUS_ROOMS = set(range(325, 330))
+RAID_STAGE_MAPS = set(range(38, 41)) | set(range(195, 198)) | set(range(240, 243)) \
+    | set(range(320, 323))
+RAID_FINALE_ARENAS = {42, 200, 244, 284, 324}
+
 ITEM_ROW_COMMON = {"id", "name", "category", "rarity", "req_level", "price", "flavor"}
 ALLOWED_ROW = {
     "equip": ITEM_ROW_COMMON | {"slot", "tier", "stats", "enhance_max", "line_hint",
@@ -741,6 +753,10 @@ def validate_map(rep, path, ln, data):
     for p in data.get("portals") or []:
         if isinstance(p, dict) and p.get("kind") is not None:
             enum_check(rep, path, ln, "portals.kind", p["kind"], "portal_kind")
+        if isinstance(p, dict) and p.get("open_condition") is not None:
+            if p["open_condition"] not in OPEN_CONDITIONS:
+                rep.fail(3, path, ln, "portals.open_condition '%s' not one of %s"
+                         % (p["open_condition"], "/".join(sorted(OPEN_CONDITIONS))))
     for it in data.get("interactables") or []:
         if isinstance(it, dict) and it.get("type") is not None:
             if it["type"] not in REGISTRY["interactable_type"]:
@@ -1016,6 +1032,20 @@ def check_world_graph(rep, maps, entry, scope, allow_missing=False):
                  for mid, (_, data) in present.items()
                  for p in (data.get("portals") or [])
                  if isinstance(p, dict) and p.get("target_map")}
+        # A map whose every inbound edge originates inside the raid chain is itself inside the
+        # instance — a side-room, not an entrance. Returning from one needs no gate, because
+        # the character is already in the instance. map_323 (the Last Hoard, a `secret` off
+        # voidtide's stage 3) is the authored case. Derived rather than listed so a future
+        # side-room does not need a code change; settles in a few passes for nested rooms.
+        inbound = {}
+        for a, b in edges:
+            inbound.setdefault(b, set()).add(parse_id_num(a))
+        instance_internal = set(RAID_STAGE_MAPS)
+        for _ in range(4):
+            for mid2 in present:
+                srcs = inbound.get(mid2)
+                if srcs and srcs <= instance_internal:
+                    instance_internal.add(parse_id_num(mid2))
         for mid, (path, data) in present.items():
             ln = find_line(open(path, encoding="utf-8").read().split("\n"), "id")
             for p in data.get("portals") or []:
@@ -1024,6 +1054,24 @@ def check_world_graph(rep, maps, entry, scope, allow_missing=False):
                 tm = p.get("target_map")
                 if not tm or tm not in present:
                     continue
+                # map.schema rule 3: a door that crosses INTO raid-instance content must carry
+                # the right state gate. Until `open_condition` existed the rule lived only in a
+                # YAML comment, so RAID.md §8's "bonus rooms ship unreachable" was false in
+                # authored content and this very BFS certified the doors as correct.
+                sn, tn = parse_id_num(mid), parse_id_num(tm)
+                want = None
+                if tn in RAID_BONUS_ROOMS:
+                    want = "raid_finale_cleared"
+                elif sn in RAID_STAGE_MAPS and tn in RAID_STAGE_MAPS | RAID_FINALE_ARENAS:
+                    want = "stage_objective_complete"      # the locked stage exit
+                elif tn in RAID_STAGE_MAPS and sn not in instance_internal:
+                    want = "party_raid_entry"              # herald door, from outside
+                got = p.get("open_condition", "always")
+                if want and got != want:
+                    rep.fail(5, rel(path), ln,
+                             "portal '%s' -> %s needs open_condition: %s (has %s)"
+                             % (p.get("id"), tm, want, got))
+
                 paired, declared = (tm, mid) in edges, bool(p.get("dead_end"))
                 # `coach`/`longship`/`ferry` pairing is a property of the transport NETWORK,
                 # not of a portal object: the return leg is another station's menu entry, not

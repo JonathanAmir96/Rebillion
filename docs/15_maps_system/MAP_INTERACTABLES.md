@@ -42,11 +42,41 @@ property (`15_maps_system/MAP_CONNECTIONS.md` §9).
 | `target_map` | `map_NNN` | Fixed for `edge`/`door`; for `coach`, resolved at use-time from the Coachworks destination menu (all Harthmoor stations, `15_maps_system/MAP_CONNECTIONS.md` §3) rather than a single fixed value; for `longship`, the boarding portal targets its route's deck map and the deck arrival portal targets the destination pier (`15_maps_system/MAP_CONNECTIONS.md` §8) |
 | `target_spawn` | spawn name | Naming law in `15_maps_system/MAP_CONNECTIONS.md` §2 — `coach_stop` for coach arrivals; `longship_deck` (boarding) / `longship_dock` (arrival) for longship |
 | `level_gate` | int | Optional; minimum character `level` to pass. Absent = no gate (the default, every arc-1 portal). Applies uniformly across kinds (`15_maps_system/MAP_CONNECTIONS.md` §9) |
+| `open_condition` | enum | Optional; a **runtime state** the character or their party must satisfy for the portal to open. Absent = `always` (the default, every ordinary portal). See §2.1 |
 | `route_id` | route ref | `longship` only — the route this portal serves; route identity + endpoint maps owned by `docs/WORLD_PLAN.md`'s arc-2 edge table (`15_maps_system/MAP_CONNECTIONS.md` §8.2) |
 | `fare_ref` | fare-row ref | `longship` only — hook to the route's `10_systems/ECONOMY.md` §7.2 fare row, charged at boarding (`15_maps_system/MAP_CONNECTIONS.md` §8.1) |
 | `cadence_s` | float | `longship` only — real-time interval between departures; default `15_maps_system/MAP_CONNECTIONS.md` §8.3 |
 | `sail_duration_s` | float | `longship` only — real-time deck-ride length; default `15_maps_system/MAP_CONNECTIONS.md` §8.3 |
 | `dead_end` | bool | `docs/VALIDATION.md` §5 — true if no reverse portal exists on the destination |
+
+### 2.1 `open_condition` — state gates
+
+`level_gate` compares one number against one number. Every *other* conditional door in the design
+had no way to say what it meant, so the rule lived in a YAML comment that neither the validator nor
+the runtime can read: the raid herald doors, all five bonus rooms, and every "stage exit locked
+until the objective completes". `10_systems/social/RAID.md` §8 asserted the bonus rooms "ship
+unreachable" while the authored portals were ordinary open doors off public arenas, and
+`docs/VALIDATION.md` §5's world-graph pass certified them as correct.
+
+One optional param closes all three. Values:
+
+| Value | Opens when | Used by |
+|---|---|---|
+| `always` | Always (the default when the param is absent) | every ordinary portal |
+| `party_raid_entry` | The character's party holds a live raid claim for this map's raid, taken through its herald | the three herald doors into a stage chain (`10_systems/social/RAID.md` §3) |
+| `stage_objective_complete` | This map's stage objective has completed in the current instance | every stage-exit portal (`10_systems/social/RAID.md` §4) |
+| `raid_finale_cleared` | The finale boss died in the current instance, on a raid entry (never an open-arena kill) | the five bonus-room doors (`10_systems/social/RAID.md` §6.E) |
+
+Rules. The condition is evaluated **server-side** at use-time and is never client-asserted
+(`70_integrations/NETWORK_PROTOCOL.md`'s intent-not-outcome law). A portal whose condition is unmet
+is **visible but refuses**, with a reason string — no invisible walls (P1); the destination is not
+disclosed. Conditions are **instance-scoped**: they read the state of the instance the character is
+standing in, so the same authored portal is shut in the open-world copy of a map and open inside a
+raid instance, which is exactly the `raid_orrery` case where stage maps are shared open dungeons.
+A non-`always` value on a portal whose destination is not an instanced map is an authoring error.
+
+The vocabulary is deliberately closed and small: these are the three conditions the authored world
+actually needs. A fourth is a change here, never an ad-hoc string in content.
 
 - `edge` — a screen-edge walk-off transition (most field/dungeon chain links and all the cross-
   region walk edges, `docs/WORLD_PLAN.md`); visually seamless, no prompt.

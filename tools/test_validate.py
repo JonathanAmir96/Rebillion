@@ -158,6 +158,48 @@ def test_dead_end_reconciliation():
         "coach/longship asymmetry must warn, never fail"
 
 
+# --- §5 open_condition coverage (map.schema rule 3) -------------------------------
+def test_open_condition_gates():
+    def graph(maps):
+        rep = V.Report()
+        present = {m: ("docs/50_content/maps/%s.yaml" % m, d) for m, d in maps.items()}
+        V.check_world_graph(rep, present, "map_001", None)
+        return [i[4] for i in rep.items if i[1] == "FAIL"]
+
+    def mp(*portals):
+        return {"spawn_points": [{"id": "main"}], "portals": list(portals)}
+
+    def door(pid, tgt, cond=None, dead=True):
+        p = {"id": pid, "kind": "door", "target_map": tgt, "target_spawn": "main",
+             "dead_end": dead}
+        if cond:
+            p["open_condition"] = cond
+        return p
+
+    # a bonus-room door with no gate is the solo-farm hole: must fail
+    world = {"map_001": mp(door("a", "map_042", dead=False)),
+             "map_042": mp(door("b", "map_001", dead=False), door("c", "map_325")),
+             "map_325": mp()}
+    assert fires(graph(world), "needs open_condition: raid_finale_cleared")
+
+    # ...and with the right gate, clean
+    world["map_042"] = mp(door("b", "map_001", dead=False),
+                          door("c", "map_325", "raid_finale_cleared"))
+    assert not graph(world)
+
+    # the WRONG gate is still a failure — presence is not enough
+    world["map_042"] = mp(door("b", "map_001", dead=False),
+                          door("c", "map_325", "party_raid_entry"))
+    assert fires(graph(world), "needs open_condition: raid_finale_cleared")
+
+    # a side-room reachable only from inside the chain is instance-internal: returning
+    # into a stage map from it needs no gate (map_323, the Last Hoard, is the real case)
+    inner = {"map_001": mp(door("h", "map_038", "party_raid_entry")),
+             "map_038": mp(door("s", "map_323", dead=False)),
+             "map_323": mp(door("back", "map_038", dead=False))}
+    assert not graph(inner), graph(inner)
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

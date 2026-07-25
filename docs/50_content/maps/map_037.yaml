@@ -25,7 +25,8 @@ portals:
     at: { tile: [50, 30] }
     target_map: map_038
     target_spawn: main
-    dead_end: true       # raid_undervault stage entrance: one-way into the party's instance (map_038 carries no return portal -- RAID.md §3, stage exits are objective-locked; Release is the way out, §5). Still needs an `open_condition` for the npc_029 herald gate -- flagged in MAP_INTERACTABLES Open Questions.
+    open_condition: party_raid_entry   # herald door: opens only for a party holding a live raid claim (RAID.md §3)
+    dead_end: true       # raid_undervault stage entrance: one-way into the party's instance (map_038 carries no return portal -- RAID.md §3, stage exits are objective-locked; Release is the way out, §5).
   - id: to_cellar_deep
     kind: door
     at: { tile: [55, 40] }
