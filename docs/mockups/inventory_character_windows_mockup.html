@@ -209,6 +209,26 @@ integer scale per <code>ART_BIBLE.yaml resolution_policy</code>). Wireframe only
     <text x="292" y="119" font-size="6.5" font-style="italic" fill="#9a92a0">dull gleam, sharp edge</text>
   </g>
 
+  <!-- second tooltip: a WEAPON, showing the usable-by row (ITEMS §3.2; UI_ART_SPEC UA-004).
+       The character here is a Lv 34 Ironbrand (bulwark), so the bulwark row renders BOLD/emphasis
+       and the keeneye one flat/ash — same copy, different weight. -->
+  <g>
+    <rect x="284" y="186" width="110" height="72" fill="#241726" stroke="#6b6270" stroke-width="1"/>
+    <text x="292" y="200" font-size="8" font-weight="700" fill="#2f7aa0">Cindershelf Warpike</text>
+    <text x="292" y="211" font-size="6.5" fill="#e8e2d8">spear · two-handed · req_level 29</text>
+    <text x="292" y="222" font-size="7" font-weight="700" fill="#f6c34b">Usable by: Bulwark</text>
+    <line x1="292" y1="227" x2="386" y2="227" stroke="#6b6270" stroke-width="1"/>
+    <text x="292" y="238" font-size="7" fill="#3f9a45">+112 power</text>
+    <text x="292" y="248" font-size="6.5" fill="#9a92a0">two-handed — closes the shield slot</text>
+  </g>
+  <g>
+    <rect x="284" y="266" width="110" height="46" fill="#241726" stroke="#3a2b40" stroke-width="1"/>
+    <text x="292" y="280" font-size="8" font-weight="700" fill="#2f7aa0">Tidewatch Recurve</text>
+    <text x="292" y="291" font-size="6.5" fill="#9a92a0">armbow · one-handed · req_level 29</text>
+    <text x="292" y="302" font-size="7" fill="#9a92a0">Usable by: Keeneye</text>
+  </g>
+  <text x="339" y="322" font-size="6" fill="#c8461f" text-anchor="middle">same row, flat + ash = this character cannot equip it</text>
+
   <!-- drag arrow: grid -> doll (stays inside the gap, points at the doll's ring column) -->
   <g>
     <line x1="396" y1="150" x2="268" y2="150" stroke="#f6c34b" stroke-width="1.5" stroke-dasharray="4 3"/>
@@ -307,10 +327,13 @@ integer scale per <code>ART_BIBLE.yaml resolution_policy</code>). Wireframe only
   <div><b>earring / face / eye</b> equip-window and stat-sheet only — no sprite layer at the 32px player frame <span class="doc">ITEMS §2.2; CHARACTER_COMPOSITING §2</span></div>
   <div><b>Stats column</b> 4 primaries + [+] while unspent, then the 11-stat derived block <span class="doc">UI_WINDOWS §3; formulas STATS §2</span></div>
   <div><b>Character footer</b> level · job · exp fraction <span class="doc">UI_WINDOWS §3; HUD mirror HUD §3</span></div>
-  <div><b>Item tooltip</b> name in rarity color → type/req → stat lines → flavor <span class="doc">UI_ART_SPEC tooltip anatomy</span></div>
+  <div><b>Item tooltip</b> name in rarity color → type/<b>hands</b>/req → <b>usable-by row</b> → stat lines → flavor <span class="doc">UI_ART_SPEC tooltip anatomy (UA-004)</span></div>
+  <div><b>Usable-by row</b> named line, <b>bold+emphasis</b> when this character can equip it, flat+ash when it cannot — same copy, different weight <span class="doc">ITEMS §3.2; UI_ART_SPEC UA-004</span></div>
+  <div><b>Row omitted on unrestricted gear</b> the ring tooltip above has none — accessories, armor and <code>buckler</code> shields are class-agnostic, so printing "all lines" would teach nothing <span class="doc">ITEMS §2/§3.2</span></div>
+  <div><b>Hands on the type line</b> one-handed vs two-handed, because it decides whether the shield slot stays open <span class="doc">ITEMS §2.4</span></div>
   <div><b>Enhancement note</b> "+3" prefix on the tooltip name <span class="doc">UI_WINDOWS §3; ENHANCEMENT.md</span></div>
   <div><b>Drag interactions</b> grid ↔ doll equip/unequip <span class="doc">UI_WINDOWS §2 drag interactions</span></div>
-  <div><b>Deny cursor</b> illegal drag target (level/req_line fail) <span class="doc">UI_ART_SPEC cursor states; ITEMS.md equip legality</span></div>
+  <div><b>Deny cursor</b> illegal drag target — wrong line, <code>req_level</code> not met, or a two-handed weapon onto an occupied shield slot; the three render independently so "not yet" never reads as "not ever" <span class="doc">UI_ART_SPEC cursor states; ITEMS §2.4/§3.1/§3.2</span></div>
   <div><b>Palette</b> neutrals + rarity + life/essence/exp accents <span class="doc">ART_BIBLE.yaml</span></div>
   <div><b>Stat tokens</b> might/finesse/focus/fortune + 11 derived, spelled exactly <span class="doc">GLOSSARY.md</span></div>
 </div>

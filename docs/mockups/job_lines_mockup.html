@@ -1,13 +1,15 @@
-<!-- Non-binding wireframe mock-up (added 2026-07-25). Binding specs: docs/10_systems/JOBS.md,
+<!-- Non-binding wireframe mock-up. Binding specs: docs/10_systems/JOBS.md,
      docs/10_systems/SKILL_SYSTEM.md, docs/10_systems/STATS.md, docs/10_systems/ELEMENTS.md,
-     docs/40_assets/ART_BIBLE.yaml, docs/40_assets/ANIMATION_STATES.md + cited docs.
-     Job names, tokens, rosters and ID blocks are quoted from docs/10_systems/JOBS.md. -->
+     docs/10_systems/ITEMS.md, docs/40_assets/ART_BIBLE.yaml, docs/40_assets/UI_ART_SPEC.md,
+     docs/40_assets/ANIMATION_STATES.md + cited docs.
+     Job names, tokens, rosters and ID blocks are quoted from docs/10_systems/JOBS.md; weapon
+     types, hands, shield classes and the usable-by row are docs/10_systems/ITEMS.md's. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rebillion — Job Lines, Specializations &amp; 3rd Tier Mock-up</title>
+<title>Rebillion — Job Lines, Specializations, Capstones &amp; Weapons Mock-up</title>
 <style>
   :root{
     --ink:#241726; --shadow:#3a2b40; --stone:#6b6270; --ash:#9a92a0; --bone:#e8e2d8; --white:#fbf7ef;
@@ -99,6 +101,12 @@
   .k-duskstep {--kit1:#3a2b40;--kit2:#2a1a4a;--acc:#b064c6;--hair:#241726;--edge:#b064c6}
   /* Wildcard "trades the shadows for the spotlight" — the one flicker kit that reads light */
   .k-wildcard {--kit1:#6b6270;--kit2:#3a2b40;--acc:#f6c34b;--hair:#6b4a2d;--edge:#f6c34b}
+  .k-siegeshot{--kit1:#173a24;--kit2:#3a2b1e;--acc:#9a92a0;--hair:#c09a54;--edge:#9a92a0}
+  /* Gravecall: the shadow ramp, the one weaver kit that reads unlit */
+  .k-gravecall{--kit1:#3a2b40;--kit2:#241726;--acc:#7a3f9a;--hair:#3a2b40;--edge:#7a3f9a}
+  .k-ironfist {--kit1:#8f2d1b;--kit2:#3a2b1e;--acc:#e8e2d8;--hair:#3a2b1e;--edge:#e8e2d8}
+  .k-stormpalm{--kit1:#8f2d1b;--kit2:#5a1e14;--acc:#f6c34b;--hair:#3a2b1e;--edge:#f6c34b}
+  .k-anvilhold{--kit1:#6b6270;--kit2:#3a2b1e;--acc:#c09a54;--hair:#3a2b1e;--edge:#c09a54}
   .k-reserved {--kit1:#6b6270;--kit2:#3a2b40;--acc:#9a92a0;--hair:#3a2b40;--edge:#6b6270}
 
   /* ---------- motion ---------- */
@@ -186,6 +194,27 @@
   @keyframes coin{0%,34%{opacity:0;transform:translate(0,0)}40%{opacity:1}72%{opacity:1;transform:translate(18px,-9px)}78%,100%{opacity:0;transform:translate(18px,-9px)}}
   .coin{animation-name:coin}
 
+  /* Ironfist: a 3-hit jab chain — the line's hit-count engine, read as three snaps */
+  @keyframes jab{0%,40%{opacity:0}46%,50%{opacity:1}54%,58%{opacity:0}62%,66%{opacity:1}70%,74%{opacity:0}78%,82%{opacity:1}86%,100%{opacity:0}}
+  .jab{animation-name:jab;animation-timing-function:steps(1,end)}
+  @keyframes stepin{0%,34%{transform:translateX(0)}44%{transform:translateX(6px)}84%{transform:translateX(6px)}96%,100%{transform:translateX(0)}}
+  .stepin{animation-name:stepin;animation-timing-function:ease-out}
+  /* Anvilhold: the pin — target dragged in, then held */
+  @keyframes drag{0%,30%{transform:translateX(14px);opacity:0}38%{opacity:.9}56%{transform:translateX(0);opacity:.9}88%{transform:translateX(0);opacity:.9}94%,100%{opacity:0}}
+  .drag{animation-name:drag}
+  @keyframes pin{0%,54%{opacity:0;transform:scaleY(.3)}62%,86%{opacity:.85;transform:scaleY(1)}94%,100%{opacity:0}}
+  .pin{animation-name:pin;transform-box:fill-box;transform-origin:bottom}
+  /* Siegeshot: crank, brace, then a bolt volley down the lane */
+  @keyframes brace{0%,28%{opacity:0;transform:scale(.7)}38%,80%{opacity:.75;transform:scale(1)}90%,100%{opacity:0}}
+  .brace{animation-name:brace;transform-box:fill-box;transform-origin:center}
+  .fly-b{animation-name:fly;animation-delay:-.35s}
+  .fly-c{animation-name:fly;animation-delay:-.7s}
+  /* Gravecall: the drain — a thread pulled back toward the caster */
+  @keyframes siphon{0%,32%{opacity:0;transform:translateX(18px)}40%{opacity:.9}76%{opacity:.9;transform:translateX(0)}84%,100%{opacity:0;transform:translateX(0)}}
+  .siphon{animation-name:siphon}
+  @keyframes wither{0%,44%{opacity:0;transform:scale(1.3)}54%{opacity:.9;transform:scale(1)}82%,100%{opacity:0;transform:scale(.6)}}
+  .wither{animation-name:wither;transform-box:fill-box;transform-origin:center}
+
   @keyframes pulse{0%,100%{opacity:.32}50%{opacity:.9}}
   .pulse{animation-name:pulse;animation-duration:2.4s;animation-timing-function:ease-in-out}
 
@@ -196,7 +225,9 @@
 
   @media (prefers-reduced-motion: reduce){
     .anim{animation:none!important}
-    .slash,.spark,.fly,.dust,.thorn,.ring,.rain,.rain-b,.rain-c,.beam,.meteor,.burn,.nova,.crystal,.coin,.ghost{opacity:0}
+    .slash,.spark,.fly,.fly-b,.fly-c,.dust,.thorn,.ring,.rain,.rain-b,.rain-c,.beam,.meteor,.burn,
+    .nova,.crystal,.coin,.ghost,.jab,.drag,.siphon,.wither{opacity:0}
+    .brace,.pin{opacity:.8}
     .chargebar{transform:scaleX(1)}
     .plant{opacity:.8}
     .sw1,.sw2{opacity:0}.sw3{opacity:1}
@@ -206,9 +237,10 @@
 <body>
 <div class="wrap">
 
-<h1>Rebillion — Job Lines, Specializations &amp; 3rd Tier</h1>
-<p class="sub">Every job a character can hold, tier by tier: the shared <code>novice</code> start, the four
-<b>lines</b> chosen at Lv 8, the ten <b>specializations</b> that branch at Lv 40, and the four reserved 3rd-tier names.
+<h1>Rebillion — Job Lines, Specializations, Capstones &amp; Weapons</h1>
+<p class="sub">Every job a character can hold, tier by tier: the shared <code>novice</code> start, the <b>five</b>
+<b>lines</b> chosen at Lv 8, the <b>fourteen</b> specializations that branch at Lv 40, and the <b>fourteen</b> reserved
+3rd-tier capstones — one per spec.
 Names, tokens, primaries, weapons, rosters and ID blocks are quoted verbatim from <code>JOBS.md</code>.
 Sprites are silhouette-and-palette placeholders built from <code>ART_BIBLE.yaml</code> ramp values only
 (one dominant ramp + neutrals + ≤1 accent per kit) — art identity is <code>ART_BIBLE.yaml</code>'s, never this page's.</p>
@@ -286,6 +318,61 @@ under each sprite. Clips share a 3 s cycle so the tier reads as a set. Motion is
     <rect x="24" y="6" width="4" height="23" fill="#241726"/>
     <rect x="25" y="7" width="2" height="21" fill="#6b4a2d"/>
   </g>
+  <!-- Ironfist: hand-wraps. No held weapon — the "no weapon" line reads by its bound fists. -->
+  <g id="w-knuckle" class="px">
+    <rect x="23" y="16" width="5" height="5" fill="#241726"/>
+    <rect x="24" y="17" width="3" height="3" fill="var(--acc)"/>
+    <rect x="23" y="21" width="5" height="2" fill="#e8e2d8"/>
+    <rect x="5" y="18" width="5" height="5" fill="#241726"/>
+    <rect x="6" y="19" width="3" height="3" fill="var(--acc)"/>
+    <rect x="5" y="23" width="5" height="2" fill="#9a92a0"/>
+  </g>
+  <!-- Bulwark second type: spear (two-handed, no shield) -->
+  <g id="w-spear" class="px">
+    <rect x="25" y="1" width="3" height="30" fill="#241726"/>
+    <rect x="26" y="2" width="1" height="28" fill="#6b4a2d"/>
+    <rect x="24" y="0" width="5" height="7" fill="#241726"/>
+    <rect x="25" y="1" width="3" height="5" fill="#e8e2d8"/>
+    <rect x="24" y="7" width="5" height="2" fill="var(--acc)"/>
+  </g>
+  <!-- Keeneye heavy types: crossbow (two-handed) and armbow (one-handed, forearm-braced) -->
+  <g id="w-crossbow" class="px">
+    <rect x="20" y="18" width="12" height="3" fill="#241726"/>
+    <rect x="21" y="19" width="10" height="1" fill="#6b4a2d"/>
+    <rect x="26" y="12" width="2" height="15" fill="#241726"/>
+    <rect x="26" y="13" width="1" height="13" fill="#9a6f3f"/>
+    <rect x="25" y="12" width="4" height="2" fill="var(--acc)"/>
+    <rect x="24" y="20" width="3" height="4" fill="#3a2b1e"/>
+  </g>
+  <g id="w-armbow" class="px">
+    <rect x="22" y="20" width="9" height="3" fill="#241726"/>
+    <rect x="23" y="21" width="7" height="1" fill="var(--acc)"/>
+    <rect x="26" y="16" width="2" height="9" fill="#241726"/>
+    <rect x="26" y="17" width="1" height="7" fill="#9a6f3f"/>
+    <rect x="22" y="23" width="6" height="2" fill="#3a2b1e"/>
+  </g>
+  <!-- Weaver second type: wand (one-handed, pairs with a buckler) -->
+  <g id="w-wand" class="px">
+    <rect x="24" y="14" width="3" height="13" fill="#241726"/>
+    <rect x="25" y="15" width="1" height="11" fill="#6b4a2d"/>
+    <rect x="23" y="11" width="5" height="5" fill="#241726"/>
+    <rect x="24" y="12" width="3" height="3" fill="var(--acc)"/>
+  </g>
+  <!-- Flicker second type: paired claws -->
+  <g id="w-claw" class="px">
+    <rect x="24" y="18" width="4" height="4" fill="#241726"/>
+    <g fill="#9a92a0"><rect x="28" y="17" width="3" height="1"/><rect x="28" y="20" width="4" height="1"/><rect x="28" y="23" width="3" height="1"/></g>
+    <rect x="5" y="20" width="4" height="4" fill="#241726"/>
+    <g fill="#9a92a0"><rect x="2" y="19" width="3" height="1"/><rect x="1" y="22" width="4" height="1"/><rect x="2" y="25" width="3" height="1"/></g>
+  </g>
+  <!-- Gravecall: the same staff silhouette, unlit head -->
+  <g id="w-staffdark" class="px">
+    <rect x="24" y="4" width="4" height="25" fill="#241726"/>
+    <rect x="25" y="5" width="2" height="23" fill="#3a2b40"/>
+    <rect x="22" y="0" width="8" height="7" fill="#241726"/>
+    <rect x="23" y="1" width="6" height="5" fill="var(--acc)"/>
+    <rect x="24" y="2" width="2" height="2" fill="#241726"/>
+  </g>
   <g id="ground" class="px"><rect x="12" y="47" width="40" height="2" fill="#3a2b40"/><rect x="18" y="49" width="28" height="1" fill="#2e2033"/></g>
 </defs></svg>
 
@@ -312,24 +399,24 @@ under each sprite. Clips share a 3 s cycle so the tier reads as a set. Motion is
     </g>
     <g font-size="9" fill="#f6c34b" font-weight="700">
       <text x="86" y="44">Lv 1–7</text><text x="234" y="44">Lv 8</text><text x="382" y="44">Lv 40</text>
-      <text x="530" y="44" fill="#6b6270">Lv 80 (default gate)</text>
+      <text x="530" y="44" fill="#6b6270">Lv 80 · per-spec capstone</text>
     </g>
     <g font-size="8" fill="#9a92a0">
-      <text x="86" y="98">shared kit · 4 skills</text>
-      <text x="234" y="98">4 lines · permanent</text>
-      <text x="382" y="98">10 specs · re-choosable (§1.2)</text>
-      <text x="530" y="98" fill="#6b6270">4 names · unauthored</text>
+      <text x="86" y="98">shared kit · 5 skills</text>
+      <text x="234" y="98">5 lines · permanent</text>
+      <text x="382" y="98">14 specs · re-choosable (§1.2)</text>
+      <text x="530" y="98" fill="#6b6270">14 capstones · unauthored</text>
     </g>
     <g font-size="8" fill="#54b0c6">
-      <text x="86" y="110">skill_novice_001–004</text>
+      <text x="86" y="110">skill_novice_001–005</text>
       <text x="234" y="110">skill_&lt;line&gt;_001–006</text>
-      <text x="382" y="110">one spec's 7 of 007–027</text>
-      <text x="530" y="110" fill="#6b6270">skill_&lt;line&gt;_028–045</text>
+      <text x="382" y="110">one spec&#39;s 7 of 007–034</text>
+      <text x="530" y="110" fill="#6b6270">skill_&lt;line&gt;_035–062</text>
     </g>
     <g font-size="7.5" fill="#9a6f3f">
       <text x="234" y="122">"First Rite" trainer quest</text>
       <text x="382" y="122">"Second Rite" + Clockwork trial</text>
-      <text x="530" y="122" fill="#6b6270">quest_121–132 reserved</text>
+      <text x="530" y="122" fill="#6b6270">quest_121–132 · 137–139</text>
     </g>
   </g>
 
@@ -355,8 +442,11 @@ under each sprite. Clips share a 3 s cycle so the tier reads as a set. Motion is
 </svg>
 </div>
 <p class="law"><b>Branch rule (JOBS §1).</b> At Lv 40 a character holds <b>exactly one</b> of its line's specs — 2 for
-<code>keeneye</code>/<code>flicker</code>, 3 for <code>bulwark</code>/<code>weaver</code>. The sibling rosters are <b>locked</b> while that spec is held.
-A character ever ranks 6 first-job + 7 spec = <b>13</b> line skills; the rest is line content it can never reach.</p>
+<code>flicker</code>/<code>ironfist</code>, 3 for <code>bulwark</code>/<code>keeneye</code>, 4 for <code>weaver</code>. The sibling rosters are
+<b>locked</b> while that spec is held. A character ever ranks 6 first-job + 7 spec = <b>13</b> line skills; the rest is line content it can never
+reach — so growing the tree from 98 to <b>133</b> authored skills did not move the per-character ceiling at all.</p>
+<p class="law"><b>Two choices, not three.</b> The line (Lv 8) and the spec (Lv 40) are the only branch points. The 3rd advancement
+confers the capstone of the spec you already hold — to change capstone you change <b>spec</b>, under §1.2's fee and cooldown.</p>
 
 <!-- ============================================================= tabs ====================== -->
 <div class="tabs">
@@ -367,15 +457,15 @@ A character ever ranks 6 first-job + 7 spec = <b>13</b> line skills; the rest is
 
   <nav class="tabbar" role="tablist" aria-label="Job tier">
     <label for="t0">Novice<small>Lv 1–7 · 1</small></label>
-    <label for="t1">1st jobs<small>Lv 8 · 4 lines</small></label>
-    <label for="t2">2nd jobs<small>Lv 40 · 10 specs</small></label>
-    <label for="t3">3rd tier<small>reserved · 4</small></label>
+    <label for="t1">1st jobs<small>Lv 8 · 5 lines</small></label>
+    <label for="t2">2nd jobs<small>Lv 40 · 14 specs</small></label>
+    <label for="t3">3rd tier<small>reserved · 14</small></label>
   </nav>
 
   <!-- ------------------------------------------------------------- NOVICE ---------------- -->
   <section class="panel" data-p="0">
     <p class="sub">Every character starts here. Undifferentiated stats (5/5/5/5, +1 to all per level), a plain starter weapon,
-    and four skills that teach the verbs every line builds on — <b>strike, dodge, defend, sustain</b>. No build is locked before Lv 8.</p>
+    and <b>five</b> skills that teach the verbs every line builds on — <b>strike, dodge, defend, sustain, and strike unarmed</b>. No build is locked before Lv 8.</p>
     <div class="grid">
 
       <article class="card k-novice">
@@ -391,9 +481,10 @@ A character ever ranks 6 first-job + 7 spec = <b>13</b> line skills; the rest is
         <p class="idr">The shared pre-advancement class</p>
         <p class="desc">Weapon-agnostic and stat-flat by design: nothing you do before Lv 8 can trap a build. Novice skills stay
         known and usable after advancing, and their points are never stranded — skill points respec free at any town trainer.</p>
-        <ul class="kit"><li>Lunge</li><li>Tumble</li><li>Brace</li><li>Second Wind</li></ul>
-        <p class="sig"><b>▶ clip</b> Lunge — <code>deal_damage</code> · <code>melee_arc</code></p>
-        <p class="ids">skill_novice_001–004 · 010 reserved · JOBS §6</p>
+        <ul class="kit"><li>Lunge</li><li>Tumble</li><li>Brace</li><li>Second Wind</li><li>Bare Fist</li></ul>
+        <p class="sig"><b>▶ clip</b> Lunge — <code>deal_damage</code> · <code>melee_arc</code>. <b>Bare Fist</b> (new) is the fifth verb —
+        2 <code>hits</code>, no weapon needed, and the novice kit's preview of the <code>ironfist</code> line.</p>
+        <p class="ids">skill_novice_001–005 · 010 reserved · JOBS §7</p>
       </article>
 
     </div>
@@ -403,8 +494,10 @@ A character ever ranks 6 first-job + 7 spec = <b>13</b> line skills; the rest is
 
   <!-- ------------------------------------------------------------- 1ST JOBS -------------- -->
   <section class="panel" data-p="1">
-    <p class="sub">Chosen at <b>Lv 8</b> and <b>permanent for life</b>. The line fixes the main primary, the weapon type, and the
-    six-skill first-job kit that <i>every</i> specialization of that line keeps. Each line has a home ring town whose instructor issues both advancements.</p>
+    <p class="sub">Chosen at <b>Lv 8</b> and <b>permanent for life</b>. The line fixes the main primary, the <b>weapon types</b> (1–3 each, ten
+    across the five lines — hard-locked to the line but shared by all its specs), and the six-skill first-job kit that <i>every</i> specialization keeps.
+    Each line has a home ring town whose instructor issues both advancements. <b>No line weapon is equippable below Lv 8</b> — before it, only the granted
+    <code>novice</code> starter weapon (<code>ITEMS §4/§7</code>).</p>
     <div class="grid">
 
       <article class="card k-bulwark">
@@ -481,6 +574,24 @@ A character ever ranks 6 first-job + 7 spec = <b>13</b> line skills; the rest is
         <p class="ids">skill_flicker_001–006 · 4A/2P · quest_011 "First Rite"</p>
       </article>
 
+      <article class="card k-ironfist">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Ironfist sprite with bound fists, idle bob, a closing step and a three-hit Jab Chain clip">
+          <use href="#ground"/>
+          <g class="stepin anim"><g class="bob anim">
+            <use href="#body" x="16" y="16"/><use href="#w-knuckle" x="16" y="16"/>
+          </g></g>
+          <g class="px jab anim" fill="#e8e2d8"><rect x="47" y="30" width="5" height="2"/><rect x="50" y="27" width="4" height="2"/><rect x="50" y="34" width="4" height="2"/></g>
+        </svg></div>
+        <h4>Ironfist <span class="tag">new</span></h4><span class="tok">ironfist · might · knuckle</span>
+        <p class="meta"><em>lean</em> neutral only · stun/sunder · <em>town</em> Rosen Harbor</p>
+        <p class="idr">Unarmed contact brawler</p>
+        <p class="desc">The dock-hand who never bought a weapon. Settles everything at arm's length, face to face — the fastest
+        chain of hits in the game, paid for by having <b>no answer at all</b> to something it cannot reach.</p>
+        <ul class="kit"><li>Jab Chain</li><li>Closing Step</li><li>Rib Cracker</li><li>Collar Grab</li><li class="p">Calloused ·P</li><li class="p">Roll With It ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Closing Step → Jab Chain (3 <code>hits</code>)</p>
+        <p class="ids">skill_ironfist_001–006 · 4A/2P · quest_135 "First Rite"</p>
+      </article>
+
     </div>
     <p class="law"><b>What the 1st advancement grants.</b> The first-job skill tier (<code>001</code>–<code>006</code>, shared by every spec of the line)
     and the auto-growth switch to +3 main primary per level. No stat swap — the line's primary was implicit from Lv 8.</p>
@@ -489,7 +600,7 @@ A character ever ranks 6 first-job + 7 spec = <b>13</b> line skills; the rest is
   <!-- ------------------------------------------------------------- 2ND JOBS -------------- -->
   <section class="panel" data-p="2">
     <p class="sub">Chosen at <b>Lv 40</b> after the Second Rite chain and its Clockwork Ruins trial. Every spec of a line shares the
-    same primary and weapon, so this is a <b>skill-kit</b> choice, not a stat re-class — gear carries over intact. Each spec adds
+    same primary and the same <b>line-wide weapon list</b>, so this is a <b>skill-kit</b> choice, not a stat re-class — gear carries over intact. Each spec adds
     <b>7 skills</b> (5 active / 2 passive) and carries a mechanic its line-siblings do not.</p>
 
     <h3>Bulwark — 3 specs</h3>
@@ -556,7 +667,7 @@ A character ever ranks 6 first-job + 7 spec = <b>13</b> line skills; the rest is
       </article>
     </div>
 
-    <h3>Keeneye — 2 specs</h3>
+    <h3>Keeneye — 3 specs</h3>
     <div class="grid">
 
       <article class="card k-pathstalker">
@@ -597,9 +708,32 @@ A character ever ranks 6 first-job + 7 spec = <b>13</b> line skills; the rest is
         <p class="sig"><b>▶ clip</b> Aimed Shot — charged <code>line</code>. The deliberate single-target outlier.</p>
         <p class="ids">skill_keeneye_014–020 · 5A/2P</p>
       </article>
+
+      <article class="card k-siegeshot">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Siegeshot sprite with crossbow and buckler, braced stance and a three-bolt volley clip">
+          <use href="#ground"/>
+          <g class="px brace anim"><rect x="20" y="18" width="26" height="30" fill="none" stroke="#9a92a0" stroke-width="1" stroke-dasharray="2 3"/></g>
+          <g class="bob2 anim">
+            <use href="#w-shield" x="8" y="16"/><use href="#body" x="16" y="16"/><use href="#w-crossbow" x="16" y="16"/>
+          </g>
+          <g class="px" fill="#9a92a0">
+            <g class="fly anim"><rect x="44" y="34" width="9" height="1"/><rect x="53" y="33" width="3" height="3" fill="#e8e2d8"/></g>
+            <g class="fly-b anim"><rect x="44" y="36" width="9" height="1"/></g>
+            <g class="fly-c anim"><rect x="44" y="32" width="9" height="1"/></g>
+          </g>
+        </svg></div>
+        <h4>Siegeshot <span class="tag">new</span></h4><span class="tok">siegeshot · keeneye</span>
+        <p class="meta"><em>lean</em> precision · crit_power · <em>armor</em> · sunder</p>
+        <p class="idr">The siege engine</p>
+        <p class="desc">The Keeneye that stops kiting and <b>plants its feet</b>. Stacked <code>sunder</code> strips a target's
+        <code>armor</code> for the whole party, bolt volleys pierce down a corridor, and it carries the line's <b>only</b> <code>grant_shield</code>.</p>
+        <ul class="kit"><li>Bolt Volley</li><li>Siege Bolt</li><li>Planted Stance</li><li>Scattershot</li><li>Windlass</li><li class="p">Armor Splitter ·P</li><li class="p">Heavy Draw ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Planted Stance → Bolt Volley. <b>The only archer that can hold a shield</b> — the one-handed <code>armbow</code> (ITEMS §2.4).</p>
+        <p class="ids">skill_keeneye_021–027 · 5A/2P · <code>bow</code> · <code>crossbow</code> · <code>armbow</code></p>
+      </article>
     </div>
 
-    <h3>Weaver — 3 specs</h3>
+    <h3>Weaver — 4 specs</h3>
     <div class="grid">
 
       <article class="card k-runeweaver">
@@ -657,6 +791,24 @@ A character ever ranks 6 first-job + 7 spec = <b>13</b> line skills; the rest is
         <p class="sig"><b>▶ clip</b> Frozen Ground → Entomb (<code>freeze</code>)</p>
         <p class="ids">skill_weaver_021–027 · 5A/2P</p>
       </article>
+
+      <article class="card k-gravecall">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Gravecall sprite with unlit staff, a shade servant, a withering curse and a soul siphon clip">
+          <use href="#ground"/>
+          <g class="px ghost anim" opacity=".5"><rect x="44" y="28" width="10" height="18" fill="#7a3f9a"/><rect x="46" y="22" width="6" height="7" fill="#3a2b40"/></g>
+          <g class="bob2 anim"><use href="#w-staffdark" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <g class="px wither anim"><circle cx="46" cy="34" r="8" fill="none" stroke="#b064c6" stroke-width="2"/></g>
+          <g class="px siphon anim"><rect x="34" y="33" width="18" height="1" fill="#b064c6"/><rect x="34" y="35" width="12" height="1" fill="#7a3f9a"/></g>
+        </svg></div>
+        <h4>Gravecall <span class="tag">new</span></h4><span class="tok">gravecall · weaver</span>
+        <p class="meta"><em>lean</em> shadow only · focus · warding</p>
+        <p class="idr">The grief-keeper</p>
+        <p class="desc">Where Runeweaver mends, Cindercall burns and Frostbind freezes, a Gravecall <b>takes</b> — stacking
+        <code>weaken</code>, <code>silence</code>ing whole caster packs, siphoning <code>essence</code>, and sending a shade in its place.</p>
+        <ul class="kit"><li>Withering Touch</li><li>Grave Chill</li><li>Shade Servant</li><li>Soul Siphon</li><li>Veil of Ash</li><li class="p">Decay ·P</li><li class="p">Grave Bond ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Withering Touch → Soul Siphon + Shade Servant</p>
+        <p class="ids">skill_weaver_028–034 · 5A/2P · the <b>4th</b> weaver spec</p>
+      </article>
     </div>
 
     <h3>Flicker — 2 specs</h3>
@@ -700,92 +852,367 @@ A character ever ranks 6 first-job + 7 spec = <b>13</b> line skills; the rest is
       </article>
     </div>
 
+    <h3>Ironfist — 2 specs</h3>
+    <div class="grid">
+
+      <article class="card k-stormpalm">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Stormpalm sprite, a rising leap and a chain of many hits ending in a finisher">
+          <use href="#ground"/>
+          <g class="stepin anim"><g class="bob anim">
+            <use href="#body" x="16" y="16"/><use href="#w-knuckle" x="16" y="16"/>
+          </g></g>
+          <g class="px jab anim" fill="#f6c34b">
+            <rect x="46" y="28" width="5" height="2"/><rect x="49" y="24" width="4" height="2"/>
+            <rect x="49" y="33" width="4" height="2"/><rect x="52" y="30" width="5" height="2"/>
+          </g>
+          <g class="px spark anim" fill="#f6c34b"><rect x="52" y="30" width="9" height="3"/><rect x="55" y="24" width="3" height="6"/><rect x="55" y="34" width="3" height="6"/></g>
+        </svg></div>
+        <h4>Stormpalm <span class="tag">new</span></h4><span class="tok">stormpalm · ironfist</span>
+        <p class="meta"><em>lean</em> might → power · haste · crit_rate</p>
+        <p class="idr">The chain that never breaks</p>
+        <p class="desc">Wins by uptime, not by any single blow. Low-cooldown multi-hit actives, a leap that re-opens the chain
+        if the target moves, and one finisher that cashes the whole chain into a single hit. Highest sustained close-range damage, thinnest defense.</p>
+        <ul class="kit"><li>Hundred Hands</li><li>Rising Palm</li><li>Thunderclap</li><li>Breath Cycle</li><li>Finishing Blow</li><li class="p">Unbroken Chain ·P</li><li class="p">Momentum ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Hundred Hands → Finishing Blow. Feeds <code>combo_momentum</code> faster than any kit.</p>
+        <p class="ids">skill_ironfist_007–013 · 5A/2P</p>
+      </article>
+
+      <article class="card k-anvilhold">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Anvilhold sprite dragging a target into contact range and pinning it in place">
+          <use href="#ground"/>
+          <g class="px drag anim" opacity=".8"><rect x="44" y="28" width="10" height="18" fill="#6b6270"/><rect x="46" y="22" width="6" height="7" fill="#3a2b40"/></g>
+          <g class="bob2 anim">
+            <use href="#body" x="16" y="16"/><use href="#w-knuckle" x="16" y="16"/>
+          </g>
+          <g class="px pin anim" fill="#c09a54"><rect x="43" y="42" width="14" height="3"/><rect x="45" y="38" width="3" height="5"/><rect x="52" y="38" width="3" height="5"/></g>
+        </svg></div>
+        <h4>Anvilhold <span class="tag">new</span></h4><span class="tok">anvilhold · ironfist</span>
+        <p class="meta"><em>lean</em> might · life · armor · root</p>
+        <p class="idr">The grappler</p>
+        <p class="desc">Does not chase — makes you come, then does not let you leave. Throws that land the target <code>root</code>ed
+        at its feet, a pin that also <code>taunt</code>s, a hug that <code>silence</code>s the caster inside it.</p>
+        <ul class="kit"><li>Overhead Throw</li><li>Pin Down</li><li>Bear Hug</li><li>Immovable Anvil</li><li>Backbreaker</li><li class="p">Ironhide ·P</li><li class="p">Grip of Stone ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Overhead Throw → Pin Down. <b>The only kit that <code>root</code>s in melee.</b></p>
+        <p class="ids">skill_ironfist_014–020 · 5A/2P</p>
+      </article>
+    </div>
+
     <p class="law"><b>Re-choice (JOBS §1.2).</b> Default-permanent, but re-choosable at the line's own home-town instructor —
     <code>respec_spec_fee(L) = round(1000·L)</code> <code>shards</code> (40,000 at Lv 40, 80,000 at Lv 80) on a <b>7 real-time day</b> per-character
     cooldown. Points in the outgoing roster refund to the free pool; level, stats, gear and quest history are untouched.
     The <b>line stays permanent</b>. Not a monetization surface: <code>shards</code> only, never sold or shortened for money.</p>
     <p class="note">Multi-target depth is deliberately <b>uneven across specs</b> — a spec identity axis, not a checklist.
-    <code>weaver</code> is the AoE-richest line; <code>Sureshot</code> and <code>Duskstep</code> are the single-target outliers.
+    <code>weaver</code> is the AoE-richest line; <code>Sureshot</code>, <code>Duskstep</code> and <code>Anvilhold</code> are the single-target outliers.
     A player who wants wide clears picks a spec that supports them; the asymmetry is the choice.</p>
+    <p class="note"><b>Range is a line axis, not a coverage requirement</b> (JOBS §8.1 invariant 3). <code>ironfist</code> is the proof: it authors
+    <b>no <code>projectile</code> and no <code>line</code> targeting at any tier</b> — every offensive skill it owns is <code>melee_arc</code> or
+    <code>aoe_circle</code> at contact range. It still hits crowds (Jab Chain's 3 <code>hits</code>, Thunderclap), so the invariant holds; being
+    kited is simply the price of the damage. It also authors <b>no <code>knockback</code></b> — shoving a target out of contact range is
+    strictly bad for it, so its control budget goes to <code>pull</code>/<code>stun</code>/<code>root</code> instead.</p>
   </section>
 
   <!-- ------------------------------------------------------------- 3RD TIER -------------- -->
   <section class="panel" data-p="3">
-    <p class="sub">Named and reserved for a <b>future arc</b> — default gate <b>Lv 80</b>. Nothing below is authored: no rosters, no quests,
-    no content references these IDs. The names are held so no other doc can claim them. Sprites are silhouette placeholders only.</p>
+    <p class="sub">One capstone <b>per specialization</b> — <b>14</b> of them — named and reserved for a <b>future arc</b>, default gate
+    <b>Lv 80</b>. Nothing below is authored: no rosters, no quests, no content references these IDs. The 3rd advancement is a
+    <b>rename-and-deepen</b> of the spec already held, <b>not a third branch point</b> — a Stoneguard becomes Aegis, a Gravecall becomes Voidcaller.
+    Sprites are silhouette placeholders only.</p>
     <div class="grid">
 
       <article class="card reserved k-reserved">
-        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Aegis, reserved third-tier bulwark job, unauthored silhouette">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Vanguard, reserved third-tier capstone of the Ironbrand specialization, unauthored silhouette">
           <use href="#ground"/>
-          <g class="pulse anim" opacity=".4"><use href="#w-blade" x="16" y="16"/><use href="#body" x="16" y="16"/><use href="#w-shield" x="16" y="16"/></g>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-blade" x="16" y="16"/></g>
           <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
         </svg></div>
-        <h4>Aegis <span class="tag res">unauthored</span></h4><span class="tok">bulwark · 3rd tier</span>
-        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Ironbrand / Stoneguard / Warcaller</p>
-        <p class="idr">Reserved capstone name</p>
-        <p class="desc">Held for the 3rd-tier arc. Its roster block and its three-quest advancement line are reserved but empty.</p>
+        <h4>Vanguard <span class="tag res">unauthored</span></h4><span class="tok">vanguard · bulwark · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Ironbrand</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Ironbrand, not a third choice.</p>
         <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
-        <p class="ids">skill_bulwark_028–045 (18 reserved) · quest_121–123</p>
+        <p class="ids">skill_bulwark_035–041 (7 reserved) · quest_121–123</p>
       </article>
 
       <article class="card reserved k-reserved">
-        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Skypiercer, reserved third-tier keeneye job, unauthored silhouette">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Aegis, reserved third-tier capstone of the Stoneguard specialization, unauthored silhouette">
           <use href="#ground"/>
-          <g class="pulse anim" opacity=".4"><use href="#w-bow" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-blade" x="16" y="16"/><use href="#w-shield" x="16" y="16"/></g>
           <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
         </svg></div>
-        <h4>Skypiercer <span class="tag res">unauthored</span></h4><span class="tok">keeneye · 3rd tier</span>
-        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Pathstalker / Sureshot</p>
-        <p class="idr">Reserved capstone name</p>
-        <p class="desc">Held for the 3rd-tier arc. Its roster block and its three-quest advancement line are reserved but empty.</p>
+        <h4>Aegis <span class="tag res">unauthored</span></h4><span class="tok">aegis · bulwark · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Stoneguard</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Stoneguard, not a third choice.</p>
         <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
-        <p class="ids">skill_keeneye_028–045 (18 reserved) · quest_124–126</p>
+        <p class="ids">skill_bulwark_042–048 (7 reserved) · quest_121–123</p>
       </article>
 
       <article class="card reserved k-reserved">
-        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Highweaver, reserved third-tier weaver job, unauthored silhouette">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Warmarshal, reserved third-tier capstone of the Warcaller specialization, unauthored silhouette">
           <use href="#ground"/>
-          <g class="pulse anim" opacity=".4"><use href="#w-staff" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-spear" x="16" y="16"/></g>
           <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
         </svg></div>
-        <h4>Highweaver <span class="tag res">unauthored</span></h4><span class="tok">weaver · 3rd tier</span>
-        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Runeweaver / Cindercall / Frostbind</p>
-        <p class="idr">Reserved capstone name</p>
-        <p class="desc">Held for the 3rd-tier arc. Its roster block and its three-quest advancement line are reserved but empty.</p>
+        <h4>Warmarshal <span class="tag res">unauthored</span></h4><span class="tok">warmarshal · bulwark · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Warcaller</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Warcaller, not a third choice.</p>
         <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
-        <p class="ids">skill_weaver_028–045 (18 reserved) · quest_127–129</p>
+        <p class="ids">skill_bulwark_049–055 (7 reserved) · quest_121–123</p>
       </article>
 
       <article class="card reserved k-reserved">
-        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Nightdancer, reserved third-tier flicker job, unauthored silhouette">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Wildwarden, reserved third-tier capstone of the Pathstalker specialization, unauthored silhouette">
           <use href="#ground"/>
-          <g class="pulse anim" opacity=".4"><use href="#w-dirks" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-bow" x="16" y="16"/></g>
           <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
         </svg></div>
-        <h4>Nightdancer <span class="tag res">unauthored</span></h4><span class="tok">flicker · 3rd tier</span>
-        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Duskstep / Wildcard</p>
-        <p class="idr">Reserved capstone name</p>
-        <p class="desc">Held for the 3rd-tier arc. Its roster block and its three-quest advancement line are reserved but empty.</p>
+        <h4>Wildwarden <span class="tag res">unauthored</span></h4><span class="tok">wildwarden · keeneye · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Pathstalker</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Pathstalker, not a third choice.</p>
         <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
-        <p class="ids">skill_flicker_028–045 (18 reserved) · quest_130–132</p>
+        <p class="ids">skill_keeneye_035–041 (7 reserved) · quest_124–126</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Skypiercer, reserved third-tier capstone of the Sureshot specialization, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-bow" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Skypiercer <span class="tag res">unauthored</span></h4><span class="tok">skypiercer · keeneye · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Sureshot</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Sureshot, not a third choice.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_keeneye_042–048 (7 reserved) · quest_124–126</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Shieldbreaker, reserved third-tier capstone of the Siegeshot specialization, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-shield" x="16" y="16"/><use href="#w-armbow" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Shieldbreaker <span class="tag res">unauthored</span></h4><span class="tok">shieldbreaker · keeneye · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Siegeshot</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Siegeshot, not a third choice.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_keeneye_049–055 (7 reserved) · quest_124–126</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Highweaver, reserved third-tier capstone of the Runeweaver specialization, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-staff" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Highweaver <span class="tag res">unauthored</span></h4><span class="tok">highweaver · weaver · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Runeweaver</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Runeweaver, not a third choice.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_weaver_035–041 (7 reserved) · quest_127–129</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Pyrelord, reserved third-tier capstone of the Cindercall specialization, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-staff" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Pyrelord <span class="tag res">unauthored</span></h4><span class="tok">pyrelord · weaver · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Cindercall</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Cindercall, not a third choice.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_weaver_042–048 (7 reserved) · quest_127–129</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Rimebinder, reserved third-tier capstone of the Frostbind specialization, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-staff" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Rimebinder <span class="tag res">unauthored</span></h4><span class="tok">rimebinder · weaver · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Frostbind</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Frostbind, not a third choice.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_weaver_049–055 (7 reserved) · quest_127–129</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Voidcaller, reserved third-tier capstone of the Gravecall specialization, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-staffdark" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Voidcaller <span class="tag res">unauthored</span></h4><span class="tok">voidcaller · weaver · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Gravecall</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Gravecall, not a third choice.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_weaver_056–062 (7 reserved) · quest_127–129</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Nightdancer, reserved third-tier capstone of the Duskstep specialization, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-dirks" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Nightdancer <span class="tag res">unauthored</span></h4><span class="tok">nightdancer · flicker · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Duskstep</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Duskstep, not a third choice.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_flicker_035–041 (7 reserved) · quest_130–132</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Fatespinner, reserved third-tier capstone of the Wildcard specialization, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-claw" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Fatespinner <span class="tag res">unauthored</span></h4><span class="tok">fatespinner · flicker · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Wildcard</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Wildcard, not a third choice.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_flicker_042–048 (7 reserved) · quest_130–132</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Worldbreaker, reserved third-tier capstone of the Stormpalm specialization, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-knuckle" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Worldbreaker <span class="tag res">unauthored</span></h4><span class="tok">worldbreaker · ironfist · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Stormpalm</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Stormpalm, not a third choice.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_ironfist_035–041 (7 reserved) · quest_137–139</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Mountainhold, reserved third-tier capstone of the Anvilhold specialization, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#body" x="16" y="16"/><use href="#w-knuckle" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Mountainhold <span class="tag res">unauthored</span></h4><span class="tok">mountainhold · ironfist · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Anvilhold</p>
+        <p class="idr">Capstone of one spec</p>
+        <p class="desc">Held for the 3rd-tier arc. Its 7-skill roster is reserved but empty; the advancement is a
+        <b>rename-and-deepen</b> of Anvilhold, not a third choice.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_ironfist_042–048 (7 reserved) · quest_137–139</p>
       </article>
 
     </div>
-    <p class="note"><b>Open question, not a decision.</b> Whether each name maps as <b>one capstone per line</b> (all of a line's specs
-    converge on the single reserved name, as drawn above) or as <b>per-spec capstones</b> (each spec earns its own, needing new reserved
-    names for the siblings) is a future-arc call. The 18 reserved IDs per line are enough for either model.</p>
-    <p class="law"><b>Designed shape of the 3rd advancement (JOBS §1.1).</b> Three quests: <b>(a) the Calling</b> — the home-town
-    instructor's summons once the character proves itself in the far isles; <b>(b) the Pilgrimage trial</b> — a multi-step journey
-    across the arc-2 isles recovering the line's lost regalia; <b>(c) the Naming rite</b> — a capstone trial that confers the name.</p>
+    <p class="note"><b>Resolved, no longer an open question.</b> The earlier tree held <b>four</b> reserved names, one per line, and
+    explicitly left "one capstone per line" vs "per-spec capstones" undecided. The owner directive picks <b>per spec</b>:
+    Aegis / Skypiercer / Highweaver / Nightdancer are <b>kept</b> and each re-binds to a single spec (Aegis to <b>Stoneguard</b>, since an
+    aegis is a shield), and ten new names join them. No promoted token changed spelling — only which spec earns it.</p>
+    <p class="law"><b>Designed shape of the 3rd advancement (JOBS §1.1).</b> Three quests, <b>per line</b> not per spec — 15 reservations,
+    not 42: <b>(a) the Calling</b> — the home-town instructor's summons once the character proves itself in the far isles;
+    <b>(b) the Pilgrimage trial</b> — a multi-step journey across the arc-2 isles recovering the line's lost regalia;
+    <b>(c) the Naming rite</b> — a capstone trial that reads the spec you hold and confers <i>that spec's</i> name. One authored chain serves
+    every spec of its line.</p>
   </section>
 </div>
 
+<h2>Weapons, hands &amp; shields — what a line may hold</h2>
+<p class="sub">Ten weapon types over five lines, <b>hard-locked</b> to their line (<code>ITEMS §3.1</code>: no advancement, quest or purchase ever
+grants another line's type) but <b>line-wide, never spec-locked</b> (<code>JOBS §1.2</code>). All of a line's types share one stat routing, so swapping
+weapons inside your line never re-routes a stat. Every line but <code>ironfist</code> owns a one-handed <i>and</i> a two-handed type — so
+<b>"shield or reach" is a choice inside every line</b>, not one your line makes for you.</p>
+<div class="frame">
+<table style="width:100%;border-collapse:collapse;font-size:12.5px">
+  <thead>
+    <tr style="color:#9a92a0;text-align:left;font-family:ui-monospace,monospace;font-size:11px">
+      <th style="padding:5px 8px;border-bottom:1px solid #6b6270">Line</th>
+      <th style="padding:5px 8px;border-bottom:1px solid #6b6270">One-handed — shield OK</th>
+      <th style="padding:5px 8px;border-bottom:1px solid #6b6270">Two-handed — no shield</th>
+      <th style="padding:5px 8px;border-bottom:1px solid #6b6270">Shield classes it may wear</th>
+    </tr>
+  </thead>
+  <tbody style="font-family:ui-monospace,monospace">
+    <tr><td style="padding:5px 8px;color:#c09a54"><b>bulwark</b></td><td style="padding:5px 8px;color:#e8e2d8">blade</td><td style="padding:5px 8px;color:#9a92a0">spear</td><td style="padding:5px 8px;color:#f6c34b"><b>buckler + tower</b> — the only line with tower</td></tr>
+    <tr><td style="padding:5px 8px;color:#7ac04b"><b>keeneye</b></td><td style="padding:5px 8px;color:#e8e2d8">armbow</td><td style="padding:5px 8px;color:#9a92a0">bow · crossbow</td><td style="padding:5px 8px;color:#e8e2d8">buckler (with an armbow)</td></tr>
+    <tr><td style="padding:5px 8px;color:#b064c6"><b>weaver</b></td><td style="padding:5px 8px;color:#e8e2d8">wand</td><td style="padding:5px 8px;color:#9a92a0">staff</td><td style="padding:5px 8px;color:#e8e2d8">buckler (with a wand)</td></tr>
+    <tr><td style="padding:5px 8px;color:#7a3f9a"><b>flicker</b></td><td style="padding:5px 8px;color:#6b6270">—</td><td style="padding:5px 8px;color:#9a92a0">dirk · claw <em style="color:#6b6270;font-style:normal">(paired)</em></td><td style="padding:5px 8px;color:#6b6270">none</td></tr>
+    <tr><td style="padding:5px 8px;color:#e8e2d8"><b>ironfist</b></td><td style="padding:5px 8px;color:#6b6270">—</td><td style="padding:5px 8px;color:#9a92a0">knuckle <em style="color:#6b6270;font-style:normal">(paired)</em></td><td style="padding:5px 8px;color:#6b6270">none — both fists are busy</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="law"><b>Shields split into two classes</b> (<code>ITEMS §2.3</code>). <code>buckler</code> is open to <b>all lines</b> — the existing
+T1–T12 ladder, unchanged. <code>tower</code> is <b>bulwark-only</b>, the tree's single class-locked armor piece. It is a <b>sidegrade, not an upgrade</b>:
+both share one slot weight and one affix budget and differ only in who may hold one and how the base splits <code>armor</code>/<code>warding</code>.
+A tower also needs a <code>blade</code> — a Bulwark holding a <code>spear</code> has no off hand either.</p>
+<p class="law"><b>Weapons start at Lv 8</b> (<code>ITEMS §4/§7</code>), the 1st advancement — a hard floor, because below it a character has no line
+to be gated on. Arc-1 weapon <code>req_level</code>s are <b>8/15/22/29/36/42</b>, one rung above armor's 1/8/15/22/29/36; arc 2 is identical for both.
+T6 is the arc-1 capstone at the Lv-42 ceiling.</p>
+
+<h2>The usable-by row — every restricted piece says who can hold it</h2>
+<p class="sub">Ten line-locked types means a looted weapon is <i>usually</i> unusable by whoever looted it. So every class-restricted piece names its
+owning line in its tooltip, and the state is carried by <b>weight, not wording</b> (<code>ITEMS §3.2</code>; construction
+<code>UI_ART_SPEC.md</code> amendment <b>UA-004</b>).</p>
+<div class="frame" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center">
+  <div style="background:#241726;border:1px solid #6b6270;border-radius:2px;padding:9px 11px;min-width:236px;font-size:12px">
+    <div style="color:#3f9a45;font-weight:700;font-size:13px">Tidewatch Recurve</div>
+    <div style="color:#9a92a0;font-family:ui-monospace,monospace;font-size:11px">armbow · one-handed · Lv 22</div>
+    <div style="color:#f6c34b;font-weight:700;font-family:ui-monospace,monospace;font-size:11.5px;margin-top:3px">Usable by: Keeneye</div>
+    <div style="color:#e8e2d8;font-family:ui-monospace,monospace;font-size:11px;margin-top:4px">power +78<br>finesse +6</div>
+    <div style="color:#6b6270;font-size:11px;margin-top:5px;font-style:italic">Off hand stays free — a buckler fits.</div>
+    <div style="color:#3f9a45;font-size:10.5px;margin-top:6px;font-family:ui-monospace,monospace">▲ viewer IS a Keeneye — row bold, emphasis</div>
+  </div>
+  <div style="background:#241726;border:1px solid #6b6270;border-radius:2px;padding:9px 11px;min-width:236px;font-size:12px">
+    <div style="color:#3f9a45;font-weight:700;font-size:13px">Cindershelf Warpike</div>
+    <div style="color:#9a92a0;font-family:ui-monospace,monospace;font-size:11px">spear · two-handed · Lv 22</div>
+    <div style="color:#9a92a0;font-weight:400;font-family:ui-monospace,monospace;font-size:11.5px;margin-top:3px">Usable by: Bulwark</div>
+    <div style="color:#e8e2d8;font-family:ui-monospace,monospace;font-size:11px;margin-top:4px">power +78<br>might +6</div>
+    <div style="color:#6b6270;font-size:11px;margin-top:5px;font-style:italic">Two-handed — closes the shield slot.</div>
+    <div style="color:#c8461f;font-size:10.5px;margin-top:6px;font-family:ui-monospace,monospace">▲ viewer is NOT a Bulwark — row flat, ash</div>
+  </div>
+</div>
+<p class="note">Same copy in both states — only <b>weight and color</b> change, because with ten types nobody memorizes the roster and a wrong-line
+weapon must read as unusable <i>before</i> the type name is parsed. Class-agnostic gear (armor, accessories, <code>buckler</code>) <b>omits the row
+entirely</b> rather than printing "all lines" on every drop. A <code>req_level</code> failure is shown separately by the existing req line, so
+"not yet" never looks like "not ever". The row is <b>derived, never authored</b> — no content file spells out a line name.</p>
+
 <p class="note">This page is a <b>visual aid, never law</b>. Where it and <code>docs/10_systems/JOBS.md</code>,
-<code>docs/40_assets/UI_ART_SPEC.md</code> or <code>docs/40_assets/ART_BIBLE.yaml</code> differ, those files win.
+<code>docs/10_systems/ITEMS.md</code>, <code>docs/40_assets/UI_ART_SPEC.md</code> or <code>docs/40_assets/ART_BIBLE.yaml</code> differ, those files win.
 Sprites are placeholder silhouettes built from ART_BIBLE ramp values to separate the kits at a glance — they are not the
 shipping composited paper-doll (<code>docs/40_assets/CHARACTER_COMPOSITING.md</code>), and no job has authored art yet.
+The <code>knuckle</code> figure deliberately holds nothing: <code>ironfist</code> reads by its <b>bound fists</b>, and whether that separates at the
+locked 32px player frame is <code>CHARACTER_COMPOSITING.md</code>'s call, flagged in JOBS' Open Questions.
 Home-town instructors are <code>docs/WORLD_PLAN.md</code> §Job instructors'. Level cap is 300; this run authors two arcs to Lv 80.</p>
+<p class="note"><b>Not yet authored, and not hidden:</b> the six new weapon types' content rows
+(<code>item_equip_0401</code>–<code>0472</code>) and the <code>tower</code> shield ladder (<code>0473</code>–<code>0484</code>) are
+<b>reserved with their rules fixed</b> — ID blocks, level ladder, <code>W</code> column and affix rules all land in
+<code>ID_REGISTRY.md</code> / <code>ITEMS §2.3/§3/§7</code> — but the 84 item rows themselves are a separate equipment content batch.
+The 35 new <b>skills</b> in this page (Ironfist ×20, Siegeshot ×7, Gravecall ×7, Bare Fist ×1) <i>are</i> authored as YAML.</p>
 
 </div>
 </body>
