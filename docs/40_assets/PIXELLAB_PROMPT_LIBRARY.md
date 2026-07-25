@@ -529,12 +529,23 @@ A clip with no peak reads as shuffling or tiptoeing regardless of how good each 
 looks — which is the failure a static QA screenshot is structurally unable to catch, and the whole
 reason this section exists. **A `walk` with fewer than two stride peaks is a reject.**
 
-**3. The action peak must land on the hit frame.** For `attack`/`cast`, measure the arm's reach per
-frame. The peak must coincide with the `hit_frame` `ANIMATION_TIMING.md` §3.1 fixes
-(`ceil(0.6*n)-1`), or the strike image and the damage signal fire on different frames — breaking
-`CHARACTER_COMPOSITING.md` §4's `grip_pose` law. Measured on a rejected 6-frame attack: reach ran
-28, 44, 73, 71, 77, **89** — a monotonic reach peaking on the LAST frame against a `hit_frame` of 3.
-This is a correctness failure, not a style one.
+**3. `hit_frame` is MEASURED from the clip, not assumed from the formula.** For `attack`/`cast`,
+measure each frame's **forward** extension — how far the sprite reaches past its own torso in the
+facing direction — and write the peak frame into the manifest's `hit_frame`
+(`SPRITESHEET_SPEC.md` §7.1). `ANIMATION_TIMING.md` §3.1's `ceil(0.6*n)-1` is an authoring
+*default*, explicitly overridable, and it does not describe how generated punches actually land:
+
+| Clip | forward reach per frame | peak | formula default |
+|---|---|---|---|
+| template `cross-punch` | 9, 11, 13, 21, 16, **22** | f5 | f3 |
+| template `lead-jab` | 0, -7, **7** | f2 | f1 |
+| a `v3` custom attack | 4, 15, 21, 13, 13, **24** | f5 | f3 |
+
+All three peak late. Taking the default on faith fires the damage signal two frames before the fist
+arrives, breaking `CHARACTER_COMPOSITING.md` §4's `grip_pose` law — the strike image and the damage
+signal must land on the same frame. **Measure forward extension, not total width**: a guard pose
+with both arms spread is wider than a single arm punching, so a width metric picks the wrong frame.
+It did exactly that here and reported a false pass.
 
 **4. One-shots that precede idle must close too.** `attack` and `cast` are followed by `idle`, so
 they return to the guard pose or they snap — same interpolation fix as a loop, anchored on the
