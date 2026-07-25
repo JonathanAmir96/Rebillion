@@ -200,6 +200,59 @@ def test_open_condition_gates():
     assert not graph(inner), graph(inner)
 
 
+def test_map_art_tags():
+    """One tileset per biome, and no near-synonym bgm/ambience tags.
+
+    Both were rules with nothing enforcing them (MAP_LAYERS.md, MAPS_SYSTEM.md).
+    """
+    def art(maps):
+        rep = V.Report()
+        V.check_map_art_tags(rep, maps)
+        return [i[4] for i in rep.items if i[1] == "FAIL"]
+
+    ok = {"map_001": ("a.yaml", {"biome": "ember", "tileset": "ts_ember",
+                                 "bgm": "bgm_forge", "ambience": "amb_wind"}),
+          "map_002": ("b.yaml", {"biome": "ember", "tileset": "ts_ember",
+                                 "bgm": "bgm_forge", "ambience": "amb_cave"})}
+    assert not art(ok), art(ok)
+
+    split = dict(ok)
+    split["map_002"] = ("b.yaml", {"biome": "ember", "tileset": "ts_other",
+                                   "bgm": "bgm_forge", "ambience": "amb_cave"})
+    assert fires(art(split), "MAP_LAYERS.md fixes one tileset per biome")
+
+    synonym = dict(ok)
+    synonym["map_002"] = ("b.yaml", {"biome": "ember", "tileset": "ts_ember",
+                                     "bgm": "bgm_forge", "ambience": "amb_windy"})
+    assert fires(art(synonym), "near-synonym")
+
+    # a genuinely different cue in the same family is not a near-synonym
+    distinct = dict(ok)
+    distinct["map_002"] = ("b.yaml", {"biome": "ember", "tileset": "ts_ember",
+                                      "bgm": "bgm_forge", "ambience": "amb_surf"})
+    assert not art(distinct), art(distinct)
+
+
+def test_flavor_length():
+    """The 2-sentence house cap warns; it must not fail, and must not miscount."""
+    def prose(data):
+        rep = V.Report()
+        V.check_flavor_length(rep, "fixture.yaml", 1, data)
+        return rep.items
+
+    assert not prose({"flavor": "Cold to the touch. Good."})
+    three = prose({"flavor": "One. Two. Three."})
+    assert three and all(i[1] == "WARN" for i in three), three
+    assert fires([i[4] for i in three], "runs 3 sentences")
+
+    # abbreviations and initials must not read as sentence ends
+    assert not prose({"flavor": "Mr. Bram keeps the kiln. Always has."})
+
+    # nested dialog and quest fields are covered too
+    assert fires([i[4] for i in prose({"dialog": {"idle": "A. B. C."}})], "dialog.idle")
+    assert fires([i[4] for i in prose({"complete_text": "A. B. C."})], "complete_text")
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

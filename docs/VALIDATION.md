@@ -2,15 +2,16 @@
 
 Defines what makes a file valid. A generation batch lands only after passing every check; the
 coding pass later implements this same contract as a CI validator (see
-30_engineering/ENGINEERING_STANDARDS.md). Seeded at the vision pass; finalized at the coding pass with the
-Open Questions rollup.
+30_engineering/ENGINEERING_STANDARDS.md). Seeded at the vision pass; the checks below are
+implemented in `tools/validate.py` and gated in CI.
 
 ## 1. No forbidden tokens
 The legacy-genre terms below may appear **in this file only** (it is the canonical banned
 list; the validator exempts this file and `tools/validate.py`, which must spell the tokens to
 define them, and nothing else). Anywhere else — docs, schemas, content, comments, **and
-`tools/`** — their presence makes the file invalid. `tools/` was outside the scan set until the
-generators were found emitting a banned token into player-facing wiki output. Matching is
+`tools/`**, **and `memory/`** — their presence makes the file invalid. `tools/` was outside the
+scan set until the generators were found emitting a banned token into player-facing wiki output;
+`memory/` is the tree's live-state memory and is read by every future session. Matching is
 case-sensitive on whole words:
 
 `STR` · `DEX` · `INT` · `LUK` · `HP` · `MP` · `meso` · `mesos`
@@ -29,6 +30,13 @@ quest/skill IDs → existing content entries. Broken reference = fail.
 ## 3. Schema conformance
 Content files carry front-matter (`id`, `schema`, `references`) and every field required by
 their schema doc; no unknown fields; enum values only from the owning registry.
+
+**Map art-tag consistency.** One `tileset` per `biome` across the whole map corpus
+(15_maps_system/MAP_LAYERS.md fixes one tileset per biome — a second one is an art bug visible
+on a whole map). And no two `bgm`/`ambience` tags may be near-synonyms of each other — a
+one-character edit, or a prefix plus ≤2 characters (`amb_wind` vs `amb_windy`). That is the
+duplicate-tag drift 15_maps_system/MAPS_SYSTEM.md worried about, caught without a catalog file
+anyone has to maintain by hand.
 
 ## 4. ID uniqueness and range
 Every ID is globally unique, matches its prefix format, and falls inside its reserved block in
@@ -60,9 +68,9 @@ every state required for their entity class — the full six-row matrix in ANIMA
 not just the elite/boss `telegraph` line. Two rows are conditional and applied in code: the
 offensive clip is `attack` **or** `cast` (caster profiles author `cast` alone), and `walk` does
 not apply to an immobile `ai_profile`. `kamikaze_burster` requires `telegraph` at normal tier;
-`phase_shift` is required on a `boss` that authors `phases`, following
-20_schemas/monster.schema.md rule 8 (the narrower of the two live readings — ANIMATION_STATES.md
-§5.4 requires it of every boss unconditionally, and that contradiction is open in both docs).
+`phase_shift` is required on every `tier: boss` **unconditionally** — 20_schemas/monster.schema.md
+rule 8 and 40_assets/ANIMATION_STATES.md §5.4 now agree, and the clip is an asset requirement
+rather than a consequence of the `enter_telegraph` behavior flag.
 No element may appear in more than one of `weak_to`/`resists`/`immune_to` (monster.schema rule 3).
 Skill `animation` IDs follow 40_assets/SKILL_ANIMATION.md naming (`<skill_id>_cast`, **actives
 only** — a passive carrying one fails); icon **assets** are named by 1:1 derivation from the entity `id` — skill
@@ -75,9 +83,22 @@ Appearance-style references resolve to the ID_REGISTRY.md `style_<category>_NN` 
 `animation_notes`, every key must be a state token present in that same file's
 `animation_states`, and every value a non-empty string (20_schemas/monster.schema.md rule 11).
 
-## 7. Open Questions rollup
-Every doc ends with `## Open Questions`. The coding pass collects every entry into the index at the
-bottom of this file; an entry may only be dropped by resolving it in the owning doc.
+## 7. Open Questions are closed, and stay closed
+Every doc ends with `## Open Questions`. **The backlog is empty** — every question the tree carried
+was ruled in its owner doc (owner directive), and each closed entry is kept there as a
+`- **Resolved — ...**` bullet so the reasoning survives the decision. The triaged index that once
+collected them is retired; a pile that no longer exists needs no sorting.
+
+`tools/oq_check.py` enforces the state: a bullet in any doc's `## Open Questions` section fails the
+build unless it opens with `Resolved`, `None`, or strikethrough. Law 4 is unchanged — an unknown
+still goes to its owner doc's section rather than being guessed — but it now surfaces as a red build
+instead of accruing quietly. An entry may only be closed by ruling it in the owning doc.
+
+**Prose length lints warn-only.** `flavor`, `npc.dialog.greeting`/`idle`/`farewell`, and
+`quest.offer_text`/`complete_text` carry a ≤2-sentence house cap
+(10_systems/WRITING_STYLE.md §5). `tools/validate.py` counts sentences (abbreviation-aware) and
+**warns**, never fails: a splitter is not accurate enough on in-world prose to block a build on,
+but a cap nothing reads is not a cap at all.
 
 ## Batch protocol
 Each content-pass batch runs checks 1–6 before landing (orchestrator's validator script); check 5
@@ -86,8 +107,13 @@ runs at wave gates. Fix-or-flag: a failing file is corrected in-batch or reverte
 landed "to fix later."
 
 ## Open Questions
-- Should the CI validator also lint flavor-text length (≤2 sentences) mechanically?
-  Default: yes, warn-only.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — flavor-length linting is warn-only, and it is implemented.** §7's ≤2-sentence
+  caps lint mechanically at warn level, never as a merge block: a two-sentence cap is a house
+  norm about voice, and a sentence-splitter is not accurate enough on in-world prose
+  ("Mind the cinders, aye — Mr. Bram's orders.") to justify failing a build on it.
 - **Resolved.** ~~tools/validate.py's `item_use` ID ceiling (0060) predates the scroll
   block.~~ `ID_RANGES` already read `item_use: (1, 100, 4)`; this entry was stale debt-ledger
   noise pointing at a fixed item, and it made the genuinely-stale `quest` ceiling (since raised

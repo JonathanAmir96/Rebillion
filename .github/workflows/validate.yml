@@ -26,7 +26,7 @@ jobs:
       - name: Tool self-tests
         run: |
           python3 tools/test_validate.py
-          python3 tools/oq_index.py --selftest
+          python3 tools/oq_check.py --selftest
 
       - name: Content validation (VALIDATION.md §1-§6)
         run: python3 tools/validate.py
@@ -34,9 +34,7 @@ jobs:
       - name: Doc connectivity (every doc reachable from README.md)
         run: python3 tools/md_graph.py
 
-      # The index is generated. If a wave adds an Open Question and does not re-run the
-      # generator, the committed file silently stops matching the tree it claims to describe.
-      - name: Open-Questions index is in sync
-        run: |
-          python3 tools/oq_index.py
-          git diff --exit-code docs/OPEN_QUESTIONS_INDEX.md
+      # The backlog is empty by owner directive. Without this, "no open questions" is true
+      # once rather than true — the next wave adds a bullet and nothing notices.
+      - name: No unresolved Open Questions
+        run: python3 tools/oq_check.py

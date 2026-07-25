@@ -537,7 +537,13 @@ class Report:
             1: "§1 Forbidden tokens", 2: "§2 Referential integrity",
             3: "§3 Schema conformance", 4: "§4 ID uniqueness & range",
             5: "§5 World-graph soundness", 6: "§6 Asset contract",
+            7: "§7 Prose length (warn-only)",
         }
+        # A check number with no title printed nothing while still counting toward the
+        # totals — a warning nobody could read. Say so rather than swallowing it.
+        untitled = sorted({i[0] for i in self.items} - set(titles))
+        for chk in untitled:
+            titles[chk] = "§%s (no title registered — add one to Report.render)" % chk
         fails = sum(1 for i in self.items if i[1] == "FAIL")
         warns = sum(1 for i in self.items if i[1] == "WARN")
         for chk in sorted(titles):
@@ -713,12 +719,11 @@ def validate_monster(rep, path, ln, data):
             floor.add("telegraph")
         if prof not in IMMOBILE_PROFILES:
             floor.add("walk")
-        # `phase_shift` follows 20_schemas/monster.schema.md rule 8 (gated on authored
-        # `phases`), the NARROWER of the two live readings — 40_assets/ANIMATION_STATES.md
-        # §5.4 requires it for every boss unconditionally. That contradiction is an open
-        # question in both docs; enforce the narrow one so the validator never demands a clip
-        # the owning schema calls conditional.
-        if tier == "boss" and data.get("phases"):
+        # Every `boss` needs `phase_shift` unconditionally: 40_assets/ANIMATION_STATES.md §5.4
+        # and 20_schemas/monster.schema.md rule 8 now agree. The clip is an asset requirement;
+        # gating it on the `enter_telegraph` behavior flag meant the art pass could not tell
+        # from the roster what to generate.
+        if tier == "boss":
             floor.add("phase_shift")
         missing = sorted(floor - set(states))
         if missing:
@@ -1127,6 +1132,119 @@ def iter_files(paths, exts=None):
                         yield os.path.join(root, n)
 
 
+# Sentence enders, ignoring the abbreviations and initials that fool a naive splitter.
+_ABBREV = r"(?<!\bMr)(?<!\bMrs)(?<!\bMs)(?<!\bDr)(?<!\bSt)(?<!\bvs)(?<!\be\.g)(?<!\bi\.e)"
+_SENTENCE_END = re.compile(_ABBREV + r"[.!?](?:[\"')\]]*)(?:\s|$)")
+
+
+def count_sentences(s):
+    return len([m for m in _SENTENCE_END.finditer(s.strip())]) or (1 if s.strip() else 0)
+
+
+def check_flavor_length(rep, path, ln, data):
+    """WARN when a player-facing prose field runs past its 2-sentence house cap.
+
+    docs/VALIDATION.md §7 keeps this warn-only on purpose: a sentence splitter is not
+    accurate enough on in-world prose to fail a build. It is still worth saying out loud —
+    the cap was a documented rule with nothing reading it.
+    """
+    fields = [("flavor", 2)]
+    for key, cap in fields:
+        v = data.get(key)
+        if isinstance(v, str) and count_sentences(v) > cap:
+            rep.warn(7, path, ln, "%s runs %d sentences (house cap %d)"
+                     % (key, count_sentences(v), cap))
+    dialog = data.get("dialog")
+    if isinstance(dialog, dict):
+        for k in ("greeting", "idle", "farewell"):
+            v = dialog.get(k)
+            if isinstance(v, str) and count_sentences(v) > 2:
+                rep.warn(7, path, ln, "dialog.%s runs %d sentences (house cap 2)"
+                         % (k, count_sentences(v)))
+    for key in ("offer_text", "complete_text"):
+        v = data.get(key)
+        if isinstance(v, str) and count_sentences(v) > 2:
+            rep.warn(7, path, ln, "%s runs %d sentences (house cap 2)"
+                     % (key, count_sentences(v)))
+
+
+def check_region_island_table(rep):
+    """10_systems/WORLD_MAP.md §3's region->island table must cover every region slug.
+
+    That doc derives `island` from `region` rather than authoring it, so a slug missing from
+    the table leaves `island_of()` undefined for every map in that region.
+    """
+    path = os.path.join(REPO, "docs", "10_systems", "WORLD_MAP.md")
+    if not os.path.exists(path):
+        return
+    with open(path, "r", encoding="utf-8") as fh:
+        text = fh.read()
+    m = re.search(r"^\| Island \| Regions \(slugs\) \|\s*$(.*?)(?=^\s*$)", text, re.M | re.S)
+    if not m:
+        rep.fail(2, "docs/10_systems/WORLD_MAP.md", 1,
+                 "§3 region->island table not found; island_of() has no source")
+        return
+    covered = set(re.findall(r"`([a-z_]+)`", m.group(1)))
+    missing = sorted(REGISTRY["region"] - covered)
+    if missing:
+        rep.fail(2, "docs/10_systems/WORLD_MAP.md", 1,
+                 "§3 region->island table omits region slug(s): %s" % ", ".join(missing))
+    extra = sorted(covered - REGISTRY["region"])
+    if extra:
+        rep.fail(2, "docs/10_systems/WORLD_MAP.md", 1,
+                 "§3 region->island table names unknown region slug(s): %s" % ", ".join(extra))
+
+
+def _near_synonym(a, b):
+    """True for tag pairs that differ only cosmetically (amb_wind vs amb_windy).
+
+    Catches the drift 15_maps_system/MAPS_SYSTEM.md worried about — a second tag minted for
+    a sound that already has one — without needing a catalog file anyone has to maintain.
+    Prefix-with-short-suffix, or a one-character edit, on tags of the same family.
+    """
+    if a == b:
+        return False
+    lo, hi = (a, b) if len(a) <= len(b) else (b, a)
+    if hi.startswith(lo) and len(hi) - len(lo) <= 2:
+        return True
+    if len(a) != len(b):
+        return False
+    return sum(1 for x, y in zip(a, b) if x != y) == 1
+
+
+def check_map_art_tags(rep, maps):
+    """One tileset per biome, and no near-synonym bgm/ambience tags.
+
+    15_maps_system/MAP_LAYERS.md fixes one tileset per biome; MAPS_SYSTEM.md gives the tag
+    catalog to 40_assets/. Both were rules with nothing enforcing them.
+    """
+    by_biome = {}
+    for mid, (path, data) in sorted(maps.items()):
+        biome, tileset = data.get("biome"), data.get("tileset")
+        if not (isinstance(biome, str) and isinstance(tileset, str)):
+            continue
+        first = by_biome.setdefault(biome, (tileset, path))
+        if first[0] != tileset:
+            rep.fail(3, path, 1,
+                     "biome '%s' uses tileset '%s' here but '%s' in %s — "
+                     "MAP_LAYERS.md fixes one tileset per biome"
+                     % (biome, tileset, first[0], first[1]))
+    tags = {}
+    for mid, (path, data) in sorted(maps.items()):
+        for field in ("bgm", "ambience"):
+            v = data.get(field)
+            if isinstance(v, str):
+                tags.setdefault(field, {}).setdefault(v, path)
+    for field, seen in tags.items():
+        names = sorted(seen)
+        for i, a in enumerate(names):
+            for b in names[i + 1:]:
+                if _near_synonym(a, b):
+                    rep.fail(3, seen[b], 1,
+                             "%s tag '%s' is a near-synonym of '%s' (%s) — one tag per cue"
+                             % (field, b, a, seen[a]))
+
+
 def main(argv):
     scope = None
     entry = "map_001"
@@ -1157,6 +1275,7 @@ def main(argv):
     if not paths:
         scan_paths = [os.path.join(REPO, "docs"),
                       os.path.join(REPO, "tools"),   # generators emit player-facing text too
+                      os.path.join(REPO, "memory"),  # live-state memory every session reads
                       os.path.join(REPO, "CLAUDE.md"),
                       os.path.join(REPO, "README.md")]
     else:
@@ -1235,6 +1354,8 @@ def main(argv):
         for k in data:
             if k not in ALLOWED[kind]:
                 rep.fail(3, rp, rln, "unknown top-level field '%s'" % k)
+        # §7 flavor-length lint (warn-only by design)
+        check_flavor_length(rep, rp, rln, data)
         # §4 id format/range (row ids handled inside item validator)
         if kind != "item":
             check_id(rep, rp, rln, data.get("id"))
@@ -1263,6 +1384,10 @@ def main(argv):
     # §5 world-graph.
     if maps:
         check_world_graph(rep, maps, entry, scope, allow_missing)
+        check_map_art_tags(rep, maps)
+    if not paths:
+        # whole-tree only: a scoped batch run must not fail on a doc it did not touch
+        check_region_island_table(rep)
 
     rep.render()
     return 1 if rep.has_fail() else 0
