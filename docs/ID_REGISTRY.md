@@ -451,7 +451,7 @@ never registry ids (70_integrations/ACCOUNTS_AUTH.md §2.1) — nothing here ove
 
 | Category | Block | Authored (arc-1 plan) |
 |---|---|---|
-| Base body | `style_base_00`–`style_base_04` | 1 (`style_base_00`, the canonical skeleton); rest reserved |
+| Base body | `style_base_00`–`style_base_04` | 2 (`style_base_00` male, `style_base_01` female — two skeletons, `40_assets/CHARACTER_COMPOSITING.md` §1/§7); rest reserved |
 | Hair | `style_hair_01`–`style_hair_40` | 12; rest reserved |
 | Face | `style_face_01`–`style_face_20` | 8; rest reserved |
 | Skin swatches | `style_skin_00`–`style_skin_09` | 5 (palette-remap data only, no art); rest reserved |
