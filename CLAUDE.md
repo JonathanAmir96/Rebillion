@@ -83,8 +83,9 @@ Standing commitments that constrain every wave:
   is required.
 - Live generation state — what has landed, what is next — lives in the `memory/` Memory Bank;
   read it there rather than a copy here. **Wave history is `git log`, and nothing else.** There
-  is no decisions-log doc and no per-wave report directory: both duplicated the commit history,
-  went stale, and were removed. Do not recreate a root `memory.md` or `docs/wave_reports/`.
+  is no decisions-log doc: `memory.md` duplicated the commit history, went stale, and was
+  removed — do not recreate it. `docs/wave_reports/` is **gitignored, not forbidden**: write
+  one locally if it helps a session, but it never lands in the repo.
 - PixelLab (art generation, later pass): the claude.ai PixelLab connector, authorized
   interactively by the owner via `/mcp` — no API token is stored in this repo or the
   environment. Call recipes live in `docs/40_assets/PIXELLAB_PROMPT_LIBRARY.md`; run the
