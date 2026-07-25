@@ -211,6 +211,10 @@ SCHEMA_BY_PATH = {
 # typo and is also reported. Either way the validator never silently passes on a file it did
 # not actually check.
 KNOWN_SCHEMA_FILES = set(SCHEMA_BY_PATH) | {"20_schemas/job.schema.md"}
+# The only YAML in the tree that legitimately carries no `schema:` key — it is an authored
+# spec, not a content file. Allowlisted BY PATH on purpose: a general "no schema key means
+# skip" escape hatch is exactly the fail-open this gate exists to close.
+SCHEMALESS_OK = {"docs/40_assets/ART_BIBLE.yaml"}
 
 # Required top-level fields per schema (front-matter + always-required content
 # fields). Conditional fields (tier-gated, type-gated) are handled in code.
@@ -1134,7 +1138,12 @@ def check_world_graph(rep, maps, entry, scope, allow_missing=False):
 def iter_files(paths, exts=None):
     for p in paths:
         if os.path.isfile(p):
-            yield p
+            # The ext filter applied to walked entries only, so an explicitly-named path
+            # (CLAUDE.md and README.md are two of the default scan roots) reached the YAML
+            # intake regardless. Harmless while an unparseable file was silently dropped;
+            # once that skip fails loudly, every .md in the scan set is a false failure.
+            if exts is None or p.rsplit(".", 1)[-1] in exts:
+                yield p
         elif os.path.isdir(p):
             for root, _, names in os.walk(p):
                 if os.sep + ".git" in root:
@@ -1301,24 +1310,29 @@ def main(argv):
     # Content files: yaml with a resolvable known schema front-matter key.
     content = []  # (path, data, raw_lines)
     for f in iter_files(scan_paths, exts={"yaml", "yml"}):
+        # A file that does not parse, is not a mapping, or names no registered schema was
+        # silently dropped here: never validated, never counted, never NAMED. 0 failures on a
+        # file nobody checked is indistinguishable from success, and the only symptom was some
+        # *other* file failing to resolve a reference into it. Absent must not read as pass.
         try:
             with open(f, "r", encoding="utf-8") as fh:
                 text = fh.read()
             data = load_yaml(text)
         except Exception as e:
+            rep.fail(3, rel(f), 0, "unparseable: %s: %s" % (type(e).__name__, e))
             continue
         if not isinstance(data, dict):
+            rep.fail(3, rel(f), 0, "not a YAML mapping (got %s)" % type(data).__name__)
             continue
         sch = data.get("schema")
         if sch not in SCHEMA_BY_PATH:
-            # A silent skip here is the worst failure mode available: the file passes with
-            # 0 failures while being wholly unvalidated, which is indistinguishable from
-            # success. Say something instead.
-            if sch is not None:
-                rep.warn(3, rel(f), find_line(text.split("\n"), "schema"),
-                         "schema '%s' has no validator; file NOT checked%s" % (
-                             sch, " (known schema, deliberately unregistered)"
-                             if sch in KNOWN_SCHEMA_FILES else " — typo?"))
+            if rel(f) in SCHEMALESS_OK:
+                continue
+            rep.fail(3, rel(f), find_line(text.split("\n"), "schema"),
+                     "schema %r has no validator; file NOT checked%s" % (
+                         sch, " (known schema, deliberately unregistered)"
+                         if sch in KNOWN_SCHEMA_FILES else
+                         " — missing 'schema:' key?" if sch is None else " — typo?"))
             continue
         content.append((f, data, text.split("\n")))
 
