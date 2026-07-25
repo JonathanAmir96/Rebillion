@@ -141,14 +141,14 @@ landing · US spelling.
 - **None.** All four backend-checklist flags are ruled in their owning docs, and this is the
   Bank's single answer on them — `activeContext.md` and `progress.md` defer here rather than
   keeping their own copy:
-  - **S4 / P2** — per-client area-of-interest filtering and snapshot delta-encoding are
-    **adopted** (`70_integrations/NETWORK_PROTOCOL.md`, `GAMEPLAY_SIMULATION.md`,
-    `WORLD_CHANNELS.md`).
-  - **S6 / S9** — row-lock, lock-order and parameterized-SQL discipline is **fixed** in
-    `70_integrations/DATABASE_PERSISTENCE.md` §4.1.
-  - **P9** — APM is **owned** by `70_integrations/OPERATIONS_RUNBOOK.md` §1, whose contract has
-    landed; only its budget *values* are outstanding, and they are measured against a running
-    server rather than designed. Nothing in the client slice blocks on them.
+  - **Resolved — S4 / P2:** per-client area-of-interest filtering and snapshot
+    delta-encoding are **adopted** (`70_integrations/NETWORK_PROTOCOL.md`,
+    `GAMEPLAY_SIMULATION.md`, `WORLD_CHANNELS.md`).
+  - **Resolved — S6 / S9:** row-lock, lock-order and parameterized-SQL discipline is
+    **fixed** in `70_integrations/DATABASE_PERSISTENCE.md` §4.1.
+  - **Resolved — P9:** APM is **owned** by `70_integrations/OPERATIONS_RUNBOOK.md` §1, whose
+    contract has landed; only its budget *values* are outstanding, and they are measured
+    against a running server rather than designed. Nothing in the client slice blocks on them.
   What remains genuinely open is not a flag but a **deliverable**: the `moderation_report`
   durable table owed to `70_integrations/DATABASE_PERSISTENCE.md` §3.3.
 - **Resolved — `memory/` is in the validator's default scan scope**
