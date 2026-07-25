@@ -38,7 +38,14 @@ everything here inherits it unchanged).
   each part must also read cleanly against any other legal part — the readability check runs
   on the composite, worst case (darkest skin + darkest outfit), not on isolated parts.
 - **Facing** is a horizontal flip of the whole stack, never per-layer. Anchor X mirrors as
-  `cw - x` (content-local, `cw = 32`); no part authors separate left/right art.
+  **`cw - 1 - x`** (content-local, `cw = 32`); no part authors separate left/right art. An anchor
+  is a **sampled pixel index** in `[0, cw-1]`, so the mirror lands inside that range —
+  `SPRITESHEET_SPEC.md` §5's pivot `cw/2` is a *boundary* coordinate, a different quantity that
+  only looks like the same formula. This was measured, not derived: flipping a real 16x16 RGBA
+  sprite sends its leftmost opaque column 3 to column 12, which is `cw - 1 - x`; `cw - x` gives 13,
+  and at `x = 0` it indexes off the end of the row entirely. Getting it wrong shifts every anchored
+  layer 1 px whenever the character turns — a jitter that is invisible in a static QA screenshot,
+  which is why `tools/art_check.py` check 8 now holds it.
 
 ## 2. Layer registry and z-order
 
@@ -98,7 +105,7 @@ The token economy (§9) rests on this split:
 - **Animated parts** (`base`, `body`, `legs`, `boots`, `gloves`): clothing deforms with limbs,
   so these author a **full frame set** — every state row and frame count exactly matching the
   base body. Expensive; kept to the five layers where per-frame art is unavoidable.
-- **Anchored parts** (`cape`, `face`, `hair`, `head`, `weapon`): rigid or near-rigid shapes
+- **Anchored parts** (`cape`, `face`, `hair`, `head`, `shield`, `weapon`): rigid or near-rigid shapes
   that move with a body point but do not deform per frame. Each authors **1–3 single-frame
   images total** (§3.1); the base body's anchor map (§4) places the image per frame. This is
   what makes a new hair style ~2 generated images instead of ~34.
@@ -147,7 +154,7 @@ anchors:
   image** that lands on the anchor. Placement is `anchor - origin`, integer math only
   (`ART_BIBLE.yaml` `no_sub_pixel`).
 - Anchors are authored once, on the one base body, by inspecting its frames — a few dozen
-  coordinate pairs, zero generated art. Mirroring under facing-flip is §1's `cw - x` rule.
+  coordinate pairs, zero generated art. Mirroring under facing-flip is §1's `cw - 1 - x` rule.
 - `grip_pose` rows appear only on states where the weapon is visible; `hit_frame` alignment
   law: on `attack`/`cast`, the frame `ANIMATION_TIMING.md` fixes as the hit-frame must carry
   `grip_pose: attack` — the strike image and the damage signal land on the same frame.
@@ -279,7 +286,10 @@ frames as the pose reference with `ART_BIBLE.yaml` `pixellab_defaults` plus a
 transparent-background, "part only, no body" instruction — the part inject list stays inside
 `per_asset_injects_only`. Anchored parts generate as single stills (cheapest); animated
 equips reuse the base body's animation via pose-guided per-frame generation rather than
-free generation per frame.
+free generation per frame. **Which tool delivers each of those is
+`40_assets/PIXELLAB_PROMPT_LIBRARY.md`'s, not this doc's** — and it is not free choice: §0.1(4)
+there rules the object tools out for anchored parts, because their 32 px canvas floor cannot be
+reconciled with `ART_BIBLE.yaml` `sizing.player_frame` without a downscale this tree bars twice.
 
 ## 10. Engine wiring note (design-level)
 

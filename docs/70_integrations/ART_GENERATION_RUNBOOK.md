@@ -138,7 +138,18 @@ core style prompt.
 
 ## 5. QA checklist (ROLE_ART_DIRECTOR gate)
 
-Every generated asset, exemplar or bulk, is checked against all of the following before it is
+**Pre-filter first: `python3 tools/art_check.py <sheet.png> --class <size_class>`.** Nothing
+reaches the human lines below until it exits 0. The tool reads the sheet's pixels against
+`docs/40_assets/ART_BIBLE.yaml` and fails on the mechanical defects a static review cannot see —
+off-palette or anti-aliased color, a frame grid that does not match the declared `size_class`, a
+frame count outside the state's budget (`--state`), a sprite floating above its pivot, an opaque
+background, and an anchored part whose `origin_px` does not survive the `cw - 1 - x` facing mirror
+(`--anchor x,y`). It is stdlib-only and runs offline, so it costs nothing per asset and is never a
+reason to skip a line below. It **replaces no judgment**: palette *identity*, silhouette read, and
+foothold fit are human calls and stay human calls. A machine pass is permission to be reviewed,
+not a verdict.
+
+Every generated asset, exemplar or bulk, is then checked against all of the following before it is
 accepted. Any single failure is a reject, never a "close enough" pass
 (`docs/60_agents/roles/ROLE_ART_DIRECTOR.md` Definition of done):
 
@@ -198,3 +209,20 @@ number guessed here.
 
 Bounded retries only (2 regeneration attempts per asset before escalation, per §5); an asset is
 never shipped "close enough" to a failed checklist line.
+
+## Open Questions
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4. This doc had no such section at all until issue #47, against
+  `docs/VALIDATION.md` §7.
+- **Resolved (issue #47) — §5 opens with a machine pre-filter, `tools/art_check.py`.** The human
+  checklist is unchanged and still decides; the tool only spends a reviewer's attention on assets
+  that already pass the mechanical lines. It is stdlib-only and runs offline, so it costs nothing
+  per asset and cannot become a reason to skip §5.
+- **Resolved — the pass is attended-only and has no unattended credential path (§2).** Scheduled
+  or CI-triggered generation is out of scope by design, not by omission.
+- **Resolved — generated binaries land in this repo under the Godot project's `assets/` tree
+  (§1).** Per owner directive there is no separate game repo; the staging discipline survives and
+  is what keeps a rejected asset out of that tree.
+- **Resolved — batch sizing and per-tool cost are measured, not predicted (§6).**
+  `docs/60_agents/roles/ROLE_ART_QUARTERMASTER.md` records measured cost after each first use.

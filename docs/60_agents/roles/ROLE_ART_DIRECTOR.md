@@ -29,7 +29,10 @@ cost-routed through ROLE_ART_QUARTERMASTER *before* any PixelLab call (balance c
 self-vs-PixelLab lane decision); the art director judges quality, not spend.
 
 **Definition of done (QA):** asset passes every checklist line or is rejected with the
-specific violated rule — never "close enough."
+specific violated rule — never "close enough." `tools/art_check.py` is the pre-filter in front of
+that checklist (`ART_GENERATION_RUNBOOK.md` §5): an asset that fails it is rejected without a
+review cycle, and a pass earns a review, not a verdict — palette identity, silhouette read and
+foothold fit stay this role's judgment.
 
 **Never:** edit change-controlled values without explicit owner direction; accept off-palette
 colors without an amendment; let

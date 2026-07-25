@@ -67,9 +67,11 @@ consumes it.
   camera position — to keep pixel art crisp (`40_assets/ART_BIBLE.yaml` identity).
 - **Zoom is an integer multiple only** (1×, 2×, 3×, …); no fractional zoom, and zoom does not
   change dynamically during play (no per-encounter zoom-out effect at launch). The tile→pixel
-  scale itself is locked (16 px, see preamble), but `40_assets/ART_BIBLE.yaml`'s
-  `resolution_policy` permits 2×/3×/4× without naming a default — the exact default multiplier
-  is still an open choice (Open Questions).
+  scale itself is locked (16 px, see preamble), and there is **no camera-level multiplier to
+  choose**: `40_assets/ART_BIBLE.yaml`'s `resolution_policy` is integer-only at any factor from
+  1× up (amendment **AB-004**), and `10_systems/DISPLAY.md` §2 owns the one place a factor is
+  picked — the largest that fits the monitor, `ink` letterbox for the remainder. The camera
+  renders into the 640×360 base and the window scales it; those are not two settings.
 
 ## 6. Arena camera lock
 

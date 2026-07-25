@@ -40,9 +40,9 @@ this doc before executing against it. Tool names are the MCP's own, minus the
 |---|---|---|
 | `create_character` | base body; monsters; NPCs | §2.1, §4.6 |
 | `animate_character` | every animated state row | §3 |
-| `create_character_state` | jump/fall held poses; dressed variants (a §2.3 lane) | §2.3, §3.2.1 |
-| `create_map_object` | anchored parts; terrain chunks; set-pieces; parallax | §2.2, §4.2–§4.5 |
-| `create_1_direction_object` | anchored-part **variant batches** (the candidate-grid economy) | §2.2.1 |
+| `create_character_state` | **anchored parts**; jump/fall held poses; dressed variants (a §2.3 lane) | §2.2, §2.3, §3.2.1 |
+| `create_map_object` | terrain chunks; set-pieces; parallax | §4.2–§4.5 |
+| `create_1_direction_object` | anchored-part **silhouette exploration** (the candidate-grid economy) | §2.2.1 |
 | `create_sidescroller_tileset` | AB-001 **built** structures on the tile grid | §4.1 |
 | `select_object_frames` / `dismiss_review` | resolving `review`-status candidate grids | §2.2.1 |
 | `get_balance` | quartermaster protocol **and** the free authorization probe | §5.3 |
@@ -88,7 +88,7 @@ live schemas, that is **largely false**, and the gaps below shape every recipe t
    | Lever | Tool | Note |
    |---|---|---|
    | `reference_image_base64` | `create_character` (`mode: "v3"` only) | The strongest in the surface — its contract states the image "defines identity and style". Rotates one authored sprite into 8 directions. |
-   | `use_color_palette_from_reference` | `create_character_state` | Snaps a variant to its source character's palette. The mechanism §2.3 and §3.2.1 lean on. |
+   | `use_color_palette_from_reference` | `create_character_state` | Snaps a variant to its source character's palette. The mechanism §2.2, §2.3 and §3.2.1 lean on. |
    | `style_images` | `create_1_direction_object` | This tool's *only* style control (see truth 1). Mutually exclusive with `size` — §2.2.1. |
    | `background_image` | `create_map_object` | Style-matches a prop into an approved scene (§4.5). Capped at 192×192 in this mode. |
    | `base_tile_id` | `create_sidescroller_tileset` | Chains a tileset to an approved sibling (§4.1). |
@@ -116,9 +116,18 @@ live schemas, that is **largely false**, and the gaps below shape every recipe t
    and `create_1_direction_object` both floor at a 32 px canvas which the subject fills, but an
    anchored part must occupy a *fraction* of the player frame. Cropping relocates, it does not
    rescale, and downscaling is barred by `ART_BIBLE.yaml` `no_sub_pixel` and
-   `export_contract.forbidden`. Ruled: the part is generated at the canvas the
-   tool gives and the **base body is generated to match it**, then the stack is composited at
-   frame scale — the scale gap is closed on the body's side, never the part's.
+   `export_contract.forbidden`.
+
+   **Ruled (issue #47): `sizing.player_frame` stays `small`, and the gap closes by keeping
+   anchored parts off the object tools entirely (§2.2).** The earlier ruling here — generate the
+   part at the tool's floor and size the *base body* up to match it — closed the gap on the wrong
+   side. `sizing.player_frame` is a locked value the rest of the tree is measured against: the
+   anchor map's coordinates are content-local to `cw = 32` (`CHARACTER_COMPOSITING.md` §4),
+   `SPRITESHEET_SPEC.md` §5's pivot table and the whole `size_class` ladder are relative to it, and
+   at the locked 640×360 render base (`ART_BIBLE.yaml` `pixel.resolution_policy`) a body scaled to
+   a 32 px hat's proportions stands roughly a third of the screen tall with every monster dwarfed
+   beside it. It also left no legal export: the only route from that canvas back to a 32×32 frame
+   is a downscale, barred twice. A locked value does not yield to a tool's minimum canvas.
 
 ---
 
@@ -136,7 +145,7 @@ absent.
 | `outline` | `"selective outline"` | `ART_BIBLE.yaml` `palette.outline.mode` | Exact enum match. Absent entirely from `create_1_direction_object`. Soft guidance per §0.1(1); every default is non-selective. |
 | `shading` | the tool's **mid-range** member | no `ART_BIBLE.yaml` key — a generation knob, not art law | No enum member expresses a stepped ramp at the locked step count. The full domain is `flat` / `basic` / `medium` / `detailed shading` — and `create_sidescroller_tileset` adds a fifth, `highly detailed shading`, which is **unused**. Ruled: characters/objects take mid-range, the tileset is generated **one step flatter** so `readability.contrast` holds. |
 | `detail` | the tool's **mid-range** member | — | `ART_BIBLE.yaml` `pixel.art_style` fixes outline treatment, not detail level; no key carries one, and none is needed. **Enum trap:** character/object tools use `"high detail"`, `create_sidescroller_tileset` uses `"highly detailed"`. Same ruling as `shading` — set together, tileset one step flatter. |
-| `size` / `width` / `height` | the entity's `size_class` value | `ART_BIBLE.yaml` `sizing.size_classes` | Cited by key, never restated. Every class fits `create_character`'s standard-mode ceiling of 128 px — but see `ART_BIBLE.yaml`'s own open question on boss sizing, which if resolved upward forces `v3`. Output is still cropped per §5.2 step 1. |
+| `size` / `width` / `height` | the entity's `size_class` value | `ART_BIBLE.yaml` `sizing.size_classes` | Cited by key, never restated. Every class fits `create_character`'s standard-mode ceiling of 128 px, and stays fitting it: `boss` `[96,96]` is the ceiling of a closed five-class ladder (`ART_BIBLE.yaml` amendment **AB-004**), so no size ever forces `v3`. Output is still cropped per §5.2 step 1. |
 | `text_guidance_scale` | tool default | — | Exists on `create_character` and the tileset tools **only** — not on `create_map_object` or `create_1_direction_object`. Raise only for a motif the model keeps dropping. |
 | `n_directions` | `4` | `CHARACTER_COMPOSITING.md` §1 (one facing, stack mirrors) | The floor — the API has no `1`. Rotations beyond the kept facing are discarded (§5.2 step 5) but **not separately billed**: standard mode is one generation regardless of direction count. Ignored in `v3`/`pro`. |
 | `mode` | `"standard"` (create) / `"v3"` (animate) | `ROLE_ART_QUARTERMASTER.md` complexity rubric | That doc routes mode by budget band — **subject to the §3.2 precondition**, which forbids `pro` for any entity with a locked frame budget. |
@@ -153,7 +162,7 @@ description = <ART_BIBLE pixellab_defaults.style_prompt_core, pasted verbatim>
             + ", " + <subject / silhouette>
             + ", " + <motif — ART_BIBLE environment.biome_identity[<region>].motif for placed art>
             + ", " + <palette_accent — the ramp KEY from ART_BIBLE palette.ramps, by name>
-            + ", " + <part-only clause, §2.2 — anchored parts only>
+            + ", " + <part-only clause, §2.2.1 — silhouette-exploration grids only>
 ```
 
 Three rules, all inherited:
@@ -167,9 +176,9 @@ Three rules, all inherited:
 - **No negatives (§0.1(3)) and no IP names (§1.2.1) in the description.**
 
 Of `per_asset_injects_only`'s members, `size_class` and `state_list` are carried as
-*parameters* rather than prose (`size`, `frame_count`), `part_layer` survives as §2.2's
-part-only clause, and `pose_ref` has no delivery mechanism at all — it is an advisory QA
-criterion and a Lane C reference input, per §0.1(3).
+*parameters* rather than prose (`size`, `frame_count`), `part_layer` survives as the layer named
+in §2.2's `edit_description` and in §2.2.1's part-only clause, and `pose_ref` has no delivery
+mechanism at all — it is an advisory QA criterion and a Lane C reference input, per §0.1(3).
 
 ### 1.2.1 The Maple-style lineage vs. the anti-clone rule
 
@@ -207,7 +216,7 @@ after.
 
 ## 2. Part 1 — Modular equipment & appearance parts (paper-doll)
 
-Binds to `CHARACTER_COMPOSITING.md`: the ten-layer stack and z-order (§2), the animated /
+Binds to `CHARACTER_COMPOSITING.md`: the eleven-layer stack and z-order (§2), the animated /
 anchored split (§3), the anchor law (§4), and the token economy (§9). Every part is authored
 against `style_base_00`'s canonical pose set, at `ART_BIBLE.yaml` `sizing.player_frame`, with the
 feet-center pivot of `SPRITESHEET_SPEC.md` §5 — **not** canvas center, which is what PixelLab
@@ -254,54 +263,75 @@ create_character(
   includes a rear rotation; keep it as the climb reference rather than generating a second
   character.
 
-### 2.2 Anchored parts — `cape`, `face`, `hair`, `head`, `weapon`
+### 2.2 Anchored parts — `cape`, `face`, `hair`, `head`, `shield`, `weapon`
 
-Which rows each layer authors, which anchor positions it, and the `idle_00` fallback law are
-`CHARACTER_COMPOSITING.md` §3.1 and §2 — read there, not here. This doc adds only the call and
-the one sidecar field the generator cannot emit:
+**Six layers, not five** — `shield` is anchored exactly like `weapon` (`CHARACTER_COMPOSITING.md`
+§2/§3.1: a rigid held shape, `idle` guard row required and `hit` braced optional, positioned by
+`offhand_px`). It was missing from this list, which is how an operator working the recipe
+generated no shield art at all for a slot carrying T1–T12 content. Which rows each layer authors,
+which anchor positions it, and the `idle_00` fallback law are `CHARACTER_COMPOSITING.md` §3.1 and
+§2 — read there, not here. This doc adds only the call and the one sidecar field the generator
+cannot emit:
 
 ```
-create_map_object(
-  description = <§1.2 template>
-              + ", just the <layer> alone, no body, no character, no shadow,
-                 transparent background",
-  view        = "side",
-  width  = 32, height = 32,      # the tool's floor — the base body is sized to match, below
-  outline     = "selective outline",
-  shading     = <§1.1 — the tool's mid-range member>,
-  detail      = <§1.1 — the tool's mid-range member>,
+create_character_state(
+  character_id     = <the QA-passed style_base_00 from §2.1>,
+  edit_description = "<wearing | holding> <the part>",   # the part, and nothing else, changes
+  use_color_palette_from_reference = true,
 )
+→ take the side-profile rotation, difference it against the base body's own matching
+  rotation, and keep the changed pixels as the part-only layer.
 ```
 
-**The scale gap is closed on the base body's side, not the part's.** Both object tools floor at a
-32 px canvas that the subject fills, so a hair or hat generated this way arrives at
-whole-character scale rather than as a fraction of the player frame
-(`ART_BIBLE.yaml` `sizing.player_frame`). §5.2 step 1's crop relocates; it cannot rescale, and
-downscaling is barred twice (`ART_BIBLE.yaml` `no_sub_pixel`, `export_contract.forbidden`). Ruled
-Ruled: the part is generated at the canvas the tool gives and **the base body is
-generated to match it**, then the whole stack is composited at frame scale. The rejected
-alternatives were prompting the tool to place a small subject in a large frame (it cannot do that
-reliably) and routing parts to Lane A (which loses the part/body registration the anchor map
-depends on). Confirm the registration against the first measured batch.
+**The scale gap is closed by never opening it (§0.1(4), issue #47).** `create_map_object` and
+`create_1_direction_object` floor at a 32 px canvas the subject fills, so a hair or hat generated
+that way arrives at whole-character scale rather than as a fraction of the player frame — and
+nothing legal brings it back down (§5.2 step 1's crop relocates, it cannot rescale; downscaling is
+barred twice by `ART_BIBLE.yaml` `no_sub_pixel` and `export_contract.forbidden`). **Ruled: anchored
+parts do not use the object tools.** They are generated as edits of the approved base body — the
+dressed-and-differenced route §2.3 considers and rejects *for animated parts*. Every reason in that
+rejection is a frame-count reason (a full frame set per outfit, and no `jump`/`fall` base frames to
+difference against); an anchored part authors **1–3 stills** (`CHARACTER_COMPOSITING.md` §3.1), so
+none of them reaches this case. What the route buys:
 
-- The part-only clause is **prose, not a parameter** — no tool has a "part only" flag. It is the
-  one place where wording carries real load, so it is phrased identically every time: name the
-  layer, negate body / character / shadow, affirm transparency.
+- **Scale is the base body's by construction.** No floor, no gap, no crop-and-hope.
+- **Registration is exact.** The part was drawn *on* the skeleton the anchor map is authored
+  against — precisely what routing parts to Lane A would have lost.
+- **Palette rides `use_color_palette_from_reference`**, so anchored parts are the one class that
+  never carries §0.1(2)'s bootstrap palette risk.
+- **`origin_px` falls out of the difference.** The changed-pixel bounding box's position *in the
+  base frame* is the placement, so the sidecar value below is measured rather than eyeballed off a
+  free-floating image.
+
+Its failure mode is bounded and stated: if the edit moves the body instead of only adding the part,
+the difference is unusable — QA rejects it and that part falls back to Lane A hand-authoring at
+32×32 (`ROLE_ART_QUARTERMASTER.md`), which for one still is cheap. Measure it at the global
+wardrobe spike alongside Lane C, on the same gate.
+
+- The part-only *clause* is gone with the object-tool call — `edit_description` names what the
+  body is wearing or holding, and the differencing step is what makes the output part-only. Do not
+  reintroduce "just the \<layer\>, no body" wording here; no tool in this recipe has a subject to
+  negate.
 - Every anchored part declares `origin_px` in its `.atlas.yaml` (`CHARACTER_COMPOSITING.md`
-  §4/§6) — the pixel *in the part image* that lands on the base body's anchor. Reading `origin_px`
-  off a generated image is a human/QA step; nothing in the MCP emits it, and no validator checks
-  it.
+  §4/§6) — the pixel *in the part image* that lands on the base body's anchor. Nothing in the MCP
+  emits it, but the difference above yields it directly; `tools/art_check.py` check 8 then holds it
+  against the mirror law (`CHARACTER_COMPOSITING.md` §1, `cw - 1 - x`).
 - The weapon's rows exist because the anchor map's `grip_pose` selects between them per frame, and
   `CHARACTER_COMPOSITING.md` §4 requires the `attack` row to land on exactly the frame
   `ANIMATION_TIMING.md` §3 fixes as the hit-frame. Generate the full row set or the strike
   desyncs from the damage signal.
 
-#### 2.2.1 The candidate-grid economy
+#### 2.2.1 The candidate-grid economy — silhouette exploration, not shippable parts
 
 `create_1_direction_object` returns a **grid of candidates in one call**, and the count is set by
-the *effective* size — smaller size, more candidates. That makes it the cheapest route to a
-variant family (the hair, hat and weapon counts in `CHARACTER_COMPOSITING.md` §9). Two facts
-govern it, and they conflict:
+the *effective* size — smaller size, more candidates. That makes it the cheapest way to explore a
+variant family's **silhouettes** (the hair, hat and weapon counts in `CHARACTER_COMPOSITING.md`
+§9): which shapes read at all, before spending a `create_character_state` call on each.
+
+**Its returns are references, never shipped parts.** It carries §2.2's 32 px floor, and §0.1(4)
+rules that floor out for anchored parts — so a candidate is an authoring reference for the
+`edit_description` of §2.2's call, or a Lane A pixel reference, and nothing else reaches an atlas.
+Two facts govern the call, and they conflict:
 
 - `size` and `style_images` are **mutually exclusive**. Passing both is a rejected call.
 - When `style_images` is present it sets the output size — so the *reference's* dimensions decide
@@ -339,7 +369,8 @@ create_1_direction_object(
   that yields many and a call that yields one cost the same. Route the spend through
   `ROLE_ART_QUARTERMASTER.md` first — and note its rubric tiers "small objects" cheaply, which
   this tool is not; that row is corrected from a measured balance delta on first use.
-- §2.2's scale rule applies here too — the floor is the same, and the base body is sized to it.
+- §2.2's scale rule applies here too — same floor, same consequence: exploration output, not a
+  part. Route the shipped part through §2.2's `create_character_state` call.
 
 ### 2.3 Animated parts — `body`, `legs`, `boots`, `gloves` → Lane C
 
@@ -367,8 +398,10 @@ mode is a fallback to a static part, not a blocked batch. The three lanes as con
   edit_description="wearing <the outfit>", use_color_palette_from_reference=true)` preserves the
   base body's identity and palette across rotations; animate that, then extract the part layer by
   differencing against the base body's matching frames. Rejected: it costs a full frame set per
-  outfit, needs a differencing step nothing owns, and has no answer for `jump`/`fall`, whose base
-  frames come from a *different* character (§3.2.1) and so cannot be differenced the same way.
+  outfit and has no answer for `jump`/`fall`, whose base frames come from a *different* character
+  (§3.2.1) and so cannot be differenced the same way. Both reasons are **frame-count** reasons and
+  neither reaches a 1–3-still anchored part, which is exactly why §2.2 runs on this same mechanism
+  and owns the differencing step this lane once had nowhere to put.
 
 The alignment invariant is unchanged and non-negotiable: layer N frame `walk_03`
 must overdraw layer M frame `walk_03` with **zero offset math** (`CHARACTER_COMPOSITING.md` §1). A
@@ -485,6 +518,8 @@ timing rather than from extra frames.
 per-layer, with anchors mirroring by that doc's own formula. Anchors are **pixel indices** in
 `[0, cw-1]` and the mirror is `cw - 1 - x` (`SPRITESHEET_SPEC.md` §5's
 *pivot* is a boundary coordinate, a different quantity that happens to share a formula shape).
+That doc read `cw - x` until issue #47; the two were reconciled by flipping a real sprite and
+measuring where a known column landed, not by arguing about 0-indexing, and `cw - 1 - x` won.
 Exactly one profile facing is generated and
 the engine mirrors it. `animate_character` in `v3` mode defaults to a single non-side rotation, so
 `directions` is always passed explicitly. **Which cardinal corresponds to the side profile under
@@ -506,7 +541,8 @@ authored until the frames exist, and `create_character` alone returns only stati
    (`CHARACTER_COMPOSITING.md` §4) — a few dozen coordinate pairs, zero generated art, two source
    entities. Its arity comes from the frames actually generated, **not** from that doc's §4
    example, whose per-state counts §3.2's reachable set cannot produce.
-5. Anchored parts (§2.2), against the base body sized to the object floor (§0.1(4)).
+5. Anchored parts (§2.2) — `create_character_state` edits of the approved base body, differenced;
+   never the object tools, whose 32 px floor §0.1(4) rules out.
 6. Animated equip parts (§2.3) via Lane C, proven at the wardrobe spike.
 7. Pack to atlases per `SPRITESHEET_SPEC.md` §2. That contract is complete; this doc adds nothing.
 
@@ -652,7 +688,7 @@ Each exists because of a verified property of the generator. Nothing below overr
    reference shifts every index by one and desyncs `hit_frame` from `grip_pose` (§3.1). A
    count-only check catches the first failure and misses the second.
 4. **Download before expiry.** `create_map_object` results **auto-delete after 8 hours**. Anything
-   from §2.2 or §4.2–§4.5 not retrieved inside that window is lost and must be regenerated at full
+   from §4.2–§4.5 not retrieved inside that window is lost and must be regenerated at full
    cost. Whether the same clock runs on `create_1_direction_object` review objects is unstated by
    the schema — treat it as if it does (§5.2 step 6).
 5. **Discard unused rotations.** `n_directions` has no `1`. Keep the profile facing, discard the
@@ -713,3 +749,30 @@ collisions are recorded as **proposals for that channel**, not recipes:
 | In what order, under what credentials, past which QA gate? | `ART_GENERATION_RUNBOOK.md` |
 | Is it worth the generations, and in which lane? | `ROLE_ART_QUARTERMASTER.md` |
 | Does it pass? | `ROLE_ART_DIRECTOR.md` |
+
+## Open Questions
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4. This doc had no such section at all until issue #47, against
+  `docs/VALIDATION.md` §7 — which meant `tools/oq_check.py` had nothing to guard on the one doc
+  that drives every generation call.
+- **Resolved (issue #47) — anchored parts route through `create_character_state`, not the object
+  tools (§0.1(4), §2.2).** `ART_BIBLE.yaml` `sizing.player_frame` stays `small`; the earlier
+  ruling sized the base body up to the object tools' 32 px floor, which contradicted a locked
+  value and left no legal export path back to a 32×32 frame.
+- **Resolved (issue #47) — the anchor mirror is `cw - 1 - x`.** `CHARACTER_COMPOSITING.md` §1 read
+  `cw - x`; the two were reconciled by flipping a real sprite and measuring where a known column
+  landed (§3.3). `tools/art_check.py` check 8 holds it from here so the fix cannot decay.
+- **Resolved (issue #47) — `shield` is an anchored part and belongs in every enumeration
+  (§2.2).** It was missing from this doc's list, from `CHARACTER_COMPOSITING.md` §3, and from the
+  `pixellab-art-pass` skill, for a slot with T1–T12 authored content.
+- **Resolved (issue #47) — the stack is eleven layers (§2).** `CHARACTER_COMPOSITING.md` §2's
+  table is the count; this doc's "ten-layer" was a stale restatement.
+- **Resolved (`ART_BIBLE.yaml` AB-004) — `boss` `[96,96]` is the size ceiling.** §1.1's
+  "if resolved upward, forces `v3`" branch is closed; every class stays inside
+  `create_character`'s 128 px standard-mode ceiling.
+- **Resolved — everything else in this doc is a ruling stated in the section that owns it.** §0.1's
+  four enforcement truths, §2.3's Lane C choice, §3.2's `pro`-mode prohibition, §3.2.1/§3.2.2's
+  pose route, and §4.4's mirrored parallax bands are decisions, not gaps. The two items still
+  outstanding are **measurements, not questions** — §3.3's side-profile cardinal probe and §5.3's
+  first-use pricing of the unpriced tools — and each is recorded where it is taken.

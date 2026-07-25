@@ -10,7 +10,7 @@ pixel:
   art_style: "clean pixel art with selective outlines"
   pixel_density: "1 art pixel = 1 game pixel (no mixed resolutions)"
   base_unit_px: 16
-  resolution_policy: { render_base: [640,360], scaling: "integer only (2x/3x/4x); nearest filter" }
+  resolution_policy: { render_base: [640,360], scaling: "integer only (any factor >= 1x); nearest filter" }   # AB-004
   no_sub_pixel: true
 sizing:
   pivot: "feet-center"   # HARD RULE — prevents float/sink between maps
@@ -19,7 +19,7 @@ sizing:
 palette:
   outline: { mode: selective, color: "#241726", internal_lines: "darker shade of local color" }
   neutrals: { ink: "#241726", shadow: "#3a2b40", stone: "#6b6270", ash: "#9a92a0", bone: "#e8e2d8", white: "#fbf7ef" }
-  ramps:
+  ramps:   # 5-entry pools, darkest to lightest; one surface shades in <= shading.ramp_steps of them (AB-004)
     ember:  ["#5a1e14","#8f2d1b","#c8461f","#eb7a2c","#f6c34b"]
     verdant: ["#173a24","#256b34","#3f9a45","#7ac04b","#c6e37a"]
     tide:   ["#122a4a","#1e4c78","#2f7aa0","#54b0c6","#a7e0e3"]
@@ -28,6 +28,11 @@ palette:
   usage_rules: ["1 dominant ramp + neutrals + <=1 accent per sprite",
                 "reserve arcane accents for magic/rare/elite","elemental mobs use matching ramp"]
 shading: { model: "cel/stepped ramp (no gradients)", light_source: "top-left (consistent)",
+           # ramp_steps is the CEL-SHADING BUDGET PER SURFACE, not the length of a palette.ramps
+           # entry — ramp lengths differ by family (elemental 5, AB-002 skin 4, AB-002 hair 3) and
+           # no single number could be both. A surface draws at most this many distinct values from
+           # its dominant ramp; pixellab_defaults.style_prompt_core's "4 stepped ramps" is this
+           # same budget, unchanged. (AB-004)
            ramp_steps: 4, dithering: "sparse, large props only", banding: "intentional steps ok, no blur" }
 readability:
   silhouette_first: true
@@ -152,4 +157,41 @@ amendments:
          40_assets/ANIMATION_TIMING.md §1/§4/§6/§7 and 40_assets/SPRITESHEET_SPEC.md §2.3's
          worked examples need no recompute (the blessed numbers equal the proposed ones);
          ART_GENERATION_RUNBOOK.md §5's hold on those three states is lifted."
-open_questions: ["confirm bitmap font choice+license","confirm boss size policy when >96px"]
+  - id: AB-004
+    authorized_by: "owner (issue #47: five art contradictions must be resolved before any bulk generation)"
+    summary: "scaling factors, ramp_steps' meaning, and the retired open_questions key"
+    changes:
+      - "pixel.resolution_policy.scaling drops its stale factor list. It read 'integer only
+         (2x/3x/4x)', which 10_systems/DISPLAY.md — the owner of window mode against this locked
+         policy — already outran in both directions: §2 sends 4K to 6x, and its ruling that below
+         720p the game runs at 1x in a large letterbox needs 1x. The rule was always 'integer
+         only'; the parenthetical was an illustration that rotted into a third scaling authority.
+         It now reads 'integer only (any factor >= 1x)'. No behavior changes — DISPLAY.md's
+         largest-integer-factor rule is unchanged and remains the only place a factor is chosen."
+      - "shading.ramp_steps is documented, in place, as the cel-shading budget PER SURFACE rather
+         than the length of a palette.ramps entry. Read as a ramp length it contradicted this same
+         file: the elemental ramps carry 5 hexes, AB-002's skin ramps 4 and its hair swatches 3, so
+         no single number can be a ramp length. The value 4 is unchanged; only its meaning is now
+         stated, which is what a post-generation indexed remap and any machine check need in order
+         to quantize to the right count."
+      - "the open_questions key is REMOVED, and its two entries are ruled here. It was invisible
+         to tools/oq_check.py, which scans markdown '## Open Questions' sections and cannot see a
+         YAML key — so this file carried a live backlog through a tree whose backlog is empty. This
+         file is change-controlled (CLAUDE.md Law 5): its questions route through this amendments
+         log, the same way 40_assets/UI_ART_SPEC.md's do through its UA- channel. Do not
+         reintroduce the key."
+      - "RULED (was open_questions[0], 'confirm bitmap font choice+license'): already closed
+         elsewhere and stale here — 40_assets/UI_ART_SPEC.md UA-005 rules the bitmap font original
+         ('GameSans-Pixel', authored for this project), so there is no license to confirm. ui.font
+         is unchanged."
+      - "RULED (was open_questions[1], 'confirm boss size policy when >96px'): sizing.size_classes
+         is closed at five classes and boss [96,96] is the ceiling. There is no class above it, no
+         authored entity asks for one, and a boss needing more presence gets it through silhouette
+         flourish (readability.rules), an attached set-piece, or fx — not a bigger frame. This
+         keeps every boss inside create_character's 128px standard-mode ceiling, so
+         40_assets/PIXELLAB_PROMPT_LIBRARY.md §1.1's 'if resolved upward, forces v3' branch is
+         closed rather than left hanging. Raising the ceiling would be a new AB- amendment against
+         a locked value, and it would also move the player-relative scale read that
+         readability.contrast and the whole size_class ladder rest on."
+    followup: "40_assets/PIXELLAB_PROMPT_LIBRARY.md §1.1 drops the boss-sizing caveat;
+         tools/art_check.py check 4 reads ramp_steps with the meaning fixed above."
