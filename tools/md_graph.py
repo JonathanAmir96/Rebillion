@@ -52,8 +52,13 @@ def find_md_files():
     return sorted(_drop_gitignored(out))
 
 MD_LINK = re.compile(r'\]\(([^)]+)\)')           # markdown link targets
-# inline references: a path ending in .md, or a bare FILENAME.md, possibly in backticks
-PATH_REF = re.compile(r'([A-Za-z0-9_./\-]+\.md)')
+# Inline references: a path ending in .md, or a bare FILENAME.md, possibly in backticks.
+# The basename must start with an alphanumeric and must not be the TAIL of a longer token:
+# without the lookbehind, `20_schemas/*.schema.md` (a glob) and `<entity>.schema.md` (a
+# placeholder) both invent a target literally named `schema.md`. Harmless while an
+# unresolvable target was silently dropped; pure noise once they are reported.
+PATH_REF = re.compile(
+    r'(?<![A-Za-z0-9_.\-*])((?:[A-Za-z0-9_.\-]+/)*[A-Za-z0-9_][A-Za-z0-9_.\-]*\.md)')
 
 def resolve(src_rel, target):
     """Resolve a link/reference target from src file to a repo-relative path."""
@@ -78,6 +83,11 @@ def main():
 
     adj = defaultdict(set)          # undirected
     directed = defaultdict(set)     # A -> B (A references B)
+    # An edge was recorded only when the target resolved IN the fileset; a link to a file
+    # that does not exist was silently dropped, so the tool reported "Dead-ends: 0" over a
+    # tree citing OPERATIONS_RUNBOOK.md 16 times, INCIDENTS.md 4 and LIVE_OPS.md 3 — none of
+    # which exist. A graph tool that cannot see a broken edge is not checking connectivity.
+    missing = defaultdict(set)      # unresolvable target -> {citing files}
     for f in files:
         adj[f]  # ensure node exists
         with open(os.path.join(REPO, f), encoding='utf-8', errors='replace') as fh:
@@ -99,6 +109,11 @@ def main():
                     hit = cands[0]
                 elif len(cands) > 1 and resolved in cands:
                     hit = resolved
+                elif not cands and base.endswith(".md"):
+                    # Nothing anywhere in the tree carries this basename: the target does
+                    # not exist. (An ambiguous basename with several candidates is a
+                    # different problem — the file IS there — so it is not reported here.)
+                    missing[base].add(f)
             if hit and hit != f:
                 directed[f].add(hit)
                 adj[f].add(hit)
@@ -160,7 +175,10 @@ def main():
     print(f"Connected components: {len(comps)}")
     # Non-zero exit on a real violation, so CI can gate on the law instead of on a human
     # reading the output. This is how the F/G/H reports and the role files first slipped in.
-    exit_code = 1 if unreachable else 0
+    print(f"Unresolvable targets (cited, but no such file): {len(missing)}")
+    for t in sorted(missing):
+        print(f"  MISSING: {t}  <- cited by {', '.join(sorted(missing[t]))}")
+    exit_code = 1 if (unreachable or missing) else 0
     for i, c in enumerate(comps):
         head = c[0] if len(c) <= 3 else f"{c[0]} ... ({len(c)} files)"
         print(f"  [{i}] size={len(c)}: {head}")
