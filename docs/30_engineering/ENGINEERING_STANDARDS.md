@@ -4,7 +4,8 @@ entities are scenes of small components; (3) **scenes are prefabs**; (4) **signa
 via an EventBus; (5) **server-authoritative boundary drawn now** (tag every field client/server per
 PERSISTENCE.md; combat math, drops, currency written to move server-side later); (6) **no magic
 numbers/strings** (tunables in data, ids as `const`/`StringName`, stat names from GLOSSARY);
-(7) **fail loud in dev** (`assert`, `push_error`), safe in prod.
+(7) **fail loud in dev** (`assert`, `push_error`); in prod, the **error contract table** below
+(ES-008) — quarantine content, refuse saves.
 
 **Project structure:** `autoload/` (EventBus, GameState, Database, SceneManager — few singletons);
 `resources/` (Resource classes = schemas as code); `data/` (.tres converted from 50_content YAML);
@@ -17,7 +18,7 @@ private. Every referenced script declares `class_name`. One folder = one feature
 build time (a tool script, not runtime). Runtime loads `.tres` only. Content Resources are
 immutable at runtime — a live entity holds a *reference* to its data + separate mutable state. A
 central `Database` autoload owns all lookups and validates references on load (broken ref = hard
-error, mirrors VALIDATION.md).
+error in dev, mirroring VALIDATION.md; in prod, the error-contract table below).
 
 **Entity pattern:** one `monster.tscn` + `monster.gd` driven by injected `MonsterData`; spawner
 calls `setup(data)` before adding to tree. Shared behavior in components, not entity scripts.
@@ -136,6 +137,32 @@ public method + Resource field.
 content-load integrity. A content validator implements VALIDATION.md (token scan, referential
 integrity, schema conformance, ID uniqueness, world-graph) and blocks merges in CI.
 
+**Error contract — dev vs prod (ES-008):** directive 7's "safe in prod" resolves to exactly two
+stances, and every row below is one of them. **Quarantine over crash** for anything content-shaped:
+log once, substitute something visibly wrong, keep the session alive — a player is never locked out
+of a screen by one cut ID. **Refuse over guess** for anything save-shaped, currency-shaped, or
+`server`-authority-shaped: do nothing, say so, keep the last good state — the split
+`10_systems/PERSISTENCE.md` §6 already takes. "Dev" is any build with asserts live; "prod" is the
+exported release build. The prod column is what the *same* call site does once asserts are compiled
+out — never a second, silently different code path, and never a bare `null` for a caller to branch on.
+
+| Condition | dev | prod |
+|---|---|---|
+| Unknown content ID from `Database` | `assert` | **Quarantine** — log once per unique ID, return the type's placeholder Resource (visibly wrong, never `null`); the session continues |
+| Broken reference inside a loaded Resource | `assert` | **Quarantine** — drop the referencing row from the loaded set, log once; boot continues without it |
+| Missing texture / audio for a resolved ID | `push_error` | **Quarantine** — substitute the placeholder asset, log once; never stall the frame |
+| Missing scene / failed `change_scene` | `push_error` | **Refuse** — abort the transition, stay on the current scene, surface an error; at boot (no current scene) fall back to the title screen. Never a half-torn-down tree |
+| Failed save write | `push_error` | **Refuse** — do not rename `slot_N.tmp`, so the previous good save stands (`10_systems/PERSISTENCE.md` §6); warn the player, retry at the next autosave trigger. Success is never reported for a write that did not land |
+| Corrupt save read | `push_error` | **Refuse** — the slot reads "Corrupted — cannot load", is never offered as empty, never auto-deleted, and no partial recovery is attempted (`10_systems/PERSISTENCE.md` §6) |
+| Unknown / future `save_version` | `push_error` | **Refuse** the load rather than truncate (`10_systems/PERSISTENCE.md` §8; ES-005 above) |
+| Server request timeout | — | **Refuse** — roll the optimistic prediction back to the last acked authoritative state and surface a connection error; the client never self-resolves a `server` outcome. Clocks and retry policy are `70_integrations/NETWORK_PROTOCOL.md` §6/§10's |
+| Server rejects a predicted action | — | **Accept the server, always** — snap to the authoritative delta, drop the prediction, play no client-invented failure branch (`70_integrations/GAMEPLAY_SIMULATION.md` §3/§14) |
+| Unknown opcode received | `assert` | **Ignore + log**, keep the connection (`70_integrations/NETWORK_PROTOCOL.md` §10) — a newer server is the ordinary case, not a fault |
+| Content file fails `.tres` conversion | build abort | n/a (build-time) — a build that cannot convert never ships |
+
+A placeholder Resource and a placeholder asset are *required* to exist for every type, or "quarantine"
+is a crash by another name; both are M0 deliverables.
+
 **VCS/agent hygiene:** gitignore `.godot/`; one concern per commit; content commits separate from
 code; a schema change updates Resource class + validator + content + doc together, or files an
 Open Question; never edit ART_BIBLE (Agent-3 only) or read-only docs (copy locally).
@@ -169,7 +196,15 @@ none named an algorithm, while `70_integrations/GAMEPLAY_SIMULATION.md` §3 said
 — a circle, since the vectors are written from whatever the first implementation happens to do. Two
 "seeded" generators that cannot reproduce each other make the demanded bit-for-bit parity
 unreachable, discovered only after the Elixir port exists. The contract lands here; both reference
-implementations and the vectors remain coding-pass work.
+implementations and the vectors remain coding-pass work. · **ES-008** (owner directive, issue #30
+"Define the production error contract"): directive 7's "safe in prod" was the whole client production
+contract — nothing defined "safe", while `30_engineering/CODING_PASS_BRIEF.md` handed the implementer
+one unconditional behavior (every `Database` getter hard-errors) with no rule for which build gets
+which. The **error-contract table** above now rules every prod cell under two stances, quarantine and
+refuse, extending the split `10_systems/PERSISTENCE.md` §6 already took. The data-layer paragraph's
+"broken ref = hard error" is scoped to dev by the same directive. This had to land before M0 because
+every `Database` call site bakes the choice in; no error taxonomy, `Result` type, or exception
+hierarchy is introduced — the table is the whole deliverable.
 
 **Definition of Done:** data-driven, typed, tested, validates, respects client/server boundary,
 uses only GLOSSARY tokens, no `push_error` on load, Open Questions resolved or logged.
