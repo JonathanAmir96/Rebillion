@@ -169,7 +169,8 @@ emits a correction.
 **Correction method — forward soft-correct, no world rollback.** A small overshoot rides the next 10 Hz
 snapshot as an authoritative position/velocity the client **error-blends** over 2–3 frames (no visible
 teleport). A gross divergence (teleport-scale — the speed-hack / hard-desync case) is pushed as an
-**immediate out-of-band correction event** the client **hard-snaps** to. The server never rewinds world
+**immediate out-of-band correction event** the client **hard-snaps** to (its *visual* treatment is
+§13.5.2's — placed immediately, never interpolated, and acknowledged rather than concealed). The server never rewinds world
 state to reconcile position: combat already resolves authoritatively on hit events (§5), so a mover's
 positional divergence affects only that mover's own coordinates and is corrected *forward*, never by
 replaying the map. *Rejected:* **deterministic lockstep / server-side rollback** (fighting-game style) —
@@ -511,6 +512,67 @@ state) and events (a spawn, a phase-shift, a death). A client claim about a mob'
 it requests only its *own* actions (§5/§6) and receives mob state as truth.
 
 ---
+
+## 13.5 Failure at the boundary — resume, rejection, timeout, disconnect
+
+The interim build is solo, but it is a **rehearsal** for the split: at the split every local call
+becomes a network call that can time out, fail, or return stale. §2 and §5–§13 above specify the
+happy path exhaustively and said nothing about any of these, which meant the sharpest question in
+the tree — *what state comes back on resume* — was undecided while `70_integrations/NETWORK_PROTOCOL.md`
+§6 designed the reconnect handshake in detail. Rule the resync first, because it is the one that
+decides the snapshot format and is the expensive one to retrofit.
+
+### 13.5.1 Resume resync — a keyframe, never a delta
+
+**Ruled: `op_0091 resume_accept` is followed by the same full-state set as fresh entry.** Not a
+delta from `last_ack_seq`, not a forced re-login.
+
+The reason is that the delta baseline is gone. The 10 Hz snapshot is delta-encoded against the
+client's previous snapshot (`70_integrations/NETWORK_PROTOCOL.md`), and a resume happens after up to
+the full 90 s grace, over which the visible-entity set turns over completely — mobs died and
+respawned, players walked away, the character's own map process may have restarted. A delta against
+a 90-second-old baseline is larger than a keyframe and wrong more often. This is the ordinary
+video-codec answer: **a resume is a keyframe.**
+
+It is also the cheapest, because the code path already exists and is already specified — the
+entering-character full-state push after `op_0291`/`op_0192`
+(`70_integrations/NETWORK_PROTOCOL.md` §9.2/§9.3). Resume reuses it verbatim. No new snapshot
+format, no per-client snapshot history retained across the grace window, no second serializer.
+
+**`last_ack_seq` is therefore not a delta request.** It carries the client's last *applied* server
+sequence and is used for exactly two things:
+
+1. **Suppression.** The server drops queued `s2c` events at or below it instead of re-sending them,
+   so a resumed client does not replay a level-up toast or a loot popup it already showed.
+2. **Telemetry.** How much a client missed is an `70_integrations/OPERATIONS_RUNBOOK.md` §1 signal.
+
+It is never a *request* for anything, which keeps it on the right side of §7's acquisition rule: a
+`c2s` field that made the server produce a differently-shaped reply would be a client statement
+about server behavior.
+
+### 13.5.2 Client stance per failure case
+
+Each row is the client's ruled behavior and the affordance the player sees.
+`10_systems/HUD.md` §9 owns the pixels; this table names which affordance, never how it looks.
+
+| Case | Client stance | What the player sees |
+|---|---|---|
+| **Request timeout** | The client has its own deadline — it never waits on the server's 15 s heartbeat or 30 s socket-dead clocks, which are liveness clocks, not request clocks. On expiry the optimistic effect is **rolled back** and the request is **not** silently retried: a mutating request is dedup-keyed on `(session, seq)`, so a blind retry is safe on the wire but wrong in the UI, where it doubles the player's uncertainty. | The action's in-flight state clears and a **warning** toast says it did not go through. Re-issuing is the player's choice. |
+| **Server rejects a locally-predicted action** | The client is corrected to the server's result (§2's principle) and **does not** rewind presentation that already played. An attack animation that fired keeps playing to its end and simply deals no damage; an item sprite that already moved snaps back to its origin slot. Rewinding the animation is a worse lie than letting it finish. | The correction is visible, not hidden: the rejected effect reverts and a **warning** toast names the reason from the server's own reject enum. |
+| **Disconnect mid-action** — trade, enhancement, market buy | Server-side atomicity and `(session, seq)` dedup already make the **data** correct: the operation either committed or did not (`70_integrations/DATABASE_PERSISTENCE.md` §4). The client's rule is that it **never shows a provisional outcome as final** for these three. On resume the client re-reads state and renders whatever actually committed, rather than reconciling its own optimistic guess. | The window closes on disconnect. On resume the outcome is shown once, from server state — *"your enhancement attempt succeeded / failed"*, not a spinner resumed mid-animation. |
+| **Reconnect with diverged state** | §13.5.1 — the keyframe replaces local world state wholesale. Local presentation state (camera, open windows, chat scrollback) is `authority: client` and survives untouched. | A brief reconnect indicator, then the world is simply correct. Divergence is not surfaced as an error; it is expected. |
+| **Connection error** | The client distinguishes **reconnecting** (inside the 90 s grace, recoverable, keep the session) from **session lost** (grace expired, full login required). These are different player situations and a single generic error message conflates them. | Reconnecting: a persistent, non-blocking indicator — not a toast, because toasts expire and this condition does not. Session lost: a blocking dialog whose only action is to return to login. |
+| **`movement_hard_snap` (gross divergence)** | §2's hard-snap stands as the position rule; this fixes only its **presentation**, which was specified for the soft path and left blank for the gross one. The character is placed at the authoritative position immediately — no interpolation, because interpolating a teleport-scale correction means rendering the character sliding through geometry. | The snap is **acknowledged, not concealed**: a brief screen-space effect at the arrival position so a legitimate player understands they were moved rather than assuming a rendering bug. It is deliberately not an error message — a legitimate player hitting this is usually a lag spike, not a cheater, and the anti-cheat response is `70_integrations/OPERATIONS_RUNBOOK.md` §2's, invisible here. |
+
+Two rules that bind every row:
+
+- **Never leave an in-flight action with no terminal state.** Every request either resolves, times
+  out, or is cancelled by a disconnect — and each of those three has a visible end. An action that
+  can hang forever is the failure mode all six rows exist to prevent.
+- **The client is the attacker's machine, so none of this is a security control.** These rules are
+  about a legitimate player on a bad connection. The validation is §14's and
+  `70_integrations/OPERATIONS_RUNBOOK.md` §2's, and none of it moves client-side because of anything
+  above.
 
 ## 14. PERSISTENCE §7 never-trust list → validating section (the acquisition rule)
 
