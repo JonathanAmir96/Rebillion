@@ -313,83 +313,40 @@ none of them reaches this case. What the route buys:
   base frame* is the placement, so the sidecar value below is measured rather than eyeballed off a
   free-floating image.
 
-### 2.2.0 ⚠ MEASURED AT THE WARDROBE SPIKE: the route above FAILS. Anchored parts are Lane A.
+### 2.2.0 ⚠ MEASURED: difference the ANCHOR REGION, not the whole sprite
 
-The paragraph above ends "Measure it at the global wardrobe spike." It was measured. It fails, and
-the failure is the one this recipe named as its own bounded risk — *"if the edit moves the body
-instead of only adding the part, the difference is unusable."* The edit moves the body every time.
+The route above was measured at the wardrobe spike. Differencing the **whole sprite** fails —
+`create_character_state` preserves identity, not pixels, so it re-renders the body and the
+difference is a ghost of the whole character. Two hairstyles against a QA-passed base (2024 opaque
+px, head band y[45..78]):
 
-Two hairstyles were generated as `create_character_state` edits of a QA-passed base body and
-differenced against it. Base sprite 2024 opaque px, head band y[45..78]:
-
-| Part | Changed px | Difference bbox | Changed BELOW the head band |
+| Part | Changed px | Difference bbox | Below the head band |
 |---|---|---|---|
 | long braid | 1712 | y[47..134] | 1057 = **62%** |
 | short crop | 1510 | y[47..134] | 692 = **46%** |
 
-A clean part-only layer changes **zero** pixels below the head. Both differences instead run head to
-feet — a ghost of the whole character. **The short crop is the datum that settles it**: a cropped
-haircut cannot physically reach the feet, so what changed down there is not the part.
-`create_character_state` preserves **identity, not pixels** — it re-renders the whole sprite, and
-the difference picks up every re-rendered pixel.
+A part-only layer changes **zero** px below the head. The short crop settles it: a cropped haircut
+cannot reach the feet, so what changed down there is not the part.
 
-**This is the same wall §2.3 already hit, not a new one.** §2.3 concluded that "no PixelLab
-primitive animates a part-only layer against an external skeleton" and routed animated parts to
-Lane C. §2.2 assumed anchored parts escaped that wall because they author only 1–3 stills and could
-be differenced out. They do not escape it: **every generative route in this surface re-renders the
-whole sprite, so no difference is ever a part.** One wall, both part classes.
-
-**Cost makes it worse, not better.** `create_character_state` measured at **~24 generations per
-call** — roughly 10x a whole `v3` character. Against `CHARACTER_COMPOSITING.md` §9's 56 arc-1
-anchored parts (12 hair + 8 face + 6 head + 6 shield + 24 weapon) the ruled route prices at
-**~1,344 generations for output that cannot be used**, for the asset class §9 exists to make cheap.
-
-**Ruled: keep the route, but CLIP THE DIFFERENCE TO THE PART'S OWN REGION.** What fails above is
-differencing the *whole sprite* and keeping everything that changed. An anchored part occupies a
-known, small region by definition — that is what makes it anchored: `head_px` for `face`/`hair`/
-`head`, `torso_px` for `cape`, `offhand_px` for `shield`, `grip_px` for `weapon`
-(`CHARACTER_COMPOSITING.md` §4). Intersect the difference with that region and the contamination —
-which is entirely body re-render, and entirely outside the region — drops out.
-
-Measured on the same two hairstyles that failed the raw difference: clipping to the head band
-yielded 655 px of genuine hair, which composited onto the base body correctly and survived the
-facing flip (the `cw - 1 - x` check ran on exactly those pixels). So the recipe gains one step
-rather than losing a route:
+**Ruled: intersect the difference with the part's own anchor region** — `head_px` for `face`/
+`hair`/`head`, `torso_px` for `cape`, `offhand_px` for `shield`, `grip_px` for `weapon` (§4 there).
+The contamination is entirely body re-render and entirely outside that region, so it drops out.
+Verified on the same two failures: clipping to the head band yielded 655 px of genuine hair that
+composited correctly and survived the facing flip.
 
 ```
-create_character_state(...)  ->  difference against the base's matching rotation
-                             ->  INTERSECT with the part's anchor region      <- the added step
-                             ->  crop to the region's bounding box; that box's position
-                                 in the base frame gives origin_px, as before
+create_character_state(...) -> difference against the base's matching rotation
+                            -> INTERSECT with the part's anchor region     <- the added step
+                            -> crop to that region's bbox; its position in the base frame is origin_px
 ```
 
-Two properties survive this and one does not. Scale, palette and `origin_px` are still had for
-free. **Pixel-exact registration is not**: `create_character_state` re-renders the body, so the
-variant's head may sit a pixel or two off the base's. Verify the composited result rather than
-assuming it — `tools/art_check.py --anchor x,y` holds the mirror, and the composite is a
-`ART_GENERATION_RUNBOOK.md` §5 judgment call.
+Scale, palette and `origin_px` still come free. **Pixel-exact registration does not** — the variant's
+head may sit a pixel or two off, so verify the composite rather than assume it.
 
-**Lane A remains the fallback**, and is the right call when the region clip does not land cleanly
-or when budget is Red: authoring the part *on* the exported base frames is free and exact by
-construction. The runtime model in `CHARACTER_COMPOSITING.md` is untouched either way — only the
-route that produces the part image changes.
-
-`create_character_state` keeps exactly one use here — §3.2.1's `jump`/`fall`/`hit` held poses, where
-the output is used **whole** and never differenced, so the re-render is harmless. Price it before
-batching those: ~24 generations x 3 states x every humanoid is not a rounding error.
-
-- The part-only *clause* is gone with the object-tool call — `edit_description` names what the
-  body is wearing or holding, and the differencing step is what makes the output part-only. Do not
-  reintroduce "just the \<layer\>, no body" wording here; no tool in this recipe has a subject to
-  negate.
-- Every anchored part declares `origin_px` in its `.atlas.yaml` (`CHARACTER_COMPOSITING.md`
-  §4/§6) — the pixel *in the part image* that lands on the base body's anchor. Nothing in the MCP
-  emits it, but the difference above yields it directly; `tools/art_check.py` check 8 then holds it
-  against the mirror law (`CHARACTER_COMPOSITING.md` §1, `cw - 1 - x`).
-- The weapon's rows exist because the anchor map's `grip_pose` selects between them per frame, and
-  `CHARACTER_COMPOSITING.md` §4 requires the `attack` row to land on exactly the frame
-  `ANIMATION_TIMING.md` §3 fixes as the hit-frame. Generate the full row set or the strike
-  desyncs from the damage signal.
+**Cost: ~24 generations per call**, ~10x a whole `v3` character. Against `CHARACTER_COMPOSITING.md`
+§9's 56 anchored parts that is ~1,344 generations, so route through
+`ROLE_ART_QUARTERMASTER.md` first. **Lane A** (author the part *on* the exported base frames) stays
+the fallback: free, and exact by construction.
 
 #### 2.2.1 The candidate-grid economy — silhouette exploration, not shippable parts
 
@@ -515,46 +472,24 @@ animate_character(
   QA-gate responsibility.
 - `action_description` carries movement only, per the tool's own contract. The style spine (§1.2)
   lives on `create_character`; re-injecting it here does nothing.
-- **`mode: "template"` is the DEFAULT for locomotion and idle, on two measured grounds.**
+- **`mode` — `v3` is the default (owner directive: "more accurate and what I desire"), and two
+  measured facts must be actively managed when using it.**
 
-  1. **It is far cheaper at production canvases, not equal.** This section previously read "its
-     cost matches `v3` at every `size_class`". That was measured at the old 32 px frame, where
-     both bill 1. `v3` bills by **canvas x frames** (`ceil(w*h*frames/65536)` per direction) while
-     template bills **1 per direction, flat**. At the AB-005 player frame (a 244 px canvas) the
-     spike measured template **1** against `v3`'s **4** for a 4-frame idle and **6** for a 6-frame
-     walk — 4-6x, and the gap widens with every size class above the player.
-  2. **`v3` invents the motion; the template rides an authored skeleton.** `action_description` is
-     free text, and the spike's `v3` walk came back with per-frame foot separations of
-     8, 9, **40**, 4, 8, 10 px — one giant stride among five near-standing frames, which is not a
-     gait. Its `v3` idle swung the sprite's own width 35 -> 48 -> 44 -> 38 px, i.e. it invented an
-     arm gesture nobody asked for. Neither defect is visible to `tools/art_check.py`, which counts
-     frames and checks registration, not whether the frames form a cycle.
+  1. **Cost is canvas-scaled, not flat.** `v3` bills `ceil(w*h*frames/65536)` per direction;
+     template bills **1 per direction, flat**. At the AB-005 player frame: template **1** against
+     `v3`'s **4** (4-frame idle) and **6** (6-frame walk). The gap widens with every size class
+     above the player, so price a bulk run before opening it.
+  2. **`action_description` must never stay vague.** "walking" produced foot separations of
+     8, 9, **40**, 4, 8, 10 px — not a gait. Describe the *cycle*: which limbs alternate, what the
+     weight does, what stays level, and that it ends where it began.
 
-  **Ruled (owner directive: "i understand v3 is more expensive but it is more accurate and what I
-  desire"): `v3` is the default mode, and the cost is accepted.** The two measurements above are
-  not an argument against it — they are the two things that must be actively managed when using it:
-
-  - **Budget for canvas-scaled cost.** `v3` is not ~1/direction outside small frames. Price the
-    call before a bulk run (`ROLE_ART_QUARTERMASTER.md`), and note the multiplier compounds across
-    9 states, 234 monsters and every size class above the player.
-  - **Never let `action_description` stay vague.** "walking" is what produced the broken gait.
-    Describe the *cycle*: which limbs alternate, what the weight does, what stays level. A
-    described gait is the only lever `v3` gives, since `frame_count` only sets how finely the
-    motion it invents is sampled.
-
-  **Template mode stays as the cheap fallback and the correctness check**, not the default: when a
-  `v3` clip fails QA twice on motion (not on style), generate the template equivalent to see
-  whether the state is reachable at all before escalating to a spec question. Several ids publish
-  their frame count in the identifier (`walking-6-frames`, `walking-8-frames`, `running-4-frames`,
-  `fight-stance-idle-8-frames`, …); the rest do not, so verify the stored count against the budget
-  on arrival (§5.2 step 3) — a template that returns outside the budget is a reject, not a
-  renegotiation. `ai_freedom: 0` keeps the template pose rigid; it is template-only and ignored in
-  `v3`/`pro`.
-
-  **Smoothness is bought with frame count inside the budget, never outside it.** `walk`'s budget
-  tops out at 8, so `walking-8-frames` is the smoothest legal walk. There is no smoother one, and
-  the clip's on-screen duration is `ANIMATION_TIMING.md` §1's fps, not a rendering setting — what
-  is authored is what ships.
+  **Template mode is the reference source, not a rival.** Its clips ride an authored skeleton, so
+  the cheapest way to get a real gait is: generate the template (1 generation), take its widest
+  contact pose, and use that frame as `v3`'s interpolation anchor (§3.1.1). Template gait, `v3`
+  fidelity. Several ids publish their frame count in the identifier (`walking-8-frames`,
+  `cross-punch`, `lead-jab`, …); the rest do not, so check the stored count against the budget on
+  arrival — `walking-2` silently returned 4 frames, outside `walk`'s [6,8], and is an auto-reject.
+  `ai_freedom: 0` keeps the template pose rigid; template-only, ignored in `v3`.
 
 ### 3.1.1 Two motion checks nothing else in the tree performs ⚠
 
@@ -593,6 +528,17 @@ two passing poses, so the span sequence has **two clear maxima**. Measured at th
 A clip with no peak reads as shuffling or tiptoeing regardless of how good each individual frame
 looks — which is the failure a static QA screenshot is structurally unable to catch, and the whole
 reason this section exists. **A `walk` with fewer than two stride peaks is a reject.**
+
+**3. The action peak must land on the hit frame.** For `attack`/`cast`, measure the arm's reach per
+frame. The peak must coincide with the `hit_frame` `ANIMATION_TIMING.md` §3.1 fixes
+(`ceil(0.6*n)-1`), or the strike image and the damage signal fire on different frames — breaking
+`CHARACTER_COMPOSITING.md` §4's `grip_pose` law. Measured on a rejected 6-frame attack: reach ran
+28, 44, 73, 71, 77, **89** — a monotonic reach peaking on the LAST frame against a `hit_frame` of 3.
+This is a correctness failure, not a style one.
+
+**4. One-shots that precede idle must close too.** `attack` and `cast` are followed by `idle`, so
+they return to the guard pose or they snap — same interpolation fix as a loop, anchored on the
+neutral rotation. `die` and `hit` are the exceptions: they must **not** return to standing.
 
 Templates are **1 generation flat**, so sampling several gait templates and measuring them is the
 cheapest way to find one that strides; the winner can then seed `v3`'s interpolation if `v3` output
