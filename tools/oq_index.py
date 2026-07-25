@@ -11,10 +11,10 @@ tagged with a bucket. Buckets are guessed mechanically (see BUCKETS) and can be
 overridden per-bullet via OVERRIDES — the guess is a sorting aid, the override list is
 the reviewed truth.
 
-It lives at the docs root next to VALIDATION.md / ID_REGISTRY.md, not under
-nothing, because the frozen per-wave report directory was removed; this index is live and
-regenerated from the living docs only. Historical wave records are excluded
-from the harvest for the same reason — its questions are history, not backlog.
+It lives at the docs root next to VALIDATION.md / ID_REGISTRY.md. The harvest covers the
+living docs only: anything .gitignore excludes is filtered out, so a locally-kept
+docs/wave_reports/ never leaks into this tracked index — its questions are history, not
+backlog.
 
 Run: python3 tools/oq_index.py     (rewrites the report, prints a summary)
 """
@@ -22,6 +22,7 @@ Run: python3 tools/oq_index.py     (rewrites the report, prints a summary)
 import glob
 import os
 import re
+import subprocess
 import sys
 
 REPORT = "docs/OPEN_QUESTIONS_INDEX.md"
@@ -45,7 +46,7 @@ OVERRIDES = {
     "tone of the intro": "OPEN-DESIGN",
 }
 
-# Reviewed 2026-07-25: the handful of live questions that genuinely gate the coding
+# Reviewed: the handful of live questions that genuinely gate the coding
 # pass, as opposed to the ~500 that are deferrals, retunes, or future-arc notes. This
 # is the list to answer first; everything else can wait for its own wave.
 HEADLINE = [
@@ -89,13 +90,35 @@ def bullets(section):
     return re.findall(r"^[-*] .*(?:\n(?![-*] |#).*)*", section, re.M)
 
 
+def drop_gitignored(root, paths):
+    """Filter out anything .gitignore excludes.
+
+    The glob walks the filesystem, so a gitignored directory that exists locally
+    (docs/wave_reports/, restored for reference) would otherwise be harvested into
+    this tracked index. Ask git rather than restating .gitignore here (Law 2).
+    Fails open: no git, no filtering.
+    """
+    if not paths:
+        return paths
+    rels = [os.path.relpath(p, root) for p in paths]
+    try:
+        r = subprocess.run(["git", "-C", root, "check-ignore", "--stdin"],
+                           input="\n".join(rels), capture_output=True, text=True)
+    except (OSError, subprocess.SubprocessError):
+        return paths
+    if r.returncode not in (0, 1):
+        return paths
+    ignored = set(r.stdout.split("\n")) - {""}
+    return [p for p, rl in zip(paths, rels) if rl not in ignored]
+
 def harvest(root="."):
     out = []
     files = sorted(glob.glob(os.path.join(root, "docs/**/*.md"), recursive=True))
     files += [os.path.join(root, f) for f in ("CLAUDE.md", "README.md")]
+    files = drop_gitignored(root, files)
     for path in files:
         rel = os.path.relpath(path, root)
-        if not os.path.exists(path):
+        if not os.path.exists(path) or rel == REPORT:
             continue
         text = open(path, encoding="utf-8").read()
         m = re.search(r"^## Open Questions\s*$(.*?)(?=^## |\Z)", text, re.M | re.S)
@@ -136,7 +159,7 @@ def main():
         "Buckets are a mechanical keyword guess refined by a reviewed override list in the script.",
         "A wrong bucket is a bug in `OVERRIDES`, not in the owner doc — fix it there and re-run.",
         "",
-        "## Answer these first (reviewed 2026-07-25)",
+        "## Answer these first",
         "",
         "Bucket counts alone still read as a pile. These are the live questions that genuinely",
         "gate the coding pass — the rest of `BLOCKS-CODE` is mostly \"the coding pass will decide\"",

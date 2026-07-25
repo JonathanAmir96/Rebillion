@@ -4,21 +4,21 @@
 adds or answers Open Questions. Bullets already marked resolved or struck through are
 excluded; this file is the *live* backlog only.
 
-Live open questions: **508** across **97** owner docs.
+Live open questions: **507** across **96** owner docs.
 
 | Bucket | Count | Meaning |
 |---|---|---|
 | `BLOCKS-CODE` | 47 | A rule or number the coding pass needs before it can implement the system. |
 | `BLOCKS-CONTENT` | 44 | Needed before more content can be authored. |
 | `BLOCKS-ART` | 52 | Needed before the PixelLab art pass. |
-| `OPEN-DESIGN` | 268 | A real design decision nobody has made yet. |
+| `OPEN-DESIGN` | 267 | A real design decision nobody has made yet. |
 | `TUNE` | 87 | First-pass number, retune from playtest. Never blocking. |
 | `FUTURE-ARC` | 10 | Beyond the authored Lv 1–82 arcs. Out of scope this run. |
 
 Buckets are a mechanical keyword guess refined by a reviewed override list in the script.
 A wrong bucket is a bug in `OVERRIDES`, not in the owner doc — fix it there and re-run.
 
-## Answer these first (reviewed 2026-07-25)
+## Answer these first
 
 Bucket counts alone still read as a pile. These are the live questions that genuinely
 gate the coding pass — the rest of `BLOCKS-CODE` is mostly "the coding pass will decide"
@@ -693,7 +693,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - **§7's numeric targets (occupancy caps, max channels, teardown grace, cooldown/combat-lock windows in §4, raid headroom target) are first-pass**, sized from best-practice reasoning rather than live telemetry (and originally sized against the pre-Arc-2 two-island world — still valid as launch targets since world nodes scale horizontally, per the backend wave) — retune once real concurrency data exists, matching the precedent `10_systems/SPAWN.md` §2/§4 sets for its own first-pass density defaults.
 
-## OPEN-DESIGN (268)
+## OPEN-DESIGN (267)
 
 ### `docs/00_vision/SCOPE.md`
 
@@ -1219,10 +1219,6 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - `raid_orrery`'s intro/handler quests (`quest_133`–`134`) and its `item_cosmetic_0065`–`0066` SKUs are **reserved but unauthored** — Phase-D follow-up tracked in 10_systems/social/RAID.md's Open Questions. Its `item_equip_0301`–`0302` pair **is** authored with the rest of the raid-exclusive gear.
 - `item_etc_0198` is proposed as Emberstone VI for the arc-2 enhancement bands; the band mapping decision belongs to 10_systems/ENHANCEMENT.md (see ITEMS.md Open Questions). Mint only once that doc lands the mapping.
-
-### `docs/OPEN_QUESTIONS_INDEX.md`
-
-- None. This file is generated; questions about the triage itself belong in the owning doc, or as an `OVERRIDES` entry in `tools/oq_index.py`.
 
 ### `docs/VALIDATION.md`
 
