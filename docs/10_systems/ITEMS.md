@@ -397,9 +397,11 @@ share `W`; the `legendary` differs by affixes). Physical types
 (`blade`/`bow`/`armbow`/`dirk`/`knuckle`) feed
 `power`; `staff` feeds `spellpower`, set ~10% higher as a first-pass ranged-caster/`essence`-cost
 lever. All five physical types read the **same** `W_phys` column — a T4 `knuckle` and a T4 `blade`
-have identical `W`. Whether `knuckle` (higher hit count, `10_systems/JOBS.md` §6) or `armbow`
-(braced and slower) should trade `W` against attack speed is an open balance question, deliberately
-not pre-empted with a second column. These values, plus gear affix `power` and the primary contribution, are tuned so an
+have identical `W`. `knuckle` (higher hit count, `10_systems/JOBS.md` §6) and the two-handed types
+(no off hand) are **not** given compensating `W` or attack-speed columns: one ladder for all nine
+physical types is the ruling, and the differences stay where they are legible — hit count, handedness
+and kit. If the combo layer's per-instance multipliers show drift (JOBS' resolved note on the
+`might` share), this section owns the retune; a second column is the last resort, not the default. These values, plus gear affix `power` and the primary contribution, are tuned so an
 at-level geared character reaches the `power_ref` offense of `10_systems/COMBAT_FORMULA.md` §15
 (that doc's OQ owns retuning `mult m` if they drift; `W` is never retuned to break the band).
 

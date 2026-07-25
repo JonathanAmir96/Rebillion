@@ -811,7 +811,8 @@ per line when authored.
 
 ## Open Questions
 
-- **Repealed by owner directive — the 3rd tier is now one capstone PER SPEC, not per line.**
+- **Resolved — the 3rd tier is one capstone PER SPEC, not per line** (owner directive, repealing
+  this doc's earlier per-line ruling).
   This doc previously *resolved* the mapping the other way ("all of a line's specs converge on the
   single reserved name"), on the grounds that per-spec capstones need more reserved names and make
   the 3rd advancement a second branch on top of the first. The owner directive overrides that, and
@@ -864,14 +865,16 @@ per line when authored.
   hand and may equip a `buckler`. That loadout trade is the difference, and §3.4's Siegeshot is
   written for it.
 
-Still open (appended per CLAUDE.md Law 4):
-
-- **Which capstone a re-choice confers, once the 3rd tier is authored.** §1 states the capstone
-  follows the spec, so a Lv-80+ character that re-chooses its spec under §1.2 changes capstone too.
-  Whether that re-confers instantly, requires re-running the Naming rite (§1.1c), or is barred
-  above the 3rd gate is a **future-arc** call — it cannot be settled before the 3rd-tier quest line
-  exists, all three answers are defensible, and the choice interacts with §1.2's fee.
-- **`ironfist` sharing `might` with `bulwark`.** Two lines now route `power` off one primary
+- **Resolved — a spec re-choice re-confers the capstone immediately, with no second rite and no
+  extra fee.** §1 makes the capstone a rename-and-deepen of the spec held, so when the spec changes
+  the name must change with it; the alternatives both fail a pillar. Re-running the Naming rite
+  (§1.1c) would charge §1.2's fee *and* a quest for one decision, and barring re-choice above the
+  3rd gate would reintroduce exactly the permanent trap build `00_vision/PILLARS.md` P2 forbids —
+  at the level where a character has the most invested. The 3rd-tier roster's points refund to the
+  free pool on the same §1.2 terms as the 2nd-tier ones. Nothing extra to author: the rite is a
+  one-time unlock of the tier, not of a particular name.
+- **Resolved — `knuckle` shares the uniform `W_phys` ladder; `ironfist` sharing `might` with
+  `bulwark` needs no formula change.** Two lines now route `power` off one primary
   (`10_systems/STATS.md` §2.1: `blade`/`spear` and `knuckle`, all `might`). They are separated by
   kit, range profile and recommended free-pool (§6), not by stat, so no formula changes — but
   whether `knuckle` wants a `W` ladder distinct from `blade`'s (faster and lower-`W`, to match the
@@ -880,20 +883,28 @@ Still open (appended per CLAUDE.md Law 4):
   physical types. Note it compounds with the double-dip above — a `knuckle` Ironfist stacking hits
   and a `claw` Flicker double-dipping `fortune` both raise per-instance damage counts, which is
   where the combo layer's per-instance multipliers (`10_systems/COMBO_SYSTEM.md` §3–§4) would show
-  drift first.
-- **`spear`, `wand` and `claw` have no spec written for them.** The ten-type roster gives `bulwark`,
+  drift first — so that is the metric to watch, and `10_systems/ITEMS.md` §7 owns the retune if it
+  ever moves. No roster or name edit follows either way.
+- **Resolved — `spear`, `wand` and `claw` are equipment options, not owed a spec.** The ten-type roster gives `bulwark`,
   `weaver` and `flicker` a second type each, but this run authors no spec whose kit assumes it —
   they are equipment options inside existing kits, not new playstyles. Deliberate: the 14 spec
   rosters were designed against the old one-type-per-line roster and re-deriving them was not
-  directed. A future spear-reach Bulwark or shield-caster Weaver spec would need a spec slot #5,
-  i.e. a new re-block (`035`–`062` is 3rd-tier reserve).
-- **Whether a skill may ever read the equipped weapon type.** A line's types are line-wide (§1.2) and
+  directed, and a weapon type does not entitle a line to another roster. A future spear-reach Bulwark
+  or shield-caster Weaver spec would be a new owner directive needing a spec slot #5, i.e. a new
+  re-block (`035`–`062` is 3rd-tier reserve) — not a gap this run left behind.
+- **Resolved — no skill reads the equipped weapon type or its handedness.** A line's types are line-wide (§1.2) and
   its first-job kit must work on all of them; spec kits are merely *written with* one in mind. No
   skill in this doc requires a type, no such gate exists in `10_systems/SKILL_SYSTEM.md`, and none is
-  proposed. Whether a future skill may condition on handedness or type is that doc's call; today the
-  answer is no, and the rosters are written so nothing depends on it.
-- **`ironfist` at the locked 32px player frame.** The line reads by its **bound fists** rather than a
-  held silhouette, and `10_systems/ITEMS.md`'s accessory precedent already records that some equip
-  slots render no sprite layer at that size. Whether a `knuckle` separates from an empty hand at
-  32px, or the line needs a pose-level tell instead, is `docs/40_assets/CHARACTER_COMPOSITING.md`'s
-  call — a change-controlled file (Law 5), so it is raised here, not decided.
+  proposed — and none will be: a type-conditional skill would make a line's weapon list a hidden
+  build gate, re-breaking the "swapping inside your line costs nothing" property §1.2's pricing
+  leans on. All 133 rosters are written so nothing depends on it. Adding such a gate later would be a
+  `10_systems/SKILL_SYSTEM.md` change, not a content one.
+- **Resolved — `knuckle` renders as an ordinary `weapon`-slot layer, and the art pass owns any
+  further tell.** The line reads by its **bound fists** rather than a held silhouette, which at the
+  locked 32px frame is a thinner read than a blade or a staff. That is an art problem, not a rules
+  one: `knuckle` occupies the same `weapon` layer in the same z-order as every other type
+  (`docs/40_assets/CHARACTER_COMPOSITING.md` §2), so nothing here asks that spec to change and no
+  Law-5 amendment is requested. If the silhouette proves too thin in the art pass, the fix is a
+  pose-level `idle`/`attack` tell inside `docs/40_assets/ANIMATION_STATES.md`'s existing budget —
+  the same lever the `earring`/`face_accessory`/`eye_accessory` slots already use when they render
+  no layer at all (`10_systems/ITEMS.md` §2.2). No roster or token depends on the outcome.

@@ -45,6 +45,27 @@ def test_item_row_unknown_field():
     assert fires(run(V.validate_item, {"items": [typo]}), "unknown field 'stacks'")
 
 
+# --- §3 shield_class: enum-checked, and only ever on slot `shield` (ITEMS.md §2.3) -
+def test_shield_class():
+    def eq(**kw):
+        d = {"id": "item_equip_0177", "name": "X", "category": "equip", "rarity": "uncommon",
+             "req_level": 1, "price": {"buy": 1, "sell": 1}, "slot": "shield", "tier": 1,
+             "stats": {}, "enhance_max": 9}
+        d.update(kw)
+        return {"items": [d]}
+
+    assert not run(V.validate_item, eq(shield_class="buckler")), "buckler on a shield must pass"
+    assert not run(V.validate_item, eq(shield_class="tower")), "tower on a shield must pass"
+    assert not fires(run(V.validate_item, eq()), "unknown field"), \
+        "shield_class is optional — omitting it must not trip the allowlist"
+    assert fires(run(V.validate_item, eq(shield_class="kite")), "shield_class"), \
+        "an off-registry class must fail the enum"
+    # the whole point of the field is that `tower` is bulwark-only armor; putting it on a
+    # non-shield slot would smuggle a class lock onto class-agnostic gear.
+    assert fires(run(V.validate_item, eq(slot="body", shield_class="tower")),
+                 "only valid on slot 'shield'")
+
+
 # --- §6 animation-state floor per entity class ------------------------------------
 def _mob(**kw):
     d = {"id": "mob_001", "tier": "normal", "ai_profile": "territorial_guard",
@@ -113,7 +134,18 @@ def test_id_ranges():
         return [i[4] for i in rep.items if i[1] == "FAIL"]
 
     assert not bad("quest_133"), "ID_REGISTRY reserves quest_133-134; must not be blocked"
-    assert bad("quest_135"), "past the registry cap must still fail"
+    # The ironfist advancement family (1st/2nd/3rd rites) extended the quest cap 134 -> 139.
+    assert not bad("quest_139"), "ID_REGISTRY reserves quest_135-139; must not be blocked"
+    assert bad("quest_140"), "past the registry cap must still fail"
+    # ironfist is the fifth job line; its skill block runs 001-080 like every other line.
+    assert not bad("skill_ironfist_020")
+    assert not bad("skill_ironfist_080"), "the per-line skill block extends to 080"
+    assert bad("skill_ironfist_081"), "past the per-line skill block must fail"
+    # The six new weapon ladders + the tower shield ladder extended item_equip 0400 -> 0500.
+    assert not bad("item_equip_0484"), "ID_REGISTRY reserves 0401-0484; must not be blocked"
+    assert bad("item_equip_0501"), "outside the equip block must fail"
+    assert not bad("npc_121"), "npc_121 is the ironfist instructor (registry extension)"
+    assert bad("npc_122"), "past the npc cap must still fail"
     assert not bad("item_cosmetic_0080")
     assert bad("item_cosmetic_9999"), "outside the cosmetic block must fail"
     assert not bad("style_hair_40")
