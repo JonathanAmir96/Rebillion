@@ -251,6 +251,43 @@ def test_open_condition_gates():
     assert not graph(inner), graph(inner)
 
 
+# --- §3 unknown-field gate on NESTED rows (map.schema / monster.schema sub-fields) ---
+def test_nested_row_unknown_field():
+    """A one-character typo in a portal was a silent no-op: `level_gates: 70` for
+    `level_gate: 70` opens arc-2 to a Lv 1 character with a green build."""
+    def mapf(**kw):
+        return run(V.validate_map, dict({"id": "map_318"}, **kw))
+
+    gate = {"id": "p", "kind": "door", "target_map": "map_319",
+            "target_spawn": "main", "level_gate": 70}
+    assert not fires(mapf(portals=[gate]), "unknown field"), "the real shape must pass"
+    assert fires(mapf(portals=[dict(gate, level_gates=70)]),
+                 "portal: unknown field 'level_gates'")
+    assert fires(mapf(portals=[dict(gate, totally_bogus_key=True)]),
+                 "portal: unknown field 'totally_bogus_key'")
+
+    it = {"type": "sign", "id": "s", "at_tile": [1, 2], "params": {}}
+    assert not fires(mapf(interactables=[it]), "unknown field")
+    assert fires(mapf(interactables=[dict(it, at_tiles=[1, 2])]),
+                 "interactable: unknown field 'at_tiles'")
+
+    z = {"id": "z", "rect_tiles": {"x": 0, "y": 0, "w": 4, "h": 4},
+         "mobs": [{"mob": "mob_001", "count": 3}], "max_concurrent": 6}
+    assert not fires(mapf(spawn_zones=[z]), "unknown field")
+    assert fires(mapf(spawn_zones=[dict(z, respawn_overide=5)]),
+                 "spawn_zone: unknown field 'respawn_overide'")
+    assert fires(mapf(spawn_zones=[dict(z, mobs=[{"mob": "mob_001", "counts": 3}])]),
+                 "spawn_zone.mobs: unknown field 'counts'")
+
+    ab = {"id": "a", "name": "A", "targeting": "melee_arc", "cooldown": 3.0,
+          "telegraph_s": 0.8, "effects": []}
+    assert not fires(run(V.validate_monster, _mob(tier="elite", abilities=[ab])),
+                     "unknown field")
+    assert fires(run(V.validate_monster,
+                     _mob(tier="elite", abilities=[dict(ab, telegraph=0.8)])),
+                 "abilities: unknown field 'telegraph'")
+
+
 def test_map_art_tags():
     """One tileset per biome, and no near-synonym bgm/ambience tags.
 

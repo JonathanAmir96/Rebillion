@@ -274,6 +274,21 @@ RAID_STAGE_MAPS = set(range(38, 41)) | set(range(195, 198)) | set(range(240, 243
     | set(range(320, 323))
 RAID_FINALE_ARENAS = {42, 200, 244, 284, 324}
 
+# Allowed keys inside a map's nested object rows and a monster ability row, from the
+# sub-field tables in 20_schemas/map.schema.md and 20_schemas/monster.schema.md. The §3
+# unknown-field gate ran at top level and (since ALLOWED_ROW) on item rows only, so every
+# nested row accepted any key: `level_gates: 70` for `level_gate` opened arc-2 to a Lv 1
+# character with a green build, and only 2 portals in the whole tree carry `level_gate` at
+# all. Same argument the item-row gate already makes at ALLOWED_ROW below.
+ALLOWED_PORTAL = {"id", "kind", "at", "target_map", "target_spawn", "level_gate",
+                  "open_condition", "route_id", "fare_ref", "cadence_s",
+                  "sail_duration_s", "dead_end"}
+ALLOWED_INTERACTABLE = {"type", "id", "at_tile", "params"}
+ALLOWED_SPAWN_ZONE = {"id", "rect_tiles", "mobs", "max_concurrent", "respawn_override"}
+ALLOWED_ZONE_MOB = {"mob", "count"}
+ALLOWED_ABILITY = {"id", "name", "targeting", "cooldown", "telegraph_s", "effects",
+                   "animation_note"}
+
 ITEM_ROW_COMMON = {"id", "name", "category", "rarity", "req_level", "price", "flavor"}
 ALLOWED_ROW = {
     "equip": ITEM_ROW_COMMON | {"slot", "tier", "stats", "enhance_max", "line_hint",
@@ -611,6 +626,15 @@ def walk_strings(node):
             yield from walk_strings(v)
 
 
+def check_row_keys(rep, path, line, label, rows, allowed):
+    """§3 unknown-field gate for a list of nested object rows."""
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        for k in sorted(set(row) - allowed):
+            rep.fail(3, path, line, "%s: unknown field '%s'" % (label, k))
+
+
 def enum_check(rep, path, line, field, value, key):
     allowed = REGISTRY[key]
     if value not in allowed:
@@ -692,6 +716,7 @@ def validate_monster(rep, path, ln, data):
             rep.fail(3, path, ln, "tier %s requires >=1 abilities row" % tier)
     elif ab:
         rep.fail(3, path, ln, "abilities forbidden on tier normal")
+    check_row_keys(rep, path, ln, "abilities", ab, ALLOWED_ABILITY)
     for a in ab or []:
         if isinstance(a, dict):
             t = targeting_shape(a.get("targeting"))
@@ -770,6 +795,13 @@ def validate_map(rep, path, ln, data):
         enum_check(rep, path, ln, "map_type", data["map_type"], "map_type")
     if data.get("layers_preset") is not None:
         enum_check(rep, path, ln, "layers_preset", data["layers_preset"], "layers_preset")
+    check_row_keys(rep, path, ln, "portal", data.get("portals"), ALLOWED_PORTAL)
+    check_row_keys(rep, path, ln, "interactable", data.get("interactables"),
+                   ALLOWED_INTERACTABLE)
+    check_row_keys(rep, path, ln, "spawn_zone", data.get("spawn_zones"), ALLOWED_SPAWN_ZONE)
+    for z in data.get("spawn_zones") or []:
+        if isinstance(z, dict):
+            check_row_keys(rep, path, ln, "spawn_zone.mobs", z.get("mobs"), ALLOWED_ZONE_MOB)
     for p in data.get("portals") or []:
         if isinstance(p, dict) and p.get("kind") is not None:
             enum_check(rep, path, ln, "portals.kind", p["kind"], "portal_kind")
