@@ -32,6 +32,19 @@ PA-001 intended. PA-002 therefore **tightens** PA-001; it loosens nothing, adds 
 changes no other cap. It is logged as an amendment rather than applied as a tune because
 PA-001's own text makes any change to a `10_systems/GACHAPON.md` §1 cap a new owner amendment.
 
+**Amendment PA-003 (owner).** PA-001's bind-on-dispense is extended: **the bind propagates to any
+item a capsule-dispensed consumable is applied to** (`10_systems/GACHAPON.md` §7,
+`10_systems/social/TRADING.md` §4). PA-001 bound the *prize*, but 30% of the pool is consumables
+destroyed by the very operation that moves their value elsewhere — an emberstone consumed to raise
+`enhance_level`, a scroll consumed to write an affix line — and those properties travel with a
+tradable item. So the closed route was: buy tickets → apply the bound prizes to an unbound equip
+→ list it → receive `shards`. The bound inputs never touched the market; the laundered value did.
+This is §1.5's vendor-0 hole reopened one indirection deeper, and it made §2.2's "no real-money →
+`shards` path" false as written. PA-003 therefore **tightens** PA-001, exactly as PA-002 did; it
+loosens nothing, adds no SKU, and changes no cap. It costs the player a real choice — a
+capsule scroll binds the item it improves, so an ordinary drop-sourced scroll is now the one to
+use on gear you might trade — so the apply is warned before it commits.
+
 ## 1. Owner intent
 
 Community health outranks revenue. The game's draw is the social, cozy-grind loop
@@ -44,20 +57,39 @@ placements that live inside the fiction of the world.
 Every future store decision is validated against these five rules; a purchase that fails any
 one of them is out, regardless of revenue.
 
-1. **No purchased power.** Nothing bought with real money may carry or modify any
-   GLOSSARY stat (primary, derived, or otherwise), damage, defense, or combat behavior.
-   Premium goods are purely presentational in effect (zero-stat): rendering/appearance fields
-   are `client`-authority per `10_systems/PERSISTENCE.md` tagging, while ownership/entitlements
-   are server-authoritative (§5).
-2. **No market laundering.** Premium goods are account-bound: never tradable, never listable
-   on the market (`10_systems/social/MARKET.md`). There is no real-money → `shards` path.
-3. **No grind shortcuts.** No `exp` boosts, drop-rate boosts, or inventory/storage expansions
-   for real money. Default: excluded entirely (Open Questions).
-4. **No paid randomness.** No gacha/loot-box mechanics for real money; every premium item is a
-   direct, priced purchase.
-5. **Currency separation.** `shards` remain earned in-world only (`10_systems/ECONOMY.md`);
-   the premium currency (`gleam`, provisional — §4) never converts to or from `shards` in
-   either direction.
+### 2.1 No purchased power
+
+Nothing bought with real money may carry or modify any
+GLOSSARY stat (primary, derived, or otherwise), damage, defense, or combat behavior.
+Premium goods are purely presentational in effect (zero-stat): rendering/appearance fields
+are `client`-authority per `10_systems/PERSISTENCE.md` tagging, while ownership/entitlements
+are server-authoritative (§5).
+
+### 2.2 No market laundering
+
+Premium goods are account-bound: never tradable, never listable
+on the market (`10_systems/social/MARKET.md`). **The bind follows the value, not just the
+object** — a premium consumable that is *spent* on an ordinary item binds that item too
+(`10_systems/GACHAPON.md` §7, amendment **PA-003**). Without that, binding the good is defeated
+by spending it: the consumable is destroyed by the operation that moves its value into a tradable
+equip, and `10_systems/social/TRADING.md` §4 makes enhancement level and affixes travel with the
+item. With it, there is no real-money → `shards` path.
+
+### 2.3 No grind shortcuts
+
+No `exp` boosts, drop-rate boosts, or inventory/storage expansions
+for real money. Default: excluded entirely (Open Questions).
+
+### 2.4 No paid randomness
+
+No gacha/loot-box mechanics for real money; every premium item is a
+direct, priced purchase.
+
+### 2.5 Currency separation
+
+`shards` remain earned in-world only (`10_systems/ECONOMY.md`);
+the premium currency (`gleam`, provisional — §4) never converts to or from `shards` in
+either direction.
 
 ## 3. Revenue streams (direction)
 

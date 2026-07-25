@@ -72,7 +72,7 @@ Cleanse tags (promoted at B gate): `burn_type` · `poison_type` · `chill_type` 
 `kamikaze_burster` · `stationary_turret` · `boss_scripted`
 
 ## Skill effect ops (owner: 10_systems/SKILL_EFFECTS.md)
-`deal_damage` · `apply_status` · `cleanse_status` · `heal` · `restore_essence` ·
+`deal_damage` · `apply_status` · `cleanse_status` · `heal` · `restore_essence` · `recall` ·
 `grant_shield` · `knockback` · `pull` · `dash` · `leap` · `taunt` · `summon_entity` ·
 `passive_stat_bonus` · `on_hit_proc`
 

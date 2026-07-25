@@ -163,16 +163,43 @@ from reading as three rooms of the same fight.
 **Signature mechanic (one per raid).** Beyond the pattern, each raid carries a **signature** — a
 single environmental rule that colors all three of its stages and gives the raid its identity. A
 signature is built from the same fixed verb set plus existing authored shapes
-(`quest_object`/`reactor` interactables, and `moving_platforms` for the orbit); it invents no new
-verb and no new interactable type. The five signatures and the stage line-ups they produce:
+(`quest_object`/`reactor` interactables, and `moving_platforms`); it invents no new verb and no new
+interactable type.
+
+**Scope-down (owner directive).** An earlier revision of this table described signatures the
+authored system set could not express, and this doc's own Open Question worked out why: the beat
+needed a *shared map clock* (a `reactor`'s `respawn_timer_s` starts on harvest, so an untouched
+node has no cycle at all) and a damaging hazard type (no interactable deals damage); the tide
+needed map-wide cycling state, runtime mutation of footholds that
+`15_maps_system/MAP_LAYERS.md` fixes as static, and phase-gated spawning that `10_systems/SPAWN.md`
+§7 explicitly declines to own; the haul needed a status keyed to inventory contents and runtime
+aggro modification, neither of which `10_systems/STATUS_EFFECTS.md` or `10_systems/AI_BEHAVIOR.md`
+models. Only the **orbit** was buildable — and it was the one designed *after* the gap was found.
+
+So the table is scoped to the orbit's shape rather than the other four docs taking additions. Every
+signature is now expressed through the two mechanisms that exist today:
+
+- **`moving_platforms`** (`20_schemas/map.schema.md`; owner `15_maps_system/MAP_TRAVERSAL.md` §5) —
+  `path`/`speed`/`pause_s`/`loop_mode` already give a fixed, learnable, per-node cycle identical
+  every run, with phase offsets authored as differing start waypoints. Its effect is purely
+  **reachability**: no damage, no aggro coupling, no spawn coupling, no map-wide state.
+- **`reactor` / `quest_object`** harvest-and-deposit, with the count feeding the stage objective
+  that `open_condition: stage_objective_complete` already reads.
+
+What each signature keeps is its *identity* — barges, clockwork, braziers, shards, swell — and what
+it loses is the part that needed a system nobody owns. A signature that wants damage-on-a-cycle or
+inventory-keyed status is a proposal to MAP_INTERACTABLES / SPAWN / STATUS_EFFECTS / AI_BEHAVIOR
+through their own channels, not an assertion here.
+
+The five signatures and the stage line-ups they produce:
 
 | Raid | Signature | Stage 1 | Stage 2 | Stage 3 |
 |---|---|---|---|---|
-| `raid_undervault` | **The haul** — carried stage items slow their carrier and draw the vault's wardens; the party must cover whoever is loaded | `map_038` the Sunken Larders — *kill gate* | `map_039` the Flooded Ledger Vaults — *collect-and-deposit* | `map_040` the Grain King's Approach — *puzzle* (simultaneous levers) |
-| `raid_mainspring` | **The beat** — hazards fire on a fixed clockwork cycle, identical every run; the stage is learned, not out-statted | `map_195` the Sundered Cogworks — *puzzle* (plates in beat order) | `map_196` the Flywheel Vault — *collect-and-deposit* | `map_197` the Escapement Antechamber — *kill gate* |
-| `raid_deepfrost` | **The thaw** — ice gates and frozen footing yield only to heat carried brazier to brazier | `map_240` the Sundered Gate — *collect-and-deposit* (embers to braziers) | `map_241` the Frozen Cistern — *puzzle* (melting/refreezing platforms) | `map_242` the Rimewyrm's Antechamber — *kill gate* |
+| `raid_undervault` | **The haul** — the deposit ring is reachable only across barge platforms riding a fixed circuit, so a loaded runner must catch their barge or wait a cycle; the party covers the ring while the carrier is out on the water | `map_038` the Sunken Larders — *kill gate* | `map_039` the Flooded Ledger Vaults — *collect-and-deposit* (barges meet the ring once a cycle) | `map_040` the Grain King's Approach — *puzzle* (simultaneous levers, ≤3 actors) |
+| `raid_mainspring` | **The beat** — the escapement platforms swing on a fixed, phase-staggered clockwork cycle, identical every run; footing exists on the beat and not between, so the stage is learned, not out-statted | `map_195` the Sundered Cogworks — *puzzle* (cross on the beat) | `map_196` the Flywheel Vault — *collect-and-deposit* | `map_197` the Escapement Antechamber — *kill gate* |
+| `raid_deepfrost` | **The thaw** — braziers are `reactor` nodes; each one harvested opens more of the room, and the stage objective is the brazier count, so the party spreads to light and regroups to advance | `map_240` the Sundered Gate — *collect-and-deposit* (embers to braziers) | `map_241` the Frozen Cistern — *puzzle* (lit braziers raise the crossing platforms) | `map_242` the Rimewyrm's Antechamber — *kill gate* |
 | `raid_orrery` | **The orbit** — the shard platforms ride fixed, phase-staggered circuits; standing ground now is open void a beat later, so every route is a question of *when*, and the party is never all in the same phase at once | `map_277` the Outer Gears — *kill gate* (wardens fought where the orbit puts them) | `map_278` the Middle Gears — *puzzle* (actors on separately-phased shards) | `map_279` the Inner Gears — *collect-and-deposit* (orbits meet the deposit ring once a cycle) |
-| `raid_voidtide` | **The tide** — the water level cycles on a timer; footing, reachable ledges, and what spawns all change with it | `map_320` the Sunken Approach — *puzzle* (cross at low tide) | `map_321` the Eclipse Gallery — *kill gate* (spawns per surge) | `map_322` the Last Approach — *collect-and-deposit* (gathered between surges) |
+| `raid_voidtide` | **The tide** — the standing ledges ride a slow vertical circuit, rising and falling like a swell; which ledges are reachable changes through the cycle, and the route home is not the route out | `map_320` the Sunken Approach — *puzzle* (cross on the low swell) | `map_321` the Eclipse Gallery — *kill gate* (fought across a shifting floor) | `map_322` the Last Approach — *collect-and-deposit* (the deposit ledge surfaces once a cycle) |
 
 Map placement is `docs/WORLD_PLAN.md`'s and the map IDs above are cited from it, never minted here.
 `raid_orrery`'s three stage names are the shared open maps' own authored names, not parallel raid-only
@@ -657,43 +684,16 @@ never across a save.
   `15_maps_system/MAP_TRAVERSAL.md` footholds. Each is content; none can be validated by
   `docs/VALIDATION.md` until authored. Flagged rather than guessed per CLAUDE.md Law 4. Owner:
   content pass against this doc's §4 table.
-- **Do the tide/beat signatures need a new interactable param?** §4 asserts every signature is
-  buildable from the existing `quest_object` / `reactor` types with no new param, and the haul and
-  thaw clearly are. The **beat** (a hazard firing on a fixed cycle) and the **tide** (a map-wide
-  water level on a cycle) both imply a *periodic, map-owned* state that
-  `15_maps_system/MAP_INTERACTABLES.md` does not currently model — its `respawn_timer_s` is
-  per-node, not a shared map clock. Either those two signatures are expressed as many
-  independently-timed nodes (works, but drifts out of phase and loses the "learnable" property
-  that is the whole point of the beat), or MAP_INTERACTABLES gains one shared-cycle param. Not
-  resolved here because the owning doc is not this one. Owner:
-  `15_maps_system/MAP_INTERACTABLES.md`, raised by this doc.
-  **Revised after review — the gap is wider than this entry first claimed, and §4's "invents no new
-  interactable type" assertion does not hold.** (a) The **beat**'s stated fallback (many
-  independently-timed nodes) is not merely imprecise, it is *non-functional*: a `reactor`'s
-  `respawn_timer_s` starts on harvest, so an untouched node has no cycle at all — the opposite of a
-  fixed rhythm identical every run. There is also **no interactable type that deals damage**, so a
-  "hazard firing on a cycle" has no representation. (b) The **tide** needs three things nothing
-  owns: map-wide cycling state, runtime mutation of footholds/collision (static per
-  `15_maps_system/MAP_LAYERS.md` / `MAP_TRAVERSAL.md`), and phase-gated spawning — and
-  `10_systems/SPAWN.md` §7 explicitly says wave spawning is a boss's `phases[].added_abilities`, not
-  a SPAWN concept, on stage maps that have no boss. (c) The **haul** was called "clearly buildable"
-  and is not: slow-while-carrying needs a status keyed to inventory contents
-  (`10_systems/STATUS_EFFECTS.md` has no such status) and "draws the wardens" needs runtime aggro
-  modification (`10_systems/AI_BEHAVIOR.md` models aggro as static per-monster tunables). Only the
-  **thaw** is close, and its one plausible gate — `quest_object`'s `required_quest_flag` — cannot be
-  driven, because §3 fixes that repeat clears set no quest flags. Either §4's signature table is
-  scoped down to what the current interactable set can express, or MAP_INTERACTABLES / SPAWN /
-  STATUS_EFFECTS / AI_BEHAVIOR take scoped additions through their own Open-Questions channels.
-  This is a real blocker on authoring the signatures, not a detail.
-  **The fifth signature is the exception, and it is the shape the scope-down would take.** The
-  **orbit** (`raid_orrery`, added) is expressible today with **no** doc addition: it is
-  `moving_platforms` (`20_schemas/map.schema.md`; owner `15_maps_system/MAP_TRAVERSAL.md` §5), an
-  existing *map* field — not an interactable — whose `path`/`speed`/`pause_s`/`loop_mode` already
-  give a fixed, learnable, per-node cycle identical every run, and whose effect is purely
-  reachability (no damage, no aggro, no spawn coupling, no map-wide state). Phase offsets are
-  authored as differing start waypoints, so the drifting-out-of-phase that breaks the beat is the
-  orbit's *feature*. That the one signature designed after this entry was written is also the only
-  buildable one is evidence for the scope-down option over the four-doc-additions option.
+- **Resolved (owner directive).** ~~Do the tide/beat signatures need a new interactable param?~~
+  The owner chose **scope down to what exists** over taking additions through four owner docs. §4's
+  table is rewritten so every signature is expressed with `moving_platforms` and/or
+  `reactor`/`quest_object`, which is the orbit's shape — and the orbit being the one buildable
+  signature, designed after the gap was found, was the evidence for this direction. Each raid keeps
+  its identity (barges / clockwork / braziers / shards / swell) and loses only the part that needed
+  a system nobody owns: shared map clocks, damaging interactables, runtime foothold mutation,
+  phase-gated spawning, inventory-keyed status, runtime aggro modification. None of those are
+  proposed to MAP_INTERACTABLES / SPAWN / STATUS_EFFECTS / AI_BEHAVIOR by this doc; a future
+  signature that wants one goes through that doc's own channel first.
 - **Bonus-room table values (§6.E).** The row shape is fixed here; the bucket assignments
   (`uncommon` for `steady` scrolls, `rare` for `bold`, `epic` for `perilous`) are a first pass
   chosen to mirror `10_systems/SCROLLS.md` §4.1's field-drop ordering. **The node count is now

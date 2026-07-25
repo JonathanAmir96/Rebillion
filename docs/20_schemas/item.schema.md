@@ -330,12 +330,13 @@ items:
   *skills*; no doc says whether consumables share an analogous per-item or shared cooldown, or
   what the number should be. First-pass field only; flagged for `10_systems/ECONOMY.md` or a
   future combat-pacing doc to own.
-- **Scrolls (utility/return) have no representable mechanic.** `10_systems/ITEMS.md` §1 names
-  "scrolls (utility/return)" as a `use` sub-kind (e.g. `item_use_0013` Millbrook Return Scroll,
-  `docs/ID_REGISTRY.md`), but no doc defines a teleport/return mechanic and the task's four
-  permitted `effects` ops (`heal`/`restore_essence`/`cleanse_status`/`apply_status`) cannot express
-  one. This schema allows `effects: []` for such rows rather than inventing a 15th op or a new
-  field; the actual mechanic is unowned and unflagged elsewhere — raised here for the first time.
+- **Resolved (owner directive).** ~~Scrolls (utility/return) have no representable mechanic.~~
+  `10_systems/SKILL_EFFECTS.md` §7.5 mints `recall` — an item-only op, `destination: bind_point`
+  with a channel — and `item_use_0013` now carries it instead of `effects: []`. This entry was
+  right that the gap was unowned and unflagged elsewhere, and it was load-bearing:
+  `00_vision/PILLARS.md` locks the return scroll as the way home ("no free warps"),
+  `10_systems/ECONOMY.md` prices it, `quest_010` awards it, and `docs/WORLD_PLAN.md` makes arc 2's
+  return-travel story depend on it — a shipped, priced, quest-rewarded item that did nothing.
 - **Rarity's mechanical scope on `use`/`etc`.** The task's common-field list requires `rarity` on
   every row, but `10_systems/ITEMS.md` §5 defines its mechanical meaning (affix-line count) only
   for `equip`. For `use`/`etc` this schema treats `rarity` as cosmetic-only; confirm this is

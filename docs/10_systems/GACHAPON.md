@@ -22,32 +22,46 @@ containment guardrails. The prize pool's values are content
 The owner accepted **small** pay-for-convenience, not a pay-to-win economy. Every cap below is
 load-bearing; a change to any of them is a new pillar-amendment decision, not a content-pass tune:
 
-1. **Power ceiling.** Every stat-relevant prize must be obtainable through ordinary play at
-   comparable rates: consumables, emberstones, gear-modification scrolls
-   (`10_systems/SCROLLS.md` SKUs, `item_use_0061`–`0078` — owner-approved as the capsule's
-   "rare hit"), and equipment rolls capped at rarity **`rare`** from the player's existing
-   region pools. **Never** dispensed: `epic`, `legendary`, boss uniques, or any capsule-only
-   stat item. Capsule exclusives are cosmetics only (§5).
-2. **Earnable free.** Tickets flow from the Wayfarer's Charter (both lanes,
-   `10_systems/BATTLE_PASS.md` §5.1) and as a rare world drop — a paying player accelerates
-   pulls, never accesses content others cannot reach.
-3. **Purchase cap.** At most **10 tickets per account per week** may be bought with real money
-   — **account-wide, not per character** (owner amendment **PA-002**, logged in
-   `10_systems/MONETIZATION.md`; `70_integrations/ACCOUNTS_AUTH.md` §2.2's 4 character slots
-   would otherwise make the true bound 40/week). No bulk discounts beyond §6's single small
-   pack bonus; no "limited-time" pressure mechanics, ever.
-4. **Published odds + pity.** The machine's UI displays the full §5 odds table before every
-   pull; the §5 pity guarantee is stated there too.
-5. **No real-money ↔ `shards` bridge.** Tickets can never be bought, sold, traded, or listed
-   for `shards` (§3), and every dispensed prize is **bound on dispense** (§7):
-   **non-vendorable AND never tradable AND never listable** on the market. Vendor value 0
-   alone is not sufficient — **42% of pulls** (gear-modification scrolls 10%, emberstone
-   caches 20%, equipment rolls 12%; §5) are ordinary tradable inventory items, so under
-   vendor-0 only, `10_systems/social/MARKET.md` would let a paying player list them and
-   receive `shards`. That is a player-run real-money → `shards` route, and it defeats this
-   cap just as surely as a vendor would. Both properties are required by PA-001
-   (`10_systems/MONETIZATION.md`); with both, money can never become `shards`, so
-   `10_systems/ECONOMY.md` §1's faucet law is untouched.
+### 1.1 Power ceiling
+
+Every stat-relevant prize must be obtainable through ordinary play at
+comparable rates: consumables, emberstones, gear-modification scrolls
+(`10_systems/SCROLLS.md` SKUs, `item_use_0061`–`0078` — owner-approved as the capsule's
+"rare hit"), and equipment rolls capped at rarity **`rare`** from the player's existing
+region pools. **Never** dispensed: `epic`, `legendary`, boss uniques, or any capsule-only
+stat item. Capsule exclusives are cosmetics only (§5).
+
+### 1.2 Earnable free
+
+Tickets flow from the Wayfarer's Charter (both lanes,
+`10_systems/BATTLE_PASS.md` §5.1) and as a rare world drop — a paying player accelerates
+pulls, never accesses content others cannot reach.
+
+### 1.3 Purchase cap
+
+At most **10 tickets per account per week** may be bought with real money
+— **account-wide, not per character** (owner amendment **PA-002**, logged in
+`10_systems/MONETIZATION.md`; `70_integrations/ACCOUNTS_AUTH.md` §2.2's 4 character slots
+would otherwise make the true bound 40/week). No bulk discounts beyond §6's single small
+pack bonus; no "limited-time" pressure mechanics, ever.
+
+### 1.4 Published odds + pity
+
+The machine's UI displays the full §5 odds table before every
+pull; the §5 pity guarantee is stated there too.
+
+### 1.5 No real-money ↔ `shards` bridge
+
+Tickets can never be bought, sold, traded, or listed
+for `shards` (§3), and every dispensed prize is **bound on dispense** (§7):
+**non-vendorable AND never tradable AND never listable** on the market. Vendor value 0
+alone is not sufficient — **42% of pulls** (gear-modification scrolls 10%, emberstone
+caches 20%, equipment rolls 12%; §5) are ordinary tradable inventory items, so under
+vendor-0 only, `10_systems/social/MARKET.md` would let a paying player list them and
+receive `shards`. That is a player-run real-money → `shards` route, and it defeats this
+cap just as surely as a vendor would. Both properties are required by PA-001
+(`10_systems/MONETIZATION.md`); with both, money can never become `shards`, so
+`10_systems/ECONOMY.md` §1's faucet law is untouched.
 
 ## 2. The machine
 
@@ -129,6 +143,19 @@ Equipment prizes reuse the existing `pool_equip_rNN` roll of the character's cur
   a capsule (`20_schemas/item.schema.md` / `10_systems/INVENTORY.md`, schema-pass addition — Open
   Questions). Combined with §1.5, the capsule adds **no `shards` faucet**
   (`10_systems/ECONOMY.md` §6) and no player-run route from real money into `shards`.
+- **The bind propagates to what the prize is spent on (owner directive).** Binding the prize alone
+  did not close §1.5, because 30% of the pool is *consumables that are destroyed by the operation
+  that moves their value into a different item*: an emberstone is consumed to raise
+  `enhance_level` (`10_systems/ENHANCEMENT.md` §4), a gear-mod scroll is consumed to write an
+  affix line — and `10_systems/social/TRADING.md` §4 makes boss uniques tradeable with
+  "enhancement level and affixes travel with the item". So buy tickets → apply the bound prizes to
+  an unbound tradable equip you already own → list it → receive `shards`. The bound inputs were
+  destroyed and never touched the market; the laundered value did. This is the vendor-0 hole
+  (§1.5) reopened one indirection deeper. **Rule: applying any capsule-dispensed consumable to an
+  item sets that item instance's bind.** The target becomes non-vendorable, untradeable and
+  unlistable from that moment, using the same per-instance mark — no new mechanism. The client
+  must **warn before the apply** ("this will bind the item"), since it is irreversible and the
+  player may prefer an ordinary drop-sourced scroll. An already-bound target is unaffected.
 - All capsule state is `authority: server` (`10_systems/PERSISTENCE.md` §2): pull rolls, pity
   counter, weekly purchase-cap counter (**account-scoped** per §1.3, unlike the per-character
   `capsule_pity` counter; stored as an `account_time_gate` row,

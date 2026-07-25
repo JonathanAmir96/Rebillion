@@ -68,7 +68,33 @@ UA-003 (owner-directed md audit): the `docs/mockups/*.html` wireframes (gameplay
 scene · entry/roster/creation · Millbrook hub · inventory+character windows · world map/travel ·
 raid boss HUD) are referenced from here as **non-binding visual aids** — this spec and
 ART_BIBLE.yaml remain the only binding UI/art law; where a mock-up and this spec differ, the
-spec wins.
+spec wins. · **UA-004** (owner-directed, grill roast): **accessibility floor**, below.
+
+## Accessibility floor (UA-004)
+
+Accessibility had no owner in this tree: three orphan mentions, one designed feature
+(`10_systems/CONTROLS.md`'s fully-rebindable keyboard), and no doc whose scope covered the rest.
+This spec claims it, because it owns the surfaces involved. Four rules, binding on the art and
+coding passes:
+
+1. **Colour is never the only channel.** `10_systems/ELEMENTS.md` §5 makes element identity a
+   palette ramp, and six elements is exactly where colourblind confusion starts; `10_systems/HUD.md`
+   distinguishes Miss / Immune / Heal by tint alone. Every element and every damage-event class
+   therefore carries a **glyph or shape** alongside its hue — on floating text, status icons, and
+   the `boss_bar`. This must land **before** the art pass generates 234 monsters and the ramps
+   lock: retrofitting it means re-deriving palettes and regenerating art.
+2. **Reduced motion.** A player setting that disables screen shake (`10_systems/CAMERA.md` §7),
+   the combo-counter flash (`10_systems/COMBO_SYSTEM.md` §7.1), and toast slide-in. The mock-ups
+   already honour `prefers-reduced-motion`, so the intent existed without a home.
+3. **Damage-number density.** A toggle for floating combat text (all / own only / off) — the
+   accessibility twin of `10_systems/HUD.md`'s open "reduce toast frequency" question.
+4. **Text size is fixed, and that is a stated consequence, not an oversight.**
+   `10_systems/DISPLAY.md` §2 locks integer-only scaling on a 640×360 base and deliberately
+   rejects a fractional escape hatch, so a UI text-scale slider cannot exist without breaking the
+   integer law. The mitigation is the **bitmap font's own legibility at 1×** (this spec's open
+   font choice) plus the largest-integer-factor window rule, not a scale control. If this proves
+   insufficient, it is an `ART_BIBLE.yaml` amendment on the render base — the same constraint
+   `10_systems/WRITING_STYLE.md` §7 flags for string expansion.
 
 ## Open Questions
 

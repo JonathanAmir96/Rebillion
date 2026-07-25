@@ -53,7 +53,9 @@ REGISTRY = {
              "restore_essence", "grant_shield", "knockback", "pull", "dash",
              "leap", "taunt", "summon_entity", "passive_stat_bonus", "on_hit_proc"),
     # owner: item.schema.md restriction of the op registry (use rows only)
-    "use_op": _s("heal", "restore_essence", "cleanse_status", "apply_status"),
+    "use_op": _s("heal", "restore_essence", "cleanse_status", "apply_status",
+                 # SKILL_EFFECTS §7.5 — item-only; the return scroll's mechanic
+                 "recall"),
     # owner: 10_systems/SKILL_SYSTEM.md (GLOSSARY Skill targeting)
     "targeting": _s("melee_arc", "line", "projectile", "aoe_circle", "self", "party"),
     # owner: 40_assets/ANIMATION_STATES.md (GLOSSARY Animation states)

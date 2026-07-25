@@ -133,6 +133,28 @@ size-class scaling table, and hitstun; this op declares **intent + base displace
 (`10_systems/COMBAT_FORMULA.md` §11); `boss`-size targets are knockback-immune there. **Scales:**
 displacement by target size class (that doc), not by an offense stat.
 
+## 7.5 `recall`
+
+The 15th op, and the only one authored for an **item** rather than a skill. It exists because
+`00_vision/PILLARS.md` locks "home by the Millbrook Return Scroll or a paid coach — there are no
+free warps", `10_systems/ECONOMY.md` prices that scroll, `quest_010` hands one out, and
+`docs/WORLD_PLAN.md` makes arc 2's entire return-travel story lean on it — while no doc anywhere
+defined a teleport mechanic. `10_systems/SCROLLS.md` §1 explicitly disowns utility/return scrolls,
+and `20_schemas/item.schema.md` authored `item_use_0013` with `effects: []` and a comment saying no
+permitted op could express it. It was a shipped, priced, quest-rewarded item that did nothing.
+
+| Param | Type | Notes |
+|---|---|---|
+| `destination` | enum | `bind_point` only. The character's bind point (`10_systems/DEATH_PENALTY.md` §4) — never an arbitrary map, so this mints no fast-travel network |
+| `cast_time_s` | float | Channel the player must stand still through; interrupted by taking damage or moving. First-pass 3.0 |
+
+Rules. **Never usable in combat** (the in-combat flag, `10_systems/COMBAT_FORMULA.md` §16), inside
+an `arena`, or inside a raid instance — those have their own exits and this must not become a wipe
+escape. Server-adjudicated like any other destination change, and it writes `current_map` through
+`10_systems/PERSISTENCE.md` §2.2's location row. The pillar holds because the scroll is a **priced,
+consumed item**, not a free warp: it costs `shards` at a vendor or a quest reward to obtain, and
+one use destroys it.
+
 ## 8. `pull`
 
 Mirror of `knockback`: draws a hostile toward the caster/point, **or** pulls the **caster** to a

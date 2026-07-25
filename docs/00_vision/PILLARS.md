@@ -57,7 +57,10 @@ would read as another game's asset, term, or map is out — homage yes, clone ne
   dispense limited, ordinary-play-obtainable power (equip rolls ≤ `rare`, gear-modification
   scrolls, emberstones) under hard caps: tickets earnable free, weekly purchase cap,
   published odds with pity, and no real-money→`shards` bridge. Everything else in MON-001
-  stands, including no purchased exclusive power.
+  stands, including no purchased exclusive power. **Tightened by PA-003** (owner): the bind
+  follows the value — applying a capsule-dispensed consumable binds the item it is applied to,
+  closing the route where a bound emberstone or scroll is *spent* into a tradable equip and its
+  `enhance_level`/affixes are then sold for `shards`.
 - No rule text inside content files; content holds values and references only.
 - No silent invention: unknown token, rule, or number → Open Question, not a guess.
 
@@ -67,4 +70,9 @@ would read as another game's asset, term, or map is out — homage yes, clone ne
   "no pay-to-win"; cosmetic-only monetization direction fixed in
   10_systems/MONETIZATION.md. **PA-001**, owner — one bounded exception to
   MON-001 §2.1/§2.3/§2.4 for the Cogwork Capsule gacha SKU; caps live in
-  10_systems/GACHAPON.md §1, and changing any cap is a new amendment, not a tune.)
+  10_systems/GACHAPON.md §1, and changing any cap is a new amendment, not a tune.
+  **PA-002**, owner, 2026-07-24 — the purchase cap becomes account-wide (10/week, not
+  10/character/week, which 4 character slots had made 40). **PA-003**, owner — the bind
+  propagates to the target of a capsule consumable; PA-001 bound the prize but not the value it
+  was spent into, which left §2.2's "no real-money → `shards` path" false. Both tighten PA-001
+  and loosen nothing.)

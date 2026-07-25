@@ -66,6 +66,7 @@ both sides to their normal inventory state untouched.
 | A one-off `item_etc` minted solely for a quest's `collect` step (`10_systems/QUESTS.md` §3.1, first bullet) | **No** — hardcoded, never offerable, regardless of any other flag. |
 | An ordinary shared regional material a quest also targets (`10_systems/QUESTS.md` §3.1, first bullet) | Tradeable — it is an ordinary `etc` item with independent vendor/trade value; a quest wanting some of it does not revoke that (`10_systems/QUESTS.md` §3.1 already confirms non-questers loot/use the same material normally). |
 | Any item dispensed by the Cogwork Capsule, and capsule tickets (`10_systems/GACHAPON.md` §3/§7) | **No** — bound on dispense by owner amendment PA-001 (`10_systems/MONETIZATION.md`). The same SKU obtained from an ordinary drop stays tradeable, so this is a per-instance mark, not an item-definition rule (Open Questions). |
+| Any item a capsule-dispensed **consumable was applied to** — an equip enhanced with a capsule emberstone, or carrying an affix line written by a capsule scroll (`10_systems/GACHAPON.md` §7) | **No** — the bind **propagates to the target**. Without this, binding the prize is defeated by spending it: the consumable is destroyed by the very operation that moves its value into a tradable item, and the row above makes enhancement level and affixes travel with that item. Per-instance, irreversible, and warned before the apply. |
 | Other ordinary `equip`/`use`/`etc` items | Tradeable by default. |
 | `shards` | Always tradeable, subject to the receiving wallet cap (§3). |
 

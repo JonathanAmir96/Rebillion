@@ -214,7 +214,30 @@ rules and names the fields the kind needs:
 - **Spawns:** `longship_deck` (deck boarding) and `longship_dock` (destination-pier arrival) are
   reserved per §2.
 
-### 8.4 Server authority, no combat
+### 8.4 Steerage — nobody is stranded by a fare
+
+A character with `shards` below the fare and **no ungated free route** to their bound region is
+granted a free **steerage passage** on the next scheduled sailing to the nearest port that restores
+one. It is not a discount and not a choice: it appears only when the alternative is a character
+that cannot move.
+
+Without it the far isles are a one-way trip, by the composition of four rules that are each
+individually fine. `10_systems/ECONOMY.md` §7.2 waives the **first** crossing after the Lv 40
+advancement, so a character arrives at Voidshore with 0 `shards`. `docs/WORLD_PLAN.md`'s arc-2 edge
+table gives Voidshore **only** longship edges — the one free route, the Deepway, lands on Frostpeak.
+The return leg is *ungated* but not free (§8.2's fare row). And resting at the arrival inn — the
+obvious thing to do on arrival — silently rebinds them there
+(`15_maps_system/MAP_INTERACTABLES.md` §7), so death now respawns them on the isle too. Local mobs
+are Lv 66–80 against a Lv 40 character, whom `10_systems/COMBAT_FORMULA.md` §9's dampener puts at
+×0.20 outgoing and ×1.00 incoming, so farming the fare is not a recovery path. The character is
+finished, and no GM unstick tool exists anywhere in this tree.
+
+This mirrors §7.2's own free-first-crossing precedent: the fare is a sink on *travel*, never a lock
+on *play*. `10_systems/ITEMS.md`'s `item_use_0013` recall scroll (`10_systems/SKILL_EFFECTS.md`
+§7.5) is the ordinary answer and this is the floor beneath it, for the character who has neither
+scroll nor fare.
+
+### 8.5 Server authority, no combat
 The sail is server-authoritative (`10_systems/PERSISTENCE.md`, matching the solo-with-server-boundary
 build): departure timing, in-transit state, and arrival placement resolve server-side. The deck
 carries no monster spawns and no `10_systems/SPAWN.md` zones at launch — it is a social interlude,
