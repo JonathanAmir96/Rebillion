@@ -12,8 +12,10 @@ contract — exactly as the phase briefs in docs/60_agents/ sequence it.
 feature implementation inside an established pattern → **Sonnet**; boilerplate scenes,
 resource stubs, test scaffolds → **Haiku**.
 
-**Owns (coding pass only):** the future game repository. In THIS docs repo it owns
-nothing — it reads.
+**Owns (coding pass only):** the Godot project in this repo — `autoload/`, `entities/`, `systems/`,
+`components/`, `ui/`, `maps/`, `tests/` per the standards' project structure. It **reads** `docs/`
+and never edits it: a rule that looks wrong is an Open Question for the owning doc, not a
+code-side workaround.
 
 **Reads first:** ENGINEERING_STANDARDS.md top to bottom, the phase brief assigned,
 the schemas its feature loads, the system docs those schemas cite.

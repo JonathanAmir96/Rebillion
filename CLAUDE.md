@@ -1,9 +1,13 @@
 # CLAUDE.md — Working Rules for This Repository
 
-Rebillion is a **design-documentation tree** for a 2D side-scrolling MMORPG platformer
-(Godot 4.3+ target). This run produces docs + machine-loadable YAML content only — no game
-code, no generated art. Read `README.md` for the tree map and the `memory/` Memory Bank for
-current generation state.
+Rebillion is the **single repository** for a 2D side-scrolling MMORPG platformer (Godot 4.3+
+target). It holds the design-documentation tree under `docs/` and — per owner directive — the
+game code and generated art that implement it: the Godot project and the server land here at the
+coding pass, in the structure `docs/30_engineering/ENGINEERING_STANDARDS.md` fixes. **There is no
+separate game repo.** `docs/` stays the source of truth; code and art are built against it, never
+the reverse — a rule that looks wrong from the code side is an Open Question for the owning doc,
+not a code-side workaround. Read `README.md` for the tree map and the `memory/` Memory Bank for
+current state.
 
 ## Laws (apply to every edit, human or agent)
 

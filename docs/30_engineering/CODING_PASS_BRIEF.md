@@ -68,8 +68,10 @@ runtime loads `.tres` only. The concrete step:
    filename so `Database` can index by ID without parsing.
 3. **`Database` validates references on load** and hard-errors on a broken ref, mirroring
    VALIDATION check 2. A broken reference must never reach gameplay as a silent `null`.
-4. The conversion is **one-way and reproducible**: YAML is the source of truth, `.tres` is a build
-   artifact, and `.tres` files are **gitignored**. Never hand-edit a `.tres`.
+4. The conversion is **one-way and reproducible**: YAML is the source of truth and `.tres` is a
+   build artifact — but a *committed* one, living in `data/` (see this doc's Open Questions), so a
+   fresh checkout is runnable and a content regression shows up in review. Never hand-edit a
+   `.tres`; regenerate it.
 
 Do not write a runtime YAML parser. The whole point of the build step is that shipping builds never
 see YAML.

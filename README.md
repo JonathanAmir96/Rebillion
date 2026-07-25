@@ -1,8 +1,11 @@
 # Rebillion — Design Documentation Tree
 
-Design docs, schemas, and machine-loadable YAML content for **Rebillion**, a 2D side-scrolling
-MMORPG-style platformer (Godot 4.3+ target). Generated per the master brief in `GENERATE.md`
-(kept outside this repo); this tree is the single source of truth for a later coding pass.
+The **single repository** for **Rebillion**, a 2D side-scrolling MMORPG-style platformer
+(Godot 4.3+ target): the design tree under `docs/`, and — per owner directive — the game code,
+server, and generated art that implement it, which land here at the coding pass rather than in a
+separate game repo (`CLAUDE.md`). The design tree was generated per the master brief in
+`GENERATE.md` (kept outside this repo) and is the source of truth everything else is built
+against.
 
 Start here:
 

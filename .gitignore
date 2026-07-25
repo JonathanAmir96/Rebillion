@@ -7,3 +7,8 @@ wiki/
 # Per-wave generation reports. Untracked on purpose — they duplicated `git log`
 # and rotted. The directory may exist locally for reference; it never lands.
 docs/wave_reports/
+
+# Godot's editor cache, per ENGINEERING_STANDARDS.md's VCS clause. Note what is NOT
+# ignored: `data/*.tres` is a committed build artifact (CODING_PASS_BRIEF.md §2) and
+# `export_presets.cfg` is committed too (BUILD_DISTRIBUTION.md §1.4).
+.godot/

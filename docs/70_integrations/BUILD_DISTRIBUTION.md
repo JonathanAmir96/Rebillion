@@ -4,20 +4,23 @@ References: docs/00_vision/GLOSSARY.md, docs/00_vision/SCOPE.md, docs/VALIDATION
 docs/10_systems/PERSISTENCE.md, docs/30_engineering/ENGINEERING_STANDARDS.md,
 docs/60_agents/roles/ROLE_INTEGRATION_ENGINEER.md, README.md
 
-Owner doc for **how a future Godot build of Rebillion gets from this design tree's committed
-content to a signed, patchable artifact on a player's machine**. This run ships no code and no
-CI (`docs/00_vision/SCOPE.md`); everything below is a design the coding-pass engineer estimates
-and implements against a real game project repo that does not exist yet. It does not re-derive
+Owner doc for **how a Godot build of Rebillion gets from this repo's committed content to a
+signed, patchable artifact on a player's machine**. The Godot project lives in **this repo**
+(`CLAUDE.md`, owner directive) and is not written yet, so everything below is a design the
+coding-pass engineer estimates and implements against it. Content CI already runs here
+(`.github/workflows/validate.yml` gates `docs/VALIDATION.md`); the export and signing half of the
+pipeline is what remains unbuilt. It does not re-derive
 save data ownership (`docs/10_systems/PERSISTENCE.md` owns that) or content validity
 (`docs/VALIDATION.md` owns that) — it only says how those pieces get built, versioned, and
 delivered.
 
 ## 1. Build pipeline concept
 
-Source of truth for the pipeline is a **future game project repo** (not this one), which vendors
-or submodules this design tree read-only and layers `20_schemas/*` Resource classes,
-`30_engineering/ENGINEERING_STANDARDS.md` project structure, and engine code on top. This repo
-is never built directly; it is an input.
+The pipeline builds **this repo**. `docs/` is the design source of truth; the Godot project sits
+alongside it at the root in the `30_engineering/ENGINEERING_STANDARDS.md` project structure,
+layering `20_schemas/*` Resource classes, engine code, and generated art on top of the content in
+`docs/50_content/`. One repo, one commit hash per build — there is no vendored-submodule split and
+nothing to keep in sync across two histories.
 
 Pipeline shape, high level:
 
@@ -28,12 +31,12 @@ Pipeline shape, high level:
    there is no "build with warnings" path for validation failures.
 2. **Content conversion** — validated YAML is converted to `.tres` Resource files (a build-time
    tool script per ENGINEERING_STANDARDS.md's data layer, not a runtime step).
-3. **Design-tree version pin** — the build records the exact commit hash of this design-doc tree
-   that its packed content was generated from, alongside the game project repo's own commit. This
-   pin is metadata only (embedded in the build manifest, not gameplay-readable) so any bug report
-   or content discrepancy can be traced to an exact doc-tree state, even after this tree moves on.
-4. **Engine export** — CI runs Godot's export pipeline per platform using export presets
-   maintained in the game project repo (out of this tree's scope to author).
+3. **Source version pin** — the build records the exact commit hash it was built from. Because
+   design, content, code, and art share one repo, that single hash pins all four, so any bug report
+   or content discrepancy traces to an exact tree state even after the repo moves on. The pin is
+   metadata only (embedded in the build manifest, not gameplay-readable).
+4. **Engine export** — CI runs Godot's export pipeline per platform using export presets committed
+   alongside the Godot project, authored at the coding pass.
 5. **Signing** — each platform artifact is signed with the appropriate platform credential
    (code-signing certificate for Windows/macOS; storefront-managed signing where the storefront
    requires it) before upload.
@@ -134,7 +137,7 @@ must design operational fallbacks for, not a working runbook itself.
 
 | Dependency | Failure mode if unavailable | Implemented when |
 |---|---|---|
-| CI provider (build/export runner) | No new artifacts can be produced or validated; last-known-good artifact on each channel keeps serving players unaffected | The game project repo exists and a CI provider is chosen (Open Question) |
+| CI provider (build/export runner) | No new artifacts can be produced or validated; last-known-good artifact on each channel keeps serving players unaffected | The Godot project is committed and an export/signing CI provider is chosen (Open Question) |
 | Code-signing authority/certificate | Unsigned builds may trigger OS/storefront security warnings or be rejected outright at upload; existing signed artifacts are unaffected | A signing certificate is procured for the platform(s) in active use |
 | Storefront upload/review API | New builds cannot reach players on that storefront until the outage/review clears; other channels/storefronts unaffected if multi-target | A storefront is selected and its publishing API/tooling is integrated (§4 Open Question) |
 | Design-tree repo (this repo, as a build input) | Content ingest (§1.1) cannot pull a newer pin; the build continues against its last successful pin | Always available today; risk is process (wrong commit pinned), not infrastructure |
