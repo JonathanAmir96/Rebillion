@@ -52,6 +52,21 @@ BULLET = re.compile(r"^[ \t]*[-*] .*(?:\n(?![ \t]*[-*] |#).*)*", re.M)
 # is not read as a file.
 CITED = re.compile(r"`([\w.-]+(?:/[\w.-]+)*\.(?:md|ya?ml|json|py|gd|tscn|tres))`")
 
+# A ruling may cite a path *because* the file deliberately does not exist — "no
+# `player.schema.md`", "`cosmetics.yaml` stays reserved". Rewording those to satisfy the
+# check would delete the information the ruling carries, so a citation its own sentence
+# negates is skipped. Two of these are anchored to the cited path itself (%s), which is why
+# the pattern is built per citation rather than compiled once.
+NEGATED = (r"\bno\s+`%(p)s`|\bwhen\s+`%(p)s`\s+exists"
+           r"|not\s+exist|never\s+written|\bremoved\b|\breserved\b|\bunauthored\b"
+           r"|\bowed\b|\bdeliverable|outside\s+this\s+repo|future\s+home")
+
+# Sentence scope for that negation, and only sentence scope: a negation three sentences
+# away is about some other file, and honoring it would suppress real breakage. Deliberately
+# has no abbreviation table — over-splitting only ever makes the check stricter, and a
+# splitter that under-splits is the one that hides a dangling path.
+SENTENCE_END = re.compile(r"(?<=[.!?])[*_)\]]*\s+")
+
 # The markers the tree already uses to flag an unresolved item in prose. Short and literal
 # on purpose: anything trying to detect uncertainty semantically drowns in false positives
 # across 236k words. \s+ between words because a flag routinely wraps across a line break.
@@ -112,6 +127,30 @@ def scan_files(root):
     return owned, extra
 
 
+def sentence_of(text, pos):
+    """The sentence of `text` containing offset `pos`."""
+    start, end = 0, len(text)
+    for m in SENTENCE_END.finditer(text):
+        if m.end() <= pos:
+            start = m.end()
+        else:
+            end = m.start()
+            break
+    return text[start:end]
+
+
+def dangling(flat, names):
+    """Cited paths in one bullet that resolve to nothing and are not negated in place."""
+    for m in CITED.finditer(flat):
+        cite = m.group(1)
+        if os.path.basename(cite) in names:
+            continue
+        if re.search(NEGATED % {"p": re.escape(cite)},
+                     sentence_of(flat, m.start(1)), re.I):
+            continue
+        yield cite
+
+
 def open_questions(root=REPO):
     """Return (findings, files scanned): [(relative path, problem)] for the whole tree."""
     out = []
@@ -131,8 +170,8 @@ def open_questions(root=REPO):
                 flat = " ".join(b.split())
                 if not CLOSED.search(flat):
                     out.append((rel, flat))
-            for cite in CITED.findall(body):
-                if os.path.basename(cite) not in names:
+                # per bullet, not per section: it bounds the sentence window to one ruling
+                for cite in dangling(flat, names):
                     out.append((rel, "resolved into a file that does not exist: %s" % cite))
     return out, len(owned) + len(extra)
 
@@ -181,6 +220,16 @@ text
 - **Resolved — owned by a new `70_integrations/NOPE.md`.**
 - **Resolved — see `docs/nested.md`.**
 """,
+    # a citation negated in its own sentence is a ruling, not a deferral; the same words a
+    # sentence away are about some other file and must not suppress the real breakage
+    "docs/negated.md": """# G
+## Open Questions
+- **Resolved — no `20_schemas/player.schema.md`.** Player data lives in GameState.
+- **Resolved — `cosmetics.yaml` stays reserved.** It lands with the first batch.
+- **Resolved — `50_content/gacha/pool.yaml` is owed at the content pass.**
+- **Resolved — `30_engineering/GONE.md` was removed.** Its replacement is
+  `70_integrations/ALSO_GONE.md`, which owns the contract now.
+""",
     # a flag in the body, wrapped across a line break, vs. the same word inside a section
     "docs/prose.md": """# P
 ## Open Questions
@@ -218,7 +267,14 @@ def selftest():
                    " 70_integrations/NOPE.md" in h for h in hits), hits
         # a citation that does resolve is not a finding, and neither is a closed bullet
         assert not any("nested.md`" in h for h in hits), hits
-        assert len(found) == 4, hits
+        # both polarities of the negation discriminator. A discriminator with only the
+        # positive test is how this check quietly stops checking.
+        for cleared in ("player.schema.md", "cosmetics.yaml", "pool.yaml", "GONE.md."):
+            assert not any("negated.md :: resolved into" in h and cleared in h
+                           for h in hits), (cleared, hits)
+        assert any("negated.md :: resolved into a file that does not exist:"
+                   " 70_integrations/ALSO_GONE.md" in h for h in hits), hits
+        assert len(found) == 5, hits
 
         # the body flag is caught across its line break; the same word inside the
         # section is not, and neither is the `## Open Questions` heading itself
