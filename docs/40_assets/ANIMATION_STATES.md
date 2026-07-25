@@ -73,13 +73,13 @@ this doc owns).
 These 9 numbers are `meta.status: locked` (owner Agent-3) in `40_assets/ART_BIBLE.yaml` — this doc
 cites them and does not restate the reasoning behind any figure.
 
-### 2.2 Proposed extensions (3 states — pending Agent-3 blessing, NOT locked)
+### 2.2 Extension budgets (3 states — **blessed, amendment AB-003**)
 
-`40_assets/ART_BIBLE.yaml` `animation.frame_budgets` predates 3 of this doc's 12 tokens. Since that
-file is locked and outside this doc's file ownership, the following is a **proposal**, not a
-ruling — flagged for Agent-3 to bless and land as an `40_assets/ART_BIBLE.yaml` `amendments[]`
-entry (the file's `amendments[]` list already holds entry AB-001) before the content pass authors assets
-against them:
+`40_assets/ART_BIBLE.yaml` `animation.frame_budgets` predated 3 of this doc's 12 tokens. The
+budgets below were this doc's proposal; the owner blessed them **unchanged** and they now sit
+in that file's `animation.frame_budgets` under amendment **AB-003**. They are canon — the
+content pass and the art pass may author against them, and
+`70_integrations/ART_GENERATION_RUNBOOK.md` §5's hold on these three states is lifted:
 
 | Token | Proposed budget | Rationale |
 |---|---|---|
@@ -87,7 +87,7 @@ against them:
 | `phase_shift` | 4–6 | An authored transition beat, not a hit reaction — budgeted like `attack`/`cast`/`die` rather than the terser `telegraph`/`hit`, long enough to read as a distinct event across an invulnerable window (`10_systems/STATUS_EFFECTS.md` §1). |
 | `spawn` | 3–5 | Between `telegraph`'s terseness and `attack`/`cast`'s full budget — an entrance beat needs to read clearly (`10_systems/SPAWN.md` §6's "something dangerous just arrived") without the frame count of a full action clip. |
 
-This is a first-pass proposal only; see Open Questions.
+Blessed as proposed (AB-003); the rationale column is the reasoning the owner adopted.
 
 ## 3. Interrupt rules
 
@@ -242,13 +242,12 @@ Examples: `mob_010_telegraph_00`, `mob_010_telegraph_01` (a 2-frame clip, within
 
 ## Open Questions
 
-- **Extension budgets need Agent-3's blessing.** The proposed `telegraph` [2,3], `phase_shift`
-  [4,6], and `spawn` [3,5] frame budgets (§2.2) are this doc's first-pass proposal only —
-  `40_assets/ART_BIBLE.yaml` is locked and outside this doc's file ownership, so these three cannot
-  be treated as canon until Agent-3 blesses them and lands them in that file's own `amendments[]`
-  list (which already contains entry AB-001, for the terrain-model change — not these three). The
-  content pass should not author `telegraph`/`phase_shift`/`spawn` frame counts against these numbers until
-  that happens.
+- **Resolved (owner directive, amendment AB-003).** ~~Extension budgets need Agent-3's
+  blessing.~~ `telegraph` [2,3], `phase_shift` [4,6] and `spawn` [3,5] are blessed **unchanged**
+  into `40_assets/ART_BIBLE.yaml` `animation.frame_budgets`. §2.2 is canon; the content and art
+  passes may author against it. This closed a deadlock: `docs/VALIDATION.md` §6 hard-requires
+  elites/bosses to declare `telegraph` while `70_integrations/ART_GENERATION_RUNBOOK.md` §5
+  forbade generating it, with 56 minted entities on both sides.
 - **`20_schemas/monster.schema.md` rule 8 needs reconciling with this doc on three points**, now
   that `40_assets/ANIMATION_STATES.md` has landed as the "authority on the full per-class set" that
   rule 8 itself deferred to: (a) it gates `phase_shift`'s presence on

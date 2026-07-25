@@ -32,6 +32,17 @@ MAP_TRAVERSAL.md — no per-map reimplementation. Logic state requests animation
 client/server tags), Database (content lookups), SceneManager (transitions), optional Audio/Input.
 Scene-local systems (spawn, loot) are nodes in the map scene so they reset on map change.
 
+**Save migration (ES-004):** `save_version` is an integer starting at **1**. Migrations are an
+ordered list of **pure** `v(n) -> v(n+1)` functions — dict in, dict out, no node access, no
+`Database` lookups, no side effects — and load runs them in sequence from the file's version to
+the build's. Rules: every version bump ships its migration **in the same commit** that changes the
+shape; the facade **refuses to write** a save before the identity migration for the current
+version exists; an unknown *future* `save_version` refuses to load rather than truncating
+(`10_systems/PERSISTENCE.md` §8); an unrecognized *field* is a migration bug, never ignorable
+input. Autosave writes to `slot_N.tmp` and **atomically renames**, so a truncated write can never
+destroy the previous good save. Migrations are the one place a fixture test is mandatory: one
+round-trip per version step.
+
 **Combat:** all damage math in a pure stateless `CombatMath` class (numbers in, numbers out, no
 node access) implementing COMBAT_FORMULA.md — the only place the formula exists, so it can move
 server-side untouched. Hurtbox/Hitbox are Area2D; nodes decide *when* (frame events), CombatMath
@@ -42,7 +53,7 @@ decides *how much*. All randomness through one seeded RNG service (server-verifi
 over polling; gameplay in `_physics_process`, visuals in `_process`; sleep off-screen mobs with
 VisibleOnScreenEnabler2D; one TileMapLayer stack per map per MAP_LAYERS.
 
-**Pixel rendering (match SPRITE_PIPELINE/SPRITESHEET_SPEC):** Default Texture Filter = Nearest;
+**Pixel rendering (match SPRITESHEET_SPEC):** Default Texture Filter = Nearest;
 per-texture Filter OFF / Mipmaps OFF / Fix Alpha Border ON; enable 2D pixel snapping; integer
 window scaling; **pivot = feet-center**; pixel-snapped camera.
 
@@ -71,7 +82,17 @@ and the `life` token. · ES-002 (owner-directed md audit): added the closing
 structural conformance only, no standard changed. · ES-003 (owner directive "the
 wave reports should not be part of the repository"): dropped ES-001's citation of the
 now-removed per-wave report directory. Provenance for that fix is the commit history; the
-amendment's substance is unchanged and no standard was touched.
+amendment's substance is unchanged and no standard was touched. · **ES-004**
+(owner-directed, grill roast): `SPRITE_PIPELINE` struck from the pixel-rendering citation — it
+names a doc that has never existed in the tree, leaving `40_assets/SPRITESHEET_SPEC.md` to
+self-appoint as its satisfier (that doc's Open Questions said so explicitly). The name is
+**retired tree-wide**; where `40_assets/ART_BIBLE.yaml`'s AB-001 `followup` uses it, read
+`SPRITESHEET_SPEC`. No standard changed. · **ES-005** (owner-directed, grill roast): the
+**save-migration framework**'s minimum shape is fixed above. `10_systems/PERSISTENCE.md` §8
+delegated it here and this file had never mentioned `migration` or `save_version`, while every
+save written before the framework existed would have to be migrated by it — an ordering hazard
+that bricks early-tester characters at the first schema change. Shape only; the concrete
+migrations remain coding-pass work.
 
 **Definition of Done:** data-driven, typed, tested, validates, respects client/server boundary,
 uses only GLOSSARY tokens, no `push_error` on load, Open Questions resolved or logged.

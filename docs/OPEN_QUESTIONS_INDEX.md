@@ -4,15 +4,16 @@
 adds or answers Open Questions. Bullets already marked resolved or struck through are
 excluded; this file is the *live* backlog only.
 
-Live open questions: **507** across **96** owner docs.
+Live open questions: **533** across **98** owner docs.
 
 | Bucket | Count | Meaning |
 |---|---|---|
-| `BLOCKS-CODE` | 47 | A rule or number the coding pass needs before it can implement the system. |
-| `BLOCKS-CONTENT` | 44 | Needed before more content can be authored. |
+| `BLOCKS-CODE` | 50 | A rule or number the coding pass needs before it can implement the system. |
+| `BLOCKS-CONTENT` | 47 | Needed before more content can be authored. |
 | `BLOCKS-ART` | 52 | Needed before the PixelLab art pass. |
-| `OPEN-DESIGN` | 267 | A real design decision nobody has made yet. |
-| `TUNE` | 87 | First-pass number, retune from playtest. Never blocking. |
+| `OPEN-DESIGN` | 1 | A real design decision nobody has made yet. |
+| `UNTRIAGED` | 292 | **No probe matched — nobody has read these.** Not a category; a to-do. |
+| `TUNE` | 81 | First-pass number, retune from playtest. Never blocking. |
 | `FUTURE-ARC` | 10 | Beyond the authored Lv 1–82 arcs. Out of scope this run. |
 
 Buckets are a mechanical keyword guess refined by a reviewed override list in the script.
@@ -123,10 +124,12 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/10_systems/social/GUILD.md`
 
+- **Crest shape enum vocabulary — resolved:** the enum (`heater`/`round`/`banner`/`diamond`/`crest_ornate`, §5) is canonical in `00_vision/GLOSSARY.md` under "Guild crest shapes"; the 24-symbol list remains owned by `40_assets/UI_ART_SPEC.md`.
 - Which 40_assets doc owns the crest color palette (`40_assets/ART_BIBLE.yaml` vs `40_assets/UI_ART_SPEC.md`) is undecided.
 
 ### `docs/15_maps_system/MAP_LAYERS.md`
 
+- Whether one tileset per biome is visually sufficient for a region's more different sub-areas (e.g., Sunken Depths' ruin-halls vs. open trenches) is `40_assets/ART_BIBLE.yaml`'s call, not resolved here.
 - Parallax factor ranges (§1) are first-pass guidance; exact per-map values are an authoring choice within the stated bands, not individually validated here.
 - Whether `docs/VALIDATION.md` should mechanically check that every map's `tileset_id` matches its region's biome key (§4) is a proposal for that doc's owner, not decided here.
 
@@ -148,7 +151,6 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/40_assets/ANIMATION_STATES.md`
 
-- **Extension budgets need Agent-3's blessing.** The proposed `telegraph` [2,3], `phase_shift` [4,6], and `spawn` [3,5] frame budgets (§2.2) are this doc's first-pass proposal only — `40_assets/ART_BIBLE.yaml` is locked and outside this doc's file ownership, so these three cannot be treated as canon until Agent-3 blesses them and lands them in that file's own `amendments[]` list (which already contains entry AB-001, for the terrain-model change — not these three). The content pass should not author `telegraph`/`phase_shift`/`spawn` frame counts against these numbers until that happens.
 - **Player has no registered `entity_id` or content schema.** `40_assets/ART_BIBLE.yaml` `export_contract.frame_naming` needs `{entity_id}_{state}_{NN}` for the player exactly as it does for `mob_NNN`/`npc_NNN`, but no ID prefix exists for the player character anywhere in the tree (`00_vision/GLOSSARY.md`'s ID-prefix list has none) and no `player.schema.md` exists. Consequently the player row in §5 is a spec for the coding pass (`30_engineering/ENGINEERING_STANDARDS.md`, `60_agents/`), not a content-pass `animation_states`-field check the way `docs/VALIDATION.md` check 6 currently runs for monsters — flag whether the player needs its own schema/ID block, or whether the job-line tokens (`bulwark`/`keeneye`/`weaver`/`flicker`) double as the export `entity_id`.
 - **No evade/dodge visual (owner request).** A monster's successful `evasion` roll (`10_systems/COMBAT_FORMULA.md` §13 stat; the owner's "monsters have a % to dodge") currently has **no dedicated clip** — the 12-state set is closed, so the miss is presentation-only (floating-text feedback is `10_systems/HUD.md`'s domain). If evasive monsters (e.g. high-`evasion` Flicker-flavored mobs) should visibly sidestep, that is a 13th state (`evade`) or a reuse rule (e.g. play `hit` mirrored without flinch frames) — either way it is this doc's closure to amend, with a frame budget needing Agent-3's ART_BIBLE blessing like the other extension states. Not decided here; `animation_notes` (`20_schemas/monster.schema.md` rule 11) must not describe an evade clip until it is.
 
@@ -173,11 +175,11 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - Whether `_impact` bursts should be shareable library clips (one generic per element, reused across skills) instead of per-skill ids is an art-pass economy call; per-skill ids stay the default — a shared library would be proposed here as a reserved `fx_<element>_impact` family first.
 - Exact fx canvas sizes per clip family (vs the entity `size_class` cells, `40_assets/SPRITESHEET_SPEC.md` §4) are an art-pass decision; nothing in this doc fixes pixel dimensions.
+- **Player atlas linkage — largely resolved by the compositing wave.** `40_assets/CHARACTER_COMPOSITING.md` §6 fixes the export half of the old gap: player frames are named by **part** ids (`style_*` / `item_equip_NNNN`), each part its own `40_assets/SPRITESHEET_SPEC.md` atlas — so fx clips (§2) overlay the composited stack and never resolve to rows of a (nonexistent) monolithic player sheet. Still open there, and therefore still open here: the player-schema half, and where fx-clip sheets themselves pack (single-strip vs. state-row atlases) — an art-pass call alongside the canvas-size question above.
 
 ### `docs/40_assets/SPRITESHEET_SPEC.md`
 
 - **`ENGINEERING_STANDARDS.md`'s "SPRITE_PIPELINE/SPRITESHEET_SPEC" citation names two docs.** Only this file exists in the tree; whether `SPRITE_PIPELINE` is an alternate/legacy name for this same doc, or a distinct, not-yet-authored companion (e.g., the frames→atlas build tooling of §1, as opposed to this doc's static contract), is unconfirmed. This doc treats itself as satisfying that citation; flagged for `ENGINEERING_STANDARDS.md`'s owner to reconcile the name.
-- **Telegraph/phase_shift/spawn budgets are still proposed, not blessed.** `40_assets/ANIMATION_STATES.md` §2.2's three frame-count ranges are pending Agent-3 sign-off into `40_assets/ART_BIBLE.yaml` `amendments[]`. This doc's worked examples (§2.3) using those states' frame counts will need recomputing if the blessed numbers differ from the proposal.
 - **`docs/VALIDATION.md` has no check for this manifest.** §6 there validates an entity's `animation_states` field and skill `animation` ID naming, but nothing yet checks the atlas manifest sidecar itself (power-of-two dimensions, `hit_frame` present on every `attack`/`cast` row, `states` keys agreeing with the entity's own `animation_states` list). Flagged for `docs/VALIDATION.md`'s owner to extend §6 (or add a check) once this contract is in active use.
 - **Packing tool ownership is unassigned.** Whether the frames→atlas build step (§1) is a content-pass content-authoring tool or a coding-pass utility is not settled by any doc read for this task; flagged for `60_agents/` scoping.
 
@@ -189,12 +191,11 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 ### `docs/70_integrations/ART_GENERATION_RUNBOOK.md`
 
 - **Frames→atlas packing tool ownership is unassigned** (`40_assets/SPRITESHEET_SPEC.md` Open Questions): whether this runbook's "bulk" stage includes atlas packing, or only raw named-frame export with packing left to a later coding-pass tool, is not settled here.
-- **`telegraph`/`phase_shift`/`spawn` frame budgets are still a proposal**, not landed in `ART_BIBLE.yaml amendments[]` (`40_assets/ANIMATION_STATES.md` §2.2). This runbook should not batch-generate those three states against the proposed numbers until Agent-3 blesses them.
 - **No brief exists yet for projectiles/fx** (§4's last row) — flagged for `docs/60_agents/roles/ROLE_ART_DIRECTOR.md` to either author a dedicated spec or confirm the general `ART_BIBLE.yaml` rules suffice.
 - **Headless/scheduled runs may have no connector (§2).** The claude.ai PixelLab connector is authorized interactively against the owner's login; an unattended run (cron, CI, a background agent) may find the MCP absent, and there is no token fallback to substitute. Whether the art pass is therefore attended-only, or needs a separate unattended credential path from PixelLab, is unresolved — flagged for `docs/60_agents/roles/ROLE_INTEGRATION_ENGINEER.md`. Until settled, treat every batch as attended and let §2's halt rule fire rather than seeking a workaround.
 - **PixelLab job concurrency/credit-cost model** is unknown at doc-authoring time (no owner pricing data was available for this task); regional batch sizing may need revisiting once real quota/cost figures are known.
 
-## BLOCKS-CODE (47)
+## BLOCKS-CODE (50)
 
 ### `docs/10_systems/ACCOUNT.md`
 
@@ -216,7 +217,6 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 ### `docs/10_systems/PERSISTENCE.md`
 
 - **`save_version`'s migration framework (§8) is deferred to the coding pass — but every save written before it exists is a save it will have to migrate. Proposal below; owner decides.** The ordering is the whole problem: the solo build ships and writes real player saves at `save_version: 1` while the framework that would upgrade them is still unwritten, so the first schema change after launch is also the first migration ever attempted, on data with no test corpus behind it. **Proposal — land three cheap things now, defer the framework itself.** (a) **Refuse, never guess:** a save whose `save_version` is *newer* than the running build must fail closed with a clear message, never load-and-truncate — this is one comparison and it prevents the silent-data-loss class entirely. (b) **Freeze a fixture corpus:** commit a handful of representative saves (fresh character, mid-arc-1, post-2nd-job, full inventory, maxed charter) as test data *before* launch, so the first migration has something to run against; they cost nothing to author now and are impossible to reconstruct later. (c) **Write the no-op migration first:** a v1→v1 identity migration proves the runner's shape — discover, order, apply, record — while the stakes are zero. What stays deferred: the actual per-version transform code, which genuinely belongs to the coding pass. **Owner call:** whether saves are forward-compatible at all (refuse vs best-effort), and whether migration runs on load or as an explicit one-time upgrade step.
-- `save_version`'s migration framework (§8) has no concrete implementation yet; flagged for `30_engineering/ENGINEERING_STANDARDS.md` (authored and locked per CLAUDE.md Law 5), which establishes the GameState save facade but does not yet specify the concrete migration framework; the migration step is deferred to the coding pass.
 
 ### `docs/10_systems/UI_WINDOWS.md`
 
@@ -233,6 +233,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 ### `docs/10_systems/social/RAID.md`
 
 - **Four of the five signature mechanics cannot be expressed by the interactable set that exists. Proposal below; owner decides. This blocks stage authoring for four raids.** §4 asserts the signatures "invent no new interactable type"; that assertion does not hold. Only **orbit** is buildable today — it is `moving_platforms`, an existing authored map field. The other four need mechanisms nothing owns: **beat** has no representation at all (a `reactor`'s `respawn_timer_s` starts *on harvest*, so an untouched node has no cycle — the exact opposite of a fixed rhythm identical every run — and no interactable deals damage); **tide** needs map-wide cycling state, runtime mutation of footholds/collision (static per `15_maps_system/MAP_LAYERS.md` and `MAP_TRAVERSAL.md`), and phase-gated spawning that `10_systems/SPAWN.md` §7 explicitly does not do; **haul** and **thaw** need carried-object and per-node progress state with no home. **Proposal — split the decision by raid rather than taking it all at once.** (1) Ship `raid_orrery` on orbit now; it is unblocked and proves the staged-run shape end to end. (2) Re-scope **haul** and **thaw** onto mechanisms that already exist — both are really "carry/complete N objects to a point", which `quest_object` (§10 of `15_maps_system/MAP_INTERACTABLES.md`) plus a stage objective already almost expresses; this is a rewording of §4, not new engine surface. (3) Take **beat** and **tide** through scoped additions to MAP_INTERACTABLES / SPAWN / MAP_LAYERS as a deliberate mechanism wave, or cut them and give those two raids re-scoped signatures. Cutting is not a downgrade: §4's real requirement is that no two raids repeat a stage pattern, and that survives re-scoping. Alternative rejected: authoring the stages anyway and leaving the mechanic to the coding pass. That hands an unspecified engine feature to an implementer with no rule to implement against, which is exactly what Law 4 exists to prevent. **Owner call:** re-scope vs build, per raid.
+- **Nothing gates finale-arena entry on remaining run clock (§4.1).** Time-to-kill is ≈7.9 min and `N`-independent (`10_systems/COMBAT_FORMULA.md` §13.3), so a party crossing into the arena under ≈8 minutes is in an unwinnable fight and is told nothing. A soft gate (the arena door refuses, or warns hard, under the TTK floor) is the obvious fix and is deliberately not taken here because it is an entry rule with `15_maps_system/` implications. Related: because the modeled clear reaches the boss with ≈5 minutes, the 12-minute enrage almost never binds — two clocks are documented and one is nearly always inert. `10_systems/COMBAT_FORMULA.md` §13.3's "the floor needs no retune" conclusion is argued against 12 minutes and has not been re-argued against the effective figure.
 - **Bonus-room and stage-map portals have no state gate, so §8's "unreachable" is not enforceable.** §8 says the bonus rooms ship unreachable because the only door opens on a raid-entry kill. But `15_maps_system/MAP_INTERACTABLES.md` §2's portal params offer no state/flag/context condition — only `level_gate` — so the rule lives in a YAML comment on `map_042`/`map_200`/`map_244`/`map_284`/`map_324` and in nothing the validator or the runtime can read. The same gap already covers the herald door (`map_037` says so in its own comment) and every stage exit "locked until the objective completes." One optional portal param (an `open_condition`) would close all three; it belongs to MAP_INTERACTABLES, not here. Until then the world graph certifies the bonus rooms as ordinary doors off public arenas.
 - **Do the tide/beat signatures need a new interactable param?** §4 asserts every signature is buildable from the existing `quest_object` / `reactor` types with no new param, and the haul and thaw clearly are. The **beat** (a hazard firing on a fixed cycle) and the **tide** (a map-wide water level on a cycle) both imply a *periodic, map-owned* state that `15_maps_system/MAP_INTERACTABLES.md` does not currently model — its `respawn_timer_s` is per-node, not a shared map clock. Either those two signatures are expressed as many independently-timed nodes (works, but drifts out of phase and loses the "learnable" property that is the whole point of the beat), or MAP_INTERACTABLES gains one shared-cycle param. Not resolved here because the owning doc is not this one. Owner: `15_maps_system/MAP_INTERACTABLES.md`, raised by this doc. **Revised after review — the gap is wider than this entry first claimed, and §4's "invents no new interactable type" assertion does not hold.** (a) The **beat**'s stated fallback (many independently-timed nodes) is not merely imprecise, it is *non-functional*: a `reactor`'s `respawn_timer_s` starts on harvest, so an untouched node has no cycle at all — the opposite of a fixed rhythm identical every run. There is also **no interactable type that deals damage**, so a "hazard firing on a cycle" has no representation. (b) The **tide** needs three things nothing owns: map-wide cycling state, runtime mutation of footholds/collision (static per `15_maps_system/MAP_LAYERS.md` / `MAP_TRAVERSAL.md`), and phase-gated spawning — and `10_systems/SPAWN.md` §7 explicitly says wave spawning is a boss's `phases[].added_abilities`, not a SPAWN concept, on stage maps that have no boss. (c) The **haul** was called "clearly buildable" and is not: slow-while-carrying needs a status keyed to inventory contents (`10_systems/STATUS_EFFECTS.md` has no such status) and "draws the wardens" needs runtime aggro modification (`10_systems/AI_BEHAVIOR.md` models aggro as static per-monster tunables). Only the **thaw** is close, and its one plausible gate — `quest_object`'s `required_quest_flag` — cannot be driven, because §3 fixes that repeat clears set no quest flags. Either §4's signature table is scoped down to what the current interactable set can express, or MAP_INTERACTABLES / SPAWN / STATUS_EFFECTS / AI_BEHAVIOR take scoped additions through their own Open-Questions channels. This is a real blocker on authoring the signatures, not a detail. **The fifth signature is the exception, and it is the shape the scope-down would take.** The **orbit** (`raid_orrery`, added) is expressible today with **no** doc addition: it is `moving_platforms` (`20_schemas/map.schema.md`; owner `15_maps_system/MAP_TRAVERSAL.md` §5), an existing *map* field — not an interactable — whose `path`/`speed`/`pause_s`/`loop_mode` already give a fixed, learnable, per-node cycle identical every run, and whose effect is purely reachability (no damage, no aggro, no spawn coupling, no map-wide state). Phase offsets are authored as differing start waypoints, so the drifting-out-of-phase that breaks the beat is the orbit's *feature*. That the one signature designed after this entry was written is also the only buildable one is evidence for the scope-down option over the four-doc-additions option.
 - **`raid_orrery` authoring debt (content-pass follow-up).** The rules, IDs and placement landed , then the herald, the §4 signature/stage assignments, the bonus room `map_329` and its `drop_raid_bonus_orrery` table followed the same day. Still owed, none of it blocking: (a) ~~**Herald NPC.**~~ **Resolved (owner).** The owner chose *extend the incumbent* over minting a new NPC, so the `npc_001`–`120` block is untouched: `npc_106` **Vault Warden Iskrel** (`role: handler`, Highrune Sanctum `map_266` — the only R10 `handler`) now carries the raid-entry dialog and `references: [WORLD_PLAN, MAP_INTERACTABLES, QUESTS, RAID, PERSISTENCE]`, the same shape the other four heralds use (`npc_029`/`npc_084`/`npc_095`/`npc_120`). His `map_266` posting is §3-legal: placement is `docs/WORLD_PLAN.md`'s, R10 already posts the herald there, and §3's shared-stage clause now says why the "branches from" wording does not bind this one raid. `raid_herald` did **not** become a field value — see the archetype entry above. (b) **Intro/handler quests** `quest_133`–`134` are reserved in `docs/ID_REGISTRY.md` but unauthored (R10's `101`–`110` block reserved none and all ten are minted; nothing was repurposed or renumbered). §3's intro/handler pattern is therefore unsatisfied for this raid until they are written. `20_schemas/quest.schema.md`'s raid-slot list needs the pair added. (c) **Instanced stage spawn sets.** §4's per-raid stage scripts are Phase-D content for every raid; `raid_orrery` needs them explicitly, because the *open* copies of `map_277`–`map_279` are banded Lv 68–70 (R10's deep end) while the raid band floor is 56. The instance's spawn set must be banded to the raid, not inherited from the open map. (d) **SKUs.** `item_equip_0301`–`0302` and `item_cosmetic_0065`–`0066` are reserved and still **unauthored**; `10_systems/ITEMS.md` §13 and `10_systems/COSMETICS.md` §4 now carry the ID ranges (consistency sweep), and §13's per-raid price rows already cover the fifth raid unchanged — only the concrete SKU rows are owed at the content pass. (e) ~~**Sibling docs that enumerate four raids** and need the fifth.~~ **Done (consistency sweep).** PARTY §6, SPAWN §7, COMBAT_FORMULA §13.3, DROPS §5.4, ITEMS §13, COSMETICS §4, AUDIO_DESIGN, ENHANCEMENT, ONBOARDING_FTUE, DEATH_PENALTY §5.3, BATTLE_PASS, MAPS_SYSTEM §8, the four schemas (`map`/`quest`/`item`/`drop_table`), WORLD_CHANNELS §1–§2/§7, NETWORK_PROTOCOL `op_0203`, and the `memory/` bank counts all read five. Where a doc merely named the roster in prose, the list was replaced with a pointer to §2 rather than recopied (CLAUDE.md Law 2). `CLAUDE.md` was squared away with the bonus-room wave. Still owed outside that sweep: items (b)/(c)/(d) above.
@@ -249,10 +250,22 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - **Ownership-timer values (60 s/120 s) and per-zone shortening** are `10_systems/DROPS.md` §7's own Open Questions and are runtime behavior, not table-file fields — not modeled here.
 
+### `docs/20_schemas/item.schema.md`
+
+- **`use_cooldown` has no owning pacing doc.** `10_systems/SKILL_SYSTEM.md` §5 fixes "no GCD" for *skills*; no doc says whether consumables share an analogous per-item or shared cooldown, or what the number should be. First-pass field only; flagged for `10_systems/ECONOMY.md` or a future combat-pacing doc to own.
+
 ### `docs/20_schemas/job.schema.md`
 
 - **Growth redundancy.** All growth fields except `main_primary` are global constants (`10_systems/STATS.md` §4.1–§4.3), baked identically into all 15 resources. If the coding pass prefers a single shared growth model referenced by `main_primary` alone, that is an `30_engineering/ENGINEERING_STANDARDS.md` implementation choice; this schema documents the self-contained form. Default: baked-per-resource.
 - **Cumulative vs per-job `skills`.** This schema lists each job's **own** unlock block and leaves cumulative availability (novice + first + the character's one chosen spec) to the runtime (`10_systems/SKILL_SYSTEM.md` §2 line/spec gate). If the coding pass wants JobData to enumerate all skills usable at that job (prior tiers included), that is a generator choice — flag it; default is per-job.
+
+### `docs/20_schemas/map.schema.md`
+
+- Live zone-spawner state (current mob population, respawn timers in flight) has no explicit row in `10_systems/PERSISTENCE.md`'s save-model tables — flagged as a possible gap in that doc, not resolved here; this schema's `spawn_zones` field is static authoring config only, not runtime state.
+
+### `docs/20_schemas/monster.schema.md`
+
+- **`animation_states` required-set — resolved by `40_assets/ANIMATION_STATES.md` §5.** The Required-set matrix (§5) is now authored and owns the per-class required set: normal mob = `idle`/`walk`/`attack`/`hit`/`die` (+`cast` per §5.1, +`telegraph` for `kamikaze_burster` per §5.2); elite = normal mob's set + `telegraph` + `spawn`; boss = elite's set + `phase_shift`; summon = normal mob's set + `spawn`. Validation rule 8 above now defers to that matrix as the authority; note its prior abbreviated "known-required" list omitted `walk`/`attack`/`hit` for normal mobs, which §5 requires. **Still open:** §5 requires `phase_shift` on every `boss` unconditionally, while this schema's rule 8 only requires it when a phase sets `enter_telegraph: true` — that gating conflict is not resolved here (`40_assets/ANIMATION_STATES.md` §5.4 itself flags the same conflict as open).
 
 ### `docs/20_schemas/quest.schema.md`
 
@@ -336,10 +349,11 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 - Reserved-growth blocks assume no category outgrows its range before the coding pass; if one does, extend the range here in a new commit — never renumber existing IDs.
 - The `op_NNNN` opcode family is an **engineering-side** ID (wire protocol), deliberately registry-owned but not enumerated in `docs/00_vision/GLOSSARY.md`'s `## ID prefixes` list, which tracks player-content prefixes only. Confirm at reconciliation whether GLOSSARY should note the opcode family for completeness, or whether engineering IDs stay out of the content-token glossary by design (this file remains their owner either way).
 
-## BLOCKS-CONTENT (44)
+## BLOCKS-CONTENT (47)
 
 ### `docs/10_systems/AI_BEHAVIOR.md`
 
+- **Boss/monster ability ID prefix — resolved at the C gate:** the per-monster `mob_ability_<mob_NNN>_01`–`_08` namespace was adopted (consistency wave). Summon templates, by contrast, have **no minted `mob_NNN` block** — `mob_151`–`mob_178` belongs to the Frostpeak roster (`docs/ID_REGISTRY.md`, immutable) — so content references them via `summon_tmpl_*` placeholders (arc-2 content wave), real IDs pending (next item).
 - **Summon-template ID block — request to `docs/ID_REGISTRY.md`:** summon templates need a dedicated ID block outside the regional `mob_NNN` rosters; once ID_REGISTRY mints one (in its own commit — not minted here), the `summon_tmpl_*` placeholders re-point to real IDs.
 - `pack_max_size` (4) and `pack_call_radius` (8) are first-pass; may need per-region tuning once pack rosters are authored.
 
@@ -381,6 +395,10 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - Whether the elder's-hall opening quest should be a single quest or a short 2–3 quest introductory chain (affecting exactly how many of `quest_001`–`010` Beats 2–5 consume before reaching the dungeon) is content authoring, not fixed here.
 - This doc assumes the interior order `map_002` inn / `map_003` outfitter / `map_004` elder's hall, reading `docs/WORLD_PLAN.md` §R1's listed order ("inn, outfitter, elder's hall") as sequential; if the content pass assigns those three IDs differently, only this doc's beat-to-map labels need relabeling, not its sequence or teaching intent.
+
+### `docs/10_systems/QUESTS.md`
+
+- Exact per-quest `pct` within the §4 bands, and the regional ≈25% reconciliation, is content-pass authoring work per `10_systems/LEVELING.md` §4's own Open Question; not resolved to the exact quest here.
 
 ### `docs/10_systems/SCROLLS.md`
 
@@ -453,6 +471,10 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 - **`requires_step` addressing.** `10_systems/QUESTS.md` §3 names the feature but not how one step references another. This schema picks a 1-based index into the quest's own `steps` list as the simplest self-contained scheme; confirm before the content pass authors sequenced (non-parallel) quests.
 - **`kill` step count semantics with a multi-mob target list.** `10_systems/QUESTS.md` §3 allows "a short explicit list" of `mob_NNN` for a kill step but does not say whether `count` is a total across the list (this schema's assumption — "kill any combination of these N times") or per-mob. Confirm at the D gate before multi-target kill steps are authored.
 
+### `docs/40_assets/ANIMATION_STATES.md`
+
+- **Monster tier-count discrepancy (112/23/15 vs 118/24/8) — resolved at the straggler wave, and the counts have since moved again:** `20_schemas/monster.schema.md`'s Purpose section matches `docs/ID_REGISTRY.md`; the current split is **178/45/11** (normal/elite/boss), and the content pass budgets **11** `boss` asset sets.
+
 ### `docs/40_assets/ANIMATION_TIMING.md`
 
 - **`phase_shift_duration_s` truncation (§6) is a correctness rule, not an authoring guarantee.** Nothing in this doc prevents the content pass from authoring a `frame_count`/per-boss-override combination that truncates routinely; flag if `docs/VALIDATION.md` should warn when a boss's `phase_shift_duration_s` override is shorter than its `phase_shift` clip's natural length at §1's fps.
@@ -478,7 +500,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - The Event/charter cosmetic sub-block (`item_cosmetic_0033`–`0048`, 16 IDs) covers ≈ 2.5 seasons at the charter's up-to-6-per-season budget. The block cap moved `0064` → `0080` with the `raid_orrery` append, so `0067`–`0080` are the growth the charter extension can draw on; carve the Event/charter widening there in a new commit before `season_003` content is authored. Owner: 10_systems/BATTLE_PASS.md with this file.
 
-## TUNE (87)
+## TUNE (81)
 
 ### `docs/00_vision/PILLARS.md`
 
@@ -508,7 +530,6 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - The legal raid party range is confirmed `3–6` (`10_systems/social/PARTY.md` §6, `10_systems/social/RAID.md` §3); the §13.3 `raid_life`/DPS model is linear in `N`, so TTK is ≈`N`-independent and holds at the §14 midpoint (≈8 min) across the whole 3–6 range (worked in §13.3, incl. the `N` = 3 floor). Remaining flag: the fixed **0.85 coordination-efficiency** factor is a first-pass assumption; if real large-party coordination falls faster than that, `N` = 6 drifts toward the slow end of the §14 band. Owner: balance pass with `10_systems/social/PARTY.md`.
 - `power_ref`/`mult m` (§15) assume typical gear budgets from `10_systems/ITEMS.md` and skill coefficients from `10_systems/SKILL_SYSTEM.md` that are not yet authored; if those land far from the reference, retune `mult m` (never `normal_life`). Owner: balance pass, C/D gates.
-- Whether the `dirk`/`fortune` double-dip (`10_systems/STATS.md` OQ) needs a `power`-coefficient cut is a joint ITEMS/COMBAT_FORMULA call; default keeps STATS's uniform `2·G_phys`.
 - **§16.2's four rates are first-pass and rest on an assumed rotation shape.** The *shape* of the rule (percent-of-max, so it is scale-free) is robust and should survive tuning; the specific **2.5 %/s** in-combat `essence` figure is derived in 16.3 from an assumed **≈ 3 casts of ≈ 20 `essence` per 4.5 s kill**, which no doc owns and only playtesting settles. If the real §15 rotation is denser or cheaper than that, 2.5 % is the number to move — not the percent-of-max form, and not `10_systems/SKILL_SYSTEM.md` §5's cost bands. The `life` rates (0 %/s in combat, 6 %/s out) are a design stance rather than a derivation and are tunable on feel alone.
 
 ### `docs/10_systems/COMBO_SYSTEM.md`
@@ -533,7 +554,6 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 ### `docs/10_systems/DROPS.md`
 
 - Chance-bucket anchors (§2), the §3 `shards` formula, and §5.5 rarity weights are first-pass; balance against `10_systems/ECONOMY.md` §5 (income vs sinks) and `10_systems/COMBAT_FORMULA.md` §14 (kills/hour) at the D gate. If income drifts, tune §3, not the item budgets.
-- The `fortune` cap (+100%, §4) and whether it should also nudge `shards` slightly are open; default keeps `shards` `fortune`-free for steady income. Owner: this doc with `10_systems/ECONOMY.md`.
 - **`party_drop_bonus` (§4.1) — locked.** The table (1.00/1.05/1.10/1.16/1.22/1.30) and its multiplication with `m` and `guild_drop_buff` under the ≤ 0.95 clamp are final (ceiling arithmetic in §4.1). Remaining open only for telemetry: whether per-member duplication plus the +30% party lift over-supplies any *specific* material once real hunting data exists — if so, tune that material's row `chance`, never this table. Owner: this doc with `10_systems/ECONOMY.md`.
 - Ownership-timer values (60 s / 120 s) and whether dungeons/arenas shorten them are first-pass; confirm against `10_systems/social/PARTY.md` loot rules and `15_maps_system/MAPS_SYSTEM.md` zone behavior.
 
@@ -545,10 +565,6 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 - (MON-001) A billboard-rental `shards` sink in town maps is reserved by `10_systems/MONETIZATION.md` §3.2; if adopted it lands as a §2 sink row in a future amendment. The premium currency (`gleam`, GLOSSARY Provisional) never converts to or from `shards` in either direction — no monetization faucet or sink may ever appear in this doc.
 - §7 fares (ferry 40; coach 120/220/320 by ring distance; longship 300/500/800 by route length) are first-pass, anchored to §5 income and §3's `mean_shards_normal`. §7.1 also *fills* `docs/WORLD_PLAN.md`'s previously-unwritten ferry/coach fare delegation (§4.3's earlier sketch — ferry 25, coach `100 × hops` — is superseded; §4.3 is now a pointer, resolved); if that owner intended a different band, retune here (never the `10_systems/DROPS.md` faucet). Route→length-class mapping for §7.2 is `docs/WORLD_PLAN.md`'s arc-2 edge table's; confirm the class count matches the fare tiers when that table lands.
 - **Still open on §4.4: the share ladder (5 / 6.5 / 8.5 / 11 / 14 / 18 / 24%) is first-pass.** Both of its inputs are provisional — §5's net column (flagged above for the tonic-bite overshoot, so every anchor moves at the D-gate retune) and `10_systems/BATTLE_PASS.md` §1/§3's ≈ 20 min/day cadence, which fixes the 10 h season. If either moves, **re-derive the fees from the same shares**; that is the point of the bracket shape. Separately the top bracket is open-ended (`62+`), so its share decays above ≈ Lv 82 the way the flat fee did — it needs a new row when arc 3 lands a tonic band above Mythic (§4.1 carries the same open top). Owner: this doc with `10_systems/BATTLE_PASS.md`.
-
-### `docs/10_systems/ELEMENTS.md`
-
-- Should any player-facing per-element resistance ever exist (e.g., a `legendary` gear affix or a region-attunement consumable)? Default **no** — `warding` + status only. Flag for possible `10_systems/ITEMS.md` affix consideration; would require a GLOSSARY note if it introduces per-element tokens.
 
 ### `docs/10_systems/ENHANCEMENT.md`
 
@@ -564,7 +580,6 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 - **Residual affix contribution from the three new accessory slots (owed to the balance pass).** §9's primary pool is genuinely conserved, and §10's restricted eligibility keeps `earring`/ `face_accessory`/`eye_accessory` off crit and flat `power`. What is *not* conserved is the affix **line count**: thirteen worn positions roll three more lines than eleven did at the same rarity. At the authored `uncommon` tier that is 3 extra lines from the low-pe menu — at Lv 78, `+essence`(95) + `+life`(209) + `+precision`(57) ≈ 5.7 + 6.3 + 11.4 = **23.4 pe**, against a full-set total in the hundreds. Small, but real, and it grows if these slots are ever authored at `rare`+. Conserving it properly means re-splitting §10's per-rarity line budget across worn positions, which is a deeper change than this wave should make unilaterally. Measure it at the balance pass against `10_systems/COMBAT_FORMULA.md` §15's `power_ref`; if it matters, the lever is the rarity ceiling on these three slots, not the §9 pool.
 - **Half-integer rounding is not consistent across this doc's tables (pre-existing, flagged ).** §8/§9 break exact `.5` ties **half-up** (`boots` Lv 22 = 25 from 24.5), while §10's `u(L)` breaks its one tie **down** (`u(50)` = 12 from 12.5). §9's `cape` column is inconsistent with itself — arc-1 tiers rounded half-up (T2 = 11 from 10.5) and arc-2 tiers down (T8 = 52 from 52.5) — because the two arcs were authored in different batches. Every affected value is off by at most 1 and none is load-bearing, so nothing was renumbered here; the equipment wave matched each table's existing convention rather than imposing one. Pick a single rule (recommend half-up, the majority) and regenerate at the balance pass.
 - `W` and the §10 affix budgets assume the `power_ref`/`mult m` reference of `10_systems/COMBAT_FORMULA.md` §15; if the balance pass finds an at-level geared character lands far off `power_ref`, retune `mult m` there (never `normal_life`), and revisit the staff +10% `W` lever here. Joint ITEMS/COMBAT_FORMULA call at the C/D gates.
-- The `dirk`/`fortune` double-dip (`10_systems/STATS.md` §2.1 OQ) may want a lower `dirk` `W` or a capped `power` affix on `dirk` weapons; default keeps the uniform table. Owner: joint `10_systems/STATS.md` / `10_systems/COMBAT_FORMULA.md`.
 - pe weights (§6) are first-pass balance; if `crit_rate`/`haste` prove over/under-valued after the §15 rotation is authored (`10_systems/SKILL_SYSTEM.md`), retune the weight, not the base tables.
 - Whether a `legendary` gear affix should ever grant a per-element defense (currently forbidden, `10_systems/ELEMENTS.md` OQ) — default no; would require a GLOSSARY Provisional token.
 
@@ -596,7 +611,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/10_systems/STATS.md`
 
-- `dirk`/`fortune` double-dip (`power` + `crit_rate` + `crit_power` from one primary) may need a lower `power` coefficient or lower weapon base `W`. Owner: `10_systems/COMBAT_FORMULA.md` + `10_systems/ITEMS.md`; default keeps the uniform `2*G_phys` coefficient.
+- `haste` split into separate move-speed and attack-speed tokens: **resolved — kept combined** (GLOSSARY default; no balance reason found). Reopen only if attack-speed animation breakpoints later require independent control; owner STATS.md.
 - Free-pool size (+2/level) and the reallocation `shards` fee are first-pass; owners `10_systems/LEVELING.md` / `ECONOMY.md` may tune.
 
 ### `docs/10_systems/STATUS_EFFECTS.md`
@@ -628,7 +643,6 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - **Lockout tuning — 15-minute cooldown confirmed at the balance pass.** With the retuned `10_systems/LEVELING.md` §3.1 grants, even back-to-back clear-chaining pays less `exp`/hour than at-level field hunting (arithmetic in that doc's Open Questions), and the token faucet is bounded at 1/clear regardless of pace — so the short cooldown holds its one target (chaining must not beat field play as a loot/`shards` faucet) without needing to be longer. The daily pacing pull stays with the **first-clear-of-the-day bonus** (§6.D), not the cooldown. Remaining open only for telemetry: if live runs clear much faster than the modeled ≈ 25 minutes, revisit the cooldown and the LEVELING §3.1 amounts together (alternatives — a longer cooldown, a daily clear count, no cooldown at all — stay available). Owner: this doc with `10_systems/ECONOMY.md`.
 - **Per-stage / completion `exp` values (§6).** The `raid_stage_exp` / `raid_clear_exp` amounts are **fixed authored numbers** owned by `10_systems/LEVELING.md` §3.1 (first-pass, one flat value per raid — no formula). This doc fixes only the reward *structure* (per-stage grant + completion bonus, flat per-member); the numbers and their tuning are LEVELING's.
-- **Nothing gates finale-arena entry on remaining run clock (§4.1).** Time-to-kill is ≈7.9 min and `N`-independent (`10_systems/COMBAT_FORMULA.md` §13.3), so a party crossing into the arena under ≈8 minutes is in an unwinnable fight and is told nothing. A soft gate (the arena door refuses, or warns hard, under the TTK floor) is the obvious fix and is deliberately not taken here because it is an entry rule with `15_maps_system/` implications. Related: because the modeled clear reaches the boss with ≈5 minutes, the 12-minute enrage almost never binds — two clocks are documented and one is nearly always inert. `10_systems/COMBAT_FORMULA.md` §13.3's "the floor needs no retune" conclusion is argued against 12 minutes and has not been re-argued against the effective figure.
 - **Run-clock value (§4.1).** `raid_run_timer = 30 min` is a first pass, derived from the ≈25-minute modeled clear plus ~20% learning headroom — it is **not** measured. The number is wrong in a specific direction if the model is wrong: the five raids span Lv 15–22 to Lv 70–80 and currently share one flat value, so a single clock may be generous for `raid_undervault` (three short low-level stages) and tight for `raid_voidtide` (tide cycles gate movement, so the stage chain has a hard floor no amount of DPS removes). Alternatives if telemetry says so: per-raid values, or a clock derived from stage count × a per-pattern budget. Deliberately **not** split per-raid at this revision — one number is easier to falsify than four. Owner: this doc with `10_systems/LEVELING.md` at the balance pass.
 - **Bonus-room table values (§6.E).** The row shape is fixed here; the bucket assignments (`uncommon` for `steady` scrolls, `rare` for `bold`, `epic` for `perilous`) are a first pass chosen to mirror `10_systems/SCROLLS.md` §4.1's field-drop ordering. **The node count is now authored: 6 reactors per bonus room** (`map_325`–`map_329`), so the blocker this entry previously named is cleared and the faucet **can** be computed — it just has not been. Per clear, per member, 6 nodes pay ≈0.9 `steady` · 0.24 `bold` · 0.048 `perilous` scrolls and ≈0.24 extra `raid_token`. **If** the per-member-copy reading of `10_systems/social/PARTY.md` §5 holds (see the loot entry below), a 6-member party multiplies all of that by 6 — ≈5.4 `steady` · 1.4 `bold` · 0.3 `perilous` per clear — which would put a **`perilous`-tier faucet on a repeatable run**, against `10_systems/SCROLLS.md` §4.2's "drop-/quest-only chase item" intent and §4.4's sink-dominant requirement. That check is now owed, not blocked. Owner: `10_systems/SCROLLS.md` and `10_systems/ECONOMY.md` jointly, and it should run before any bonus-room content is considered final. **It must include `10_systems/GACHAPON.md`.** That doc (PA-001, added to `main` while this branch was open) draws the same `item_use_0061`–`0078` SKUs on 10% of Cogwork Capsule pulls, `scroll_tier` weighted `steady` 60 / `bold` 30 / `perilous` 10 — so the tree gained two repeatable `perilous` sources in one period, against `10_systems/SCROLLS.md` §4.2's "drop-/quest-only chase item" stance. Checking either source alone will clear a bar the pair does not.
 
@@ -648,16 +662,9 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/15_maps_system/MAP_TRAVERSAL.md`
 
+- **`run_speed` — resolved at the C gate:** `10_systems/COMBAT_FORMULA.md` §10 adopted this doc's 8 tiles/s (= 128 px/s at the AB-001 16 px grid) as `base_move_speed`, replacing its 200 px/s placeholder; every authored gap figure in this doc stands unchanged.
 - `climb_speed` (4 tiles/s) and the manual-dismount hop (1.5 tiles) are first-pass; no other doc references them yet.
 - Moving-platform param shape (§5) is first-pass pending the real map schema (`20_schemas/map.schema.md`).
-
-### `docs/20_schemas/drop_table.schema.md`
-
-- **Raid `shards` (rule 8, raid case).** `10_systems/DROPS.md` §5.4 gives raid `shards` only as "use `boss` ×15 as the floor, tuned per raid," not an exact formula like normal/elite/boss — this schema can only validate a floor for raid tables, not an exact value. Owner: `10_systems/DROPS.md` §9 OQ (raid-token exchange loop, same area).
-
-### `docs/20_schemas/item.schema.md`
-
-- **`use_cooldown` has no owning pacing doc.** `10_systems/SKILL_SYSTEM.md` §5 fixes "no GCD" for *skills*; no doc says whether consumables share an analogous per-item or shared cooldown, or what the number should be. First-pass field only; flagged for `10_systems/ECONOMY.md` or a future combat-pacing doc to own.
 
 ### `docs/20_schemas/quest.schema.md`
 
@@ -693,7 +700,17 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - **§7's numeric targets (occupancy caps, max channels, teardown grace, cooldown/combat-lock windows in §4, raid headroom target) are first-pass**, sized from best-practice reasoning rather than live telemetry (and originally sized against the pre-Arc-2 two-island world — still valid as launch targets since world nodes scale horizontally, per the backend wave) — retune once real concurrency data exists, matching the precedent `10_systems/SPAWN.md` §2/§4 sets for its own first-pass density defaults.
 
-## OPEN-DESIGN (267)
+## OPEN-DESIGN (1)
+
+### `docs/10_systems/WORLD_LORE.md`
+
+- Whether the Drowned Kingdom and the Clockwork civilization are the same people at two different eras (coastal capital vs. inland engine-city) or entirely unrelated is not fixed here; flavor text should treat them as unrelated until an owner resolves it.
+
+## UNTRIAGED (292)
+
+### `docs/00_vision/GLOSSARY.md`
+
+- None blocking. (The `haste` move/attack split was resolved at the B gate: kept combined; conversion percentages owned by 10_systems/STATS.md §5. Reopen only if animation breakpoints demand it. Charter and capsule families promote at the next gate — owner confirmations.)
 
 ### `docs/00_vision/SCOPE.md`
 
@@ -729,8 +746,13 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 - The "boss slam" screen-shake flag's exact field name/location is not yet defined in `10_systems/SKILL_EFFECTS.md` or `10_systems/AI_BEHAVIOR.md`; flagged for whichever doc adds ability-presentation metadata.
 - Whether non-arena "mini-lock" zones (e.g., a tough elite pack in a dungeon corridor) are used in content, beyond the 11 boss arenas (one per region block; `docs/ID_REGISTRY.md`, `docs/WORLD_PLAN.md`), is undecided — the mechanism (§6) supports it either way.
 
+### `docs/10_systems/COLLECTIONS.md`
+
+- **Sighting range definition — resolved at the F/G reconciliation:** `sighted` triggers at `max(aggro_radius, 6)` tiles with the standard vertical band (§3) — reuses `10_systems/AI_BEHAVIOR.md` §2's existing tunables, no new per-monster field.
+
 ### `docs/10_systems/COMBAT_FORMULA.md`
 
+- Whether the `dirk`/`fortune` double-dip (`10_systems/STATS.md` OQ) needs a `power`-coefficient cut is a joint ITEMS/COMBAT_FORMULA call; default keeps STATS's uniform `2·G_phys`.
 - Heavy-hit cast interruption versus `normal`/`elite` super-armor flags needs the flag vocabulary from `10_systems/AI_BEHAVIOR.md`; default is "interruptible unless flagged."
 
 ### `docs/10_systems/COMBO_SYSTEM.md`
@@ -753,12 +775,17 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/10_systems/DEATH_PENALTY.md`
 
+- **Partially resolved (md audit):** the party-frame half is settled — `10_systems/HUD.md` §4.1 renders fallen members (desaturated plate + fallen glyph, resolving this doc's flag on the HUD side). Loot eligibility while fallen remains `10_systems/social/PARTY.md` §6's call — still flagged there.
 - Rebind cost: is resting at a new inn free, or does it cost `shards`/carry a cooldown? Default assumed **free**; owner `10_systems/ECONOMY.md` may add a fee.
 - Dungeon/zone content-reset-on-death behavior (§5.1) is flagged for `15_maps_system/MAPS_SYSTEM.md` to confirm, not assumed here.
 
 ### `docs/10_systems/DISPLAY.md`
 
 - **Sub-1080p / odd monitors:** below 720p the largest integer factor is 1x (640x360 in a large letterbox). Accepted for this run; a fractional-scale escape hatch is deliberately not designed (it would break integer-only law) — revisit only if hardware telemetry ever demands it.
+
+### `docs/10_systems/DROPS.md`
+
+- The `fortune` cap (+100%, §4) and whether it should also nudge `shards` slightly are open; default keeps `shards` `fortune`-free for steady income. Owner: this doc with `10_systems/ECONOMY.md`.
 
 ### `docs/10_systems/ECONOMY.md`
 
@@ -770,6 +797,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/10_systems/ELEMENTS.md`
 
+- Should any player-facing per-element resistance ever exist (e.g., a `legendary` gear affix or a region-attunement consumable)? Default **no** — `warding` + status only. Flag for possible `10_systems/ITEMS.md` affix consideration; would require a GLOSSARY note if it introduces per-element tokens.
 - "True"/unmitigated damage that bypasses both `armor` and `warding` is **not** in scope; flag if a future-arc raid tier ever needs it. Default: no such damage type.
 
 ### `docs/10_systems/ENHANCEMENT.md`
@@ -804,10 +832,13 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 - **ENHANCEMENT emberstone band mapping (arc-2) — owner `10_systems/ENHANCEMENT.md`.** §4's twelve tiers now need enhancement stones through T12. Recommendation: keep one stone per **two** tiers and add **Emberstone VI** at the reserved `item_etc_0198`, re-mapping to the current `req_level`s — I → T1–T2 (Lv 1–14), II → T3–T4 (15–28), III → T5–T6 (29–42), IV → T7–T8 (43–56), V → T9–T10 (57–70), VI → T11–T12 (71–80). Owner ENHANCEMENT; do not edit from here. (The stale worked-example clause once flagged here was fixed in ENHANCEMENT §4 — T6 `W` = 151 is cited correctly there.)
 - **ECONOMY tonic re-band + new price rows — owner `10_systems/ECONOMY.md` §4.1.** That table still carries superseded Lv-100 tonic bands and stops at Prime. It should adopt the seven-tier tier→band binding in §1.1 (arc-1 tiers compressed to Lv 1–42) and add `shards` price rows for the two arc-2 tonics (`item_use_0017`/`0018` Sovereign, `0019`/`0020` Mythic) continuing its rising-sink curve above Prime. Restate bands in one place only (this doc owns the binding; ECONOMY references it).
 - **Arc-2 region context depends on WORLD_PLAN/GLOSSARY promotion.** §4's arc-2 island bands (Frostpeak/Arcane Reach/Voidshore) and the `item_etc` material blocks (`0129`–`0176`, 16/island) and equip pools (`pool_equip_r09`–`r11`) are owned by `docs/WORLD_PLAN.md` / `10_systems/DROPS.md`; those island region-slugs are still marked "reserved / invalid in this run's content" in `00_vision/GLOSSARY.md` and must be promoted for arc-2 before that content lands. Referenced here, not owned.
+- The `dirk`/`fortune` double-dip (`10_systems/STATS.md` §2.1 OQ) may want a lower `dirk` `W` or a capped `power` affix on `dirk` weapons; default keeps the uniform table. Owner: joint `10_systems/STATS.md` / `10_systems/COMBAT_FORMULA.md`.
 - Set bonuses (wearing N pieces of a themed group) are **not** in this pass; if wanted they attach to boss-unique groups (§11) via `passive_stat_bonus` and need a `set_id` field in `20_schemas/item.schema.md`. Flagged, not designed.
+- (MON-001) **Resolved owner:** the zero-stat cosmetic appearance layer reserved by `10_systems/MONETIZATION.md` §3.1 is now owned by `10_systems/COSMETICS.md` — its §5 fixes the loadout slot list (title / weapon skin / outfit skin / dye / crest flourish) rendered above this doc's §2 equipment slots. Still open here: the paper-doll layer *ordering* must be settled with the render-stack pass. No cosmetic items are authored this run.
 
 ### `docs/10_systems/JOBS.md`
 
+- **`00_vision/SCOPE.md` linear-advancement / 56-skills lines — resolved:** SCOPE's revision now states branching at Lv 40 (10 specs) and 98 authored skills, matching this doc.
 - **Specialization permanence.** Spec is permanent like line (§1). Whether a **paid** spec-reset (distinct from the free skill respec, `10_systems/SKILL_SYSTEM.md` §3) is ever offered is an `10_systems/ECONOMY.md` call; default is no reset (permanent). Skill-point respec **within** the chosen spec + first-job + novice stays free (`10_systems/SKILL_SYSTEM.md` §3).
 - **Skill-point economy vs the cap-300 branch.** `10_systems/SKILL_SYSTEM.md` §1 owns the +1/level total; a character now accesses 13 line skills (6 first-job + one spec's 7) + 4 novice, so the point-vs-rank ratio changed from the earlier 21-skill assumption. `10_systems/SKILL_SYSTEM.md` §1 is patched to reflect branching; the exact end-state (Lv 300) point budget is flagged there.
 - Whether a small `shards` cost or item gate should accompany the trainer quests (beyond the quest itself) is an `10_systems/ECONOMY.md`/`10_systems/QUESTS.md` call; default is quest-only.
@@ -833,10 +864,10 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 - The offline→online import's validation pass is the most important open item here: does it (a) re-derive `level` from raw cumulative `exp` and re-simulate stat growth rather than trusting stored derived values, (b) range-check every item ID/`enhance_level`/`rarity` against `docs/ID_REGISTRY.md` and `10_systems/ITEMS.md`/`10_systems/ENHANCEMENT.md` legal bounds, or (c) restrict import to a subset (e.g., cosmetic/account state only, character re-leveled live)? Not decided — owner: this doc, jointly with whatever future server-onboarding doc exists.
 - Whether the `shards` wallet and bank are per-character (assumed, matching `10_systems/INVENTORY.md` §3/§7's default) or ever account-shared is confirmed here as **per-character** for the solo build and the interim server; an account-shared purse/vault is a later, explicitly opt-in addition, not a launch item.
 - Cloud-save / multi-device sync for the solo build is not addressed; assumed local-disk-only until a server exists.
-- Whether a corrupted/unreadable save slot should attempt partial recovery or hard-fail to a "create new character" prompt is unresolved.
 
 ### `docs/10_systems/QUESTS.md`
 
+- Quest kill/collect credit-sharing **among party members** (does a party member's kill/collect count for everyone nearby?) is resolved by `10_systems/social/PARTY.md` §4: a `kill`-step's credit shares across same-map members with that step active (mirroring `10_systems/DROPS.md` §7's shared tag), while a `collect`-step does **not** share — credit requires the item in hand. Raids inherit this same model for stage objectives (`10_systems/social/RAID.md` §4). This doc's §3 `kill` step defers there; no separate quest-side rule.
 - `quest_object` full mechanics (respawn timer, whether non-questers can see/interact with it) are owned by `15_maps_system/MAP_INTERACTABLES.md`, not yet authored; this doc only fixes the grant-on-interact contract (§3.1).
 - Whether a quest may ever require an equipped item level / job line beyond `level_requirement` (e.g., a line-specific side quest) is not modeled; default is any character meeting the level + prereqs may accept any quest.
 
@@ -866,9 +897,16 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 - Whether the regional-boss "arena-entry instanced" mechanism (§3) is a true per-player instance or a shared arena that resets on empty is left to `15_maps_system/MAPS_SYSTEM.md`; both satisfy this doc's "no long timer" intent.
 - Raid add-wave count/pacing is not budgeted here — it is authored per-boss in content-pass monster data, not a SPAWN.md rule.
 
+### `docs/10_systems/STATS.md`
+
+- `dirk`/`fortune` double-dip (`power` + `crit_rate` + `crit_power` from one primary) may need a lower `power` coefficient or lower weapon base `W`. Owner: `10_systems/COMBAT_FORMULA.md` + `10_systems/ITEMS.md`; default keeps the uniform `2*G_phys` coefficient.
+
 ### `docs/10_systems/STATUS_EFFECTS.md`
 
+- **Cleanse-group tags — resolved:** `00_vision/GLOSSARY.md` §Status effects lists all six classification tokens (`burn_type`, `poison_type`, `chill_type`, `control_type`, `sense_type`, `curse_type`) as canonical, promoted at the B gate (§2).
 - Buff removal: is a monster **dispel/purge** op needed? `00_vision/GLOSSARY.md`'s skill-effect ops have no `purge`. Default: buffs only expire (no purge); flag if a boss design needs to strip player buffs. Owner: `10_systems/SKILL_EFFECTS.md`.
+- **Raid-boss CC-immunity — resolved:** `10_systems/COMBAT_FORMULA.md` §13.2 now carries a live raid-boss tier row (full CC immunity via raid entry); §3 aligns with it. Whether the non-CC classes (damage debuffs, DoTs) should also tighten on that row is that doc's call — default keeps the `boss` row scaling for them.
+- **Max simultaneous statuses vs the HUD icon budget — resolved:** `10_systems/HUD.md` §8 specs the status icon row at exactly 12 and states it equals this doc's §1 per-entity cap.
 - `regen` and healing scaling: currently % of receiver max `life`; if healer output should scale on the applier's `spellpower` instead, that is a `10_systems/COMBAT_FORMULA.md` decision.
 
 ### `docs/10_systems/UI_WINDOWS.md`
@@ -878,12 +916,12 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/10_systems/WORLD_LORE.md`
 
-- Whether the Drowned Kingdom and the Clockwork civilization are the same people at two different eras (coastal capital vs. inland engine-city) or entirely unrelated is not fixed here; flavor text should treat them as unrelated until an owner resolves it.
 - Whether `raid_undervault`'s flooded stores are literally connected to Sunken Depths' water table (one drowning, one system) or merely a thematic echo is unresolved; content should not assert a literal tunnel between them without this being settled.
 - Arc-2 lore is unwritten (§7's note): this primer needs sections for Frostpeak Isle, Arcane Reach, Voidshore, the Deepway, and the longship line before their flavor text can reference anything beyond `docs/WORLD_PLAN.md`'s region-section facts. Owner: this doc's owner (`docs/60_agents/roles/ROLE_NARRATIVE_WRITER.md`).
 
 ### `docs/10_systems/WORLD_MAP.md`
 
+- **`arena` as its own node** — *resolved:* each of the eleven arenas shows as a boss-landmark node, attached to the overworld via the §5 hidden-contracted chain (this is what makes the 10 dungeon- gated arenas placeable at all). Revisit only if the landmarks read as clutter.
 - **Override reach** — `world_map: show` surfacing a `secret`/`interior` is permitted but discouraged (spoiler/clutter); a validator could warn. The opposite, `world_map: hide` on a travel/instructor hub, is a **hard validator reject**, not a warning (§2).
 - **Hotkey binding** for the overlay is a controls concern (`10_systems/DISPLAY.md` / input map), not fixed here.
 
@@ -902,6 +940,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 - No schema doc yet exists for the guild record; proposes a `guild.schema` doc (proposed, not yet in the §2 tree) at the schema pass.
 - Guild-hop cooldown: none at launch (§1) since there is no bank/reward to farm by hopping (§8); revisit if that changes.
 - Guild bank and a per-member guild-quest board (§8) are deferred future features, not designed here.
+- **Roster headroom above 60 — resolved:** guild levels 2–5 each unlock one further **paid** +10 step (ceiling **100** at level 5); direct unpaid raises rejected (§9). Step `shards` amounts remain reserved to `10_systems/ECONOMY.md` exactly as §4's are. Owner: this doc with `10_systems/ECONOMY.md` (amounts only).
 - **Grouping-buff magnitude (§10) — locked at +5% `exp` / +5% drop, flat (no guild-level scaling).** The drop side's composition and the combined ceiling are settled in `10_systems/DROPS.md` §4.1 (locked the same day); the `exp` side stays acknowledged by `10_systems/LEVELING.md` §4 as an elective accelerator. The only sanctioned variation is §11's time-boxed weekly-goal lift to +10% / +10%. Owner: this doc, consumed by DROPS / LEVELING.
 - **Weekly guild goal (§11) — set:** two-week rotation (25 raid clears / 60 party-hunt milestones, ≈ 12–13 guild member-hours each); reward = next week's grouping buff at +10% / +10%. Remaining open: whether the targets should eventually scale with roster size (flat targets favor big guilds; default stays flat for legibility, P1), and the `shards`-to-guild variant stays contingent on the deferred guild bank (§8). Owner: this doc with `10_systems/ECONOMY.md`.
 - **Guild cosmetics — owner assigned:** the guild sub-block is `item_cosmetic_0009`– `0032` (`docs/ID_REGISTRY.md`) and the cosmetic system + earn/equip rules are `10_systems/COSMETICS.md`'s (its §4 keys guild unlocks to §9's guild-level ladder; `10_systems/MONETIZATION.md` still holds the no-stats charter). Concrete guild-cosmetic SKUs remain a cosmetic-content-pass deliverable.
@@ -910,6 +949,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - Send fee, mailbox capacity, and expiry window are unset — owner `10_systems/ECONOMY.md` jointly with this doc.
 - Whether an attachment may ever hold more than one item/stack is undecided; default is one.
+- Whether `10_systems/social/MARKET.md` proceeds deliver via mail is flagged in both stubs, not resolved.
 - No HUD frame or keybind is reserved yet for a mailbox panel.
 
 ### `docs/10_systems/social/MARKET.md`
@@ -920,6 +960,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/10_systems/social/PARTY.md`
 
+- Whether "same-map" (§4/§5) should tighten to a same-screen/zone radius on very large field maps is flagged, not resolved; default keeps the literal same-map gate.
 - Need/greed as a third loot mode (floated by `10_systems/DROPS.md`'s own wording) is not designed in this pass; only `free_for_all`/`round_robin` exist.
 
 ### `docs/10_systems/social/PARTY_FINDER.md`
@@ -956,10 +997,15 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/15_maps_system/MAP_CONNECTIONS.md`
 
+- **Drop-chute retirement (resolved here; residue flagged).** §7's former terminus drop chutes (`map_108`→`map_073`, `map_144`→`map_109`) are retired; `docs/VALIDATION.md` §5's "must match `docs/WORLD_PLAN.md`'s edge table exactly" once again reads literally with no §7 rider. `docs/WORLD_PLAN.md` no longer carries a terminus-shortcut open question (its successor is the reserved cross-arc boss-connectivity hook, §7/§9.2). One stale chute residue survives in content: `50_content/maps/map_109.yaml` still authors a `from_clockwork` chute-arrival spawn and a platform-brief mention — flagged for the content-pass world-graph reconciler to strip.
 - Whether a map UI visually flags a `dead_end` portal before the player commits to it (§5) is `10_systems/HUD.md`'s design call, not decided here.
+- **Coach reconciliation (resolved):** §§1–4 previously described the retired free-forever town-warp mechanism (`docs/00_vision/GLOSSARY.md`'s retired token); this pass reconciled them to the **paid** Harthmoor Coachworks — renamed the kind through §§1–3, made it paid-per-ride (fares `10_systems/ECONOMY.md` §7.1) with no unlock set, and re-derived §4 death-return routing off ordinary travel rather than free warp-home. The debt is closed; recorded here only as a change marker.
+- **`from_longship` vs `longship_dock` (cross-doc) — resolved:** `docs/WORLD_PLAN.md`'s arc-2 spawn convention now targets `longship_dock` (with `longship_deck` for boarding), matching this doc's §2/§8.
 - **Coach/longship token promotion:** the interactable and NPC tokens this reconciliation relies on — `coach_station` (interactable), `coach_clerk` / `pier_officer` (NPC roles), and the `coach` / `longship` NPC services — are proposed for `docs/00_vision/GLOSSARY.md` promotion at the C gate alongside the already-flagged `longship_deck` / `longship_dock` spawns (§2). `coach` and `coach_stop` are already GLOSSARY Transport tokens.
+- **§7 terminus vs arc-2 geography — resolved:** the flagged geography debt is closed by this pass's §7 rewrite (chutes retired; the authorized set is `docs/WORLD_PLAN.md`'s edge tables alone). Recorded here only as a change marker.
 - **Longship mid-sail logout model (§8.3):** default is destination-arrival on relog (fare honored, no feel-bad). Alternative is return-to-origin + refund. Confirm at the arc-2 D gate once the server transit-state model (`10_systems/PERSISTENCE.md`) is concrete.
 - **Mid-sail ambush / boarding event (§8.1):** deferred at launch (deck is combat-free) — mirrors `docs/WORLD_PLAN.md`'s existing ferry on-deck-ambush Open Question. Revisit when arc-2 combat content is authored; would need `10_systems/SPAWN.md` deck zones + a defeat/return rule.
+- **`level_gate` param registration (§9) — resolved:** `15_maps_system/MAP_INTERACTABLES.md` §2's portal `kind` enum and param table now carry `coach`/`longship`, the optional `level_gate` field, and the longship `route_id`/`fare_ref`/`cadence_s`/`sail_duration_s` params, and `20_schemas/map.schema.md` mirrors the enum + fields (`docs/VALIDATION.md` §3). This doc still owns only the rules; the param shape is registered as of this pass.
 - **`level_gate` reuse (§9):** whether other arc-2 thresholds (Arcane Reach / Voidshore ports) also carry a `level_gate`, and at what levels, is `docs/WORLD_PLAN.md`'s arc-2 call — only the Deepway (Lv 40) is fixed here.
 - **Reserved arc-2 map/slug promotion:** the Deepway debut references `map_201`–`map_204` and the `frostpeak` region slug, both currently *reserved/invalid this run* (`docs/00_vision/GLOSSARY.md`, `docs/ID_REGISTRY.md`). Their promotion to valid arc-2 content is owned by those registries' arc-2 revision — this doc cites them as forward references only, minting nothing.
 
@@ -983,6 +1029,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 ### `docs/20_schemas/drop_table.schema.md`
 
 - **`chance` — task text vs. DROPS.md.** The task's validation instruction reads "chance values only from the DROPS tier set," but `10_systems/DROPS.md` §1/§2 explicitly also permits "a raw float." This schema follows DROPS.md (the owning doc) and allows both, flagging the apparent stricter reading in the task text rather than silently narrowing what DROPS.md defines.
+- **Raid `shards` (rule 8, raid case).** `10_systems/DROPS.md` §5.4 gives raid `shards` only as "use `boss` ×15 as the floor, tuned per raid," not an exact formula like normal/elite/boss — this schema can only validate a floor for raid tables, not an exact value. Owner: `10_systems/DROPS.md` §9 OQ (raid-token exchange loop, same area).
 - **Boss-order table isn't tabulated anywhere.** Same gap `20_schemas/item.schema.md` flags: rule 6 requires computing "boss #n" from `docs/WORLD_PLAN.md`'s region order; correct today but brittle. Flag for `docs/ID_REGISTRY.md` to consider tabulating the 11 boss-order→`mob_NNN`/table pairs.
 - **Per-slot pool weighting.** `10_systems/DROPS.md` §6's own Open Question (uniform-across-slots vs. weighting toward a player's line weapon) is unresolved; `entries[].weight` supports either resolution without a schema change, so this schema takes no position.
 - **Raid loot distribution.** Which party member receives a raid table's rolled rows is `10_systems/social/PARTY.md`'s (not yet authored); this schema fixes only the table shape (`10_systems/DROPS.md` §5.4), not who gets what.
@@ -992,6 +1039,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 - **`req_level` vs. task's `level_req`.** `10_systems/ITEMS.md`, `10_systems/ENHANCEMENT.md`, and `docs/ID_REGISTRY.md` all use `req_level` consistently; this schema keeps that spelling for cross-doc consistency rather than the task brief's `level_req` shorthand. Flagged, not guessed.
 - **Scrolls (utility/return) have no representable mechanic.** `10_systems/ITEMS.md` §1 names "scrolls (utility/return)" as a `use` sub-kind (e.g. `item_use_0013` Millbrook Return Scroll, `docs/ID_REGISTRY.md`), but no doc defines a teleport/return mechanic and the task's four permitted `effects` ops (`heal`/`restore_essence`/`cleanse_status`/`apply_status`) cannot express one. This schema allows `effects: []` for such rows rather than inventing a 15th op or a new field; the actual mechanic is unowned and unflagged elsewhere — raised here for the first time.
 - **Rarity's mechanical scope on `use`/`etc`.** The task's common-field list requires `rarity` on every row, but `10_systems/ITEMS.md` §5 defines its mechanical meaning (affix-line count) only for `equip`. For `use`/`etc` this schema treats `rarity` as cosmetic-only; confirm this is intended, or whether those categories should omit it.
+- **Boss-unique region-order table — resolved.** `docs/ID_REGISTRY.md` now tabulates the 11 boss-order→unique pairs by name (Cindermaw `0201`–`0202` … Nyxaris `0221`–`0222`), so `unique_of` validation reads the mapping directly instead of recomputing it from `docs/WORLD_PLAN.md`'s region order. There are exactly 11 pairs — raid finale bosses are region bosses and add none (`10_systems/social/RAID.md` §2).
 
 ### `docs/20_schemas/job.schema.md`
 
@@ -1074,6 +1122,10 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - **Column-count policy is this doc's own simplicity call.** §2.2's full-width-rows decision (versus tighter ragged packing) trades sheet footprint for a fixed column-equals-frame-index invariant. Flag if a future texture-memory budget pass wants the tighter layout instead.
 - **Per-ability clip granularity does not exist yet.** `20_schemas/monster.schema.md` `abilities[]` rows carry no clip id of their own — every elite/boss ability that plays through `cast` (or `attack`) shares that one state row's `hit_frame`/frame count in this doc's manifest. `40_assets/SKILL_ANIMATION.md` is now authored and covers player skills; whether a parallel per-ability animation-id layer is needed for monster kits is not resolved here.
+
+### `docs/50_content/README.md`
+
+- None currently. Content conventions change only with their owning schema docs; unknowns go to the owning doc's Open Questions per CLAUDE.md Law 4, never resolved here.
 
 ### `docs/60_agents/AUTONOMOUS_MAINTENANCE.md`
 
@@ -1158,6 +1210,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/70_integrations/CHAT_SOCIAL_BACKEND.md`
 
+- **Whether `party`/`guild` chat history persists across relogin** is `10_systems/social/CHAT.md`'s open item (§3.1); if resolved yes, its store is `70_integrations/DATABASE_PERSISTENCE.md`'s to schema — flagged forward, not decided here.
 - **`MARKET` proceeds: wallet credit vs. `MAIL` delivery** remains unresolved in both stubs (`10_systems/social/MARKET.md`, `10_systems/social/MAIL.md`); §3.6 confirms this doc's topology supports either routing without forcing the choice.
 - **Report-queue triage/staffing** (§2's report flow) is a live-ops operational question — who reviews the queue, SLA, and tooling — not a backend-topology decision; flagged for an ops runbook this run does not produce. Separately, the queue's **durable schema is pending**: `70_integrations/DATABASE_PERSISTENCE.md` §3.3's `social` schema does not yet define a report/moderation table — flagged to that doc to add one on its next pass.
 - **Market listing-fee ownership** (§3.5) is circular today: `10_systems/ECONOMY.md`'s sink table points at `10_systems/social/MARKET.md` as the number's future owner, while MARKET remains a stub deferring to the social-doc pass — the two docs must settle which one owns the fee number when MARKET promotes out of stub status; this doc only routes the fee through the wallet ledger.

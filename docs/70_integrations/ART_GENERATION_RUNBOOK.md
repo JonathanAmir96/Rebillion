@@ -186,9 +186,10 @@ never shipped "close enough" to a failed checklist line.
 - **Frames→atlas packing tool ownership is unassigned** (`40_assets/SPRITESHEET_SPEC.md` Open
   Questions): whether this runbook's "bulk" stage includes atlas packing, or only raw named-frame
   export with packing left to a later coding-pass tool, is not settled here.
-- **`telegraph`/`phase_shift`/`spawn` frame budgets are still a proposal**, not landed in
-  `ART_BIBLE.yaml amendments[]` (`40_assets/ANIMATION_STATES.md` §2.2). This runbook should not
-  batch-generate those three states against the proposed numbers until Agent-3 blesses them.
+- **Resolved (owner directive, amendment AB-003).** ~~`telegraph`/`phase_shift`/`spawn` frame
+  budgets are still a proposal.~~ They are landed in `ART_BIBLE.yaml` `animation.frame_budgets`
+  (`40_assets/ANIMATION_STATES.md` §2.2 restates them as blessed). **The hold is lifted** — this
+  runbook may batch-generate those three states.
 - **No brief exists yet for projectiles/fx** (§4's last row) — flagged for
   `docs/60_agents/roles/ROLE_ART_DIRECTOR.md` to either author a dedicated spec or confirm the
   general `ART_BIBLE.yaml` rules suffice.

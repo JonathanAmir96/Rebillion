@@ -292,10 +292,10 @@ One folder per `mob_NNN`/`npc_NNN` (rather than a flat `monsters/mob_010.png` al
   gap (no ID prefix, no `player.schema.md`). This doc's `player/` folder and manifest `id` use the
   placeholder literal `player` illustratively only; the real convention (a minted prefix, or the
   job-line tokens doubling as `entity_id`) is that doc's open question, not resolved here.
-- **Telegraph/phase_shift/spawn budgets are still proposed, not blessed.** `40_assets/ANIMATION_STATES.md`
-  §2.2's three frame-count ranges are pending Agent-3 sign-off into `40_assets/ART_BIBLE.yaml`
-  `amendments[]`. This doc's worked examples (§2.3) using those states' frame counts will need
-  recomputing if the blessed numbers differ from the proposal.
+- **Resolved (owner directive, amendment AB-003).** ~~Telegraph/phase_shift/spawn budgets are
+  still proposed.~~ Blessed **unchanged** into `40_assets/ART_BIBLE.yaml` `animation.frame_budgets`,
+  so this doc's §2.3 worked examples need **no recompute** — the blessed numbers equal the
+  proposed ones.
 - **Column-count policy is this doc's own simplicity call.** §2.2's full-width-rows decision (versus
   tighter ragged packing) trades sheet footprint for a fixed column-equals-frame-index invariant.
   Flag if a future texture-memory budget pass wants the tighter layout instead.
