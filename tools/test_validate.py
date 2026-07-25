@@ -10,8 +10,11 @@ clean run; only a fixture that expects it to fire catches it.
 Each test feeds a deliberately-broken structure to a validator and asserts it complains.
 No framework: plain asserts, run with `python3 tools/test_validate.py`.
 """
+import contextlib
+import io
 import os
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import validate as V  # noqa: E402
@@ -153,6 +156,14 @@ def test_id_ranges():
     assert not bad("style_haircolor_09"), "longer prefix must win over style_hair"
     assert not bad("season_050")
     assert bad("season_051")
+    # ID validation used to be anchored only at the ends, so the middle was free: these
+    # reached wiki_gen's HTML attributes and filesystem paths verbatim.
+    assert bad("item_equip_0001'><script>alert(1)</script><b x='0001"), "XSS payload"
+    assert bad('mob_002" onmouseover="alert(1)" data-x="002'), "attribute break"
+    # id_category() returns None for this, so it must be rejected BEFORE that lookup
+    assert bad("../../../../../ESCAPED_THE_WIKI"), "path traversal"
+    assert not bad("drop_raid_bonus_undervault"), \
+        "a legal non-numeric id must survive the charset gate"
 
 
 # --- §5 dead_end reconciliation (map.schema rule 3) -------------------------------
@@ -198,8 +209,8 @@ def test_open_condition_gates():
         V.check_world_graph(rep, present, "map_001", None)
         return [i[4] for i in rep.items if i[1] == "FAIL"]
 
-    def mp(*portals):
-        return {"spawn_points": [{"id": "main"}], "portals": list(portals)}
+    def mp(*portals, **kw):
+        return dict({"spawn_points": [{"id": "main"}], "portals": list(portals)}, **kw)
 
     def door(pid, tgt, cond=None, dead=True):
         p = {"id": pid, "kind": "door", "target_map": tgt, "target_spawn": "main",
@@ -208,11 +219,19 @@ def test_open_condition_gates():
             p["open_condition"] = cond
         return p
 
-    # a bonus-room door with no gate is the solo-farm hole: must fail
+    # a bonus-room door with no gate is the solo-farm hole: must fail. The bonus room is
+    # DERIVED (a `secret` map whose every inbound edge starts in a finale arena), not a
+    # hardcoded map-number range, so a new raid stage at a different number cannot escape.
     world = {"map_001": mp(door("a", "map_042", dead=False)),
              "map_042": mp(door("b", "map_001", dead=False), door("c", "map_325")),
-             "map_325": mp()}
+             "map_325": mp(map_type="secret")}
     assert fires(graph(world), "needs open_condition: raid_finale_cleared")
+
+    # map_type is load-bearing in that derivation: a finale arena's ordinary return edge
+    # into its dungeon also has finale-only inbound, and must NOT demand the raid gate.
+    ordinary = dict(world)
+    ordinary["map_325"] = mp(map_type="dungeon")
+    assert not graph(ordinary), graph(ordinary)
 
     # ...and with the right gate, clean
     world["map_042"] = mp(door("b", "map_001", dead=False),
@@ -230,6 +249,66 @@ def test_open_condition_gates():
              "map_038": mp(door("s", "map_323", dead=False)),
              "map_323": mp(door("back", "map_038", dead=False))}
     assert not graph(inner), graph(inner)
+
+
+# --- §3 unknown-field gate on NESTED rows (map.schema / monster.schema sub-fields) ---
+def test_nested_row_unknown_field():
+    """A one-character typo in a portal was a silent no-op: `level_gates: 70` for
+    `level_gate: 70` opens arc-2 to a Lv 1 character with a green build."""
+    def mapf(**kw):
+        return run(V.validate_map, dict({"id": "map_318"}, **kw))
+
+    gate = {"id": "p", "kind": "door", "target_map": "map_319",
+            "target_spawn": "main", "level_gate": 70}
+    assert not fires(mapf(portals=[gate]), "unknown field"), "the real shape must pass"
+    assert fires(mapf(portals=[dict(gate, level_gates=70)]),
+                 "portal: unknown field 'level_gates'")
+    assert fires(mapf(portals=[dict(gate, totally_bogus_key=True)]),
+                 "portal: unknown field 'totally_bogus_key'")
+
+    it = {"type": "sign", "id": "s", "at_tile": [1, 2], "params": {}}
+    assert not fires(mapf(interactables=[it]), "unknown field")
+    assert fires(mapf(interactables=[dict(it, at_tiles=[1, 2])]),
+                 "interactable: unknown field 'at_tiles'")
+
+    z = {"id": "z", "rect_tiles": {"x": 0, "y": 0, "w": 4, "h": 4},
+         "mobs": [{"mob": "mob_001", "count": 3}], "max_concurrent": 6}
+    assert not fires(mapf(spawn_zones=[z]), "unknown field")
+    assert fires(mapf(spawn_zones=[dict(z, respawn_overide=5)]),
+                 "spawn_zone: unknown field 'respawn_overide'")
+    assert fires(mapf(spawn_zones=[dict(z, mobs=[{"mob": "mob_001", "counts": 3}])]),
+                 "spawn_zone.mobs: unknown field 'counts'")
+
+    ab = {"id": "a", "name": "A", "targeting": "melee_arc", "cooldown": 3.0,
+          "telegraph_s": 0.8, "effects": []}
+    assert not fires(run(V.validate_monster, _mob(tier="elite", abilities=[ab])),
+                     "unknown field")
+    assert fires(run(V.validate_monster,
+                     _mob(tier="elite", abilities=[dict(ab, telegraph=0.8)])),
+                 "abilities: unknown field 'telegraph'")
+
+
+# --- §4 ID_REGISTRY.md's Authored column vs. what is on disk ----------------------
+def test_registry_count_pass():
+    """§4 checked that an authored ID falls inside its range, never that a range marked
+    `Authored: 72` contains 72 files. The tree ships 84 equip IDs that do not exist."""
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, "docs"))
+        with open(os.path.join(tmp, "docs", "ID_REGISTRY.md"), "w") as fh:
+            fh.write("## Items - `item_equip_0001`-`0500`\n\n"
+                     "| Sub-block | Range | Authored |\n|---|---|---|\n"
+                     "| Real | `0001`-`0002` | 2 |\n"
+                     "| Phantom | `0401`-`0484` | 84 |\n")
+        old, V.REPO = V.REPO, tmp
+        try:
+            rep = V.Report()
+            V.check_registry_counts(rep, {"item_equip_0001": "a", "item_equip_0002": "b"})
+            msgs = [i[4] for i in rep.items if i[1] == "FAIL"]
+        finally:
+            V.REPO = old
+    assert len(msgs) == 1, ("a matching range must stay silent", msgs)
+    # the direction has to be in the message: "claims N, found M", not just "mismatch"
+    assert fires(msgs, "registry claims 84 authored, found 0 on disk"), msgs
 
 
 def test_map_art_tags():
@@ -283,6 +362,53 @@ def test_flavor_length():
     # nested dialog and quest fields are covered too
     assert fires([i[4] for i in prose({"dialog": {"idle": "A. B. C."}})], "dialog.idle")
     assert fires([i[4] for i in prose({"complete_text": "A. B. C."})], "complete_text")
+
+
+# --- main() intake: a file the validator could not check must FAIL, not vanish ----
+# Every fixture above calls a validate_* function directly. main()'s intake loop is where
+# the silent skips lived: an unparseable file, a non-mapping, or one naming no registered
+# schema never entered content[], so it was never validated, never counted and never NAMED
+# — 0 failures on a file nobody read. One fixture here would have caught four defects.
+def _main_on(name, text):
+    """Run main() over a scratch tree holding one file; return (exit_code, output)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        with open(os.path.join(tmp, name), "w", encoding="utf-8") as fh:
+            fh.write(text)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = V.main([tmp])
+        return code, buf.getvalue()
+
+
+# The smallest file that legitimately passes the whole intake path — the control that
+# proves these fixtures test a discriminating gate rather than an always-red one.
+GOOD = ("id: drop_pools\nschema: 20_schemas/drop_table.schema.md\n"
+        "references: []\npools: []\n")
+
+
+def test_main_intake_reports_files_it_could_not_check():
+    code, out = _main_on("pools.yaml", GOOD)
+    assert code == 0, ("a well-formed file must still pass", out)
+
+    code, out = _main_on("mob_999.yaml", "a: [1, 2\n  b: {{{\n")
+    assert code == 1, ("unparseable must fail the build", out)
+    # naming the file matters as much as the exit code: the old failure mode was failing
+    # loudly about the *innocent* file that referenced this one.
+    assert "mob_999.yaml" in out, ("must name the broken file", out)
+    assert "unparseable" in out, out
+
+    code, out = _main_on("noschema.yaml", "id: drop_pools\nreferences: []\n")
+    assert code == 1, ("a missing schema: key must fail", out)
+    assert "noschema.yaml" in out and "NOT checked" in out, out
+
+    code, out = _main_on("typo.yaml", "id: drop_pools\n"
+                         "schema: 20_schemas/drop_taybel.schema.md\nreferences: []\n")
+    assert code == 1, ("a typo'd schema: value must fail", out)
+    assert "typo.yaml" in out and "NOT checked" in out, out
+
+    code, out = _main_on("seq.yaml", "- a\n- b\n")
+    assert code == 1, ("a non-mapping must fail", out)
+    assert "seq.yaml" in out and "not a YAML mapping" in out, out
 
 
 def main():

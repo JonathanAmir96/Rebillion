@@ -198,12 +198,25 @@ footer { color:var(--dim); font-size:.8em; text-align:center; padding:1em; }
 """
 
 
+OUT_ROOT = None    # set by main(); page() refuses to write outside it
+
+
 def esc(s):
+    # `'` matters as much as `"`: this generator emits single-quoted attributes
+    # (`<tr id='%s'>`), so leaving the apostrophe unescaped left those sinks open even
+    # for values that were escaped.
     return (str(s).replace("&", "&amp;").replace("<", "&lt;")
-            .replace(">", "&gt;").replace('"', "&quot;"))
+            .replace(">", "&gt;").replace('"', "&quot;").replace("'", "&#39;"))
 
 
 def page(out_path, title, body, depth):
+    # Every page path is os.path.join(out, <kind>, <content id> + ".html"), so a content id
+    # containing `../` writes outside the output tree — validate.py's ID charset gate is the
+    # fix, this is the belt. Refuse rather than sanitize: a path that escapes is a bug.
+    if OUT_ROOT is not None:
+        root = os.path.realpath(OUT_ROOT)
+        if os.path.commonpath([root, os.path.realpath(out_path)]) != root:
+            raise ValueError("refusing to write outside %s: %s" % (root, out_path))
     root = "../" * depth
     nav = "".join('<a href="%s%s">%s</a>' % (root, href, label) for href, label in [
         ("index.html", "Home"), ("monsters/index.html", "Monsters"),
@@ -223,16 +236,16 @@ def page(out_path, title, body, depth):
 
 
 def link(kind, eid, label, depth):
-    return '<a href="%s%s/%s.html">%s</a>' % ("../" * depth, kind, eid, esc(label))
+    return '<a href="%s%s/%s.html">%s</a>' % ("../" * depth, kind, esc(eid), esc(label))
 
 
 def item_ref(w, ref, depth):
     """Render a drop-row / shop ref: item link, pool link, or plain token."""
     if ref in w["items"]:
         return '<a href="%sitems/index.html#%s">%s</a>' % (
-            "../" * depth, ref, esc(w["items"][ref].get("name", ref)))
+            "../" * depth, esc(ref), esc(w["items"][ref].get("name", ref)))
     if ref in w["pools"]:
-        return '<a href="%sitems/index.html#%s">%s</a>' % ("../" * depth, ref, esc(ref))
+        return '<a href="%sitems/index.html#%s">%s</a>' % ("../" * depth, esc(ref), esc(ref))
     return esc(ref)
 
 
@@ -681,7 +694,7 @@ def items_index(w, ix, out):
                 for s in sorted(set(srcs)) if s) or "—"
             body.append("<tr id='%s'><td>%s</td><td>%s</td><td>%s</td><td>%s</td>"
                         "<td>%s</td><td>%s</td><td>%s</td></tr>" % (
-                            iid, iid, esc(it.get("name", iid)), esc(it.get("rarity", "—")),
+                            esc(iid), esc(iid), esc(it.get("name", iid)), esc(it.get("rarity", "—")),
                             esc(it.get("req_level", "—")), esc(price.get("buy", "—")),
                             esc(price.get("sell", "—")), src_html))
         body.append("</table></div>")
@@ -692,7 +705,7 @@ def items_index(w, ix, out):
             entries = ", ".join(item_ref(w, e.get("item", "?"), 1)
                                 for e in p.get("entries") or [])
             body.append("<h3 id='%s'>%s <small>%s</small></h3><p>%s</p>" % (
-                pid, pid, esc(p.get("region", "")), entries))
+                esc(pid), esc(pid), esc(p.get("region", "")), entries))
     page(os.path.join(out, "items", "index.html"), "Items", "".join(body), 1)
 
 
@@ -706,7 +719,7 @@ def skills_index(w, out):
         for sid in sorted(lines[line]):
             s = w["skills"][sid]
             body.append("<h3 id='%s'>%s <small>%s · %s · %s</small></h3>" % (
-                sid, esc(s.get("name", sid)), sid, esc(s.get("tier")),
+                esc(sid), esc(s.get("name", sid)), esc(sid), esc(s.get("tier")),
                 esc(s.get("kind"))))
             if s.get("flavor"):
                 body.append('<div class="flavor">%s</div>' % esc(s["flavor"]))
@@ -756,6 +769,9 @@ def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=os.path.join(REPO, "wiki"))
     args = ap.parse_args(argv)
+    global OUT_ROOT
+    OUT_ROOT = args.out
+    os.makedirs(OUT_ROOT, exist_ok=True)
     w = load_all()
     ix = build_indexes(w)
     for mob in w["monsters"]:

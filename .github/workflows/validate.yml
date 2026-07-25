@@ -12,6 +12,10 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    # A 507-byte YAML alias bomb used to run validate.py to the 6-hour default cap with a
+    # flat 16 MB RSS — it presents as a hang, not a crash. walk_strings is memoized now, but
+    # a wall clock is the backstop that does not depend on us having found every blowup.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -27,6 +31,7 @@ jobs:
         run: |
           python3 tools/test_validate.py
           python3 tools/oq_check.py --selftest
+          python3 tools/md_graph.py --selftest
           python3 tools/art_check.py --selftest
 
       - name: Content validation (VALIDATION.md §1-§6)

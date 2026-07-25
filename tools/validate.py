@@ -172,12 +172,17 @@ ID_RANGES = {
 # Reference-scan regex: any content ID token that must resolve (§2).
 REF_RE = re.compile(
     r"\b("
-    r"mob_\d{3}|map_\d{3}|npc_\d{3}|quest_\d{3}|drop_mob_\d{3}"
-    r"|item_(?:equip|use|etc|cosmetic)_\d{4}"
-    r"|season_\d{3}"
-    r"|style_(?:base|haircolor|hair|face|skin)_\d{2}"
-    r"|skill_(?:bulwark|keeneye|weaver|flicker|ironfist|novice)_\d{3}"
-    r"|pool_equip_r\d{2}"
+    # Digit-agnostic (\d+, not \d{3}): the counts used to be exact, so `npc_9999` matched
+    # NOTHING and was never checked against `defined` at all. An off-by-one-digit typo was
+    # invisible on every field except target_map. Width is check_id's job (§4); collecting
+    # the token is this regex's, and a wrong-length ID must still be collected so it can
+    # fail to resolve below.
+    r"mob_\d+|map_\d+|npc_\d+|quest_\d+|drop_mob_\d+"
+    r"|item_(?:equip|use|etc|cosmetic)_\d+"
+    r"|season_\d+"
+    r"|style_(?:base|haircolor|hair|face|skin)_\d+"
+    r"|skill_(?:bulwark|keeneye|weaver|flicker|ironfist|novice)_\d+"
+    r"|pool_equip_r\d+"
     # Raid bonus-room tables (10_systems/social/RAID.md §6.E). Non-numeric IDs, so they are
     # invisible to id_category()/check_id() below — listing them here is what makes a map's
     # `drop_table_ref` actually resolve, per VALIDATION.md §2.
@@ -211,6 +216,10 @@ SCHEMA_BY_PATH = {
 # typo and is also reported. Either way the validator never silently passes on a file it did
 # not actually check.
 KNOWN_SCHEMA_FILES = set(SCHEMA_BY_PATH) | {"20_schemas/job.schema.md"}
+# The only YAML in the tree that legitimately carries no `schema:` key — it is an authored
+# spec, not a content file. Allowlisted BY PATH on purpose: a general "no schema key means
+# skip" escape hatch is exactly the fail-open this gate exists to close.
+SCHEMALESS_OK = {"docs/40_assets/ART_BIBLE.yaml"}
 
 # Required top-level fields per schema (front-matter + always-required content
 # fields). Conditional fields (tier-gated, type-gated) are handled in code.
@@ -263,10 +272,27 @@ OPEN_CONDITIONS = {"always", "party_raid_entry", "stage_objective_complete",
 # Bonus rooms hang off PUBLIC arenas, so an ungated door there is a solo farm of perilous-tier
 # scrolls and raid_token. raid_orrery's stages (map_277-279) are deliberately ABSENT: they are
 # shared open-world dungeons whose authored portals are the ordinary ones (RAID.md §4).
-RAID_BONUS_ROOMS = set(range(325, 330))
+# RAID_BONUS_ROOMS was `set(range(325, 330))` — a literal range, so a new raid stage at a
+# different map number silently escaped the gate. It is now derived from map topology in
+# check_world_graph (a map whose every inbound edge starts in a finale arena).
 RAID_STAGE_MAPS = set(range(38, 41)) | set(range(195, 198)) | set(range(240, 243)) \
     | set(range(320, 323))
 RAID_FINALE_ARENAS = {42, 200, 244, 284, 324}
+
+# Allowed keys inside a map's nested object rows and a monster ability row, from the
+# sub-field tables in 20_schemas/map.schema.md and 20_schemas/monster.schema.md. The §3
+# unknown-field gate ran at top level and (since ALLOWED_ROW) on item rows only, so every
+# nested row accepted any key: `level_gates: 70` for `level_gate` opened arc-2 to a Lv 1
+# character with a green build, and only 2 portals in the whole tree carry `level_gate` at
+# all. Same argument the item-row gate already makes at ALLOWED_ROW below.
+ALLOWED_PORTAL = {"id", "kind", "at", "target_map", "target_spawn", "level_gate",
+                  "open_condition", "route_id", "fare_ref", "cadence_s",
+                  "sail_duration_s", "dead_end"}
+ALLOWED_INTERACTABLE = {"type", "id", "at_tile", "params"}
+ALLOWED_SPAWN_ZONE = {"id", "rect_tiles", "mobs", "max_concurrent", "respawn_override"}
+ALLOWED_ZONE_MOB = {"mob", "count"}
+ALLOWED_ABILITY = {"id", "name", "targeting", "cooldown", "telegraph_s", "effects",
+                   "animation_note"}
 
 ITEM_ROW_COMMON = {"id", "name", "category", "rarity", "req_level", "price", "flavor"}
 ALLOWED_ROW = {
@@ -593,16 +619,36 @@ def mob_tier(n):
     return None
 
 
-def walk_strings(node):
-    """Yield every string scalar in a parsed structure."""
+def walk_strings(node, seen=None):
+    """Yield every string scalar in a parsed structure.
+
+    Memoized on id(): safe_load shares an aliased node cheaply, but re-expanding the
+    shared DAG into a tree is exponential. A 507-byte depth-10 YAML alias bomb expands to
+    ~3.5e9 strings, each fed to REF_RE — flat 16 MB RSS, so it presents as a hang, not a
+    crash, and runs CI to its 6-hour cap. Visiting an alias once is equivalent here: the
+    caller collects into a set.
+    """
     if isinstance(node, str):
         yield node
-    elif isinstance(node, dict):
-        for k, v in node.items():
-            yield from walk_strings(v)
-    elif isinstance(node, (list, tuple)):
-        for v in node:
-            yield from walk_strings(v)
+        return
+    if not isinstance(node, (dict, list, tuple)):
+        return
+    if seen is None:
+        seen = set()
+    if id(node) in seen:
+        return
+    seen.add(id(node))
+    for v in (node.values() if isinstance(node, dict) else node):
+        yield from walk_strings(v, seen)
+
+
+def check_row_keys(rep, path, line, label, rows, allowed):
+    """§3 unknown-field gate for a list of nested object rows."""
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        for k in sorted(set(row) - allowed):
+            rep.fail(3, path, line, "%s: unknown field '%s'" % (label, k))
 
 
 def enum_check(rep, path, line, field, value, key):
@@ -614,8 +660,18 @@ def enum_check(rep, path, line, field, value, key):
 # ---------------------------------------------------------------------------
 # §1 banned-token scan.
 # ---------------------------------------------------------------------------
+# Extensions that are legitimately not text. Anything ELSE that fails to decode is a file
+# §1 could not scan, and §1 is this tree's Law-1 enforcement — silence there is the same
+# defect as the intake skips: "I could not check this" reported as "this is fine".
+BINARY_EXTS = {"png", "jpg", "jpeg", "gif", "webp", "ico", "bmp", "svgz", "pdf", "zip",
+               "gz", "tar", "ttf", "otf", "woff", "woff2", "mp3", "ogg", "wav", "bin",
+               "pyc", "pyo", "so", "dll", "res", "import", "ctex"}
+
+
 def scan_banned(rep, files):
     for path in files:
+        if path.rsplit(".", 1)[-1].lower() in BINARY_EXTS:
+            continue
         # VALIDATION.md is the one doc allowed to name the banned tokens (it defines them);
         # this file must spell all eight to build BANNED_RE, so it is exempt for the same
         # reason. Nothing else is — `tools/` used to be outside the scan set entirely, which
@@ -625,7 +681,16 @@ def scan_banned(rep, files):
         try:
             with open(path, "r", encoding="utf-8") as fh:
                 lines = fh.read().split("\n")
-        except (UnicodeDecodeError, OSError):
+        except UnicodeDecodeError as e:
+            # A UTF-16-saved doc or a Latin-1 em-dash used to skip the banned-token scan in
+            # total silence. Failing (not warning) because warnings do not gate: the tree
+            # ships 26 of them and exits 0, so the warn channel is demonstrably ignored.
+            # BINARY_EXTS above is the escape hatch, by extension, not by shrug.
+            rep.fail(1, rel(path), 0, "not valid UTF-8 (%s); NOT scanned for banned tokens"
+                     % e)
+            continue
+        except OSError as e:
+            rep.fail(1, rel(path), 0, "unreadable (%s); NOT scanned for banned tokens" % e)
             continue
         for n, line in enumerate(lines, 1):
             for m in BANNED_RE.finditer(line):
@@ -686,6 +751,7 @@ def validate_monster(rep, path, ln, data):
             rep.fail(3, path, ln, "tier %s requires >=1 abilities row" % tier)
     elif ab:
         rep.fail(3, path, ln, "abilities forbidden on tier normal")
+    check_row_keys(rep, path, ln, "abilities", ab, ALLOWED_ABILITY)
     for a in ab or []:
         if isinstance(a, dict):
             t = targeting_shape(a.get("targeting"))
@@ -764,6 +830,13 @@ def validate_map(rep, path, ln, data):
         enum_check(rep, path, ln, "map_type", data["map_type"], "map_type")
     if data.get("layers_preset") is not None:
         enum_check(rep, path, ln, "layers_preset", data["layers_preset"], "layers_preset")
+    check_row_keys(rep, path, ln, "portal", data.get("portals"), ALLOWED_PORTAL)
+    check_row_keys(rep, path, ln, "interactable", data.get("interactables"),
+                   ALLOWED_INTERACTABLE)
+    check_row_keys(rep, path, ln, "spawn_zone", data.get("spawn_zones"), ALLOWED_SPAWN_ZONE)
+    for z in data.get("spawn_zones") or []:
+        if isinstance(z, dict):
+            check_row_keys(rep, path, ln, "spawn_zone.mobs", z.get("mobs"), ALLOWED_ZONE_MOB)
     for p in data.get("portals") or []:
         if isinstance(p, dict) and p.get("kind") is not None:
             enum_check(rep, path, ln, "portals.kind", p["kind"], "portal_kind")
@@ -981,8 +1054,22 @@ def id_category(idv):
     return None
 
 
+ID_CHARSET = re.compile(r"[a-z0-9_]+")
+
+
 def check_id(rep, path, ln, idv):
     if not isinstance(idv, str):
+        return
+    # ID validation was anchored only at the ENDS — id_category() checks a prefix,
+    # parse_id_num() a trailing \d+ — so the middle was unconstrained. Every downstream
+    # consumer treats an ID as safe: tools/wiki_gen.py interpolates it raw into HTML
+    # attributes and joins it straight into a filesystem path. An id of
+    # `item_equip_0001'><script>…<b x='0001` passed with 0 failures, and
+    # `../../../ESCAPED` escaped id_category() entirely (returns None -> early return).
+    # The charset gate goes FIRST, before the category lookup, so an unrecognized shape
+    # cannot skip it. This one line closes every downstream sink at once.
+    if not ID_CHARSET.fullmatch(idv):
+        rep.fail(4, path, ln, "id %r contains characters outside [a-z0-9_]" % idv)
         return
     cat = id_category(idv)
     if cat is None:
@@ -1003,7 +1090,7 @@ def check_id(rep, path, ln, idv):
 # ---------------------------------------------------------------------------
 # §5 world-graph.
 # ---------------------------------------------------------------------------
-def check_world_graph(rep, maps, entry, scope, allow_missing=False):
+def check_world_graph(rep, maps, entry, scope, allow_missing=False, whole_tree=True):
     # maps: {map_id: (path, data)}
     def in_scope(mid):
         if scope is None:
@@ -1041,30 +1128,72 @@ def check_world_graph(rep, maps, entry, scope, allow_missing=False):
                 if tm in spawns and ts not in spawns[tm]:
                     rep.fail(5, rel(path), ln, "portal '%s' targets missing spawn '%s' on %s"
                              % (p.get("id"), ts, tm))
+    # Topology is derived from the FULL map set, never the scoped view: a --scope batch sees
+    # one half of a border pair, and deriving these facts from `present` is what let the
+    # raid-door gate depend on the batch boundary.
+    edges = {(mid, p["target_map"])
+             for mid, (_, data) in maps.items()
+             for p in (data.get("portals") or [])
+             if isinstance(p, dict) and p.get("target_map")}
+    inbound = {}
+    for a, b in edges:
+        inbound.setdefault(b, set()).add(parse_id_num(a))
+    # A bonus room is a `secret` map whose every inbound edge originates in a raid finale
+    # arena (10_systems/social/RAID.md §6.E: one per raid, hanging off its finale). Derived
+    # rather than the literal `set(range(325, 330))` so a new raid stage at a different map
+    # number cannot silently escape the gate — and derived from map_type + TOPOLOGY rather
+    # than from the open_condition value, so deleting a gate cannot delete the map from the
+    # set it is checked against. `map_type` is load-bearing: a finale arena's ordinary return
+    # edge into the dungeon it came from also has finale-only inbound, and those targets are
+    # `dungeon`. Matches the five hardcoded rooms exactly on the authored tree.
+    bonus_rooms = {parse_id_num(m) for m, src in inbound.items()
+                   if src and src <= RAID_FINALE_ARENAS
+                   and m in maps and maps[m][1].get("map_type") == "secret"}
+    # A map whose every inbound edge originates inside the raid chain is itself inside the
+    # instance — a side-room, not an entrance. Returning from one needs no gate, because
+    # the character is already in the instance. map_323 (the Last Hoard, a `secret` off
+    # voidtide's stage 3) is the authored case. Derived rather than listed so a future
+    # side-room does not need a code change; settles in a few passes for nested rooms.
+    instance_internal = set(RAID_STAGE_MAPS)
+    for _ in range(4):
+        for mid2 in maps:
+            srcs = inbound.get(mid2)
+            if srcs and srcs <= instance_internal:
+                instance_internal.add(parse_id_num(mid2))
+
+    # map.schema rule 3: a door that crosses INTO raid-instance content must carry the right
+    # state gate. This ran inside the `scope is None and not allow_missing` guard below —
+    # and tools/README.md documents --allow-missing as the normal staged-batch flag, so the
+    # WORKING invocation never checked the doors at all. It needs only the two map numbers,
+    # so an out-of-scope or not-yet-authored target is no reason to skip it either. Runs
+    # unconditionally now; CODING_PASS_BRIEF §181's "silently opens every door" was the gate
+    # itself, one level up.
+    for mid, (path, data) in sorted(present.items()):
+        ln = find_line(open(path, encoding="utf-8").read().split("\n"), "id")
+        for p in data.get("portals") or []:
+            if not isinstance(p, dict) or not p.get("target_map"):
+                continue
+            sn, tn = parse_id_num(mid), parse_id_num(p["target_map"])
+            want = None
+            if tn in bonus_rooms:
+                want = "raid_finale_cleared"
+            elif sn in RAID_STAGE_MAPS and tn in RAID_STAGE_MAPS | RAID_FINALE_ARENAS:
+                want = "stage_objective_complete"      # the locked stage exit
+            elif tn in RAID_STAGE_MAPS and sn not in instance_internal:
+                want = "party_raid_entry"              # herald door, from outside
+            got = p.get("open_condition", "always")
+            if want and got != want:
+                rep.fail(5, rel(path), ln,
+                         "portal '%s' -> %s needs open_condition: %s (has %s)"
+                         % (p.get("id"), p["target_map"], want, got))
+
     # §5 dead_end reconciliation (20_schemas/map.schema.md rule 3): a portal whose destination
     # carries no return portal MUST declare `dead_end: true`, and a paired portal must NOT.
     # The schema calls this "checked globally at world-graph reconciliation" and
     # tools/README.md claimed it was honored — neither was true, while `dead_end` appears in
-    # 265 authored maps. Whole-tree only: a --scope run sees just one half of a border pair.
+    # 265 authored maps. Whole-tree only: a --scope run sees just one half of a border pair,
+    # and a staged batch has not authored the return leg yet. THIS skip is legitimate.
     if scope is None and not allow_missing:
-        edges = {(mid, p["target_map"])
-                 for mid, (_, data) in present.items()
-                 for p in (data.get("portals") or [])
-                 if isinstance(p, dict) and p.get("target_map")}
-        # A map whose every inbound edge originates inside the raid chain is itself inside the
-        # instance — a side-room, not an entrance. Returning from one needs no gate, because
-        # the character is already in the instance. map_323 (the Last Hoard, a `secret` off
-        # voidtide's stage 3) is the authored case. Derived rather than listed so a future
-        # side-room does not need a code change; settles in a few passes for nested rooms.
-        inbound = {}
-        for a, b in edges:
-            inbound.setdefault(b, set()).add(parse_id_num(a))
-        instance_internal = set(RAID_STAGE_MAPS)
-        for _ in range(4):
-            for mid2 in present:
-                srcs = inbound.get(mid2)
-                if srcs and srcs <= instance_internal:
-                    instance_internal.add(parse_id_num(mid2))
         for mid, (path, data) in present.items():
             ln = find_line(open(path, encoding="utf-8").read().split("\n"), "id")
             for p in data.get("portals") or []:
@@ -1073,24 +1202,6 @@ def check_world_graph(rep, maps, entry, scope, allow_missing=False):
                 tm = p.get("target_map")
                 if not tm or tm not in present:
                     continue
-                # map.schema rule 3: a door that crosses INTO raid-instance content must carry
-                # the right state gate. Until `open_condition` existed the rule lived only in a
-                # YAML comment, so RAID.md §8's "bonus rooms ship unreachable" was false in
-                # authored content and this very BFS certified the doors as correct.
-                sn, tn = parse_id_num(mid), parse_id_num(tm)
-                want = None
-                if tn in RAID_BONUS_ROOMS:
-                    want = "raid_finale_cleared"
-                elif sn in RAID_STAGE_MAPS and tn in RAID_STAGE_MAPS | RAID_FINALE_ARENAS:
-                    want = "stage_objective_complete"      # the locked stage exit
-                elif tn in RAID_STAGE_MAPS and sn not in instance_internal:
-                    want = "party_raid_entry"              # herald door, from outside
-                got = p.get("open_condition", "always")
-                if want and got != want:
-                    rep.fail(5, rel(path), ln,
-                             "portal '%s' -> %s needs open_condition: %s (has %s)"
-                             % (p.get("id"), tm, want, got))
-
                 paired, declared = (tm, mid) in edges, bool(p.get("dead_end"))
                 # `coach`/`longship`/`ferry` pairing is a property of the transport NETWORK,
                 # not of a portal object: the return leg is another station's menu entry, not
@@ -1109,7 +1220,14 @@ def check_world_graph(rep, maps, entry, scope, allow_missing=False):
 
     # reachability from entry
     if entry not in present:
-        rep.warn(5, "world-graph", 0, "entry %s not in checked map set; reachability skipped" % entry)
+        # The most expensive check in the suite — every map reachable from map_001 across
+        # 333 maps — used to disable itself as a WARNING and report success. It disappears
+        # if map_001 is renamed, has its schema key broken, or falls outside the batch.
+        # A scoped or single-file run legitimately cannot see the entry; a whole-tree run
+        # that cannot find it has lost the check, which is a failure.
+        report = rep.fail if (scope is None and whole_tree) else rep.warn
+        report(5, "world-graph", 0,
+               "entry %s not in checked map set; reachability skipped" % entry)
         return
     adj = {mid: [] for mid in present}
     for mid, (path, data) in present.items():
@@ -1134,7 +1252,12 @@ def check_world_graph(rep, maps, entry, scope, allow_missing=False):
 def iter_files(paths, exts=None):
     for p in paths:
         if os.path.isfile(p):
-            yield p
+            # The ext filter applied to walked entries only, so an explicitly-named path
+            # (CLAUDE.md and README.md are two of the default scan roots) reached the YAML
+            # intake regardless. Harmless while an unparseable file was silently dropped;
+            # once that skip fails loudly, every .md in the scan set is a false failure.
+            if exts is None or p.rsplit(".", 1)[-1] in exts:
+                yield p
         elif os.path.isdir(p):
             for root, _, names in os.walk(p):
                 if os.sep + ".git" in root:
@@ -1205,6 +1328,52 @@ def check_region_island_table(rep):
     if extra:
         rep.fail(2, "docs/10_systems/WORLD_MAP.md", 1,
                  "§3 region->island table names unknown region slug(s): %s" % ", ".join(extra))
+
+
+# A registry table row that declares a numeric ID range and an authored count, e.g.
+#   | Accessories, arc 1 (cape/ring/amulet) | `0141`–`0176` | 16 |
+# The two trailing cells are the machine-readable part; the leading prose is not.
+_REG_ROW = re.compile(r"^\|.*\|\s*`0*(\d+)`\s*[–-]\s*`0*(\d+)`\s*\|\s*(\d+)\s*\|\s*$")
+# The section heading that names the ID family those rows belong to, e.g.
+#   ## Items — `item_equip_0001`–`0500`
+_REG_HEAD = re.compile(r"^#+\s.*?`([a-z_]+)_\d+`")
+
+
+def check_registry_counts(rep, defined):
+    """docs/ID_REGISTRY.md's `Authored` column vs. the IDs actually on disk.
+
+    §4 checked that an authored ID falls INSIDE its declared range. Nothing checked the
+    other direction — that a range marked `Authored: 72` contains 72 files. So the registry
+    could claim 84 equip IDs (`0401`-`0484`) that do not exist, under a column headed
+    Authored, and every gate in the repo stayed green. This is the one machine-readable
+    count in the tree and the one that decides whether content exists; prose counts
+    elsewhere are a doc fix, not a check.
+    """
+    path = os.path.join(REPO, "docs", "ID_REGISTRY.md")
+    if not os.path.exists(path):
+        return
+    with open(path, "r", encoding="utf-8") as fh:
+        lines = fh.read().split("\n")
+    prefix = None
+    for n, line in enumerate(lines, 1):
+        head = _REG_HEAD.match(line)
+        if head:
+            prefix = head.group(1)
+        row = _REG_ROW.match(line)
+        if not (row and prefix):
+            continue
+        lo, hi, claimed = int(row.group(1)), int(row.group(2)), int(row.group(3))
+        found = 0
+        for idv in defined:
+            if not idv.startswith(prefix + "_"):
+                continue
+            num = parse_id_num(idv)
+            if num is not None and lo <= num <= hi:
+                found += 1
+        if found != claimed:
+            rep.fail(4, "docs/ID_REGISTRY.md", n,
+                     "%s %d-%d: registry claims %d authored, found %d on disk"
+                     % (prefix, lo, hi, claimed, found))
 
 
 def _near_synonym(a, b):
@@ -1301,24 +1470,29 @@ def main(argv):
     # Content files: yaml with a resolvable known schema front-matter key.
     content = []  # (path, data, raw_lines)
     for f in iter_files(scan_paths, exts={"yaml", "yml"}):
+        # A file that does not parse, is not a mapping, or names no registered schema was
+        # silently dropped here: never validated, never counted, never NAMED. 0 failures on a
+        # file nobody checked is indistinguishable from success, and the only symptom was some
+        # *other* file failing to resolve a reference into it. Absent must not read as pass.
         try:
             with open(f, "r", encoding="utf-8") as fh:
                 text = fh.read()
             data = load_yaml(text)
         except Exception as e:
+            rep.fail(3, rel(f), 0, "unparseable: %s: %s" % (type(e).__name__, e))
             continue
         if not isinstance(data, dict):
+            rep.fail(3, rel(f), 0, "not a YAML mapping (got %s)" % type(data).__name__)
             continue
         sch = data.get("schema")
         if sch not in SCHEMA_BY_PATH:
-            # A silent skip here is the worst failure mode available: the file passes with
-            # 0 failures while being wholly unvalidated, which is indistinguishable from
-            # success. Say something instead.
-            if sch is not None:
-                rep.warn(3, rel(f), find_line(text.split("\n"), "schema"),
-                         "schema '%s' has no validator; file NOT checked%s" % (
-                             sch, " (known schema, deliberately unregistered)"
-                             if sch in KNOWN_SCHEMA_FILES else " — typo?"))
+            if rel(f) in SCHEMALESS_OK:
+                continue
+            rep.fail(3, rel(f), find_line(text.split("\n"), "schema"),
+                     "schema %r has no validator; file NOT checked%s" % (
+                         sch, " (known schema, deliberately unregistered)"
+                         if sch in KNOWN_SCHEMA_FILES else
+                         " — missing 'schema:' key?" if sch is None else " — typo?"))
             continue
         content.append((f, data, text.split("\n")))
 
@@ -1395,11 +1569,15 @@ def main(argv):
 
     # §5 world-graph.
     if maps:
-        check_world_graph(rep, maps, entry, scope, allow_missing)
+        check_world_graph(rep, maps, entry, scope, allow_missing, whole_tree=not paths)
         check_map_art_tags(rep, maps)
     if not paths:
         # whole-tree only: a scoped batch run must not fail on a doc it did not touch
         check_region_island_table(rep)
+        if scope is None:
+            # ...and a --scope run's `defined` is a partial universe, so every range
+            # outside the batch would read as 0 authored.
+            check_registry_counts(rep, defined)
 
     rep.render()
     return 1 if rep.has_fail() else 0
