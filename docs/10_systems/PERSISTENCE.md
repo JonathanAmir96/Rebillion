@@ -249,9 +249,52 @@ Intent: a character built in the interim solo build should be importable **once*
 live server, never the reverse (a live character cannot be exported back down into a solo save).
 This is a real risk, not a formality: a local save file is, unlike a real server, editable by
 whoever holds it, so a naive "trust the file" import would let a hand-edited save inject an
-illegally-progressed character into the live economy. This doc fixes the *intent* only; the
-validation/sanitization pass an import must run is unresolved (Open Questions) — no import design
-is assumed safe by default.
+illegally-progressed character into the live economy. The *validation* pass — re-derive `level`
+from raw `exp`, bounds-check every id and ceiling, recompute all derived stats, fail closed — is
+`70_integrations/ACCOUNTS_AUTH.md` §2.4's and is not restated here.
+
+### 9.1 Provenance — legality is not the same as authenticity
+
+§2.4's pass answers *"is every value legal?"* It never answers *"could this character have earned
+this?"*, and those are different questions. A save hand-edited to Lv 82 with a two-billion-`shards`
+wallet and a bank of `+9` legendaries passes every legality check individually — each value sits
+under its own structural ceiling — while representing years of farming that never happened. Whatever
+the import accepts is what the server trusts forever after, so the failure lands on the economy at
+launch rather than gradually.
+
+**Ruled: a player-held file can never establish provenance, so the import does not try.** Signing
+the save with a client-side HMAC is adopted as a **speed bump only** — it stops the text-editor
+attack, which is where the volume is, and stops nothing else, because the key ships in the binary
+the attacker owns. It is never cited as a reason to trust a value. The load-bearing rules are these
+four:
+
+1. **Progression carries; wealth does not carry at face value.** `level`/`exp` (re-derived),
+   skill ranks, quest history and worn equipment import as validated by §2.4. The `shards` wallet
+   and stackable materials import **clamped**, never accepted as stated.
+
+2. **The clamp is a formula over numbers this tree already owns, not a new constant.** The ceiling
+   is the most a character could have *earned* over the save's recorded playtime at the maximum
+   authored acquisition rate — `10_systems/ECONOMY.md`'s faucet rates and `10_systems/DROPS.md`'s
+   anchors, evaluated against `10_systems/LEVELING.md`'s hours-per-level anchors. No number is
+   minted here: a clamp with its own invented constant would be a balance decision smuggled into a
+   security rule, and it would rot the moment ECONOMY retunes.
+
+3. **Exp must be reachable in the time claimed.** Derived `level` is rejected if the recorded
+   playtime cannot produce that much `exp` at `10_systems/LEVELING.md`'s maximum authored rate. This
+   is the cheap gate that catches the naive edit, and it is the reason the clamp above has a
+   denominator at all. It has a known ceiling: playtime is itself a field in the attacker's file, so
+   a forger who also inflates playtime defeats it — which is precisely why rule 1 exists rather than
+   this gate alone.
+
+4. **The anti-replay lock lives outside the imported file.** It is keyed on the **account** and a
+   server-minted import token, and is one import per account, ever — not on any identity carried in
+   the save. A lock whose key is a field in the attacker's own unsigned file is not a lock.
+
+**Once a live server exists, this section stops mattering.** Server-side play writes an append-only
+`wallet_ledger` (`70_integrations/DATABASE_PERSISTENCE.md` §3.2) and the balance is reconstructable
+from it, so nothing is ever accepted as stated again. The rules above exist for exactly one
+transition — offline history, of which no server record exists and none can be manufactured. Nothing
+here is a template for any later flow.
 
 ## 10. Session entry — login → character select → channel select → connect
 
