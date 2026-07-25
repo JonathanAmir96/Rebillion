@@ -204,6 +204,45 @@ any system reads through the facade; an unrecognized *future* `save_version`
 No system may drop an unrecognized field silently — an unknown field is a migration bug, not
 ignorable input.
 
+### 8.1 Save *content* drift — a save holding a retired content ID
+
+§8 versions the save's **shape**. This rules on its **content**: what happens when a save
+references an `item_equip_NNNN`, `skill_<line>_NNN`, `quest_NNN` or `map_NNN` the running build no
+longer has. Law 3's immutability makes this rarer than in most games, but not impossible — the tree
+has already appended `npc_121` and `quest_121`–`139` past their earlier caps, and a content revert
+or a botched migration produces the same state.
+
+It needs a ruling because the two obvious behaviors are both already forbidden. `Database`'s
+getters **hard-error on an unknown ID** (`30_engineering/CODING_PASS_BRIEF.md` §4.2, fail loud in
+dev), so a naive load makes the character permanently unloadable — and §6 forbids the escape hatch:
+a character is *never auto-deleted, and the game never quietly discards a character*.
+
+**Ruled: quarantine.** The character always loads.
+
+1. **Resolution failures are caught at the facade, never deep in a system.** `GameState` resolves
+   content IDs on load and handles the miss itself; no gameplay system ever calls `Database` with an
+   id straight out of a save file. This is what keeps the hard-error contract intact — it stays
+   loud for the bug it exists to catch (a broken *reference*, which the validator should have caught
+   first) and never fires on the drift case.
+2. **The unresolvable entry is kept verbatim.** It holds its inventory slot or quest row, is
+   **inert** — not equipped, not contributing stats, not sellable, not tradeable, not counted toward
+   a quest — and is never rewritten. Nothing is dropped, so §6's no-quiet-discard rule holds.
+3. **It rehydrates automatically if the ID returns.** A content revert or a later migration restores
+   the entry unchanged, precisely because step 2 never overwrote it. This is the property the other
+   two options give up.
+4. **It emits telemetry, not silence** — the id, the character, the `save_version`
+   (`70_integrations/TELEMETRY_ANALYTICS.md`; operationally it is an
+   `70_integrations/OPERATIONS_RUNBOOK.md` §1 signal, since a spike means a bad content deploy).
+5. **The player is told once, plainly**, that an item is unavailable in this version. Quarantined
+   state is visible, not hidden — a silently inert item reads as a lost item.
+6. **Refusing the load stays reserved for exactly one case**: a `save_version` *newer* than the
+   running build (§8). That is a shape problem with no safe partial read; this is not.
+
+The rejected alternatives, so they are not re-litigated: *drop with telemetry* is the cheapest to
+implement and violates §6 — the drop is permanent and the player's item is gone. *Refuse the load*
+turns one retired ID into an unplayable character, which is a worse outcome than every value that
+ID could possibly have carried.
+
 ## 9. Offline → online migration (one-way import)
 
 Intent: a character built in the interim solo build should be importable **once** into a future

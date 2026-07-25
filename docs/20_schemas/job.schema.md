@@ -131,7 +131,16 @@ per File conventions; it is still subject to referential integrity (check 2) and
    the line's full §0 weapon list (every spec of a line carries the identical list — types are
    line-wide, never spec-locked, `10_systems/JOBS.md` §1.2); `job_novice`
    omits `weapon_types` and sets `main_primary: null`.
-2. **Skill list ↔ ID range (hard).** `skills` equals the job's sub-block from `docs/ID_REGISTRY.md`
+2. **Skill list ↔ ID range (hard).** The spec→skill mapping exists **only** as `10_systems/JOBS.md`
+   §1's ID windows: **0 of the authored skill files carry a `spec` key**, so
+   `skills/weaver/skill_weaver_030.yaml` says `line: weaver` / `tier: second` and nothing about
+   whether it belongs to Gravecall or Runeweaver. The generator therefore carries the window
+   constants with a comment naming `10_systems/JOBS.md` §1 as their source, and does not try to
+   derive them from content. Adding a `spec` key to the schema is the tidier fix and is
+   **deliberately not taken**: it would rewrite every second-tier skill file to encode something
+   the ID already encodes. If a line is ever re-blocked, this rule and that generator constant are
+   the two places to change.
+   `skills` equals the job's sub-block from `docs/ID_REGISTRY.md`
    / `10_systems/JOBS.md` §1: first `001`–`006`; spec #1 `007`–`013`, spec #2 `014`–`020`, spec #3
    `021`–`027`, spec #4 `028`–`034` (a spec resource lists exactly its own 7-skill block);
    `job_novice` `skill_novice_001`–`005`. `035`–`062` (reserved per-spec 3rd tier) and `063`–`080`

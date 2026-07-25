@@ -15,8 +15,7 @@ where, and how many.
 ## 1. Spawn zones (declared per map)
 
 Each map that permits combat declares zero or more named **spawn zones** in its content file.
-Exact field typing is owned by the map schema (`20_schemas/`, filename not yet fixed — see Open
-Questions); this doc specifies the required contents:
+Exact field typing is owned by `20_schemas/map.schema.md`; this doc specifies the required contents:
 
 | Field | Meaning |
 |---|---|

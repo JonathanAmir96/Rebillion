@@ -457,9 +457,10 @@ tax. That is the P2 line the anti-pillars draw: consumables matter, consumables 
   4.5 s kill; if the real §15 rotation is denser or cheaper, retune that rate — never the
   percent-of-max form, and never `10_systems/SKILL_SYSTEM.md` §5's cost bands. The `life` rates
   are a design stance and tune on feel.
-- **Resolved — `round(raw)` is round-half-up**, stated in §12's damage pipeline so the client
-  and server implementations cannot diverge (`70_integrations/GAMEPLAY_SIMULATION.md` §3's
-  parity vectors cite this rather than pinning it).
+- **Resolved — `round(raw)` is round-half-up**, stated in **§2**'s damage pipeline so the client
+  and server implementations cannot diverge (`70_integrations/GAMEPLAY_SIMULATION.md` §3's parity
+  vectors cite this rather than pinning it). This bullet previously cited §12, which is player
+  i-frames — a dev who followed the citation found nothing and had to re-derive a ratified rule.
 - **Resolved — out-of-combat regen is owned here, in §16.2.** `life` 6 %/s out of combat, 0 %
   in; `essence` 2.5 %/s in combat. The rest rule that `10_systems/STATS.md` and
   `70_integrations/GAMEPLAY_SIMULATION.md` both waited on exists.

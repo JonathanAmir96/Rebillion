@@ -81,8 +81,8 @@ providers · character-slot expansion pricing · platform priority sign-off
   **Resolved** — `COMBAT_FORMULA.md` §16 owns it (combat state + percent-of-max
   rates); the same section closes the `essence`-sustain gap. Downstream: ECONOMY tonic
   re-pricing, filed there.
-- `round(raw)` rounding convention: pinned round-half-up in fixtures; COMBAT_FORMULA
-  owner to confirm.
+- ~~`round(raw)` rounding convention.~~ **Ruled** — `COMBAT_FORMULA.md` §2 fixes round-half-up;
+  `GAMEPLAY_SIMULATION.md` §3's parity vectors cite it rather than pinning it.
 - Shop-pricing / coach-fare server-validation ownership (no sim section owns it).
 - `world` chat channel promotion (proposed 1 msg/60 s) — CHAT.md + GLOSSARY call.
 - Emberstone coverage gap: T11–T12 gear has no enhancement stone (Emberstone VI

@@ -29,9 +29,11 @@ change the Resource, signal, and `.tres` story for no benefit this project needs
 
 ### 0.1 `CombatMath` crosses a language boundary — build for that from day one
 
-`ENGINEERING_STANDARDS.md` says the pure stateless `CombatMath` exists "so it can move server-side
-untouched." Read that as intent, not literally: the server is **Elixir**, so it cannot move — it is
-**re-implemented**, and the two implementations are held together by **shared test vectors**
+`ENGINEERING_STANDARDS.md` requires the pure stateless `CombatMath` to be "**ported** server-side
+against shared test vectors" (its wording since ES-006 — the older "move server-side untouched"
+phrasing is gone from that doc, so do not grep for it). The reason is that the server is
+**Elixir**: nothing moves, it is **re-implemented**, and the two implementations are held together
+by those **shared test vectors**
 (`70_integrations/GAMEPLAY_SIMULATION.md` §3; the Elixir port is `ROLE_BACKEND_ENGINEER`'s
 deliverable and must pass the same vectors as the client's).
 
@@ -228,8 +230,14 @@ the slice goes wide:
   down to what `moving_platforms` / `reactor` / `quest_object` express. The per-stage numbers are
   content authoring against that fixed table — not a mechanism to invent.
 - **Portal `open_condition`** (`15_maps_system/MAP_INTERACTABLES.md` §2.1): the param exists and
-  all 21 raid doors are gated with it. **Hits M7** — implement the gate before any authored portal
-  that depends on it, because absent = open and an unimplemented check silently opens every door.
+  all 21 raid doors are gated with it. **Does not hit M7** — retagged as a go-wide / backend
+  blocker. All three non-default values (`party_raid_entry`, `stage_objective_complete`,
+  `raid_finale_cleared`) are party/raid concepts, raids are server-deferred,
+  `20_schemas/map.schema.md` §78 makes the gate *server-evaluated and instance-scoped*, and all 21
+  authored instances are Millbrook raid maps — while M7's slice is two Emberfoot maps. Implement it
+  before the **first authored portal that depends on it**, which is a raid door, not an M7 portal.
+  The hazard is unchanged and is why this is listed at all: absent = open, so an unimplemented
+  check silently opens every raid door.
 - **`save_version` migrations** (`10_systems/PERSISTENCE.md` §8, `ENGINEERING_STANDARDS.md`
   ES-005): **hits M6.** The framework's shape is fixed; write the version field and the v1→v1
   identity migration from the first save. That stub is cheaper than a format archaeology pass.

@@ -205,10 +205,10 @@ roll and its `BASE_HIT`/`HIT_FLOOR`/`HIT_CEIL` clamps and `blind` penalty (§3);
 short-circuit (§2 step 2); the mitigation curve `K(L)/(K(L)+defense)` (§5); the element multiplier (§6);
 the crit multiply (§4); the **±8 % variance and the rounding** — the subtle one, since
 `rng.uniform(0.92, 1.08)`, `round()`, and the `max(1, round(raw))` floor must match exactly, so the
-vectors pin the RNG algorithm and a rounding convention — `10_systems/COMBAT_FORMULA.md` does not yet
-fix one for `round(raw)` (`10_systems/SKILL_SYSTEM.md` §4 fixes round-half-up only for rank
-interpolation), so the vectors pin **round-half-up** pending that doc's owner confirming it (Open
-Questions); the
+vectors pin the RNG algorithm and **cite** the rounding convention rather than choosing one:
+`10_systems/COMBAT_FORMULA.md` **§2** fixes `round(raw)` as **round-half-up** (`.5` always away from
+zero — not banker's rounding, not truncation), and `10_systems/SKILL_SYSTEM.md` §4 fixes the same
+convention for rank interpolation. Ratified, not pending; the
 `empower`/`weaken`/`combo_momentum` damage-dealt multipliers (§8; chain state per
 `10_systems/COMBO_SYSTEM.md`, tracked server-side per player like any other combat state); and the
 level-difference dampener (§9). Snapshotted DoT
@@ -226,7 +226,7 @@ stream to prove the algorithm; runtime authority handles the unknowable draws. *
 divergence on any vector fails CI; the server is authority, so the client is corrected to the server's
 result at runtime and the GDScript is fixed to match the fixtures before the divergent build ships.
 
-**Same fixture discipline extends** to the two other seeded rollers that move server-side unchanged
+**Same fixture discipline extends** to the two other seeded rollers that are ported server-side against shared vectors
 (`70_integrations/BACKEND_ARCHITECTURE.md` §2): the drop roller (§11) and the enhancement roller (§10)
 each carry their own seeded vector set for the same reason — no client may reproduce or pre-empt a roll
 it cannot seed.

@@ -111,7 +111,8 @@ landing · US spelling.
 - YAML → `.tres` Resources at **build time**; content Resources immutable at runtime;
   `Database` autoload hard-errors on broken refs at load.
 - All damage math lives only in pure stateless `CombatMath`; all randomness through one
-  seeded RNG service — both movable server-side unchanged.
+  seeded RNG service — both **ported** server-side against shared test vectors, never moved
+  (the server is Elixir; ES-006).
 - Solo build writes all state through the `GameState` facade so the backing store swaps
   from local file to gateway client at migration with calling code unchanged
   (`PERSISTENCE.md` §5).

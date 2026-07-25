@@ -68,7 +68,7 @@ presentation; `shared` = both, client-predicts). Front-matter obeys `docs/VALIDA
 | `ai_profile` | enum | yes | `10_systems/AI_BEHAVIOR.md` | Exactly one of the 12 profiles. `server`. |
 | `ai_params` | map | no | `10_systems/AI_BEHAVIOR.md` §2–§13 | Overrides **only** tunables the chosen profile declares (plus shared §2 tunables it has, e.g. `leash_radius`, `aggro_vertical_band`). Values are `snake_case` → number/bool. `server`. |
 | `abilities` | list | **elite/boss only** | `10_systems/SKILL_EFFECTS.md` §17; `10_systems/SKILL_SYSTEM.md` §6 | Named ability rows composed from the op registry. **Forbidden on `normal`** (Validation); required (≥1) on `elite`/`boss`. `server`. Sub-fields below. |
-| `abilities[].id` | string (file-local key) | yes | `10_systems/AI_BEHAVIOR.md` §15 (OQ) | `snake_case`, unique within the file; referenced by `phases[].added_abilities`. Not a global ID (see Open Questions). |
+| `abilities[].id` | string (file-local key) | yes | `10_systems/AI_BEHAVIOR.md` §15 | `snake_case`, unique within the file; referenced by `phases[].added_abilities` and nowhere else. **Deliberately not a global ID** — it never crosses a file boundary, so it needs no `docs/ID_REGISTRY.md` block (ruled in Open Questions). |
 | `abilities[].name` | string | yes | — | Display name. `client`. |
 | `abilities[].targeting` | token \| map | yes | `10_systems/SKILL_SYSTEM.md` §6 | A shape token (uses §6 geometry defaults) **or** `{shape, <geometry per §6>}`. |
 | `abilities[].cooldown` | float s | yes | — | Per-ability real-time cooldown. AI pacing/telegraph feel is the `ai_profile`'s (`10_systems/AI_BEHAVIOR.md`). `server`. |
@@ -287,11 +287,16 @@ flavor: "{<=2 sentences}"
 
 - **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
   appended here per CLAUDE.md Law 4.
-- **Resolved — `abilities[].id` is `mob_ability_<mob_NNN>_NN`, and summon templates get their
-  own registry block.** The per-monster ability namespace was adopted at the C gate
-  (`10_systems/AI_BEHAVIOR.md` §15); summon templates take a dedicated `summon_tmpl_NNN` block
-  in `docs/ID_REGISTRY.md` rather than consuming `mob_NNN` slots, which belong to the regional
-  rosters and are immutable (Law 3).
+- **Resolved — `abilities[].id` stays a bare `snake_case` file-local key, not a global ID.**
+  This entry previously read `mob_ability_<mob_NNN>_NN` and contradicted both the `abilities[].id`
+  field row above and every authored monster: all 234 content files use the bare form
+  (`mob_011.yaml`: `- id: ember_charge`), across 143 authored abilities. A ruling normally
+  outranks a field row, which is exactly why this one was dangerous — an implementer following it
+  would have mismatched the entire content tree. The bare key is also the right answer on its
+  merits: the id is only ever dereferenced from `phases[].added_abilities` **within the same
+  file**, so it needs no global namespace and minting 143 registry IDs would buy nothing. Summon
+  templates are unaffected and keep their dedicated `summon_tmpl_NNN` block in
+  `docs/ID_REGISTRY.md` rather than consuming `mob_NNN` slots (Law 3).
 - **Resolved — `references` requires `LEVELING` whenever `stats.exp` is present.** The value is
   sourced from `10_systems/LEVELING.md` §3, and a reference list that omits the doc a field
   comes from is exactly the drift the front-matter exists to catch. `ANIMATION_STATES` is

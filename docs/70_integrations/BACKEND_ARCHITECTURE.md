@@ -141,10 +141,11 @@ Rejected alternatives:
   authoring cost and (for Rust/C++) memory-model overhead buy performance headroom this genre does
   not need. Kept in reserve as a NIF/port escape hatch (below), not as the primary stack.
 
-**The pure combat formula still moves server-side "untouched" — as a spec, not a shipped file.**
-`30_engineering/ENGINEERING_STANDARDS.md` (prime directive 5) and `10_systems/PERSISTENCE.md` §2
-require `CombatMath`, the drop roller, and the seeded RNG service to move to the server unchanged.
-Because the server is engine-independent, "unchanged" is honored at the level of the algorithm:
+**The pure combat formula is *ported* server-side, not moved — the spec travels, not the file.**
+`30_engineering/ENGINEERING_STANDARDS.md` (prime directive 5, as amended by ES-006) and
+`10_systems/PERSISTENCE.md` §2 require `CombatMath`, the drop roller, and the seeded RNG service to
+be ported against shared test vectors. Because the server is engine-independent, fidelity is
+honored at the level of the algorithm:
 `10_systems/COMBAT_FORMULA.md` remains the single source of truth, and the server's Elixir port is
 validated against the **same** test vectors the client's GDScript `CombatMath` is tested against
 (`30_engineering/ENGINEERING_STANDARDS.md` GUT tests) so client prediction and server authority can
@@ -248,8 +249,8 @@ migration seam.
 - **Stays unchanged.** The `GameState` facade interface; the pure `CombatMath` class (as a spec,
   §2); the single seeded RNG service; the never-trust-the-client enforcement
   (`10_systems/PERSISTENCE.md` §7 — no self-minted `shards`/items, no re-rolled drops, no
-  client-recomputed derived stat treated as truth). These were built to move server-side untouched
-  (`30_engineering/ENGINEERING_STANDARDS.md` prime directive 5).
+  client-recomputed derived stat treated as truth). These were built to be **ported** server-side
+  against shared test vectors (`30_engineering/ENGINEERING_STANDARDS.md` prime directive 5, ES-006).
 - **Replaced.** The facade's **backing store** swaps from a local file to a gateway network client
   speaking `70_integrations/NETWORK_PROTOCOL.md`'s protocol; the in-process "simulated boundary"
   becomes real Elixir/OTP world processes (§2); the local RNG becomes the server RNG service writing
