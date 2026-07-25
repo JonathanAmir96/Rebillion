@@ -5,7 +5,9 @@ Companion Memory Bank (distilled current state, coding-pass context):
 `memory/projectbrief.md` → `memory/systemPatterns.md` → `memory/techContext.md` →
 `memory/activeContext.md` → `memory/progress.md`.
 
-## 2026-07-25 — earring / face / eye accessory slots (owner-directed, same branch)
+## 2026-07-25 — earring / face / eye accessory slots (owner-directed)
+
+Branch `worktree-cleanup-and-lowlevel-equipment`, follow-on to the equipment entry below.
 
 Owner: "i want earrings/face/eye inspire like maplestory, need update the mockup too." Landed as
 three real equipment slots, not cosmetics.

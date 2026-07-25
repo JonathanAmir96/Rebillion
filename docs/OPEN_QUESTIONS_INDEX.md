@@ -11,8 +11,8 @@ Live open questions: **506** across **97** owner docs.
 | `BLOCKS-CODE` | 44 | A rule or number the coding pass needs before it can implement the system. |
 | `BLOCKS-CONTENT` | 44 | Needed before more content can be authored. |
 | `BLOCKS-ART` | 52 | Needed before the PixelLab art pass. |
-| `OPEN-DESIGN` | 270 | A real design decision nobody has made yet. |
-| `TUNE` | 86 | First-pass number, retune from playtest. Never blocking. |
+| `OPEN-DESIGN` | 269 | A real design decision nobody has made yet. |
+| `TUNE` | 87 | First-pass number, retune from playtest. Never blocking. |
 | `FUTURE-ARC` | 10 | Beyond the authored Lv 1–82 arcs. Out of scope this run. |
 
 Buckets are a mechanical keyword guess refined by a reviewed override list in the script.
@@ -358,7 +358,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/10_systems/ECONOMY.md`
 
-- **Tonic bite overshoot (§5).** Recomputed against `10_systems/ITEMS.md` §1.1's compressed v3 bands, the modeled potion bite exceeds the ~20–30% target from Superior up (peaking ≈ 58% at Lv 50) even with the deliberately flat Sovereign/Mythic prices. Retune the tonic price ladder (§4.1) — or revisit the 18-drinks/hour assumption — at the D gate once the content pass restore values land. Owner: this doc with `10_systems/ITEMS.md`.
+- **Tonic bite overshoot (§5).** Recomputed against `10_systems/ITEMS.md` §1.1's compressed bands, the modeled potion bite exceeds the ~20–30% target from Superior up (peaking ≈ 58% at Lv 50) even with the deliberately flat Sovereign/Mythic prices. Retune the tonic price ladder (§4.1) — or revisit the 18-drinks/hour assumption — at the D gate once the content pass restore values land. Owner: this doc with `10_systems/ITEMS.md`.
 - Quest `shards` reward budgets (§1) depend on `10_systems/QUESTS.md` honoring a per-region share; the split of the total faucet between hunting-drops and quests is unfixed here (default: drops dominant, quests supplementary). Confirm with `10_systems/QUESTS.md` at the D gate.
 
 ### `docs/10_systems/ELEMENTS.md`
@@ -474,7 +474,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - The Event/charter cosmetic sub-block (`item_cosmetic_0033`–`0048`, 16 IDs) covers ≈ 2.5 seasons at the charter's up-to-6-per-season budget. The block cap moved `0064` → `0080` with the `raid_orrery` append (2026-07-24), so `0067`–`0080` are the growth the charter extension can draw on; carve the Event/charter widening there in a new commit before `season_003` content is authored. Owner: 10_systems/BATTLE_PASS.md with this file.
 
-## TUNE (86)
+## TUNE (87)
 
 ### `docs/00_vision/PILLARS.md`
 
@@ -524,7 +524,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - Exact `pct` values (§2) are first-pass balance; owner for retuning is this doc, informed by `10_systems/LEVELING.md`'s eventual exp curve.
 - A revive skill effect op (§6) is proposed for `10_systems/SKILL_EFFECTS.md` to pick up as Provisional; it is not defined here and no op name is assumed.
-- §5.3's Release destination (the raid's staging area / herald's map) is a v3 first-pass; the concrete instance-door wiring per raid is `10_systems/social/RAID.md` §3 + `15_maps_system/MAP_CONNECTIONS.md`'s to confirm when raid maps are authored.
+- §5.3's Release destination (the raid's staging area / herald's map) is a first-pass; the concrete instance-door wiring per raid is `10_systems/social/RAID.md` §3 + `15_maps_system/MAP_CONNECTIONS.md`'s to confirm when raid maps are authored.
 
 ### `docs/10_systems/DROPS.md`
 
@@ -557,7 +557,8 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/10_systems/ITEMS.md`
 
-- **`shield` / `overall` slot integration (pending wave).** `docs/ID_REGISTRY.md` reserves `item_equip_0181`–`0200` for the equipment-v2 `shield`/`overall` pieces (GLOSSARY Provisional; semantics in `10_systems/SCROLLS.md`'s companion ITEMS revision), and this doc's §2 nine-slot table does not yet carry them — the §2/§10 roster integration with the v3 T1–T12 ladder is the follow-up wave ID_REGISTRY's own Open Questions name. Owner: this doc + SCROLLS wave. (Made discoverable from here by the 2026-07-24 md audit.)
+- **Residual affix contribution from the three new accessory slots (owed to the balance pass).** §9's primary pool is genuinely conserved, and §10's restricted eligibility keeps `earring`/ `face_accessory`/`eye_accessory` off crit and flat `power`. What is *not* conserved is the affix **line count**: thirteen worn positions roll three more lines than eleven did at the same rarity. At the authored `uncommon` tier that is 3 extra lines from the low-pe menu — at Lv 78, `+essence`(95) + `+life`(209) + `+precision`(57) ≈ 5.7 + 6.3 + 11.4 = **23.4 pe**, against a full-set total in the hundreds. Small, but real, and it grows if these slots are ever authored at `rare`+. Conserving it properly means re-splitting §10's per-rarity line budget across worn positions, which is a deeper change than this wave should make unilaterally. Measure it at the balance pass against `10_systems/COMBAT_FORMULA.md` §15's `power_ref`; if it matters, the lever is the rarity ceiling on these three slots, not the §9 pool.
+- **Half-integer rounding is not consistent across this doc's tables (pre-existing, flagged 2026-07-25).** §8/§9 break exact `.5` ties **half-up** (`boots` Lv 22 = 25 from 24.5), while §10's `u(L)` breaks its one tie **down** (`u(50)` = 12 from 12.5). §9's `cape` column is inconsistent with itself — arc-1 tiers rounded half-up (T2 = 11 from 10.5) and arc-2 tiers down (T8 = 52 from 52.5) — because the two arcs were authored in different batches. Every affected value is off by at most 1 and none is load-bearing, so nothing was renumbered here; the 2026-07-25 equipment wave matched each table's existing convention rather than imposing one. Pick a single rule (recommend half-up, the majority) and regenerate at the balance pass.
 - `W` and the §10 affix budgets assume the `power_ref`/`mult m` reference of `10_systems/COMBAT_FORMULA.md` §15; if the balance pass finds an at-level geared character lands far off `power_ref`, retune `mult m` there (never `normal_life`), and revisit the staff +10% `W` lever here. Joint ITEMS/COMBAT_FORMULA call at the C/D gates.
 - The `dirk`/`fortune` double-dip (`10_systems/STATS.md` §2.1 OQ) may want a lower `dirk` `W` or a capped `power` affix on `dirk` weapons; default keeps the uniform table. Owner: joint `10_systems/STATS.md` / `10_systems/COMBAT_FORMULA.md`.
 - pe weights (§6) are first-pass balance; if `crit_rate`/`haste` prove over/under-valued after the §15 rotation is authored (`10_systems/SKILL_SYSTEM.md`), retune the weight, not the base tables.
@@ -587,7 +588,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/10_systems/SKILL_SYSTEM.md`
 
-- **Skill-point total** (+1/level, 299 at cap 300) is first-pass; the v3 Lv 40 **branch** (`10_systems/JOBS.md` §1) means a character accesses 13 line skills (6 first-job + one spec's 7) + 4 novice, so the point-vs-rank ratio shifted from the v2 21-skill assumption. If playtesting shows characters feel starved or over-flush against the branched 13-skill kit, `10_systems/LEVELING.md` (owner of the trigger) and this doc jointly retune (e.g., a small advancement lump or a per-arc point cap). Default holds at flat +1/level.
+- **Skill-point total** (+1/level, 299 at cap 300) is first-pass; the Lv 40 **branch** (`10_systems/JOBS.md` §1) means a character accesses 13 line skills (6 first-job + one spec's 7) + 4 novice, so the point-vs-rank ratio shifted from the earlier 21-skill assumption. If playtesting shows characters feel starved or over-flush against the branched 13-skill kit, `10_systems/LEVELING.md` (owner of the trigger) and this doc jointly retune (e.g., a small advancement lump or a per-arc point cap). Default holds at flat +1/level.
 
 ### `docs/10_systems/STATS.md`
 
@@ -688,12 +689,12 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - **§7's numeric targets (occupancy caps, max channels, teardown grace, cooldown/combat-lock windows in §4, raid headroom target) are first-pass**, sized from best-practice reasoning rather than live telemetry (and originally sized against the pre-Arc-2 two-island world — still valid as launch targets since world nodes scale horizontally, per `docs/wave_reports/BACKEND_WAVE_REPORT.md` §6) — retune once real concurrency data exists, matching the precedent `10_systems/SPAWN.md` §2/§4 sets for its own first-pass density defaults.
 
-## OPEN-DESIGN (270)
+## OPEN-DESIGN (269)
 
 ### `docs/00_vision/SCOPE.md`
 
 - Should secret maps count toward region completion metrics used by quests? Default: no.
-- The v2 B-revision wave landed (docs/wave_reports/, phases F–H); the v3.1 straggler sync is tracked in docs/wave_reports/SYNC_AUDIT_v3_2026-07-23.md — flag any remaining straggler references there.
+- The B-revision wave landed (docs/wave_reports/); the straggler sync is tracked in docs/wave_reports/SYNC_AUDIT_2026-07-23.md — flag any remaining straggler references there.
 
 ### `docs/10_systems/ACCOUNT.md`
 
@@ -758,7 +759,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 ### `docs/10_systems/ECONOMY.md`
 
 - **Tonic demand must be re-checked against `10_systems/COMBAT_FORMULA.md` §16** (2026-07-25 owner ruling on pool recovery). §16.2 gives `essence` 2.5 %/s in-combat regen and `life` **none**, which moves the two halves of the §4.1 tonic pair in opposite directions: **life** tonics now carry the consumable sink essentially alone, while **essence** tonics shift from sustain to burst (boss and raid windows). The §5 "18 drinks/hour" model predates that rule and is the specific number to re-derive. Adjust §4.1 prices and the §5 model only — §16's rates are combat design, not economy.
-- The §4.1 `steady` scroll-shelf prices predate the v3 revision and have not been re-anchored to the new bands — known debt; revisit with `10_systems/SCROLLS.md` at the D gate.
+- The §4.1 `steady` scroll-shelf prices predate the current tier ladder and have not been re-anchored to the new bands — known debt; revisit with `10_systems/SCROLLS.md` at the D gate.
 - Market transaction-fee rate and guild-creation fee are stubs owned by the `social/` docs; if those systems change the sink budget materially, revisit §6. Flagged, server-dependent.
 - Whether stat reallocation should be cheaper/free below some level (to lower the early experimentation barrier) is open; default is the flat `50·L` curve (§3.1).
 - §7.2 free-first-crossing is adopted (mirrors the free pilgrimage coach ride). The exact trigger is "Lv 40 2nd-advancement completed" flag; if `10_systems/JOBS.md` keys the advancement differently, align the flag. Whether the waiver should instead attach to the Deepway (`15_maps_system/MAP_CONNECTIONS.md` §9, the free walking route) rather than the paid longship is a minor call — default keeps it on the longship (the paid mode, where a waiver is meaningful).
@@ -796,15 +797,15 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/10_systems/ITEMS.md`
 
-- **ENHANCEMENT emberstone band mapping (arc-2) — owner `10_systems/ENHANCEMENT.md`.** §4's twelve tiers now need enhancement stones through T12. Recommendation: keep one stone per **two** tiers and add **Emberstone VI** at the reserved `item_etc_0198`, re-mapping to the v3 `req_level`s — I → T1–T2 (Lv 1–14), II → T3–T4 (15–28), III → T5–T6 (29–42), IV → T7–T8 (43–56), V → T9–T10 (57–70), VI → T11–T12 (71–80). Owner ENHANCEMENT; do not edit from here. (The stale worked-example clause once flagged here was fixed in ENHANCEMENT §4 — T6 `W` = 151 is cited correctly there.)
-- **ECONOMY tonic re-band + new price rows — owner `10_systems/ECONOMY.md` §4.1.** That table still carries pre-v2 Lv-100 tonic bands and stops at Prime. It should adopt the seven-tier tier→band binding in §1.1 (arc-1 tiers compressed to Lv 1–42) and add `shards` price rows for the two arc-2 tonics (`item_use_0017`/`0018` Sovereign, `0019`/`0020` Mythic) continuing its rising-sink curve above Prime. Restate bands in one place only (this doc owns the binding; ECONOMY references it).
+- **ENHANCEMENT emberstone band mapping (arc-2) — owner `10_systems/ENHANCEMENT.md`.** §4's twelve tiers now need enhancement stones through T12. Recommendation: keep one stone per **two** tiers and add **Emberstone VI** at the reserved `item_etc_0198`, re-mapping to the current `req_level`s — I → T1–T2 (Lv 1–14), II → T3–T4 (15–28), III → T5–T6 (29–42), IV → T7–T8 (43–56), V → T9–T10 (57–70), VI → T11–T12 (71–80). Owner ENHANCEMENT; do not edit from here. (The stale worked-example clause once flagged here was fixed in ENHANCEMENT §4 — T6 `W` = 151 is cited correctly there.)
+- **ECONOMY tonic re-band + new price rows — owner `10_systems/ECONOMY.md` §4.1.** That table still carries superseded Lv-100 tonic bands and stops at Prime. It should adopt the seven-tier tier→band binding in §1.1 (arc-1 tiers compressed to Lv 1–42) and add `shards` price rows for the two arc-2 tonics (`item_use_0017`/`0018` Sovereign, `0019`/`0020` Mythic) continuing its rising-sink curve above Prime. Restate bands in one place only (this doc owns the binding; ECONOMY references it).
 - **Arc-2 region context depends on WORLD_PLAN/GLOSSARY promotion.** §4's arc-2 island bands (Frostpeak/Arcane Reach/Voidshore) and the `item_etc` material blocks (`0129`–`0176`, 16/island) and equip pools (`pool_equip_r09`–`r11`) are owned by `docs/WORLD_PLAN.md` / `10_systems/DROPS.md`; those island region-slugs are still marked "reserved / invalid in this run's content" in `00_vision/GLOSSARY.md` and must be promoted for arc-2 before that content lands. Referenced here, not owned.
 - Set bonuses (wearing N pieces of a themed group) are **not** in this pass; if wanted they attach to boss-unique groups (§11) via `passive_stat_bonus` and need a `set_id` field in `20_schemas/item.schema.md`. Flagged, not designed.
 
 ### `docs/10_systems/JOBS.md`
 
 - **Specialization permanence.** Spec is permanent like line (§1). Whether a **paid** spec-reset (distinct from the free skill respec, `10_systems/SKILL_SYSTEM.md` §3) is ever offered is an `10_systems/ECONOMY.md` call; default is no reset (permanent). Skill-point respec **within** the chosen spec + first-job + novice stays free (`10_systems/SKILL_SYSTEM.md` §3).
-- **Skill-point economy vs the cap-300 branch.** `10_systems/SKILL_SYSTEM.md` §1 owns the +1/level total; a character now accesses 13 line skills (6 first-job + one spec's 7) + 4 novice, so the point-vs-rank ratio changed from the v2 21-skill assumption. `10_systems/SKILL_SYSTEM.md` §1 is patched to reflect branching; the exact end-state (Lv 300) point budget is flagged there.
+- **Skill-point economy vs the cap-300 branch.** `10_systems/SKILL_SYSTEM.md` §1 owns the +1/level total; a character now accesses 13 line skills (6 first-job + one spec's 7) + 4 novice, so the point-vs-rank ratio changed from the earlier 21-skill assumption. `10_systems/SKILL_SYSTEM.md` §1 is patched to reflect branching; the exact end-state (Lv 300) point budget is flagged there.
 - Whether a small `shards` cost or item gate should accompany the trainer quests (beyond the quest itself) is an `10_systems/ECONOMY.md`/`10_systems/QUESTS.md` call; default is quest-only.
 - Prerequisite chains among a spec's skills (e.g., a passive feeding off an earlier skill's rank) are owned by `10_systems/SKILL_SYSTEM.md`; concrete prereq edges are authored in content-pass skill YAML. This roster fixes tier order only. Prereqs reference **same-spec** (or first-job) skills — never a sibling spec (`10_systems/SKILL_SYSTEM.md` §2 line/spec gate).
 - Summon caps here (`Falcon` 1, `Battle Standard` 1) assume the `10_systems/SKILL_EFFECTS.md` / `20_schemas/monster.schema.md` cap of 1–2; confirm at the C gate.
@@ -925,7 +926,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/10_systems/social/RAID.md`
 
-- **Rename migration completeness.** The v3 rename (§1) touches every file that carried the legacy phrasing or `pq_<name>` tokens — at minimum `00_vision/GLOSSARY.md` (token family block), `00_vision/SCOPE.md`, `docs/WORLD_PLAN.md`, `docs/ID_REGISTRY.md` (map/quest conventions + token block), `10_systems/QUESTS.md` (Open Questions), `20_schemas/quest.schema.md`, `CLAUDE.md`, and the wave reports. Siblings are revising several of these in parallel; run `docs/VALIDATION.md` §1–§2 across the tree after all v3 edits land to confirm no legacy phrasing survives. Owner: orchestrator, with this doc as the reference.
+- **Rename migration completeness.** The raid rename (§1) touches every file that carried the legacy phrasing or `pq_<name>` tokens — at minimum `00_vision/GLOSSARY.md` (token family block), `00_vision/SCOPE.md`, `docs/WORLD_PLAN.md`, `docs/ID_REGISTRY.md` (map/quest conventions + token block), `10_systems/QUESTS.md` (Open Questions), `20_schemas/quest.schema.md`, `CLAUDE.md`, and the wave reports. Siblings are revising several of these in parallel; run `docs/VALIDATION.md` §1–§2 across the tree after all rename edits land to confirm no legacy phrasing survives. Owner: orchestrator, with this doc as the reference.
 - **Contribution-weighted vs even reward split.** `10_systems/social/PARTY.md` §4 owns the exp-split math (contribution-weighted + presence) and its own Open Questions already flag reconciling that split against `10_systems/LEVELING.md` §3's raid total. Whether raid rewards (first-clear grants, stage-device consumables) should follow that same weighted split or stay strictly per-member-even is unresolved; default at this revision: per-member-even for everything except the boss `exp` pool, which is PARTY.md §4's. The `raid_token` grants (§6.B, §6.D) resolve this specific case — they are authored as **flat guaranteed per-member** grants (every eligible member gets one; the daily bonus adds a second), never a pool to divide — so they sit outside the weighted-split question entirely. Owner: `10_systems/social/PARTY.md`, consulted by this doc.
 - **Entry fee.** Whether raid entry charges a `shards` fee (a sink lever) is deliberately left open; default none (§3). Owner: `10_systems/ECONOMY.md` with this doc.
 - **Claim throughput — how many parties per node should be able to raid at once?** The claim keys on `(channel, raid_token)`, so the five raids are independent: one channel carries **five** concurrent parties, one per raid, up to ~30 players. Channel-hopping is a real release valve — `70_integrations/WORLD_CHANNELS.md` §4 gives players an explicit channel picker (30 s cooldown, combat-locked) — and channel supply is demand-driven: §3 spins up the next channel when a map hits its §7 occupancy cap (60 for a `dungeon`, which the staging maps are), so a crowd contending for a raid is itself what creates the next slot, at roughly one slot per 60 players gathered on the staging map. (An earlier draft of this entry claimed the picker was a no-op because fill-lowest-first would re-route a manual switch; that is wrong — §3's fill-lowest-first governs *arrival* routing only.) What remains genuinely open is whether that throughput is the intended one, because two numbers in `70_integrations/WORLD_CHANNELS.md` now pull in different directions: §7 sets a headroom target of **40 concurrently active instances per raid token** (200 across five), explicitly sized as ~5% of the 2,000-player node target engaging raid content at once — while the claim admits one per token per channel. Reaching 40 requires 40 channels of one staging map, i.e. ~2,400 players standing on it. The claim, not the headroom figure, is the binding constraint, and the two were written independently. Also note the five bands are **disjoint** (15–22 · 32–40 · 45–55 · 56–69 · 70–80), so a given player is ever eligible for exactly one raid — "five raids are open" is true of the server, not of the player deciding whether to queue. Owner ruling wanted on the target: keep the claim as scarcity-with-agency, or replace it with a per-node concurrency cap sized off the §7 headroom number. §3 already calls the claim "a lever, not a law."
@@ -952,7 +953,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 ### `docs/15_maps_system/MAP_CONNECTIONS.md`
 
 - Whether a map UI visually flags a `dead_end` portal before the player commits to it (§5) is `10_systems/HUD.md`'s design call, not decided here.
-- The in-raid release destination (`10_systems/DEATH_PENALTY.md` §5.3, consumed by `10_systems/social/RAID.md` §5) is those docs' rule, not this one's — but §5.3's own text still carries pre-v3 map refs (a retired "R12" staging-shard layout) that contradict the v3 raid roster (`RAID.md` §2). Flagged for `10_systems/DEATH_PENALTY.md`'s v3 reconciliation; §4 here deliberately cites the rule without repeating any map IDs.
+- The in-raid release destination (`10_systems/DEATH_PENALTY.md` §5.3, consumed by `10_systems/social/RAID.md` §5) is those docs' rule, not this one's — but §5.3's own text still carries superseded map refs (a retired "R12" staging-shard layout) that contradict the current raid roster (`RAID.md` §2). Flagged for `10_systems/DEATH_PENALTY.md`'s reconciliation; §4 here deliberately cites the rule without repeating any map IDs.
 - **Coach/longship token promotion:** the interactable and NPC tokens this reconciliation relies on — `coach_station` (interactable), `coach_clerk` / `pier_officer` (NPC roles), and the `coach` / `longship` NPC services — are proposed for `docs/00_vision/GLOSSARY.md` promotion at the C gate alongside the already-flagged `longship_deck` / `longship_dock` spawns (§2). `coach` and `coach_stop` are already GLOSSARY Transport tokens.
 - **Longship mid-sail logout model (§8.3):** default is destination-arrival on relog (fare honored, no feel-bad). Alternative is return-to-origin + refund. Confirm at the arc-2 D gate once the server transit-state model (`10_systems/PERSISTENCE.md`) is concrete.
 - **Mid-sail ambush / boarding event (§8.1):** deferred at launch (deck is combat-free) — mirrors `docs/WORLD_PLAN.md`'s existing ferry on-deck-ambush Open Question. Revisit when arc-2 combat content is authored; would need `10_systems/SPAWN.md` deck zones + a defeat/return rule.
@@ -1053,7 +1054,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 ### `docs/40_assets/CHARACTER_COMPOSITING.md`
 
 - **Validator extensions.** `docs/VALIDATION.md` has no checks yet for: `style_*` IDs in registry range (check 4 should cover once the block exists — confirm), anchor-map presence/ arity on the base-body manifest (one `[x,y]` per authored frame), anchored-part rows drawn only from §3.1's tables, and catalog `layer` values from the GLOSSARY layer list. Flagged for the VALIDATION owner.
-- **`shield`/`overall` slot integration.** When the equipment-v2 wave lands in `10_systems/ITEMS.md` §2 (§2 note above), this doc's layer registry gains both: `overall` rides the existing `covers` mechanism; `shield`'s z-order (behind or in front of the body on which states) and its part class need fixing then — flagged for that wave, not decided early here.
+- **`shield` cross-body poses (follow-on to the 2026-07-25 integration).** The single global z (shield under `weapon`, over the body) is right for a guard held on the near side. A pose that swings the shield across to the far side would want it *behind* the torso for those frames — the same per-state-override question the `weapon` note above already raises, and it should be answered once for both rather than twice. Default until then: one z, no exceptions.
 
 ### `docs/40_assets/PIXELLAB_PROMPT_LIBRARY.md`
 
@@ -1213,9 +1214,8 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/ID_REGISTRY.md`
 
-- `raid_orrery`'s intro/handler quests (`quest_133`–`134`) and its `item_equip_0301`–`0302` / `item_cosmetic_0065`–`0066` SKUs are **reserved but unauthored** — Phase-D follow-up tracked in 10_systems/social/RAID.md's Open Questions.
+- `raid_orrery`'s intro/handler quests (`quest_133`–`134`) and its `item_cosmetic_0065`–`0066` SKUs are **reserved but unauthored** — Phase-D follow-up tracked in 10_systems/social/RAID.md's Open Questions. Its `item_equip_0301`–`0302` pair **is** authored (2026-07-25) with the rest of the raid-exclusive gear.
 - `item_etc_0198` is proposed as Emberstone VI for the arc-2 enhancement bands; the band mapping decision belongs to 10_systems/ENHANCEMENT.md (see ITEMS.md Open Questions). Mint only once that doc lands the mapping.
-- Equipment-v2 integration (v3 merge debt): shield/overall content (`0181`–`0200`) and scroll content (`item_use_0061`–`0078`) are registered but unauthored; ITEMS.md §2's v3 slot roster and the schemas/validator must adopt `shield`/`overall`/`req_line` and the scroll vocabulary before that content-pass batch runs. Owner: ITEMS.md + SCROLLS.md wave.
 
 ### `docs/OPEN_QUESTIONS_INDEX.md`
 
