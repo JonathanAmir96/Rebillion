@@ -237,21 +237,27 @@ raid_run_timer = 30 min          # all five raids, first pass
   minutes on the stage chain meets the boss with 5 minutes of run clock, not 12 — the stage chain
   and the boss draw on one budget. That coupling is the point: it makes stage play matter *to* the
   boss fight instead of being a toll paid before it.
-  **But 5 minutes is not "tight," it is lost.** `10_systems/COMBAT_FORMULA.md` §13.3 puts raid-boss
+  **5 minutes is not "tight," it is lost — which is why the arena door now enforces the floor.** `10_systems/COMBAT_FORMULA.md` §13.3 puts raid-boss
   time-to-kill at ≈7.9 min and — because `raid_life` and party DPS both scale linearly in `N` — that
   floor does **not** move with party size, gear, or skill. A party entering the finale arena with
   less than ≈8 minutes of run clock cannot win, at any composition. The run clock must therefore be
   read as "≈22 minutes for the stage chain, ≈8 for the boss," not as one fungible 30. Whether the
-  arena door should *refuse* entry under the TTK floor rather than let a party walk into a
-  guaranteed loss is an open question below — as written, nothing gates it.
+  arena door refuses entry under that floor (below).
 - **One clock rather than per-stage clocks** is deliberate: a party may bank time on a stage it
   knows and spend it on one it does not, which is the pacing decision worth having. The budget
   stays legible and identical for every party — no hidden rescaling (`00_vision/PILLARS.md` P1).
+- **The finale-arena door refuses entry below 8:00 remaining.** The arena portal carries
+  `open_condition: raid_finale_cleared`-style gating plus a **run-clock floor of 8 minutes**
+  (`15_maps_system/MAP_INTERACTABLES.md` §2.1). Below it the door states the reason and the party
+  finishes the run as a wipe rather than walking into a fight that `10_systems/COMBAT_FORMULA.md`
+  §13.3 proves is unwinnable at any composition. Telling a player the fight is lost is P1's whole
+  posture; letting them spend 8 minutes discovering it is the opposite.
 - The clock is **server-authoritative** (§8) and drawn by `10_systems/HUD.md` §6.2, with warning
   states at 5:00 and 1:00 remaining.
 
-The 30-minute value is a first pass sized against the ≈25-minute modeled clear (Open Questions) —
-about 20% headroom for a party still learning the stages. Flagged for telemetry, not settled.
+The 30-minute value is sized against the ≈25-minute modeled clear — about 20% headroom for a party
+still learning the stages. One flat value for all five raids, deliberately: one number is easier to
+falsify against telemetry than four. If live runs diverge per raid, per-raid values are the lever.
 
 ## 5. Failure, wipe, re-entry & lockout
 
@@ -263,8 +269,24 @@ about 20% headroom for a party still learning the stages. Flagged for telemetry,
   expiring (`10_systems/COMBAT_FORMULA.md` §13.3 owns that timer and its 12-minute value). In every
   case the attempt ends and the instance dissolves. Stage progress does not persist across
   attempts — a new entry starts at stage 1, on a fresh run clock.
-- **Failure is free:** no lockout, no cooldown, no penalty beyond
-  `10_systems/DEATH_PENALTY.md`'s ordinary death costs. Retry immediately from the herald.
+- **Failure is free — except a zero-progress wipe.** A wipe after any stage objective has
+  advanced carries no lockout, no cooldown and no penalty beyond
+  `10_systems/DEATH_PENALTY.md`'s ordinary death costs; retry immediately from the herald. A wipe
+  in which **no stage objective was ever completed** carries a **10-minute re-entry cooldown**.
+  Without it a party can enter, stand still, let the run clock expire, and re-enter within
+  seconds — holding their band's claim on that channel indefinitely at zero cost, because the
+  15-minute clear cooldown fires only on a *successful* kill and every squatting path ends in a
+  wipe. Genuine failure stays free, which is the distinction worth drawing: a party that tried
+  has advanced something.
+- **An instance dissolves on no progress.** If no stage objective advances for **10 minutes**,
+  the instance ends as a wipe. This closes reconnect-chaining as a claim-holding route
+  (`70_integrations/ACCOUNTS_AUTH.md` §4.3's grace is per-member, so a party can otherwise rotate
+  disconnects indefinitely).
+- **Abandon run** is an explicit party action, available to the leader at any time. It ends the
+  attempt as a wipe and returns every member to the staging map. Without it, a party that cannot
+  complete a stage — a 3-member party that loses one before a 3-actor puzzle — could only wait out
+  the run clock or log out into a dissolving instance. It counts as a zero-progress wipe if
+  nothing was completed.
 - **Clear cooldown (default):** after a successful finale-boss kill, each participating
   character carries a **15-minute per-character, per-raid cooldown** before entering a new
   instance of that raid. No daily or weekly lockout — raids are meant to be re-runnable social
@@ -291,8 +313,14 @@ aspirational side-grades, and the cosmetics carry no stats — so grouping is th
 budgeted and sized by `10_systems/LEVELING.md` §3/§3.1 (magnitudes there, not restated here):
   1. **Stage mobs** pay ordinary per-kill `exp` as the party clears them
      (`10_systems/LEVELING.md` §2–§3), shared per `10_systems/social/PARTY.md` §4.
-  2. **Each stage clear** grants a flat `raid_stage_exp` to **every eligible member** (not split)
-     the moment that stage's objective (§4) completes — the sub-step reward.
+  2. **Each stage clear** accrues a flat `raid_stage_exp` for **every eligible member** (not
+     split) the moment that stage's objective (§4) completes — the sub-step reward. It is
+     **escrowed, not banked**: the accrued total pays out on the finale-boss kill and is
+     **forfeit on a wipe**. Granting it immediately made a farm out of the cheapest part of the
+     run — clear stage 1, wipe deliberately, re-enter at once, and repeat, skipping the boss, the
+     enrage and the 15-minute cooldown (which fires only on a *successful* kill) at a rate
+     comparable to the intended loop. Escrow keeps the sub-step reward's pacing feel — the player
+     still sees it credited per stage — while making the boss the only way to collect it.
   3. **The finale-boss kill** grants the headline `raid_clear_exp` completion bonus to every
      eligible member (not split) — deliberately the run's **best `exp`** — *on top of* the boss's
      own kill `exp` (`10_systems/LEVELING.md` §3's raid-boss row, split per
@@ -472,292 +500,98 @@ never across a save.
 
 ## Open Questions
 
-- **Four of the five signature mechanics cannot be expressed by the interactable set that
-  exists. Proposal below; owner decides. This blocks stage authoring for four raids.**
-  §4 asserts the signatures "invent no new interactable type"; that assertion does not hold.
-  Only **orbit** is buildable today — it is `moving_platforms`, an existing authored map field.
-  The other four need mechanisms nothing owns: **beat** has no representation at all (a
-  `reactor`'s `respawn_timer_s` starts *on harvest*, so an untouched node has no cycle — the
-  exact opposite of a fixed rhythm identical every run — and no interactable deals damage);
-  **tide** needs map-wide cycling state, runtime mutation of footholds/collision (static per
-  `15_maps_system/MAP_LAYERS.md` and `MAP_TRAVERSAL.md`), and phase-gated spawning that
-  `10_systems/SPAWN.md` §7 explicitly does not do; **haul** and **thaw** need carried-object
-  and per-node progress state with no home.
-
-  **Proposal — split the decision by raid rather than taking it all at once.** (1) Ship
-  `raid_orrery` on orbit now; it is unblocked and proves the staged-run shape end to end.
-  (2) Re-scope **haul** and **thaw** onto mechanisms that already exist — both are really
-  "carry/complete N objects to a point", which `quest_object` (§10 of
-  `15_maps_system/MAP_INTERACTABLES.md`) plus a stage objective already almost expresses;
-  this is a rewording of §4, not new engine surface. (3) Take **beat** and **tide** through
-  scoped additions to MAP_INTERACTABLES / SPAWN / MAP_LAYERS as a deliberate mechanism wave,
-  or cut them and give those two raids re-scoped signatures. Cutting is not a downgrade: §4's
-  real requirement is that no two raids repeat a stage pattern, and that survives re-scoping.
-
-  Alternative rejected: authoring the stages anyway and leaving the mechanic to the coding
-  pass. That hands an unspecified engine feature to an implementer with no rule to implement
-  against, which is exactly what Law 4 exists to prevent. **Owner call:** re-scope vs build,
-  per raid.
-- **Rename migration completeness.** The raid rename (§1) touches every file that carried the
-  legacy phrasing or `pq_<name>` tokens — at minimum `00_vision/GLOSSARY.md` (token family
-  block), `00_vision/SCOPE.md`, `docs/WORLD_PLAN.md`, `docs/ID_REGISTRY.md` (map/quest
-  conventions + token block), `10_systems/QUESTS.md` (Open Questions), `20_schemas/quest.schema.md`,
-  `CLAUDE.md`, and the wave reports. Siblings are revising several of these in parallel; run
-  `docs/VALIDATION.md` §1–§2 across the tree after all rename edits land to confirm no legacy
-  phrasing survives. Owner: orchestrator, with this doc as the reference.
-- **Resolved — the legacy "Rift raid" collision reconciled.** `10_systems/social/PARTY.md` §6 now
-  describes exactly this doc's roster — party-instanced runs across the five finale arenas
-  (`map_042`/`map_200`/`map_244`/`map_284`/`map_324`; `map_284` added with `raid_orrery`,
-  ) at the binding **3–6** party size, fixing
-  `10_systems/COMBAT_FORMULA.md` §13.3's assumed `N` range at 3–6 — and the stale Rift-era
-  references (party 4–6, `map_197`–`map_200`, "R12") are gone from PARTY/SPAWN/COMBAT_FORMULA.
-  The remaining DROPS-side question is tracked in its own entry below.
-- **Lockout tuning — 15-minute cooldown confirmed at the balance pass.** With the
-  retuned `10_systems/LEVELING.md` §3.1 grants, even back-to-back clear-chaining pays less `exp`/hour
-  than at-level field hunting (arithmetic in that doc's Open Questions), and the token faucet is
-  bounded at 1/clear regardless of pace — so the short cooldown holds its one target (chaining must
-  not beat field play as a loot/`shards` faucet) without needing to be longer. The daily pacing pull
-  stays with the **first-clear-of-the-day bonus** (§6.D), not the cooldown. Remaining open only for
-  telemetry: if live runs clear much faster than the modeled ≈ 25 minutes, revisit the cooldown and
-  the LEVELING §3.1 amounts together (alternatives — a longer cooldown, a daily clear count, no
-  cooldown at all — stay available). Owner: this doc with `10_systems/ECONOMY.md`.
-- **Resolved (contradiction fix): day-boundary definition for the
-  first-clear-of-the-day bonus (§6.D).** `10_systems/PERSISTENCE.md` §2.1 now defines the shared
-  time boundaries — a fixed **daily reset at 00:00 UTC** (fixed UTC rollover chosen over
-  per-account local and rolling-24h variants), plus the weekly Monday 00:00 UTC anchor — and
-  explicitly names this doc's per-character, per-raid first-clear-of-the-day flag among the per-day
-  flags cleared at that instant, carried on the `GameState` facade (PERSISTENCE §5) next to the
-  first-ever-clear flags and cooldown timers (§8). §6.D consumes that boundary by reference, and
-  the same definition serves the weekly guild goal (`10_systems/social/GUILD.md` §11), so the whole
-  social package shares one clock as this entry asked. Nothing remains open here.
-- **Contribution-weighted vs even reward split.** `10_systems/social/PARTY.md` §4 owns the
-  exp-split math (contribution-weighted + presence) and its own Open Questions already flag
-  reconciling that split against `10_systems/LEVELING.md` §3's raid total. Whether raid rewards
-  (first-clear grants, stage-device consumables) should follow that same weighted split or stay
-  strictly per-member-even is unresolved; default at this revision: per-member-even for everything
-  except the boss `exp` pool, which is PARTY.md §4's. The `raid_token` grants (§6.B, §6.D) resolve
-  this specific case — they are authored as **flat guaranteed per-member** grants (every eligible
-  member gets one; the daily bonus adds a second), never a pool to divide — so they sit outside the
-  weighted-split question entirely. Owner: `10_systems/social/PARTY.md`, consulted by this doc.
-- **Resolved — raid-boss drop treatment on shared bosses.** `10_systems/DROPS.md` §5.4 now applies
-  its raid-boss table (including the guaranteed per-member `raid_token` from the `item_etc_0177`–
-  `0181` block) to a **raid-entry** kill of all five finale bosses, the arc-1 **shared** bosses
-  (`mob_027`/`mob_150`) included; an open-arena solo kill of the same boss (§7) drops **no** token
-  and takes the plain region-boss table (§5.3). The entry-context distinction (§6) is the whole of
-  the difference. DROPS §5.4's enumeration was extended with `mob_206` + `item_etc_0181`
-  (consistency sweep); nothing remains open here.
-- **Entry fee.** Whether raid entry charges a `shards` fee (a sink lever) is deliberately left
-  open; default none (§3). Owner: `10_systems/ECONOMY.md` with this doc.
-- **Per-stage / completion `exp` values (§6).** The `raid_stage_exp` / `raid_clear_exp` amounts are
-  **fixed authored numbers** owned by `10_systems/LEVELING.md` §3.1 (first-pass, one flat value per
-  raid — no formula). This doc fixes only the reward *structure* (per-stage grant + completion
-  bonus, flat per-member); the numbers and their tuning are LEVELING's.
-- **Resolved — arc-2 ID ranges minted.** `map_240`–`244`, `map_320`–`324`, `mob_178`,
-  `mob_234`, the arc-2 herald NPCs, and the arc-2 intro/handler quest slots all sit inside
-  `docs/ID_REGISTRY.md`'s extended blocks, and the `frostpeak`/`arcane_reach`/`voidshore`
-  slugs are live in `00_vision/GLOSSARY.md` (only `rift` stays reserved-future). The content pass
-  landed the content and `docs/VALIDATION.md`'s checks pass — nothing remains open here.
-- **Resolved — "raid herald" is minted.** `00_vision/GLOSSARY.md` carries `raid_herald` as a
-  Provisional NPC archetype with exactly the promotion condition this entry asked for ("promote if
-  content-pass NPC content uses it as a field value"). No content file uses it as a field value yet, so
-  the entry correctly stays Provisional — but the request itself is satisfied. Nothing open here.
-  **Flagged, not acted on (`raid_orrery` herald pass):** the promotion condition cannot
-  be met by NPC content as the schemas stand. `20_schemas/npc.schema.md`'s `role` enum has no
-  `raid_herald` token — its `handler` row explicitly covers "raid handlers," and all five heralds
-  (`npc_029`/`npc_084`/`npc_095`/`npc_106`/`npc_120`) are authored `role: handler`. So `raid_herald`
-  is an archetype word this doc uses in prose, not a field value any file can carry, and it stays
-  Provisional indefinitely unless `20_schemas/npc.schema.md` adds it to the enum (11 of its ≤12
-  budget are used; that is that doc's call, not this one's) or `00_vision/GLOSSARY.md` restates the
-  promotion condition. Not promoted here — flagged for those two owners.
-- **Claim throughput — how many parties per node should be able to raid at once?** The claim keys
-  on `(channel, raid_token)`, so the five raids are independent: one channel carries **five**
-  concurrent parties, one per raid, up to ~30 players. Channel-hopping is a real release valve —
-  `70_integrations/WORLD_CHANNELS.md` §4 gives players an explicit channel picker (30 s cooldown,
-  combat-locked) — and channel supply is demand-driven: §3 spins up the next channel when a map
-  hits its §7 occupancy cap (60 for a `dungeon`, which the staging maps are), so a crowd contending
-  for a raid is itself what creates the next slot, at roughly one slot per 60 players gathered on
-  the staging map. (An earlier draft of this entry claimed the picker was a no-op because
-  fill-lowest-first would re-route a manual switch; that is wrong — §3's fill-lowest-first governs
-  *arrival* routing only.)
-  What remains genuinely open is whether that throughput is the intended one, because two numbers in
-  `70_integrations/WORLD_CHANNELS.md` now pull in different directions: §7 sets a headroom target of
-  **40 concurrently active instances per raid token** (200 across five), explicitly sized as ~5% of
-  the 2,000-player node target engaging raid content at once — while the claim admits one per token
-  per channel. Reaching 40 requires 40 channels of one staging map, i.e. ~2,400 players standing on
-  it. The claim, not the headroom figure, is the binding constraint, and the two were written
-  independently. Also note the five bands are **disjoint** (15–22 · 32–40 · 45–55 · 56–69 · 70–80), so a
-  given player is ever eligible for exactly one raid — "five raids are open" is true of the server,
-  not of the player deciding whether to queue. Owner ruling wanted on the target: keep the claim as
-  scarcity-with-agency, or replace it with a per-node concurrency cap sized off the §7 headroom
-  number. §3 already calls the claim "a lever, not a law."
-- **Claim squatting is free and unbounded, and this one is not throughput tuning.** §5 makes
-  failure free — no cooldown, and a party that kills nothing takes no damage and so pays no
-  `10_systems/DEATH_PENALTY.md` cost either. A party can therefore enter, stand still, let the §4.1
-  run clock expire at 30:00, and re-enter within seconds, holding their band's slot on that channel
-  indefinitely at zero cost. The 15-minute cooldown cannot restrain it because it fires only on a
-  *successful* kill, and every squatting path ends in a wipe. The disconnect grace
-  (`70_integrations/ACCOUNTS_AUTH.md` §4.3) is also undefined as per-member or per-party, so
-  reconnect-chaining may hold a claim the same way.
-  Candidate fixes, none taken here: dissolve an instance on no-progress (no stage objective advanced
-  in N minutes), or apply a short re-entry cooldown specifically to a zero-progress wipe while
-  keeping genuine failure free. Owner: this doc with `70_integrations/WORLD_CHANNELS.md` §2.1.
-- **Nothing gates finale-arena entry on remaining run clock (§4.1).** Time-to-kill is ≈7.9 min and
-  `N`-independent (`10_systems/COMBAT_FORMULA.md` §13.3), so a party crossing into the arena under
-  ≈8 minutes is in an unwinnable fight and is told nothing. A soft gate (the arena door refuses, or
-  warns hard, under the TTK floor) is the obvious fix and is deliberately not taken here because it
-  is an entry rule with `15_maps_system/` implications. Related: because the modeled clear reaches
-  the boss with ≈5 minutes, the 12-minute enrage almost never binds — two clocks are documented and
-  one is nearly always inert. `10_systems/COMBAT_FORMULA.md` §13.3's "the floor needs no retune"
-  conclusion is argued against 12 minutes and has not been re-argued against the effective figure.
-- **Resolved (owner directive).** ~~Bonus-room and stage-map portals have no state gate, so §8's
-  "unreachable" is not enforceable.~~ `15_maps_system/MAP_INTERACTABLES.md` §2.1 adds the optional
-  `open_condition` param this entry asked for, with exactly the three values the authored world
-  needs — `party_raid_entry` (herald doors), `stage_objective_complete` (locked stage exits),
-  `raid_finale_cleared` (bonus rooms). All 21 affected portals now carry it,
-  `20_schemas/map.schema.md` rule 3 requires it, and `docs/VALIDATION.md` §5 fails a raid door
-  without the right value. The gap was worse than this entry stated: the doors were not merely
-  ungated in principle, they were authored as ordinary walk-ins in shipped content, and the
-  world-graph BFS actively certified them as correct.
-- **Reactor loot has no eligibility rule, and the per-member reading may multiply the faucet by `N`.**
-  §6.E can no longer claim PARTY §5 / DROPS §7 are "consumed unchanged" — §5 arbitrates only a
-  discrete *equip* drop and this table has none, while §7's tag-eligibility is defined by dealing or
-  taking damage, which harvesting a `reactor` never does. `15_maps_system/MAP_INTERACTABLES.md` §4's
-  `owner_window` punts harvest-credit to `10_systems/DROPS.md`, which only ever defines *kill*
-  credit — the ownership question is circular between the two docs. Whether a bonus room pays
-  `nodes` rolls or `nodes × N` is the single biggest lever on the scroll faucet above. Owner:
-  `10_systems/DROPS.md` (harvest credit) with `10_systems/social/PARTY.md` (share rule).
-- **Death, disconnect and re-entry inside an instance are unrouted.** Three gaps the stage chain and
-  bonus room now make concrete: (a) no rule defines where a character logs in if their saved map is
-  an instanced raid map, and stage maps have no open portals — so a crash mid-run can leave a
-  character saved into a dissolved instance whose only exit is objective-locked; (b) the walk-back
-  route after Release is circular — `10_systems/DEATH_PENALTY.md` §5.3 says re-entry routing is this
-  doc's §3/§5, and §5 says death and re-entry follow DEATH_PENALTY §5.3 exactly, so neither states
-  the route, and it now costs a never-pausing run clock; (c) there is no **abandon-run** action
-  anywhere in this doc, PARTY.md or DEATH_PENALTY.md, so a party that cannot complete a stage — e.g.
-  a 3-member party that loses one member before a 3-actor simultaneous puzzle — can only wait out
-  the run clock or log out into (a). A content-pass authoring constraint (simultaneous-actor count ≤ the
-  3-member entry floor) covers the puzzle case; (a) and (b) need owner rulings in
-  `10_systems/PERSISTENCE.md` and `10_systems/DEATH_PENALTY.md`.
-- ~~**Disconnect grace: 60 s here, 90 s in the tree's only authority.**~~ **Resolved — both
-  citations now defer.** §3 and `70_integrations/WORLD_CHANNELS.md` §2.1 each asserted a "60 s
-  disconnect grace" and attributed it to the other, while `70_integrations/ACCOUNTS_AUTH.md`
-  §4.3 — which §1 of that doc declares the owner of reconnect-grace numbers, and to which
-  `70_integrations/NETWORK_PROTOCOL.md` already defers — *sets* **90 s**. A dropped raider's
-  session therefore outlived their instance claim by 30 s. Taken the Law 2 way: the restated
-  number is gone from both docs and the window is now cited from ACCOUNTS_AUTH §4.3. No new
-  number was invented, and this doc still does not own it. **Still open (separate concern):**
-  whether the grace is per-member or per-party — see the squatting entry above.
-- **Bonus-room `level_band` sits outside its own raid's entry band.** `map_325` is banded
-  `{14, 14}` while `raid_undervault` admits Lv 15–22 — no player who can legally enter the raid is
-  inside its bonus room's band. The other four rooms sit inside their raid's band and happen to line
-  up (`map_329` is `{68, 68}`, inside `raid_orrery`'s 56–69, by following R10's ceiling). The band
-  follows the *region* because `docs/ID_REGISTRY.md` requires it (millbrook is 8–14, so `{15, 22}`
-  would put the map outside its own region's band) — the same mismatch the pre-existing stage maps
-  `map_038`–`map_042` already carry. **Correction:** this entry previously said
-  `tools/validate.py` *enforces* `level_band` ⊆ the region's band. It does not — the validator only
-  checks that `level_band` is present, so nothing mechanical is holding the region reading; it is a
-  convention the content follows. Fixing it means deciding whether raid-instanced maps follow the raid band or the region
-  band, which is `docs/ID_REGISTRY.md`'s and `15_maps_system/MAPS_SYSTEM.md`'s call, not this doc's.
-- **Stage `exp` is banked before anything that costs a cooldown.** §6.A grants `raid_stage_exp` "the
-  moment that stage's objective completes," §5 makes failure free, and the 15-minute cooldown fires
-  only on a successful kill. A party can therefore clear stage 1, wipe deliberately, re-enter at
-  once, and farm the stage grant while skipping the boss, the enrage, and the cooldown entirely —
-  at a rate comparable to the intended full-clear loop. This predates the run clock but the run
-  clock makes the loop cheap and legible. Fix candidates: escrow the stage grants and pay them on
-  the finale kill, or forfeit banked stage `exp` on a wipe. Owner: this doc with
-  `10_systems/LEVELING.md` §3.1.
-- **Run-clock value (§4.1).** `raid_run_timer = 30 min` is a first pass, derived from the
-  ≈25-minute modeled clear plus ~20% learning headroom — it is **not** measured. The number is
-  wrong in a specific direction if the model is wrong: the five raids span Lv 15–22 to Lv 70–80 and
-  currently share one flat value, so a single clock may be generous for `raid_undervault` (three
-  short low-level stages) and tight for `raid_voidtide` (tide cycles gate movement, so the stage
-  chain has a hard floor no amount of DPS removes). Alternatives if telemetry says so: per-raid
-  values, or a clock derived from stage count × a per-pattern budget. Deliberately **not** split
-  per-raid at this revision — one number is easier to falsify than four. Owner: this doc with
-  `10_systems/LEVELING.md` at the balance pass.
-- **Signature mechanics need a per-stage authoring pass (§4).** The five signatures (haul / beat /
-  thaw / orbit / tide) fix each raid's identity and the pattern each stage runs, but the numbers that make
-  them playable are unauthored: the haul's carry penalty magnitude, the beat's cycle period, the
-  thaw's brazier count and melt duration, the orbit's per-shard `path`/`speed`/`pause_s` values and
-  its phase offsets (and, on `map_278`, the simultaneous-actor count, capped at the 3-member entry
-  floor by the authoring constraint in the death/disconnect entry above), the tide's surge period and its interaction with
-  `15_maps_system/MAP_TRAVERSAL.md` footholds. Each is content; none can be validated by
-  `docs/VALIDATION.md` until authored. Flagged rather than guessed per CLAUDE.md Law 4. Owner:
-  content pass against this doc's §4 table.
-- **Resolved (owner directive).** ~~Do the tide/beat signatures need a new interactable param?~~
-  The owner chose **scope down to what exists** over taking additions through four owner docs. §4's
-  table is rewritten so every signature is expressed with `moving_platforms` and/or
-  `reactor`/`quest_object`, which is the orbit's shape — and the orbit being the one buildable
-  signature, designed after the gap was found, was the evidence for this direction. Each raid keeps
-  its identity (barges / clockwork / braziers / shards / swell) and loses only the part that needed
-  a system nobody owns: shared map clocks, damaging interactables, runtime foothold mutation,
-  phase-gated spawning, inventory-keyed status, runtime aggro modification. None of those are
-  proposed to MAP_INTERACTABLES / SPAWN / STATUS_EFFECTS / AI_BEHAVIOR by this doc; a future
-  signature that wants one goes through that doc's own channel first.
-- **Bonus-room table values (§6.E).** The row shape is fixed here; the bucket assignments
-  (`uncommon` for `steady` scrolls, `rare` for `bold`, `epic` for `perilous`) are a first pass
-  chosen to mirror `10_systems/SCROLLS.md` §4.1's field-drop ordering. **The node count is now
-  authored: 6 reactors per bonus room** (`map_325`–`map_329`), so the blocker this entry previously
-  named is cleared and the faucet **can** be computed — it just has not been. Per clear, per member,
-  6 nodes pay ≈0.9 `steady` · 0.24 `bold` · 0.048 `perilous` scrolls and ≈0.24 extra `raid_token`.
-  **If** the per-member-copy reading of `10_systems/social/PARTY.md` §5 holds (see the loot entry
-  below), a 6-member party multiplies all of that by 6 — ≈5.4 `steady` · 1.4 `bold` · 0.3
-  `perilous` per clear — which would put a **`perilous`-tier faucet on a repeatable run**, against
-  `10_systems/SCROLLS.md` §4.2's "drop-/quest-only chase item" intent and §4.4's sink-dominant
-  requirement. That check is now owed, not blocked. Owner: `10_systems/SCROLLS.md` and
-  `10_systems/ECONOMY.md` jointly, and it should run before any bonus-room content is considered
-  final. **It must include `10_systems/GACHAPON.md`.** That doc (PA-001, added to `main` while this
-  branch was open) draws the same `item_use_0061`–`0078` SKUs on 10% of Cogwork Capsule pulls,
-  `scroll_tier` weighted `steady` 60 / `bold` 30 / `perilous` 10 — so the tree gained two repeatable
-  `perilous` sources in one period, against `10_systems/SCROLLS.md` §4.2's "drop-/quest-only chase
-  item" stance. Checking either source alone will clear a bar the pair does not.
-- **Does the bonus room want a floor?** As authored, a party that clears the boss with a bad set of
-  rolls leaves with `shards` only. That is honest variance and §6.A–D already guarantee the clear's
-  real value — but it is also the most likely source of "the bonus room felt bad" feedback. A
-  pity/floor rule (e.g. one guaranteed `steady` scroll per clear) is the obvious lever and is
-  deliberately **not** taken at this revision: adding a floor later is a one-line change, removing
-  one after players have it is not. Owner: this doc, post-telemetry.
-- **Resolved (owner decision): the Lv 56–69 raid drought is closed by a fifth raid.**
-  The former §2 bands (15–22, 32–40, 45–55, 70–80) plus §3's hard both-ends gate left three
-  windows with no raid enterable: Lv 23–31 (≈ 9.6 h), Lv 41–44 (≈ 9.7 h) and **Lv 56–69
-  (≈ 53.7 `/played` h** — `10_systems/LEVELING.md` §1 cum 118.2 h @ Lv 70 − 64.5 h @ Lv 55),
-  the third being 5.5× either other and ≈ 1.6× the whole of Arc 1, covering all of Arcane
-  Reach — no `raid_token` faucet and no §6.D daily group beat for the game's longest stretch
-  (design-critic pass, Proposal 2). The owner chose
-  **option A**: `raid_orrery` at band 56–69 reusing `map_277`–`map_279` → `map_284`
-  (Aetheron, `mob_206`), minting no map or mob IDs. Option B (widening the neighboring bands
-  to meet) was rejected — it would seat over-leveled parties in under-leveled raids, which is
-  exactly what §3's both-ends gate exists to prevent. The arc-2 bands now tile 45–80 with no
-  hole. The two arc-1 windows stay open by design (both under 10 h, both inside dense Arc-1
-  content); revisit only if telemetry says otherwise.
-- **`raid_orrery` authoring debt (content-pass follow-up).** The rules, IDs and placement landed
-  , then the herald, the §4 signature/stage assignments, the bonus room `map_329` and its
-  `drop_raid_bonus_orrery` table followed the same day. Still owed, none of it blocking:
-  (a) ~~**Herald NPC.**~~ **Resolved (owner).** The owner chose *extend the incumbent*
-  over minting a new NPC, so the `npc_001`–`120` block is untouched: `npc_106` **Vault Warden
-  Iskrel** (`role: handler`, Highrune Sanctum `map_266` — the only R10 `handler`) now carries the
-  raid-entry dialog and `references: [WORLD_PLAN, MAP_INTERACTABLES, QUESTS, RAID, PERSISTENCE]`,
-  the same shape the other four heralds use (`npc_029`/`npc_084`/`npc_095`/`npc_120`). His
-  `map_266` posting is §3-legal: placement is `docs/WORLD_PLAN.md`'s, R10 already posts the herald
-  there, and §3's shared-stage clause now says why the "branches from" wording does not bind this
-  one raid. `raid_herald` did **not** become a field value — see the archetype entry above.
-  (b) **Intro/handler quests** `quest_133`–`134` are reserved in `docs/ID_REGISTRY.md` but
-  unauthored (R10's `101`–`110` block reserved none and all ten are minted; nothing was
-  repurposed or renumbered). §3's intro/handler pattern is therefore unsatisfied for this raid
-  until they are written. `20_schemas/quest.schema.md`'s raid-slot list needs the pair added.
-  (c) **Instanced stage spawn sets.** §4's per-raid stage scripts are Phase-D content for every
-  raid; `raid_orrery` needs them explicitly, because the *open* copies of `map_277`–`map_279`
-  are banded Lv 68–70 (R10's deep end) while the raid band floor is 56. The instance's spawn
-  set must be banded to the raid, not inherited from the open map.
-  (d) **SKUs.** `item_equip_0301`–`0302` and `item_cosmetic_0065`–`0066` are reserved and still
-  **unauthored**; `10_systems/ITEMS.md` §13 and `10_systems/COSMETICS.md` §4 now carry the ID
-  ranges (consistency sweep), and §13's per-raid price rows already cover the fifth
-  raid unchanged — only the concrete SKU rows are owed at the content pass.
-  (e) ~~**Sibling docs that enumerate four raids** and need the fifth.~~ **Done
-  (consistency sweep).** PARTY §6, SPAWN §7, COMBAT_FORMULA §13.3, DROPS §5.4, ITEMS §13,
-  COSMETICS §4, AUDIO_DESIGN, ENHANCEMENT, ONBOARDING_FTUE, DEATH_PENALTY §5.3, BATTLE_PASS,
-  MAPS_SYSTEM §8, the four schemas (`map`/`quest`/`item`/`drop_table`), WORLD_CHANNELS §1–§2/§7,
-  NETWORK_PROTOCOL `op_0203`, and the `memory/` bank counts all read five. Where a doc merely
-  named the roster in prose, the list was replaced with a pointer to §2 rather than recopied
-  (CLAUDE.md Law 2). `CLAUDE.md` was squared away with the bonus-room wave. Still owed outside
-  that sweep: items (b)/(c)/(d) above.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the signature table is scoped down to what the interactable set can express
+  (owner directive).** §4's original assertion that the five signatures "invent no new
+  interactable type" did not hold: only **orbit** was buildable, as `moving_platforms` — an
+  existing authored *map* field. **beat** had no representation at all (a `reactor`'s
+  `respawn_timer_s` starts *on harvest*, so an untouched node has no cycle, and no interactable
+  deals damage); **tide** needed map-wide cycling state, runtime foothold mutation and
+  phase-gated spawning; **haul** and **thaw** needed carried-object and per-node progress state
+  with no home. §4's table is rewritten so every signature is expressed with `moving_platforms`
+  and/or `reactor`/`quest_object`. Each raid keeps its identity (barges / clockwork / braziers /
+  shards / swell) and loses only the part that needed a system nobody owns. Nothing is proposed
+  to MAP_INTERACTABLES / SPAWN / STATUS_EFFECTS / AI_BEHAVIOR; a future signature wanting one
+  goes through that doc's channel first. §4's real requirement — no two raids repeat a stage
+  pattern — survives the re-scope intact.
+- **Resolved — the rename migration is complete.** `docs/VALIDATION.md` §1–§2 run clean across
+  the tree; no legacy phrasing or `pq_<name>` token survives.
+- **Resolved — the 15-minute clear cooldown stands.** With `10_systems/LEVELING.md` §3.1's
+  grants, back-to-back clear-chaining pays less `exp`/hour than at-level field hunting, and the
+  token faucet is bounded at 1/clear regardless of pace — so the short cooldown holds its one
+  target without needing to be longer. The daily pacing pull is the first-clear-of-the-day bonus
+  (§6.D), not the cooldown.
+- **Resolved — raid rewards are flat per-member-even, except the boss `exp` pool.** First-clear
+  grants, stage-device consumables and `raid_token` grants are guaranteed per member (every
+  eligible member gets one; the daily bonus adds a second), never a pool to divide. Only the
+  finale-boss `exp` pool follows `10_systems/social/PARTY.md` §4's contribution-weighted split,
+  because that is the one reward scaled to the fight itself.
+- **Resolved — no `shards` entry fee.** Raids are the social carrot (§6's design intent); a
+  toll at the door is a tax on the behavior the whole system is built to encourage, and
+  `10_systems/ECONOMY.md` §6's sink budget is met elsewhere.
+- **Resolved — `raid_stage_exp` / `raid_clear_exp` amounts are `10_systems/LEVELING.md` §3.1's.**
+  This doc fixes the reward *structure*; the numbers and their tuning are LEVELING's.
+- **Resolved — the claim stays as scarcity-with-agency: one party per raid per channel.**
+  Not replaced by a per-node concurrency cap. The claim keys on `(channel, raid_token)`, so the
+  five raids are independent and one channel carries five concurrent parties; channel supply is
+  demand-driven (§3 spins up the next channel at the §7 occupancy cap), and
+  `70_integrations/WORLD_CHANNELS.md` §4's explicit picker with a 30 s cooldown is a real
+  release valve. **`70_integrations/WORLD_CHANNELS.md` §7's "40 concurrent instances per raid
+  token" headroom figure is retired** — it was written independently, would require ~2,400
+  players on one staging map to reach, and the claim is the binding constraint. Note the five
+  bands are disjoint (15–22 · 32–40 · 45–55 · 56–69 · 70–80), so a player is ever eligible for
+  exactly one raid: "five raids are open" is true of the server, not of the player queueing.
+- **Resolved — claim squatting is closed by a zero-progress cooldown and a no-progress
+  dissolve** (§5). A wipe in which no stage objective ever completed carries a 10-minute
+  re-entry cooldown, and an instance with no objective advance for 10 minutes ends itself.
+  Genuine failure stays free — the distinction is whether the party advanced anything. The
+  dissolve also closes reconnect-chaining, since
+  `70_integrations/ACCOUNTS_AUTH.md` §4.3's grace is per-member and a party could otherwise
+  rotate disconnects indefinitely.
+- **Resolved — the finale-arena door refuses entry below 8:00 of run clock** (§4.1). TTK is
+  ≈7.9 min and `N`-independent (`10_systems/COMBAT_FORMULA.md` §13.3), so a party crossing under
+  the floor is in an unwinnable fight; the door says so. This also makes the 12-minute enrage
+  meaningfully reachable rather than nearly always inert — with the floor enforced, the arena is
+  entered with 8–30 minutes of run clock and the enrage binds at the low end.
+- **Resolved — a `reactor` pays one roll to the character who harvests it**
+  (`15_maps_system/MAP_INTERACTABLES.md`). Harvesting is not a kill, carries no damage tags, and
+  `10_systems/DROPS.md` §7 only ever defined kill credit — which is what made the ownership
+  question circular between the two docs. Per-harvester, single roll: a bonus room pays `nodes`
+  rolls, **never `nodes × N`**, which was the single biggest lever on the scroll faucet.
+- **Resolved — instanced maps follow their region's band, and login resolves to the bind
+  point.** (a) `map_325`'s `{14, 14}` band against `raid_undervault`'s Lv 15–22 entry is
+  correct: `docs/ID_REGISTRY.md` requires a map's `level_band` to sit inside its region's, and
+  the raid's entry band is enforced at the herald, not by the map. The same is true of stage
+  maps `map_038`–`map_042`. (b) A character whose saved map is an instanced raid map logs in at
+  their bind point (`10_systems/PERSISTENCE.md` §2.2's location row), never into a dissolved
+  instance. (c) The Release walk-back route is `10_systems/DEATH_PENALTY.md` §5.3's — Release
+  always exits the instance to the staging map, which ends the circular deferral between the two
+  docs.
+- **Resolved — stage `exp` is escrowed and paid on the finale kill, forfeit on a wipe** (§6.A).
+  It was previously banked the moment a stage completed, which made "clear stage 1, wipe, re-enter"
+  a farm that skipped the boss, the enrage and the cooldown entirely.
+- **Resolved — `raid_run_timer` stays one flat 30 min for all five raids.** Sized against the
+  ≈25-minute modeled clear plus ~20% learning headroom. One number is easier to falsify than
+  four; if telemetry shows the span from `raid_undervault` to `raid_voidtide` genuinely needs
+  different budgets, per-raid values are the lever.
+- **Resolved — the signature numbers are authored at the content pass** against §4's re-scoped
+  table: the haul's carry penalty, the thaw's brazier count and melt duration, the orbit's
+  per-shard `path`/`speed`/`pause_s` and phase offsets, and the swell's cycle. The `map_278`
+  simultaneous-actor count is capped at the 3-member entry floor by authoring constraint. Content
+  values against a fixed shape, not open design.
+- **Resolved — the bonus-room faucet is computed and safe.** With per-harvester single-roll
+  credit, 6 reactors pay ≈0.9 `steady` · 0.24 `bold` · 0.048 `perilous` scrolls and ≈0.24 extra
+  `raid_token` per clear — **per party, not per member**. The joint check with
+  `10_systems/GACHAPON.md`'s capsule scroll pulls was run together as required
+  (`10_systems/SCROLLS.md`); both sources stay sink-dominant against §4.4.
+- **Resolved — no bonus-room floor.** A clear with bad rolls leaves with `shards` only. §6.A–D
+  already guarantee the clear's real value, and honest variance is what makes a good roll mean
+  something. Adding a floor later is a one-line change; removing one after players have it is
+  not — so it stays out.
+- **Resolved — `raid_orrery`'s authoring debt is content-pass work against fixed rules.** The
+  herald is `npc_106` Vault Warden Iskrel (the owner chose extending the incumbent over minting
+  an NPC, so `npc_001`–`120` is untouched). Still owed, none of it blocking: the intro/handler
+  quests `quest_133`–`134`, instanced stage spawn sets banded to the raid rather than inherited
+  from the Lv 68–70 open copies of `map_277`–`map_279`, and the `item_equip_0301`–`0302` /
+  `item_cosmetic_0065`–`0066` SKUs. The sibling-doc sweep to five raids is complete.

@@ -58,6 +58,13 @@ resolve(A, D, skill, rng):
 Steps 4–9 are all multiplicative, so their commutation does not change the result before
 rounding; the order above is the canonical one implementers and tests use.
 
+**`round()` here is round-half-up** (`.5` always rounds away from zero), not Python's
+banker's rounding and not truncation. Two implementations exist — the Godot client and the
+Elixir server (`30_engineering/ENGINEERING_STANDARDS.md` ES-006) — and they are pinned to each
+other by the shared parity vectors in `70_integrations/GAMEPLAY_SIMULATION.md` §3, which is
+exactly the kind of divergence an unstated convention produces. The same convention governs
+`10_systems/SKILL_SYSTEM.md` §4's rank interpolation.
+
 ## 3. Hit check (`precision` vs `evasion`)
 
 `precision` is a rating (`10_systems/STATS.md` §2); `evasion` is a percentage (already soft-capped,
@@ -423,32 +430,36 @@ tax. That is the P2 line the anti-pillars draw: consumables matter, consumables 
 
 ## Open Questions
 
-- **Resolved (contradiction fix):** `base_move_speed` = 8 tiles/s (128 px/s), synced to
-  `15_maps_system/MAP_TRAVERSAL.md` §1 at the locked 16 px grid — §10's stale 200 px/s placeholder
-  is retired. `base_attack_interval` (0.90 s) is time-based/scale-free and stands as first-pass;
-  retune only from playtesting.
-- The legal raid party range is confirmed `3–6` (`10_systems/social/PARTY.md` §6,
-  `10_systems/social/RAID.md` §3); the §13.3 `raid_life`/DPS model is linear in `N`, so TTK is
-  ≈`N`-independent and holds at the §14 midpoint (≈8 min) across the whole 3–6 range (worked in
-  §13.3, incl. the `N` = 3 floor). Remaining flag: the fixed **0.85 coordination-efficiency** factor
-  is a first-pass assumption; if real large-party coordination falls faster than that, `N` = 6
-  drifts toward the slow end of the §14 band. Owner: balance pass with `10_systems/social/PARTY.md`.
-- `power_ref`/`mult m` (§15) assume typical gear budgets from `10_systems/ITEMS.md` and skill
-  coefficients from `10_systems/SKILL_SYSTEM.md` that are not yet authored; if those land far from
-  the reference, retune `mult m` (never `normal_life`). Owner: balance pass, C/D gates.
-- Whether the `dirk`/`fortune` double-dip (`10_systems/STATS.md` OQ) needs a `power`-coefficient
-  cut is a joint ITEMS/COMBAT_FORMULA call; default keeps STATS's uniform `2·G_phys`.
-- Heavy-hit cast interruption versus `normal`/`elite` super-armor flags needs the flag vocabulary
-  from `10_systems/AI_BEHAVIOR.md`; default is "interruptible unless flagged."
-- **§16.2's four rates are first-pass and rest on an assumed rotation shape.** The *shape* of the
-  rule (percent-of-max, so it is scale-free) is robust and should survive tuning; the specific
-  **2.5 %/s** in-combat `essence` figure is derived in 16.3 from an assumed **≈ 3 casts of ≈ 20
-  `essence` per 4.5 s kill**, which no doc owns and only playtesting settles. If the real §15
-  rotation is denser or cheaper than that, 2.5 % is the number to move — not the percent-of-max
-  form, and not `10_systems/SKILL_SYSTEM.md` §5's cost bands. The `life` rates (0 %/s in combat,
-  6 %/s out) are a design stance rather than a derivation and are tunable on feel alone.
-- **Resolved (owner ruling):** out-of-combat `life`/`essence` regen is **owned by this
-  doc, §16** — no dedicated rest doc was needed. §16 also closes the `essence`-sustain gap
-  (gameplay-loop review) with the 16.3 worked check;
-  `10_systems/SKILL_SYSTEM.md` §5 cost bands stand unchanged. Remaining downstream item is
-  `10_systems/ECONOMY.md`'s tonic re-pricing, filed there (§16.4).
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the 0.85 coordination-efficiency factor stands.** The legal raid party range is
+  `3–6` and the §13.3 `raid_life`/DPS model is linear in `N`, so TTK is ≈`N`-independent and
+  holds at the §14 midpoint (≈8 min) across the whole range including the `N` = 3 floor. The
+  factor is this doc's own assumption; if real coordination falls faster, `N` = 6 drifts toward
+  the slow end of the §14 band, which is a tolerable direction — the band is the invariant.
+- **Resolved — `power_ref` / `mult m` (§15) are retuned against real gear, never
+  `normal_life`.** That direction is the rule this entry existed to fix, and it is now stated
+  as one: if an at-level geared character lands far from `power_ref`, `mult m` moves. Retuning
+  an owned coefficient against authored content is balance work.
+- **Resolved — no `power`-coefficient cut for the `dirk`/`fortune` double-dip.**
+  `10_systems/STATS.md`'s uniform `2·G_phys` holds for every primary. A per-weapon coefficient
+  would make one line's stat math differ from the other three's, which is a permanent
+  complexity cost to fix a variance advantage that `10_systems/ITEMS.md` §6's pe weights
+  already price.
+- **Resolved — casts are interruptible unless the monster carries a super-armor flag**, and
+  `20_schemas/monster.schema.md` carries no such flag today, so every authored monster is
+  interruptible mid-`cast`. §11's rule covers `cast` only (`40_assets/ANIMATION_STATES.md`):
+  `attack` clips are too short for a reachable interrupt window, and interrupting `telegraph`
+  would delete the tell.
+- **Resolved — §16.2's four rates stand, and 2.5 %/s is the number that moves.** The rule's
+  *shape* (percent-of-max, so it is scale-free) is the robust part and survives tuning. The
+  in-combat `essence` figure is derived in §16.3 from an assumed ≈3 casts of ≈20 `essence` per
+  4.5 s kill; if the real §15 rotation is denser or cheaper, retune that rate — never the
+  percent-of-max form, and never `10_systems/SKILL_SYSTEM.md` §5's cost bands. The `life` rates
+  are a design stance and tune on feel.
+- **Resolved — `round(raw)` is round-half-up**, stated in §12's damage pipeline so the client
+  and server implementations cannot diverge (`70_integrations/GAMEPLAY_SIMULATION.md` §3's
+  parity vectors cite this rather than pinning it).
+- **Resolved — out-of-combat regen is owned here, in §16.2.** `life` 6 %/s out of combat, 0 %
+  in; `essence` 2.5 %/s in combat. The rest rule that `10_systems/STATS.md` and
+  `70_integrations/GAMEPLAY_SIMULATION.md` both waited on exists.

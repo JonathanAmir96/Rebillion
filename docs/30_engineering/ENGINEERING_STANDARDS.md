@@ -32,7 +32,7 @@ MAP_TRAVERSAL.md — no per-map reimplementation. Logic state requests animation
 client/server tags), Database (content lookups), SceneManager (transitions), optional Audio/Input.
 Scene-local systems (spawn, loot) are nodes in the map scene so they reset on map change.
 
-**Save migration (ES-004):** `save_version` is an integer starting at **1**. Migrations are an
+**Save migration (ES-005):** `save_version` is an integer starting at **1**. Migrations are an
 ordered list of **pure** `v(n) -> v(n+1)` functions — dict in, dict out, no node access, no
 `Database` lookups, no side effects — and load runs them in sequence from the file's version to
 the build's. Rules: every version bump ships its migration **in the same commit** that changes the
@@ -44,8 +44,8 @@ destroy the previous good save. Migrations are the one place a fixture test is m
 round-trip per version step.
 
 **Combat:** all damage math in a pure stateless `CombatMath` class (numbers in, numbers out, no
-node access) implementing COMBAT_FORMULA.md — the only place the formula exists, so it can move
-server-side untouched. Hurtbox/Hitbox are Area2D; nodes decide *when* (frame events), CombatMath
+node access) implementing COMBAT_FORMULA.md — the only place the formula exists, so it can be
+**ported server-side against shared test vectors** (ES-006). Hurtbox/Hitbox are Area2D; nodes decide *when* (frame events), CombatMath
 decides *how much*. All randomness through one seeded RNG service (server-verifiable later).
 
 **Performance:** object-pool monsters/projectiles (no instantiate/queue_free in hot paths);
@@ -92,12 +92,16 @@ self-appoint as its satisfier (that doc's Open Questions said so explicitly). Th
 delegated it here and this file had never mentioned `migration` or `save_version`, while every
 save written before the framework existed would have to be migrated by it — an ordering hazard
 that bricks early-tester characters at the first schema change. Shape only; the concrete
-migrations remain coding-pass work.
+migrations remain coding-pass work. · **ES-006** (owner-directed, open-questions closure): the
+combat section's "move server-side **untouched**" now reads "**ported** server-side against
+shared test vectors" — the server stack is Elixir (`30_engineering/CODING_PASS_BRIEF.md` §0.1),
+so no GDScript class moves anywhere. The rule being protected is unchanged: one pure stateless
+home for the formula, and the two implementations pinned to each other by shared vectors.
 
 **Definition of Done:** data-driven, typed, tested, validates, respects client/server boundary,
 uses only GLOSSARY tokens, no `push_error` on load, Open Questions resolved or logged.
 
 ## Open Questions
 
-- None currently. Standards questions route through this file's amendment channel
-  (CLAUDE.md Law 5); every landed change is logged above as an `ES-` amendment.
+- **None.** Standards questions route through this file's amendment channel (CLAUDE.md Law 5);
+  every landed change is logged above as an `ES-` amendment.

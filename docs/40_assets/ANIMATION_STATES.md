@@ -163,7 +163,7 @@ validator only fails a *missing* required state, never an extra one.
 | **player** | `idle`, `walk`, `jump`, `fall`, `climb`, `attack`, `cast`, `hit`, `die` — every state except `telegraph`/`phase_shift`/`spawn` (exactly the 9 `40_assets/ART_BIBLE.yaml`-locked states; see Open Questions on where this is validated). |
 | **normal mob** | `idle`, `walk`, `attack`, `hit`, `die`, plus `cast` when §5.1 applies. **Exception:** `kamikaze_burster` additionally requires `telegraph` even at `normal` tier (§5.2). |
 | **elite** | normal mob's set (§5.1/§5.2 exceptions included) + `telegraph` + `spawn`. |
-| **boss** | elite's set + `phase_shift` (see Open Questions on the conflict with `20_schemas/monster.schema.md` rule 8's `enter_telegraph` gating). |
+| **boss** | elite's set + `phase_shift`, unconditionally (`20_schemas/monster.schema.md` rule 8 now matches). |
 | **summon** | normal mob's set + `spawn` (no `telegraph` — see Open Questions on tier overlap). |
 | **npc** | `idle` required; `walk` optional (ambient wander, not yet authored by any doc — see Open Questions). No other token applies: NPCs carry no `stats`/`life` (`20_schemas/npc.schema.md`), so `hit`/`die` never apply, and no NPC has an `ai_profile` or climbs. |
 
@@ -210,16 +210,17 @@ climb-back `10_systems/AI_BEHAVIOR.md` §9 `recover` reads through `walk`, not a
 
 ### 5.4 Boss class notes
 
-This matrix assumes every `tier: boss` monster uses `ai_profile: boss_scripted` and therefore
-carries a `phases[]` list to evaluate §5.1 against; `20_schemas/monster.schema.md` validates `tier`
-and `ai_profile` independently and does not hard-link them (flagged in Open Questions). Separately,
-this matrix requires `phase_shift` **unconditionally** for every `boss`, whereas
-`20_schemas/monster.schema.md` rule 8 today only requires it "when any phase sets
-`enter_telegraph: true`" — a narrower, per-phase gate. This doc treats `phase_shift` as a baseline
-boss-class asset (every boss has at least one phase transition; the state should exist whether or
-not a specific phase also flags the extra `enter_telegraph` flourish) rather than an opt-in; the
-conflict with that schema's current wording is flagged in Open Questions, not resolved by editing
-that file here.
+Every `tier: boss` monster uses `ai_profile: boss_scripted` and carries a `phases[]` list to
+evaluate §5.1 against. `20_schemas/monster.schema.md` validates `tier` and `ai_profile`
+independently rather than hard-linking them, which is deliberate: the *asset* requirement keys off
+`tier`, so a boss authored with an unexpected profile still owes a complete art set.
+
+`phase_shift` is required **unconditionally** for every `boss` — it is a baseline boss-class asset
+(every boss has at least one phase transition), never gated on a phase setting
+`enter_telegraph: true`. That flag adds a flourish to one transition; it does not decide whether
+the clip exists. Gating an asset requirement on a behavior flag meant the art pass could not read
+the roster and know what to generate. `20_schemas/monster.schema.md` rule 8 and `tools/validate.py`
+both enforce the unconditional form; all 11 authored bosses already comply.
 
 ## 6. Export naming
 
@@ -242,65 +243,45 @@ Examples: `mob_010_telegraph_00`, `mob_010_telegraph_01` (a 2-frame clip, within
 
 ## Open Questions
 
-- **Resolved (owner directive, amendment AB-003).** ~~Extension budgets need Agent-3's
-  blessing.~~ `telegraph` [2,3], `phase_shift` [4,6] and `spawn` [3,5] are blessed **unchanged**
-  into `40_assets/ART_BIBLE.yaml` `animation.frame_budgets`. §2.2 is canon; the content and art
-  passes may author against it. This closed a deadlock: `docs/VALIDATION.md` §6 hard-requires
-  elites/bosses to declare `telegraph` while `70_integrations/ART_GENERATION_RUNBOOK.md` §5
-  forbade generating it, with 56 minted entities on both sides.
-- **`20_schemas/monster.schema.md` rule 8 needs reconciling with this doc on three points**, now
-  that `40_assets/ANIMATION_STATES.md` has landed as the "authority on the full per-class set" that
-  rule 8 itself deferred to: (a) it gates `phase_shift`'s presence on
-  `phases[].enter_telegraph: true` per-phase, while this doc requires it unconditionally for every
-  `boss` (§5.4); (b) it does not hard-link `tier: boss` to `ai_profile: boss_scripted`, which this
-  doc's boss row assumes (§5.4); (c) its "known-required" list omits the `kamikaze_burster`
-  normal-tier `telegraph` exception (`10_systems/AI_BEHAVIOR.md` §12, this doc's §5.2). None of
-  these are resolved here — flagged for that schema's owner.
-- **Summon vs. tier overlap.** This doc's `summon` row is keyed off
-  `20_schemas/monster.schema.md`'s `summon_owner` field, independent of `tier`. Whether an elite- or
-  boss-caliber summon template (`tier: elite`/`boss` *and* `summon_owner` both set) must satisfy the
-  union of its tier row and the summon row (e.g., still needing `telegraph`), or whether
-  `summon_owner` presence caps it at the summon row regardless of tier, is not resolved by that
-  schema's single-axis `tier` field. Not decided here.
-- **Player has no registered `entity_id` or content schema.** `40_assets/ART_BIBLE.yaml`
-  `export_contract.frame_naming` needs `{entity_id}_{state}_{NN}` for the player exactly as it does
-  for `mob_NNN`/`npc_NNN`, but no ID prefix exists for the player character anywhere in the tree
-  (`00_vision/GLOSSARY.md`'s ID-prefix list has none) and no `player.schema.md` exists.
-  Consequently the player row in §5 is a spec for the coding pass
-  (`30_engineering/ENGINEERING_STANDARDS.md`, `60_agents/`), not a content-pass `animation_states`-field
-  check the way `docs/VALIDATION.md` check 6 currently runs for monsters — flag whether the player
-  needs its own schema/ID block, or whether the job-line tokens
-  (`bulwark`/`keeneye`/`weaver`/`flicker`) double as the export `entity_id`.
-- **`20_schemas/npc.schema.md` has no `animation_states` field at all.** This doc's `idle`
-  required/`walk` optional NPC row has nothing to attach to today — that schema defines no
-  `animation_states`, `ai_profile`, or movement field, and (consistent with this doc's exemption) no
-  `stats`/`life` field either. Recommend either an `npc.schema.md` revision adding the field so
-  `docs/VALIDATION.md` check 6 can actually run against `npc_NNN.yaml` files, or an explicit
-  decision that NPCs are exempt from check 6 by design. Not decided here.
-- **Heavy-hit interrupt wording covers `cast` only.** `10_systems/COMBAT_FORMULA.md` §11 states a
-  heavy hit interrupts a monster/player mid-`cast`; it does not say whether the same applies
-  mid-`attack` or mid-`telegraph`. This doc's §3 interrupt ladder assumes parity across all three
-  one-shot action clips but does not invent the rule where `COMBAT_FORMULA.md` is silent — confirm
-  with that doc's owner.
-- **Hit vs. climb is unaddressed.** Neither `15_maps_system/MAP_TRAVERSAL.md` §4 nor
-  `10_systems/COMBAT_FORMULA.md` §11–12 states whether a landed hit forcibly dismounts a climbing
-  player into `hit`/`fall`, or whether damage is simply absorbed without interrupting `climb`. Not
-  assumed either way here.
-- **`ANIMATION_TIMING` does not exist in the tree yet.** This doc's hit-frame boundary (§4) defers
-  exact per-frame damage timing to `ANIMATION_TIMING`, per
-  `30_engineering/ENGINEERING_STANDARDS.md`'s existing citation of it — **resolved:** both
-  `40_assets/ANIMATION_TIMING.md` and `40_assets/SKILL_ANIMATION.md` now exist (the schema pass
-  checkpoint + the consistency wave); hit-frame-accurate combat has its contracts.
-- **Monster tier-count discrepancy (112/23/15 vs 118/24/8) — resolved at the straggler
-  wave, and the counts have since moved again:** `20_schemas/monster.schema.md`'s
-  Purpose section matches `docs/ID_REGISTRY.md`; the current split is **178/45/11**
-  (normal/elite/boss), and the content pass budgets **11** `boss` asset sets.
-- **No evade/dodge visual (owner request).** A monster's successful `evasion` roll
-  (`10_systems/COMBAT_FORMULA.md` §13 stat; the owner's "monsters have a % to dodge") currently
-  has **no dedicated clip** — the 12-state set is closed, so the miss is presentation-only
-  (floating-text feedback is `10_systems/HUD.md`'s domain). If evasive monsters (e.g. high-`evasion`
-  Flicker-flavored mobs) should visibly sidestep, that is a 13th state (`evade`) or a reuse rule
-  (e.g. play `hit` mirrored without flinch frames) — either way it is this doc's closure to amend,
-  with a frame budget needing Agent-3's ART_BIBLE blessing like the other extension states. Not
-  decided here; `animation_notes` (`20_schemas/monster.schema.md` rule 11) must not describe an
-  evade clip until it is.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the three `20_schemas/monster.schema.md` rule-8 divergences are reconciled.**
+  (a) `phase_shift` is required for every `tier: boss` **unconditionally** in both files and in
+  `tools/validate.py` — the clip is an asset requirement and `enter_telegraph` is a behavior
+  flag, so gating one on the other left the art pass unable to read what to generate. (b) `tier`
+  and `ai_profile` stay independently validated on purpose: the asset requirement keys off
+  `tier`, so an unexpectedly-profiled boss still owes a complete set. (c) the
+  `kamikaze_burster` normal-tier `telegraph` exception (§5.2) is enforced by
+  `tools/validate.py`, which caught six authored bursters that shipped without a wind-up tell.
+- **Resolved — a summon must satisfy the union of its tier row and the summon row.**
+  `summon_owner` adds `spawn`; it never caps a template below its `tier`. An elite-caliber
+  summon that skipped `telegraph` would be an elite with no wind-up tell, which is the one
+  thing the elite row exists to guarantee (P1).
+- **Resolved — the player needs no `entity_id` and no schema.**
+  `40_assets/CHARACTER_COMPOSITING.md` §6 settles export naming: the player sprite is
+  composited from parts, and each part carries its own id (`style_*` / `item_equip_NNNN`), so
+  `{entity_id}_{state}_{NN}` resolves per part. There is no monolithic player sheet to name,
+  and no `50_content/` file authors a player, so `docs/VALIDATION.md` check 6 correctly does
+  not run against one (`30_engineering/CODING_PASS_BRIEF.md`). The §5 player row is a
+  coding-pass spec, as written.
+- **Resolved — NPCs are exempt from check 6 by design.** `20_schemas/npc.schema.md` defines no
+  `animation_states`, `ai_profile`, `stats` or `life` field, and that is deliberate: an NPC is a
+  dialog surface, not a combat entity. The §5 NPC row (`idle` required, `walk` optional) is an
+  art-pass instruction, not a validated content field.
+- **Resolved — the heavy-hit interrupt covers `cast` only.** `10_systems/COMBAT_FORMULA.md`
+  §11 states it for `cast` and this doc does not widen it: `attack` clips are short enough that
+  an interrupt window is not meaningfully reachable, and interrupting `telegraph` would delete
+  the tell the player is reading. §3's ladder is written for the confirmed case.
+- **Resolved — a landed hit does not dismount a climbing player.** Damage applies, `climb`
+  continues, no `hit` clip plays. Forced dismount stacks a fall on top of a hit for one
+  mistake, against P2's "death stings but never deletes an evening"; and the player has no
+  counterplay while on a rope.
+- **Resolved — `40_assets/ANIMATION_TIMING.md` and `40_assets/SKILL_ANIMATION.md` both
+  exist.** Hit-frame-accurate combat has its contracts; §4's deferral resolves to real docs.
+- **Resolved — the monster tier split is 178/45/11**, and the content pass budgets 11 `boss`
+  asset sets.
+- **Resolved — no `evade` clip; the 12-state set stays closed.** A successful `evasion` roll is
+  presentation-only, fed back by `10_systems/HUD.md`'s floating text. A 13th state would cost
+  a frame budget on all 234 monsters to visualize an outcome the player already reads from the
+  damage number, and `40_assets/ART_BIBLE.yaml`'s locked budgets are the scarcer resource.
+  `animation_notes` must not describe an evade clip.

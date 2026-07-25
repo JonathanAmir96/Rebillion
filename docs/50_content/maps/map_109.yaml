@@ -13,7 +13,6 @@ ambience: [amb_canopy_drip, amb_web_creak]
 layers_preset: standard
 spawn_points:
   - { id: main, tile: [16, 24] }
-  - { id: from_clockwork, tile: [140, 10] }   # MAP_CONNECTIONS §7 terminus: Clockwork's Mainspring (map_144) drop-chute lands here, dead_end authored on that side
 portals:
   - id: to_prev
     kind: edge
@@ -38,6 +37,6 @@ npcs: []
 platform_brief: |
   The floor drops a full band lower here, roots forming a wide shelf below the canopy
   proper; the descent stays within the doubled water_physics-free jump budget
-  (MAP_TRAVERSAL §1.1). A high, disused ledge above the shelf is where the Clockwork
-  drop-chute (MAP_CONNECTIONS §7) surfaces -- unreachable from ground level, one-way only.
+  (MAP_TRAVERSAL §1.1). A high, disused ledge sits above the shelf, reachable only by the
+  root stack and holding nothing -- silhouette depth, not a route.
 flavor: "The wood sinks into a hollow here, roots stacked like shelving in some buried library no one built."
