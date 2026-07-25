@@ -497,7 +497,7 @@ animate_character(
   arrival — `walking-2` silently returned 4 frames, outside `walk`'s [6,8], and is an auto-reject.
   `ai_freedom: 0` keeps the template pose rigid; template-only, ignored in `v3`.
 
-### 3.1.-1 Owner review before sending, and VERIFY a template before anchoring on it ⚠
+### 3.0 Before you send: owner review, and verify the template ⚠
 
 **Owner directive: "if you want before you send any pixellab prompt send m before you send to
 pixellab."** Every call goes to the owner for review before it is sent — the prompt text, the mode,
