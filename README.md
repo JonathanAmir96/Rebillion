@@ -65,6 +65,6 @@ Rules of the tree: `CLAUDE.md` Laws 1–6 (glossary tokens · single source of t
 IDs · flag-don't-guess · change-controlled files · validate before landing).
 
 **There is only one canon.** The design tree has no versioned editions — every doc under `docs/`
-is current as written. Where `docs/wave_reports/` and `memory.md` still say "v2" / "v3", those
+is current as written. Where `docs/wave_reports/` still says "v2" / "v3", those
 are *generation-wave vintages* in a dated historical record, never document versions; the living
 docs carry no such tags. Dates and owner directives are the only change markers that matter.
