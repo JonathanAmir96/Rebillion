@@ -166,6 +166,31 @@ velocity-direction sanity check. A report inside the envelope is the common case
 comparison. A report outside it is **rejected**: the server keeps its own authoritative position and
 emits a correction.
 
+**A per-tick envelope alone is a ratchet, so it is paired with a cumulative budget.** The envelope
+above is a *per-report* plausibility check, and a client that rides its upper edge every tick is by
+construction never out of envelope. With `run_speed` 8 tiles/s, authored 5-tile gaps and a 3.5-tile
+jump apex, edge-riding buys a permanent, silent speed advantage of roughly the slack ratio — and it
+never trips a signal, because nothing accumulates. The reconciliation section covers combat well;
+movement is where a platformer is trivially cheated and where the payoff actually is.
+
+**The second check is therefore cumulative, not per-tick.** Over a rolling window, the total
+displacement a character claims is compared against the total the terrain and its own speed cap
+could produce over that same window. Two properties make it work where the per-tick check cannot:
+
+- **It is the sum that is bounded, so slack does not compound.** Riding the ½-tile edge for a
+  thousand ticks is a thousand half-tiles in the budget, which is exactly the signal the per-tick
+  check throws away.
+- **The window is long enough to contain a legitimate arc.** A jump, a rope climb, a moving-platform
+  ride and a rubber-banding connection all produce short bursts of above-average displacement and
+  none of them is cheating. A window shorter than the longest authored traversal would false-positive
+  on level geometry the game itself authored.
+
+The budget produces a **signal**, never a punishment: what a sustained overage costs the account is
+`70_integrations/OPERATIONS_RUNBOOK.md` §2's response ladder, and the window length and overage
+threshold are its config values, tuned against real telemetry rather than guessed here. This section
+owns the *shape* — cumulative, windowed, terrain-and-speed-cap derived — and that shape is the part
+that cannot be retrofitted cheaply, because a per-tick-only design keeps no history to accumulate.
+
 **Correction method — forward soft-correct, no world rollback.** A small overshoot rides the next 10 Hz
 snapshot as an authoritative position/velocity the client **error-blends** over 2–3 frames (no visible
 teleport). A gross divergence (teleport-scale — the speed-hack / hard-desync case) is pushed as an
@@ -268,6 +293,14 @@ event, no second timer.
   a basic attack within `base_attack_interval` cadence (`10_systems/COMBAT_FORMULA.md` §10); an
   i-framed target takes 0 (`10_systems/COMBAT_FORMULA.md` §12), and monsters get no i-frames so player
   combos land fully.
+- **Hit-frame timing** — `op_0500`'s `client_hit_frame_time`
+  (`70_integrations/NETWORK_PROTOCOL.md` §9.6) is checked against the skill's authored windup in
+  `40_assets/ANIMATION_TIMING.md`: the elapsed time from the cast request to the claimed hit frame
+  must be at least that windup, within a tolerance covering frame quantization and jitter. Too early
+  → the hit is **rejected**, not clamped. This field was on the wire with no section reading it,
+  which is a windup-free-attack exploit: a client that reports its hit frame the instant it requests
+  the cast fires every skill with zero telegraph, defeating P1's hit-frame honesty from the attacking
+  side. A field nobody reads is either a bug or dead weight; this one was a bug.
 - **Final stat blocks** — attacker and defender blocks are the server's own recomputed values (§7), with
   transient statuses already folded per `10_systems/STATS.md` §7; the client's stat numbers are never
   trusted as input (§14).
@@ -574,6 +607,52 @@ Two rules that bind every row:
   `70_integrations/OPERATIONS_RUNBOOK.md` §2's, and none of it moves client-side because of anything
   above.
 
+## 13.6 Paid travel — coach, ferry, longship
+
+**Owns:** fare validation and route legality for every paid crossing. This section exists because
+travel was the one `authority: server` surface in `70_integrations/NETWORK_PROTOCOL.md` that no
+section here owned — `op_0202 coach_travel_request` self-flagged it ("*no
+`70_integrations/GAMEPLAY_SIMULATION.md` section owns fare validation, flagged*"), and every fare in
+the game is paid or gated by design (CLAUDE.md: *all travel is paid or gated — no free warps*). An
+unvalidated fare is a free warp with extra steps, and it defeats the geography pillar P3 rather than
+just leaking `shards`.
+
+**Executes on:** the world/channel layer that owns the handoff
+(`70_integrations/WORLD_CHANNELS.md` §6), in the same transaction as the debit.
+
+**Triggered by:** `op_0202` (coach) and its ferry/longship siblings. The request names a
+**destination**, never a fare and never a route — a `c2s` packet carrying a price would be a client
+statement of outcome (§7's acquisition rule).
+
+### 13.6.1 What the server validates before moving anyone
+
+- **Route legality** — the named destination is actually reachable from the character's *current*
+  map by that mode. Coach, ferry and longship each have their own connected set
+  (`15_maps_system/MAP_CONNECTIONS.md`), and a destination outside the set is a rejection, never a
+  fallback: silently routing to the nearest legal town turns a bad request into a working warp.
+- **Gate satisfaction** — any level gate or unlock the route carries
+  (`15_maps_system/MAP_CONNECTIONS.md`, `docs/WORLD_PLAN.md`) is checked against server-held
+  character state.
+- **Schedule** — scheduled modes (the arc-2 longship network) validate that a departure is actually
+  available now. A client cannot board a vessel that has not arrived.
+- **Fare** — the price is looked up **server-side** from `10_systems/ECONOMY.md` §7's fare table for
+  that mode and route. The client's opinion of the price is never read; the request has no price
+  field, and if one ever appears it is ignored, not validated.
+- **Solvency and debit atomicity** — the debit and the transition commit together
+  (`70_integrations/DATABASE_PERSISTENCE.md` §4), so a crossing is never taken without payment and a
+  fare is never charged without arrival. Insufficient `shards` rejects before any state moves.
+- **`transit` bookkeeping** — for crossings with a duration, `transit` is set at boarding and the
+  fare is spent there (`10_systems/PERSISTENCE.md` §2.2). That is what makes logging out mid-sail
+  arrive at the destination rather than refund a free ride.
+
+Every accepted crossing writes one `wallet_ledger` row with its mode's own reason
+(`coach_fare` / `ferry_fare` / `longship_fare`,
+`70_integrations/DATABASE_PERSISTENCE.md` §3.2), so travel spend is auditable per mode rather than
+collapsed into one bucket. Fare **numbers** stay `10_systems/ECONOMY.md` §7's; route rules stay
+`15_maps_system/MAP_CONNECTIONS.md`'s; this section owns only who checks what, and when.
+
+---
+
 ## 14. PERSISTENCE §7 never-trust list → validating section (the acquisition rule)
 
 `10_systems/PERSISTENCE.md` §7 enumerates what the client may never mint, self-assign, or re-roll. The
@@ -590,6 +669,9 @@ optimistic prediction reconciles to (§3 explains why that is safe).
 | No client-recomputed derived stat treated as truth | §7 | Client requests an allocation; server recomputes the whole block and stores it as sole truth |
 | No "reroll until success" on enhancement | §10 | Client requests one attempt; server consumes fee+stone, rolls once against server-held pity, responds |
 | No skipped `essence_cost`/cooldown/prereq gate (skills) | §6 | Client requests a cast; server checks every gate before deducting `essence` and running effects |
+| No self-declared travel fare, route or gate | §13.6 | Client names a destination; server proves the route legal, prices the fare from ECONOMY §7, and commits debit and transition together |
+| No self-declared hit-frame timing | §5.1 | Client reports when its animation reached the damage frame; server checks it against `40_assets/ANIMATION_TIMING.md`'s authored windup and rejects an early one |
+| No edge-ridden movement envelope | §2 | Client reports position at 20 Hz; server checks each report against the per-tick envelope **and** the rolling cumulative budget, so slack cannot compound |
 
 Quest actions carry the same never-trust gate (`10_systems/PERSISTENCE.md` §7,
 `10_systems/QUESTS.md` §9) and follow this identical request→validate→delta shape in the quest-logic
