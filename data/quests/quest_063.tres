@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_063"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Plated for the Forge"
+region = "ashfall"
+quest_type = "side"
+giver_npc = "npc_065"
+level_requirement = 28
+recommended_level = 28
+steps = [{"type": "collect", "target": "item_etc_0085", "count": 6}]
+rewards = {"exp": 7703, "shards": 180, "items": [{"id": "item_use_0016", "qty": 2}]}
+flavor = "Orin swears a dustback's scute tempers better than any barrens ore, if you can pry enough of them loose."
+offer_text = "Bring me dustback plate -- a good half-dozen -- and I'll turn it into steel worth carrying."
+complete_text = "Grey clean through, just as I like it. Come back when your shield needs re-tempering."

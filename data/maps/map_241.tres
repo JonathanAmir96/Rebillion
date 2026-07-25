@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_241"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN", "SPAWN", "RAID"]
+name = "Deepfrost Vault, the Frozen Cistern"
+region = "frostpeak"
+map_type = "dungeon"
+level_band = {"min": 52, "max": 55}
+biome = "frostpeak"
+tileset = "tileset_frostpeak"
+size_tiles = {"w": 60, "h": 40}
+bgm = "bgm_frostpeak"
+ambience = ["amb_drip"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [10, 30]}]
+portals = [{"id": "to_rimewyrm_antechamber", "kind": "door", "at": {"tile": [54, 12]}, "target_map": "map_242", "target_spawn": "main", "open_condition": "stage_objective_complete", "dead_end": true}]
+spawn_zones = [{"id": "frozen_cistern_zone", "rect_tiles": {"x": 16, "y": 22, "w": 32, "h": 10}, "mobs": [{"mob": "mob_171", "count": 2}, {"mob": "mob_172", "count": 2}], "max_concurrent": 8}]
+npcs = []
+platform_brief = "Stage 2 of 3 -- the PUZZLE (RAID.md §4 reach/quest_object): the cistern is crossed on\nplatforms that thaw when a brazier is lit and refreeze when it burns out, so the party\nmust stage its heat to keep a path open long enough for everyone across. \"The thaw\" at\nits most literal. Party-instanced per SPAWN §7.\n"
+flavor = "A cistern of black ice where the muster gathers what the Rimewyrm's guardians won't give up easily."

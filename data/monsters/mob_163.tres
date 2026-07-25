@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_163"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Wyrmcrag Vulture"
+tier = "normal"
+element = "neutral"
+level = 50
+size_class = "medium"
+stats = {"life": 11235, "power": 156, "armor": 300, "warding": 300, "precision": 200, "evasion": 4.5, "exp": 647}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 5, "swoop_speed_mult": 2.0, "climb_recover_s": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Circles high on locked wings, head tilting to track motion below.", "walk": "Wheels in slow looping glides along its patrol lane.", "jump": "A single hard wingbeat to climb before angling in.", "fall": "Tucks and drops into a steep stooping dive.", "attack": "Stoops in talons-first, wings swept tight to the body.", "hit": "Wings snap open awkwardly to arrest the impact.", "die": "Wings go slack and it spirals down out of the air."}
+drop_table = "drop_mob_163"
+flavor = "A bald, wind-worn scavenger that wheels over the high passes waiting for the cold to do its work. Impatient ones stoop early, talons first."

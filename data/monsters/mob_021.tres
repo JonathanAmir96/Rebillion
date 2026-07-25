@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_021"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Rotgas Puffer"
+tier = "normal"
+element = "neutral"
+weak_to = ["fire"]
+level = 12
+size_class = "small"
+stats = {"life": 900, "power": 42, "armor": 72, "warding": 72, "precision": 48, "evasion": 3.36, "exp": 101}
+ai_profile = "kamikaze_burster"
+ai_params = {"aggro_radius": 6, "detonate_range": 1, "rush_speed_mult": 1.8}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die"]
+animation_notes = {"idle": "Sits swollen and quivering, too many legs shifting restlessly beneath it.", "walk": "Skitters forward in a fast, scuttling rush on its overcrowded legs.", "jump": "Hops in an ungainly bounce, its distended body wobbling with the motion.", "fall": "Drops and rocks unsteadily on landing, barely catching its balance.", "attack": "Swells taut for a beat, then bursts open in a violent full-body detonation.", "telegraph": "Locks in place and draws itself up, hide stretching translucent over the pressure inside.", "hit": "Flinches and swells further, straining visibly at the impact.", "die": "Deflates and collapses in a sudden, boneless heap."}
+drop_table = "drop_mob_021"
+flavor = "A distended corpse-fly grub swollen tight with marsh gas, skittering straight for warmth on too many legs. It swells and stills for a heartbeat, then bursts in a reeking cloud that takes itself with it."

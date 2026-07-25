@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_129"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Cog-Scuttler"
+tier = "normal"
+element = "neutral"
+weak_to = ["arcane"]
+level = 34
+size_class = "small"
+stats = {"life": 5476, "power": 108, "armor": 204, "warding": 204, "precision": 136, "evasion": 4.02, "exp": 392}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 9, "pack_max_size": 5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits balled into a tight knot of interlocked gears, clicking and shifting minutely.", "walk": "Scuttles low and fast on many small gear-legs in a chattering scramble.", "jump": "Springs upward in a jittery ratchet-hop, legs bunching under it.", "fall": "Drops in a loose tumble, legs still cycling as if still running.", "attack": "Lunges forward and snaps its gnashing front gears shut on the target.", "hit": "Rattles and scatters apart for a beat before clicking back into its knot.", "die": "Unwinds into a spray of loose gears that roll and clatter still."}
+drop_table = "drop_mob_129"
+flavor = "A skittering knot of loose brass gears that scavenges the ruin floor in chattering droves. One is underfoot; a dozen answering its clatter will strip a trespasser to the bone."

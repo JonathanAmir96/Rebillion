@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_058"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Icewater Wisp"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 19
+size_class = "small"
+stats = {"life": 1936, "power": 63, "armor": 114, "warding": 114, "precision": 76, "evasion": 3.57, "exp": 184}
+ai_profile = "ranged_skirmisher"
+ai_params = {"preferred_range_min": 5, "preferred_range_max": 8, "attack_cooldown_s": 1.4}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hovers in place, a small motionless bead trembling faintly.", "walk": "Drifts backward on an unseen current, keeping its distance.", "jump": "A quick upward flicker, rising just out of reach.", "fall": "Sinks in a slow, weightless drift back toward the ground.", "attack": "Flares and flings a splinter of ice forward in a quick snap.", "hit": "Flickers and dims for a moment before steadying.", "die": "Guts out and scatters into nothing."}
+drop_table = "drop_mob_058"
+flavor = "A hovering bead of blue seafog, no bigger than a lantern, that hurls splinters of ice and drifts back on the wind. Pop it and the chill it carried scatters into nothing."

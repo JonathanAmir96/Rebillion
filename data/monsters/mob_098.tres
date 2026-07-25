@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_098"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Blazing Mote"
+tier = "normal"
+element = "fire"
+weak_to = ["frost"]
+resists = ["fire"]
+level = 31
+size_class = "medium"
+stats = {"life": 4624, "power": 99, "armor": 186, "warding": 186, "precision": 124, "evasion": 3.9, "exp": 347}
+ai_profile = "kamikaze_burster"
+ai_params = {"aggro_radius": 6, "detonate_range": 1, "rush_speed_mult": 1.8}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die"]
+animation_notes = {"idle": "Bobs and pulses in place, throbbing with restrained heat.", "walk": "Drifts forward in a straight, unwavering line toward warmth.", "jump": "Flares upward suddenly, arcing over an obstacle in its path.", "fall": "Drops in a straight plunging line, trailing loose sparks.", "attack": "Rushes in close and bursts apart in a single flaring detonation.", "telegraph": "Stalls mid-drift and flares white-hot, its core pulsing faster and faster.", "hit": "Flickers and dims, sputtering unevenly.", "die": "Fizzles out in one last weak puff of smoke."}
+drop_table = "drop_mob_098"
+flavor = "A fist-sized bead of trapped fire that rushes anything warm-blooded and bursts against it. The flare is brief and the burn is not."

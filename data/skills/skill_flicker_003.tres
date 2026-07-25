@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_flicker_003"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Throwing Dirk"
+line = "flicker"
+tier = "first"
+kind = "active"
+targeting = {"shape": "projectile", "speed": 16, "range": 8, "pierce": 0, "gravity": false, "impact_radius": 0}
+cost = {"essence": 5}
+cooldown = 3.0
+level_data = [{"level": 1, "essence_cost": 5, "cooldown": 3.0, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.0, "can_crit": true}]}, {"level": 4, "essence_cost": 7, "cooldown": 2.4, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.2, "can_crit": true}]}, {"level": 7, "essence_cost": 8, "cooldown": 1.8, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.4, "can_crit": true}]}, {"level": 10, "essence_cost": 9, "cooldown": 1.5, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.6, "can_crit": true}]}]
+animation = "skill_flicker_003_cast"
+flavor = "A flicked dirk thrown before the target even clocks the draw — the ranged half of every Flicker's opening kit."

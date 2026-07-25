@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_weaver_001"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Firebolt"
+line = "weaver"
+tier = "first"
+kind = "active"
+targeting = {"shape": "projectile", "speed": 12, "range": 9, "pierce": 0, "gravity": false, "impact_radius": 0}
+cost = {"essence": 5}
+cooldown = 2.5
+level_data = [{"level": 1, "essence_cost": 5, "cooldown": 2.5, "effects": [{"op": "deal_damage", "element": "fire", "mult": 1.0}]}, {"level": 4, "essence_cost": 7, "cooldown": 2.0, "effects": [{"op": "deal_damage", "element": "fire", "mult": 1.2}]}, {"level": 7, "essence_cost": 8, "cooldown": 1.5, "effects": [{"op": "deal_damage", "element": "fire", "mult": 1.4}]}, {"level": 10, "essence_cost": 9, "cooldown": 1.2, "effects": [{"op": "deal_damage", "element": "fire", "mult": 1.6}]}]
+animation = "skill_weaver_001_cast"
+flavor = "A stitched-together spark hurled at speed — the first fire every Weaver learns to throw before they learn to hold."

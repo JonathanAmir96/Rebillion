@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_137"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Bolt Emplacement"
+tier = "normal"
+element = "neutral"
+weak_to = ["arcane"]
+level = 37
+size_class = "large"
+stats = {"life": 6400, "power": 117, "armor": 222, "warding": 222, "precision": 148, "evasion": 4.11, "exp": 437}
+ai_profile = "stationary_turret"
+ai_params = {"aggro_radius": 7, "attack_cooldown_s": 2.5, "windup_s": 0.6}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hangs anchored overhead, its ballista-arm swaying gently as it tracks the room.", "walk": "Slides its whole housing a short distance along its mounted rail.", "jump": "Kicks upward slightly on its mount as tension builds in the frame.", "fall": "Settles back down onto its rail after the recoil kick.", "attack": "Snaps its ballista-arm forward and looses a bolt down the line.", "hit": "Rocks hard on its mount, housing swinging before it steadies.", "die": "Housing goes slack and the whole emplacement swings down, spent."}
+drop_table = "drop_mob_137"
+flavor = "A ceiling-anchored ballista-turret still holding the field of fire it was bolted down to cover. Its cadence is a metronome; learn the beat and cross between the bolts."

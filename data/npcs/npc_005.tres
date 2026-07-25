@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "npc_005"
+schema = "20_schemas/npc.schema.md"
+references = ["WORLD_PLAN", "MAP_INTERACTABLES", "MAP_CONNECTIONS", "ECONOMY"]
+name = "Ferryhand Oskar"
+region = "emberfoot"
+map = "map_015"
+role = "handler"
+dialog = {"greeting": "Fare's posted by the door. Step aboard once you've paid and we'll cast off shortly.", "farewell": "Harthmoor's a bigger island than this one, novice. Mind yourself."}
+portrait = "portrait_npc_005"
+flavor = "Oskar has crewed the Harborwind crossing for a decade and can tell a nervous first-timer from a homesick veteran at a glance."

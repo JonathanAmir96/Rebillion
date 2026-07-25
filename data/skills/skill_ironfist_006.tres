@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_ironfist_006"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Roll With It"
+line = "ironfist"
+tier = "first"
+kind = "passive"
+targeting = "self"
+cost = {"essence": 0}
+cooldown = 0.0
+max_level = 10
+level_data = [{"level": 1, "effects": [{"op": "on_hit_proc", "trigger": "on_take", "chance": 0.2, "effect": {"op": "apply_status", "status": "fortify", "chance": 1.0, "dur": 4}, "icd": 6.0}]}, {"level": 4, "effects": [{"op": "on_hit_proc", "trigger": "on_take", "chance": 0.3, "effect": {"op": "apply_status", "status": "fortify", "chance": 1.0, "dur": 5}, "icd": 5.0}]}, {"level": 7, "effects": [{"op": "on_hit_proc", "trigger": "on_take", "chance": 0.4, "effect": {"op": "apply_status", "status": "fortify", "chance": 1.0, "dur": 6}, "icd": 4.0}]}, {"level": 10, "effects": [{"op": "on_hit_proc", "trigger": "on_take", "chance": 0.5, "effect": {"op": "apply_status", "status": "fortify", "chance": 1.0, "dur": 8}, "icd": 3.0}]}]
+flavor = "A line that fights inside arm's reach is going to get hit. This is the part where that stops mattering so much."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_063"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Deepchill Marauder"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 22
+size_class = "large"
+stats = {"life": 2500, "power": 72, "armor": 132, "warding": 132, "precision": 88, "evasion": 3.66, "exp": 222}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 6, "pack_call_radius": 10, "pack_max_size": 4}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hunches low at the waterline, jaws already parted, watching the strand.", "walk": "Hauls itself forward in a heavy, dragging lurch.", "jump": "A lunging heave that clears a short gap, jaws still open.", "fall": "Lands heavily on all limbs, jaws snapping shut on impact.", "attack": "Drives forward and closes its jaws in one heavy, crushing bite.", "hit": "Rears back with a snarl, jaws still gaping.", "die": "Collapses where it stands, jaws finally falling shut."}
+drop_table = "drop_mob_063"
+flavor = "A heavy, deep-water raider that hauls itself up onto the strand in cold-blooded packs, jaws already open. Where the nippers were a lesson, the marauders are the exam."

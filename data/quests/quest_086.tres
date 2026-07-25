@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_086"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "The Custodian's Reckoning"
+region = "clockwork"
+quest_type = "main"
+giver_npc = "npc_082"
+level_requirement = 40
+recommended_level = 40
+prereqs = ["quest_085"]
+steps = [{"type": "kill", "target": "mob_150", "count": 1}]
+rewards = {"exp": 87701, "shards": 945, "items": [{"id": "item_use_0017", "qty": 2}]}
+flavor = "Sable has watched the Mainspring's coil for a season straight, and she's certain it's about to give -- one way or another."
+offer_text = "Silence the Custodian, raid or open gate, I don't care which. Bring me proof and I'll finally let this ruin rest."
+complete_text = "The coil's still. Centuries of ticking, and now nothing but brass and quiet. You've earned every shard of this."

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_201"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "SKILL_SYSTEM", "SKILL_EFFECTS", "LEVELING"]
+name = "Anchoron Guardian"
+tier = "elite"
+element = "neutral"
+weak_to = ["arcane"]
+resists = ["neutral"]
+level = 66
+size_class = "large"
+stats = {"life": 114264, "power": 306, "armor": 515, "warding": 515, "precision": 290, "evasion": 6.98, "exp": 4640}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 6, "leash_radius": 5, "patrol_radius": 3}
+abilities = [{"id": "anchor_slam", "name": "Anchor Slam", "targeting": {"shape": "aoe_circle", "radius": 3, "origin": "self"}, "cooldown": 8.0, "telegraph_s": 1.1, "animation_note": "It raises its stone anchor high overhead on a taut chain, then brings it down in a wide ring that staggers and throws clear everything within reach.", "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.9}, {"op": "apply_status", "status": "stun", "chance": 0.5, "dur": 1.5}, {"op": "knockback", "distance": 2, "vertical": 1}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Stands rooted at its mooring, stone anchor swaying faintly on its chain.", "walk": "Paces a tight, ground-shaking loop around its post.", "jump": "Heaves itself over a low obstacle in one deliberate lurch.", "fall": "Drops flat-footed, the impact rocking its anchor on its chain.", "attack": "Swings its stone anchor through in a wide crushing sweep.", "hit": "Absorbs the hit with a dull shudder, barely rocking on its base.", "die": "Sinks and folds forward, the anchor settling still atop it.", "telegraph": "Raises the anchor high overhead, chain drawn taut.", "spawn": "Rises up out of the haze, hauling its anchor upright."}
+drop_table = "drop_mob_201"
+flavor = "A colossal sentinel that never abandoned its mooring. It brings its stone anchor down in a ring that staggers everything within reach and throws it clear."

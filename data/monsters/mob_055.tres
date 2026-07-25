@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_055"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Strand Gull"
+tier = "normal"
+element = "neutral"
+level = 17
+size_class = "small"
+stats = {"life": 1600, "power": 57, "armor": 102, "warding": 102, "precision": 68, "evasion": 3.51, "exp": 159}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 4, "swoop_speed_mult": 2.0, "climb_recover_s": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hovers on a steady wingbeat, head tilting to scan the strand below.", "walk": "Wheels in a slow banking circuit, wings holding a steady glide.", "jump": "A sudden upward wingbeat that gains height in an instant.", "fall": "Drops out of its circuit in a loose, wings-tucked plummet.", "attack": "Folds its wings and drops in a sudden stooping dive, beak leading.", "hit": "Staggers a wingbeat off course before righting itself.", "die": "Wings crumple and it tumbles out of the air."}
+drop_table = "drop_mob_055"
+flavor = "A big-winged shore gull grown bold and mean on gutted fish, wheeling over the tideline for anything that looks soft. It folds and drops without warning, all beak and salt-stink."

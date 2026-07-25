@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_019"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Undervault Skulk"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 11
+size_class = "medium"
+stats = {"life": 784, "power": 39, "armor": 66, "warding": 66, "precision": 44, "evasion": 3.33, "exp": 90}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Presses flat against the alcove wall, barely a ripple of shadow.", "walk": "Slinks low and close along the wall once it has broken cover.", "jump": "Darts sideways in a short, crouched hop between shadows.", "fall": "Drops into a low crouch, knife already low and ready.", "attack": "Springs out of the alcove in one fast, silent knife-thrust.", "hit": "Twists away with a hiss, drawing back into a defensive crouch.", "die": "Slumps against the wall it once hid in, the knife slipping loose."}
+drop_table = "drop_mob_019"
+flavor = "A rag-wrapped cutpurse who never left the undervault, more shadow than person now, pressed flat in a doorway alcove. The first cut comes from nowhere; once seen, it is only a cornered thief with a knife."

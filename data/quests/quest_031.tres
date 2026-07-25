@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_031"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "The Sunken Chamber's Crack"
+region = "verdant"
+quest_type = "side"
+giver_npc = "npc_039"
+prereqs = ["quest_030"]
+level_requirement = 13
+recommended_level = 13
+steps = [{"type": "kill", "target": "mob_037", "count": 10}, {"type": "collect", "target": "item_etc_0042", "count": 5}]
+rewards = {"exp": 1098, "shards": 92}
+flavor = "There's a wider crack in that caved-in chamber than there used to be, and Oskar doesn't like what that implies."
+offer_text = "The caved chamber's gotten busier since I last mapped it. Clear a path through and bring back what's denning there."
+complete_text = "Wider crack, thinner nest. Whatever dug that side-passage, it isn't finished yet."

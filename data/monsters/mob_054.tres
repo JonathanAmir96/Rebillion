@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_054"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Frostbrine Lurker"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 17
+size_class = "medium"
+stats = {"life": 1600, "power": 57, "armor": 102, "warding": 102, "precision": 68, "evasion": 3.51, "exp": 159}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Lies flat and buried, only its eye-stalks breaking the surface of the sand.", "walk": "Drags itself forward low and flat, barely breaking the surface.", "jump": "A short flattening lunge that barely clears the ground.", "fall": "Settles back down flush against the sand as it lands.", "attack": "Erupts upward out of the sand and clamps its jaws shut.", "hit": "Flinches half out of its buried crouch, jaws snapping shut.", "die": "Sinks flat and still, eye-stalks drooping into the sand."}
+drop_table = "drop_mob_054"
+flavor = "A flat, pallid crawler that beds down under the frozen strand with only its eye-stalks showing. The first you know of it is the cold clamp of its jaws around your ankle."

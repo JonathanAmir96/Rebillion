@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_151"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Rimefang Prowler"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 40
+size_class = "medium"
+stats = {"life": 7395, "power": 126, "armor": 240, "warding": 240, "precision": 160, "evasion": 4.2, "exp": 484}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 6, "pack_call_radius": 9, "pack_max_size": 4}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands with head low and ears swiveling, breath fogging in short controlled puffs.", "walk": "Pads forward in a loose, stalking trot, head tracking side to side.", "jump": "Springs off its hind legs in a quick low leap.", "fall": "Drops with legs already gathering to land at a run.", "attack": "Lunges in with a snapping bite, weight thrown fully forward.", "hit": "Recoils a half-step with a snarl, hackles standing.", "die": "Legs buckle and it sinks sideways into the snow, head settling last."}
+drop_table = "drop_mob_151"
+flavor = "A lean frost-wolf of the hoarfrost flats, all rimed fur and cold breath. One is a nuisance; the pack that answers its call is the isle's first real lesson."

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_074"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Guarding the Gatefront"
+region = "sunken"
+quest_type = "side"
+giver_npc = "npc_072"
+level_requirement = 34
+recommended_level = 34
+prereqs = ["quest_072"]
+steps = [{"type": "kill", "target": "mob_116", "count": 10}]
+rewards = {"exp": 16793, "shards": 216}
+flavor = "Adric won't open the gate log until whatever keeps circling the gatefront is dealt with."
+offer_text = "Something's been pacing the gatefront every night, and I'd rather not open that gate with it still out there. Handle it."
+complete_text = "Good. The gate's yours to pass, once you're ready for what's on the other side."

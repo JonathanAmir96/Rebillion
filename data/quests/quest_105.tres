@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_105"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Steel That Won't Slip"
+region = "arcane_reach"
+quest_type = "side"
+giver_npc = "npc_105"
+level_requirement = 60
+recommended_level = 60
+steps = [{"type": "kill", "target": "mob_186", "count": 8}, {"type": "collect", "target": "item_etc_0152", "count": 6}]
+rewards = {"exp": 69864, "shards": 372, "items": [{"id": "item_use_0017", "qty": 2}]}
+flavor = "Talla's forge wants shard-ore that hasn't gone brittle, and the brood denning near it keeps chasing off her runners."
+offer_text = "Can't forge with ore I can't reach. Clear the brood off the vein and bring me what's left uncracked."
+complete_text = "Clean ore, quiet vein. This'll temper into something worth carrying."

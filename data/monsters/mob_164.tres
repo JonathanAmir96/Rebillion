@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_164"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Icehide Bruin"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 50
+size_class = "medium"
+stats = {"life": 11235, "power": 156, "armor": 300, "warding": 300, "precision": 200, "evasion": 4.5, "exp": 647}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits hunched at its den-mouth, head swaying slowly side to side.", "walk": "Paces a short loop before its den on all fours, heavy and unhurried.", "jump": "Rears up briefly onto its hind legs.", "fall": "Drops back to all fours with a heavy, bracing thud.", "attack": "Rises onto its hind legs and comes down in a crushing double-swipe.", "hit": "Rocks back on its haunches, shaking off the blow.", "die": "Sways, then collapses forward across the threshold it guarded."}
+drop_table = "drop_mob_164"
+flavor = "A hulking bear plated in frozen fur, master of one den-mouth and nothing beyond it. Cross the threshold and it becomes a wall of muscle and ice."

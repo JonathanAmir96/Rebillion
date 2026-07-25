@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_147"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING", "SKILL_SYSTEM", "SKILL_EFFECTS"]
+name = "Vaultgate Colossus"
+tier = "elite"
+element = "neutral"
+weak_to = ["arcane"]
+level = 41
+size_class = "large"
+stats = {"life": 46464, "power": 194, "armor": 320, "warding": 320, "precision": 180, "evasion": 6.23, "exp": 2500}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 2}
+abilities = [{"id": "gate_slam", "name": "Gate Slam", "targeting": "melee_arc", "cooldown": 6.5, "telegraph_s": 1.0, "animation_note": "Squares fully to the threshold before swinging its whole mass shut in one slam.", "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.7}, {"op": "apply_status", "status": "sunder", "chance": 0.7, "dur": 8}]}, {"id": "lockdown_stance", "name": "Lockdown Stance", "targeting": "self", "cooldown": 16.0, "telegraph_s": 1.2, "animation_note": "Locks its plating rigid and flat, a widening pulse marking the hold.", "effects": [{"op": "apply_status", "status": "fortify", "chance": 1.0, "dur": 10}, {"op": "taunt", "radius": 6, "dur": 4}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Stands planted like a shut door, seams of its plating ticking faintly.", "walk": "Takes slow, deliberate steps in a tight loop before the threshold.", "jump": "Rises briefly onto its edge in a stiff, door-like tilt.", "fall": "Comes back down flat and square with a heavy, final-sounding thud.", "attack": "Swings its whole slab body through a wide, door-like slam.", "telegraph": "Squares itself fully toward the threshold and locks its stance.", "hit": "Barely shifts, plating groaning as the impact rolls off it.", "die": "Tips slowly off its hinge-line and settles flat across the doorway.", "spawn": "Unfolds upright from a flat slab into its full standing height."}
+drop_table = "drop_mob_147"
+flavor = "A door made to walk, twice the height of the gate it once was, still barring a hall that leads nowhere. It plants itself in the threshold and dares the ruin to move it."

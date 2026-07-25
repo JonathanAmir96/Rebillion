@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_080"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Rotwood Warden"
+tier = "normal"
+element = "nature"
+weak_to = ["fire"]
+resists = ["nature"]
+level = 26
+size_class = "large"
+stats = {"life": 3364, "power": 84, "armor": 156, "warding": 156, "precision": 104, "evasion": 3.78, "exp": 276}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands hunched and inert, a knot of timber and moss barely distinguishable from deadfall.", "walk": "Shifts its bulk in a slow, grinding patrol of its small mossy patch.", "jump": "A heavy, groaning hop that barely clears its own root-tangled feet.", "fall": "Comes down with a ground-shaking thud, moss shaking loose from its bulk.", "attack": "Swings one timber limb through a slow, crushing arc.", "hit": "Absorbs the blow with a groan, bark and moss flaking loose.", "die": "Topples in one long groaning fall, breaking apart into inert deadfall."}
+drop_table = "drop_mob_080"
+flavor = "A hunched knot of fallen timber and fen-moss that stirs only when its patch of rot is trespassed. It guards a few square yards of dark with slow, crushing patience."

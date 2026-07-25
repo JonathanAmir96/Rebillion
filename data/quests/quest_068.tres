@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_068"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Before the Stoked Core"
+region = "ashfall"
+quest_type = "side"
+giver_npc = "npc_068"
+level_requirement = 34
+recommended_level = 34
+prereqs = ["quest_067"]
+steps = [{"type": "kill", "target": "mob_104", "count": 3}]
+rewards = {"exp": 17726, "shards": 216}
+flavor = "Emberbrood matrons guard the deepest vents, and nothing rattles easy past their nests -- not even Karnothal's own heat."
+offer_text = "Past the forge, the matrons brood thick. Break a few of their broods and you'll have earned the Stoked Core itself."
+complete_text = "That's the last watch I keep for you, then. Karnothal's past the threshold -- go see what all this training was for."

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_012"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "SKILL_SYSTEM", "SKILL_EFFECTS", "LEVELING"]
+name = "Cindermaw"
+tier = "boss"
+element = "fire"
+weak_to = ["frost"]
+resists = ["fire"]
+level = 8
+size_class = "large"
+stats = {"life": 16975, "power": 60, "armor": 77, "warding": 77, "precision": 38, "evasion": 3.2, "exp": 1500}
+ai_profile = "boss_scripted"
+abilities = [{"id": "furnace_breath", "name": "Furnace Breath", "targeting": {"shape": "line", "length": 8, "width": 3}, "cooldown": 9.0, "telegraph_s": 2.2, "animation_note": "The long inhale drops its chest low and lights up the throat before the gout sweeps the lane.", "effects": [{"op": "deal_damage", "element": "fire", "mult": 1.6}, {"op": "apply_status", "status": "burn", "chance": 0.5, "dur": 6}]}, {"id": "cinder_stomp", "name": "Cinder Stomp", "targeting": {"shape": "aoe_circle", "radius": 4, "origin": "self"}, "cooldown": 8.0, "telegraph_s": 1.8, "animation_note": "Rears up on its hindquarters to full height before slamming down.", "effects": [{"op": "deal_damage", "element": "fire", "mult": 1.3}, {"op": "knockback", "distance": 3}]}, {"id": "ember_lob", "name": "Ember Lob", "targeting": "projectile", "cooldown": 4.0, "telegraph_s": 1.0, "animation_note": "Tosses its head back, then flicks a single coal in a high arc.", "effects": [{"op": "deal_damage", "element": "fire", "mult": 1.1}]}]
+phases = [{"phase_id": 1, "life_threshold_pct": 100, "base_profile": "aggressive_charger", "param_overrides": {"charge_speed_mult": 2.0, "charge_recover_s": 3.2}}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die", "spawn", "phase_shift"]
+animation_notes = {"idle": "Stands low and wide, flanks glowing brighter with each bellows-breath.", "walk": "A dragging, heavy-shouldered prowl, jaw skimming the coals.", "jump": "A short bounding hop that shakes the arena floor.", "fall": "Lands on all fours with a slam that scatters loose cinders.", "attack": "A grinding sideways jaw-swipe, molten drool trailing.", "hit": "Recoils with a snap, embers shaking loose from its hide.", "die": "Sways, buckles leg by leg, and comes down in a long exhale of sparks.", "telegraph": "Plants all four feet and inhales hugely, chest and throat lighting up.", "spawn": "Heaves up out of the kiln bed, shaking off a crust of dead coals.", "phase_shift": "Rears back and bellows as its flank-glow surges white, the kiln roaring up in answer."}
+drop_table = "drop_mob_012"
+flavor = "The furnace-hound that slumbered in the village kiln until the coals grew a heart and teeth, now filling the Kiln Heart with its heat. Every Emberfoot graduate meets it once, at the door to the wider world."

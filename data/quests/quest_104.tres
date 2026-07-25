@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_104"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Orin's Lost Bearings"
+region = "arcane_reach"
+quest_type = "side"
+giver_npc = "npc_102"
+level_requirement = 58
+recommended_level = 58
+steps = [{"type": "kill", "target": "mob_184", "count": 10}]
+rewards = {"exp": 63269, "shards": 360, "items": [{"id": "item_use_0017", "qty": 2}]}
+flavor = "Orin's own bearing-stone went missing off a scouting walk, last seen near a den of tilt-backs."
+offer_text = "Lost my bearing-stone to a nest of tilt-backs three shards out. Clear them and I might just find it again, funny how that works."
+complete_text = "Would you look at that -- turned up right where I said it would. Funny how that works."

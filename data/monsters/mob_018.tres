@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_018"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Bloated Tickmound"
+tier = "normal"
+element = "neutral"
+weak_to = ["fire"]
+level = 10
+size_class = "medium"
+stats = {"life": 676, "power": 36, "armor": 60, "warding": 60, "precision": 40, "evasion": 3.3, "exp": 80}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Squats immense and motionless over its drain, sides pulsing with each slow breath.", "walk": "Shuffles in a heavy, barely-there waddle within its patch of floor.", "jump": "Heaves itself a short, graceless hop, legs straining under its own bulk.", "fall": "Lands with a wet thud, its bulk settling back over the drain.", "attack": "Swings its whole engorged body sideways in a slow, crushing lunge.", "hit": "Rocks back with a shudder, legs scrabbling to hold its ground.", "die": "Collapses in on itself, legs curling beneath the bloated mass."}
+drop_table = "drop_mob_018"
+flavor = "A tick swollen to the size of a helm on a season of cellar blood, too heavy now to do more than hold its patch of floor. It plants itself over a drain and swings its engorged bulk at anything that crosses."

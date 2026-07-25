@@ -1,4 +1,6 @@
-Godot 4.3+; GDScript statically typed. Prime directives: (1) **data-driven always** — content is
+Godot **4.7** — the exact minor the client builds against, pinned at M0 (ES-009); 4.3 remains the
+floor the design tree was written to, but no code targets it. GDScript statically typed.
+Prime directives: (1) **data-driven always** — content is
 Resources loaded at runtime, a new monster needs zero code; (2) **composition over inheritance** —
 entities are scenes of small components; (3) **scenes are prefabs**; (4) **signals up, calls down**
 via an EventBus; (5) **server-authoritative boundary drawn now** (tag every field client/server per
@@ -204,7 +206,15 @@ which. The **error-contract table** above now rules every prod cell under two st
 refuse, extending the split `10_systems/PERSISTENCE.md` §6 already took. The data-layer paragraph's
 "broken ref = hard error" is scoped to dev by the same directive. This had to land before M0 because
 every `Database` call site bakes the choice in; no error taxonomy, `Result` type, or exception
-hierarchy is introduced — the table is the whole deliverable.
+hierarchy is introduced — the table is the whole deliverable. · **ES-009** (owner directive,
+issue #60 "4.7 is correct, pin it in ENGINEERING_STANDARDS as ES-009"): the opening line now
+**pins Godot 4.7** instead of naming the `4.3+` floor. `30_engineering/CODING_PASS_BRIEF.md`'s
+Open Questions had already ruled that the coding pass pins the exact minor **here**, through this
+file's amendment channel, because the animation and IK API drift between 4.3 and 4.7 is an
+engineering-standards fact rather than a brief detail — but the pin itself had never landed, so
+the ruling pointed at a value that did not exist and M0 had to choose one to run at all. The
+client, its CI toolchain (`.github/workflows/validate.yml` `GODOT_VERSION`) and
+`project.godot`'s `config/features` all build against 4.7. Version only; no standard changed.
 
 **Definition of Done:** data-driven, typed, tested, validates, respects client/server boundary,
 uses only GLOSSARY tokens, no `push_error` on load, Open Questions resolved or logged.

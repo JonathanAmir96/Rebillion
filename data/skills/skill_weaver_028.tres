@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_weaver_028"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Withering Touch"
+line = "weaver"
+tier = "second"
+kind = "active"
+targeting = {"shape": "projectile", "speed": 9, "range": 9}
+cost = {"essence": 14}
+cooldown = 7.0
+max_level = 10
+level_data = [{"level": 1, "essence_cost": 14, "cooldown": 7.0, "effects": [{"op": "deal_damage", "element": "shadow", "mult": 1.2}, {"op": "apply_status", "status": "weaken", "chance": 1.0, "dur": 6}]}, {"level": 4, "essence_cost": 18, "cooldown": 6.5, "effects": [{"op": "deal_damage", "element": "shadow", "mult": 1.6}, {"op": "apply_status", "status": "weaken", "chance": 1.0, "dur": 6}]}, {"level": 7, "essence_cost": 22, "cooldown": 6.0, "effects": [{"op": "deal_damage", "element": "shadow", "mult": 2.0}, {"op": "apply_status", "status": "weaken", "chance": 1.0, "dur": 6}]}, {"level": 10, "essence_cost": 26, "cooldown": 5.5, "effects": [{"op": "deal_damage", "element": "shadow", "mult": 2.4}, {"op": "apply_status", "status": "weaken", "chance": 1.0, "dur": 6}]}]
+animation = "skill_weaver_028_cast"
+flavor = "A grey hand-shape crosses the room and closes on something vital. Whatever it touches hits softer for a while."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_184"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Glyphward Turret"
+tier = "normal"
+element = "arcane"
+weak_to = ["shadow"]
+resists = ["arcane"]
+level = 56
+size_class = "medium"
+stats = {"life": 13924, "power": 174, "spellpower": 174, "armor": 336, "warding": 336, "precision": 224, "evasion": 4.68, "exp": 749}
+ai_profile = "stationary_turret"
+ai_params = {"aggro_radius": 8, "attack_cooldown_s": 2.2, "windup_s": 0.7}
+animation_states = ["idle", "cast", "hit", "die"]
+animation_notes = {"idle": "Hovers fixed in place, its ward-glyph pulsing on a slow, patient rhythm.", "cast": "Winds its glyph tight into a bright pinpoint before loosing a bolt down its fixed line.", "hit": "Shudders in place, the glyph flickering out of rhythm for a beat.", "die": "The glyph cracks and the pillar drifts apart into inert rubble."}
+drop_table = "drop_mob_184"
+flavor = "A ward-glyph fused into a floating pillar, firing on trespassers with the patience of a thing that has forgotten how to do anything else."

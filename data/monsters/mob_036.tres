@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_036"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Deadwood Lurker"
+tier = "normal"
+element = "neutral"
+level = 12
+size_class = "medium"
+stats = {"life": 900, "power": 42, "armor": 72, "warding": 72, "precision": 48, "evasion": 3.4, "exp": 101}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "attack", "hit", "die"]
+animation_notes = {"idle": "Lies flat and inert, indistinguishable from a fallen plank.", "walk": "Drags itself forward in a slow, uneven timbered shuffle once revealed.", "attack": "Snaps upright and folds shut around whatever stepped onto it.", "hit": "Splinters with a jolt, sagging back toward the ground.", "die": "Collapses flat again, this time for good, settling like dead timber."}
+drop_table = "drop_mob_036"
+flavor = "A slab of gray deadwood lying exactly where a bridge-plank ought to be, until you set a foot on it and it folds up around the leg. Once it has missed its ambush it fights like anything else, slow and mean, but that first snap is the whole of its cunning."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_075"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Mistwing Moth"
+tier = "normal"
+element = "nature"
+weak_to = ["fire"]
+resists = ["nature"]
+level = 23
+size_class = "medium"
+stats = {"life": 2704, "power": 75, "armor": 138, "warding": 138, "precision": 92, "evasion": 3.69, "exp": 236}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 4, "swoop_speed_mult": 2.0, "climb_recover_s": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hovers in place with a slow, steady beat of dust-heavy wings.", "walk": "Wings its patrol lane through the middle canopy in an unhurried, drifting glide.", "jump": "A short upward flutter, barely more than a held wingbeat.", "fall": "Sinks in a loose, drifting spiral, wings trailing loose dust.", "attack": "Folds its wings tight and dives in a fast, dust-trailing plunge.", "hit": "Staggers mid-air, wings scattering a burst of dust.", "die": "Its wings falter and fold, and it sinks in a slow drift to the ground."}
+drop_table = "drop_mob_075"
+flavor = "A moth the span of two hands, its wings furred with luminous fen-dust that fogs the air where it beats. It patrols the middle canopy and dives at anything that stirs the leaf-mold."

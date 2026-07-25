@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_004"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Smoke on the Wind"
+region = "emberfoot"
+quest_type = "main"
+giver_npc = "npc_006"
+level_requirement = 3
+recommended_level = 3
+prereqs = ["quest_002"]
+steps = [{"type": "kill", "target": "mob_003", "count": 8}, {"type": "reach", "target": "map_007", "zone": "windbreak_ridge"}]
+rewards = {"exp": 143, "shards": 120, "items": [{"id": "item_use_0006", "qty": 2}]}
+flavor = "Fenna wants a novice to see the whole trail's length, past where the wind starts to bite."
+offer_text = "Clear the path as you go, and stand atop the windbreak ridge so I know you made it that far."
+complete_text = "You can see the kiln-smoke from up there, can't you? That's where you're headed, eventually."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_074"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Hushfang Stalker"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 23
+size_class = "medium"
+stats = {"life": 2704, "power": 75, "armor": 138, "warding": 138, "precision": 92, "evasion": 3.69, "exp": 236}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Clings motionless above the trail, limbs folded flush against the bark.", "walk": "Creeps along a branch in a slow, reach-heavy prowl, never quite breaking cover.", "jump": "A single long-limbed spring that closes the gap between perches.", "fall": "Drops in total silence, limbs unfolding only in the last instant.", "attack": "Unfolds its full reach in one silent drop-strike, fangs leading.", "hit": "Recoils with a hiss, limbs snapping back toward its body.", "die": "Its limbs fold inward one by one until it hangs still."}
+drop_table = "drop_mob_074"
+flavor = "A long-limbed shade that clings above the trail where the canopy swallows the light, watching without sound. It drops the instant you look away, all reach and cold fangs."

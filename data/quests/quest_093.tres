@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_093"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Frozen Bank Culling"
+region = "frostpeak"
+quest_type = "side"
+giver_npc = "npc_089"
+level_requirement = 44
+recommended_level = 44
+steps = [{"type": "kill", "target": "mob_154", "count": 8}, {"type": "collect", "target": "item_etc_0132", "count": 6}]
+rewards = {"exp": 30600, "shards": 276}
+flavor = "Something in the Icebound Marsh's frozen banks is thicker-hided than the flats ever bred."
+offer_text = "The marsh-bank pack's been raiding the trade sledges. Cull them and bring proof -- I'll square you up."
+complete_text = "That'll keep the sledges moving. Frosthaven owes you a round at the hearth-inn for this one."

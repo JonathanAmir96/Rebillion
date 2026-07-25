@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_224"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Leviathan Calf"
+tier = "normal"
+element = "neutral"
+weak_to = ["nature"]
+resists = ["frost"]
+level = 78
+size_class = "large"
+stats = {"life": 26244, "power": 240, "armor": 468, "warding": 468, "precision": 312, "evasion": 5.34, "exp": 1153}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 8, "charge_speed_mult": 2.8, "charge_recover_s": 2.6}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Wallows in the shallows, flanks heaving with restless energy.", "walk": "Surges forward in a splashing, gathering trudge toward its target.", "jump": "Breaches fully out of the shallows in a heavy leaping arc.", "fall": "Crashes back down in a wide sheet of displaced water.", "attack": "Drives its full bulk forward in a battering shoulder-charge.", "hit": "Reels back with a splash, momentum broken for a beat.", "die": "Rolls onto its side and sinks half-submerged, stilling in the shallows."}
+drop_table = "drop_mob_224"
+flavor = "Not yet grown to its mother's dread size, but the calf of the deep already breaches the shallows and rushes anything that lingers."

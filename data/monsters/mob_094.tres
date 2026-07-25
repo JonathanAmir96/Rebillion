@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_094"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Barrens Stalker"
+tier = "normal"
+element = "neutral"
+resists = ["fire"]
+level = 29
+size_class = "medium"
+stats = {"life": 4096, "power": 93, "armor": 174, "warding": 174, "precision": 116, "evasion": 3.9, "exp": 319}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 7, "charge_speed_mult": 2.5, "charge_recover_s": 2.5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands low and coiled, shoulders bunched, watching for movement.", "walk": "Prowls forward in a rangy, ground-eating stride.", "jump": "Launches into a low, flat leap mid-charge.", "fall": "Lands hard and stumbling, catching itself before it can wheel.", "attack": "Explodes into a full-speed rush ending in a slashing claw.", "hit": "Staggers sideways out of its stride, snarling.", "die": "Skids to a stop and collapses mid-stride, claws still extended."}
+drop_table = "drop_mob_094"
+flavor = "A rangy predator built for one hard rush across open ash, all shoulder and claw. Sidestep the charge and it stumbles a long, gasping moment before it can wheel again."

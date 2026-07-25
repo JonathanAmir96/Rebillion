@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DropTableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/drop_table_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "drop_raid_bonus_voidtide"
+schema = "20_schemas/drop_table.schema.md"
+references = ["DROPS", "ITEMS", "RAID", "SCROLLS"]
+owner = "raid_voidtide"
+rows = [{"ref": "shards", "chance": "guaranteed", "qty_min": 98, "qty_max": 148}]

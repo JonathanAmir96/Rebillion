@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_032"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Mireback Spitter"
+tier = "normal"
+element = "nature"
+weak_to = ["fire"]
+resists = ["nature"]
+level = 10
+size_class = "medium"
+stats = {"life": 675, "power": 36, "armor": 60, "warding": 60, "precision": 40, "evasion": 3.3, "exp": 80}
+ai_profile = "ranged_skirmisher"
+ai_params = {"preferred_range_min": 4, "preferred_range_max": 8, "attack_cooldown_s": 1.8}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Squats low and wide on its hummock, throat pulsing in a slow steady beat.", "walk": "Hops in short waddling bounds, settling heavily between each one.", "jump": "Kicks off in one wide backward hop, throat still swollen.", "fall": "Splays its legs wide and lands with a heavy settling squat.", "attack": "Throat balloons and snaps forward, flinging its head to arc a gob of venom.", "hit": "Deflates with a flinch and rocks back onto its haunches.", "die": "Sags flat, throat emptying slowly as it stops moving."}
+drop_table = "drop_mob_032"
+flavor = "A bloated bog-toad the color of old bruises, squatting on a mire-hummock and eyeing you sidelong. It arcs a gob of stinging venom the moment you step within range, then hops a length back to do it again."

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_143"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Vault Warden"
+tier = "normal"
+element = "neutral"
+weak_to = ["arcane"]
+level = 40
+size_class = "large"
+stats = {"life": 7396, "power": 126, "armor": 240, "warding": 240, "precision": 160, "evasion": 4.2, "exp": 484}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands planted before the door, arms crossed over slab-plated armor.", "walk": "Paces a short, heavy patrol between its threshold and the wall.", "jump": "Rises onto its toes in a short, plated hop.", "fall": "Lands flat-footed with a deep, armored thud.", "attack": "Swings one great slab-arm through a wide blocking arc.", "hit": "Absorbs the impact with barely a rock backward before resetting its stance.", "die": "Sinks slowly to one knee and settles against the door it guarded."}
+drop_table = "drop_mob_143"
+flavor = "A great slab-armored gate-keeper planted before a door whose city emptied lifetimes ago. It holds the threshold with the patience of brass, asking nothing and yielding nothing."

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_174"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING", "SKILL_SYSTEM", "SKILL_EFFECTS"]
+name = "Blizzard Conjurer"
+tier = "elite"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 54
+size_class = "large"
+stats = {"life": 77976, "power": 252, "spellpower": 252, "armor": 421, "warding": 421, "precision": 238, "evasion": 6.6, "exp": 3575}
+ai_profile = "ranged_skirmisher"
+ai_params = {"preferred_range_min": 5, "preferred_range_max": 9, "attack_cooldown_s": 1.6}
+abilities = [{"id": "frost_lance", "name": "Frost Lance", "targeting": "projectile", "cooldown": 4.0, "telegraph_s": 0.8, "animation_note": "Draws its hands together, a visible point of frost gathering before it snaps forward as a lance.", "effects": [{"op": "deal_damage", "element": "frost", "mult": 1.7}]}, {"id": "blizzard", "name": "Blizzard", "targeting": {"shape": "aoe_circle", "radius": 4, "origin": "target"}, "cooldown": 13.0, "telegraph_s": 1.6, "animation_note": "Raises both arms high, the whole target area beginning to whiten before the squall drops.", "effects": [{"op": "deal_damage", "element": "frost", "mult": 1.2}, {"op": "apply_status", "status": "chill", "chance": 0.8, "dur": 4}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "cast", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Stands with robes billowing faintly, hands cupped before it, breath fogging thick.", "walk": "Backs away in small, measured steps, eyes never leaving its target.", "jump": "A short backward hop, robes snapping.", "fall": "Lands lightly, already drawing its hands together.", "attack": "Snaps its hands forward, flinging a spear of ice.", "cast": "Raises both arms overhead, drawing the surrounding cold inward.", "hit": "Flinches back a step, robes flaring, casting interrupted.", "die": "Collapses in a slow settle of robes and dissipating frost.", "telegraph": "Draws its hands together, frost gathering visibly between its palms.", "spawn": "Fades into view amid a swirl of blown snow, hands already rising."}
+drop_table = "drop_mob_174"
+flavor = "A robed summit-mage whose breath fogs the air three paces out, calling squalls down onto anything that closes. It never wants you near, and works hard to keep it that way."

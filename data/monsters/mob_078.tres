@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_078"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Shadeclaw Prowler"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 25
+size_class = "medium"
+stats = {"life": 3136, "power": 81, "armor": 150, "warding": 150, "precision": 100, "evasion": 3.75, "exp": 263}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 6, "pack_call_radius": 10, "pack_max_size": 5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Crouches low and utterly still, its coat merging seamlessly into the hollow's shadow.", "walk": "Pads forward in a silent, low-shouldered stalk, ears swiveling for its packmates.", "jump": "A flat, silent pounce-arc, claws leading.", "fall": "Lands soft and low, already coiling forward into the next stride.", "attack": "A fast, silent claw-rake thrown straight from its stalking crouch, no wind-up.", "hit": "Snaps sideways in a silent snarl, claws flashing.", "die": "Its legs fold beneath it and it sinks without a sound."}
+drop_table = "drop_mob_078"
+flavor = "A lean, ink-black cat that runs in silent threes through the deepest hollows, more shadow than beast. When one yowls the others are already at your flanks."

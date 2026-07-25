@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_009"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "The Old Kiln Tunnels"
+region = "emberfoot"
+quest_type = "main"
+giver_npc = "npc_010"
+level_requirement = 7
+recommended_level = 7
+prereqs = ["quest_008"]
+steps = [{"type": "kill", "target": "mob_008", "count": 8}, {"type": "kill", "target": "mob_009", "count": 8}]
+rewards = {"exp": 760, "shards": 210, "items": [{"id": "item_use_0015", "qty": 1}]}
+flavor = "The tunnels run deeper and hotter with every chamber. The Marshal wants them clear before anyone faces the Heart."
+offer_text = "Push through the upper reach and the depths both. Cindermaw doesn't wake for a crowded tunnel, but it won't wake for a careless one either."
+complete_text = "Tunnels are as clear as they'll ever get. The door to the Heart is yours, if you're ready."

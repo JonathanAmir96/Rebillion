@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_183"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Anchor Sentinel"
+tier = "normal"
+element = "neutral"
+weak_to = ["arcane"]
+resists = ["neutral"]
+level = 55
+size_class = "medium"
+stats = {"life": 13456, "power": 171, "armor": 330, "warding": 330, "precision": 220, "evasion": 4.65, "exp": 732}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 2}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands rigid at its post, its head-stump turning slowly to track motion.", "walk": "Paces a short, mechanical patrol loop, footfalls landing in the same worn grooves.", "jump": "Rocks back and vaults stiffly over a low gap.", "fall": "Drops straight down like dead weight, stone joints locked.", "attack": "Swings one massive stone arm through in a slow, heavy arc.", "hit": "Rocks on its base and settles, chips of stone falling from the impact.", "die": "Topples backward and shatters where it lands."}
+drop_table = "drop_mob_183"
+flavor = "A headless statue still standing its post at a mooring whose shard broke away centuries ago. It guards the empty air where a bridge used to be."

@@ -1,0 +1,56 @@
+; Rebillion — Godot project.
+;
+; Structure, autoloads, pixel-rendering settings and collision layers below are all
+; `docs/30_engineering/ENGINEERING_STANDARDS.md`'s; this file implements that doc and amends
+; nothing in it (CLAUDE.md Law 5).
+
+config_version=5
+
+[application]
+
+config/name="Rebillion"
+config/description="2D side-scrolling MMORPG platformer. docs/ is the source of truth."
+run/main_scene="res://main.tscn"
+; 4.7 is ENGINEERING_STANDARDS' pin (ES-009). Change it there first.
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+; ENGINEERING_STANDARDS "Autoloads (sparingly)" + CODING_PASS_BRIEF §4. Order matters: Database
+; loads content before anything can ask for it.
+EventBus="*res://autoload/event_bus.gd"
+Database="*res://autoload/database.gd"
+GameState="*res://autoload/game_state.gd"
+SceneManager="*res://autoload/scene_manager.gd"
+Rng="*res://autoload/rng.gd"
+
+[display]
+
+; ENGINEERING_STANDARDS "Pixel rendering": integer window scaling.
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
+
+[layer_names]
+
+; ENGINEERING_STANDARDS "Collision layers (canonical)". Scripts read these through a `Layers`
+; enum rather than raw bits; this block is the project-side mirror of that enum.
+2d_physics/layer_1="world"
+2d_physics/layer_2="one_way"
+2d_physics/layer_3="player_body"
+2d_physics/layer_4="monster_body"
+2d_physics/layer_5="player_hit"
+2d_physics/layer_6="monster_hit"
+2d_physics/layer_7="pickups"
+2d_physics/layer_8="climbable"
+2d_physics/layer_9="interactable"
+
+[rendering]
+
+; ENGINEERING_STANDARDS "Pixel rendering" (match 40_assets/SPRITESHEET_SPEC.md):
+; Default Texture Filter = Nearest, 2D pixel snapping on.
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

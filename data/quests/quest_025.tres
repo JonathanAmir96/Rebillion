@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_025"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS", "JOBS"]
+name = "The Root and the Rune"
+region = "verdant"
+quest_type = "main"
+giver_npc = "npc_033"
+level_requirement = 8
+recommended_level = 8
+steps = [{"type": "kill", "target": "mob_028", "count": 6}, {"type": "collect", "target": "item_etc_0033", "count": 3}]
+rewards = {"exp": 1290, "shards": 225, "items": [{"id": "item_use_0001", "qty": 3}, {"id": "item_use_0006", "qty": 3}]}
+flavor = "Elder Yewna has watched a hundred hopefuls stumble through Firebolt before their first real lesson begins."
+offer_text = "Essence answers before it's asked, if you let it. Cull a few root-stalkers, bring me a stalk of what they leave behind, and we'll begin properly."
+complete_text = "Good instincts, or good luck -- either serves, at first. Welcome to the weaving, properly now."

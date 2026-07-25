@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_117"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Hoarfrost Eel"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 34
+size_class = "small"
+stats = {"life": 5476, "power": 108, "armor": 204, "warding": 204, "precision": 136, "evasion": 4.02, "exp": 392}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 6, "pack_call_radius": 10, "pack_max_size": 4}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Coils loosely in place, body rippling in a slow S-curve.", "walk": "Undulates forward in a fast, rippling swim.", "jump": "Whips upward in one sharp S-curve snap.", "fall": "Goes limp and lets the current carry it down.", "attack": "Strikes forward in a fast, coiling lunge.", "hit": "Recoils into a tight defensive coil.", "die": "Uncoils and drifts, body slack from end to end."}
+drop_table = "drop_mob_117"
+flavor = "A ribbon of blue-white muscle that hunts the drowned corridors in braided knots, each eel harmless alone and lethal in the tangle. They answer one another's thrash from clear across a hall."

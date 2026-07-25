@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_069"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Sporeback Grazer"
+tier = "normal"
+element = "nature"
+weak_to = ["fire"]
+resists = ["nature"]
+level = 20
+size_class = "small"
+stats = {"life": 2116, "power": 66, "armor": 120, "warding": 120, "precision": 80, "evasion": 3.6, "exp": 197}
+ai_profile = "timid_grazer"
+ai_params = {"flee_radius": 5, "flee_speed_mult": 1.5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Grazes with its humped back swaying, nosing slowly through the fen-moss.", "walk": "Shuffles along at a placid, unhurried browse, its fungal crown bobbing.", "jump": "A stiff, startled hop over the nearest obstacle in its flight path.", "fall": "Drops in a loose scramble, legs paddling for purchase before it lands.", "attack": "A single desperate headbutt thrown out only when its retreat is cut off.", "hit": "Flinches back with a shudder that shakes loose a drift of spores.", "die": "Buckles at the knees and settles, its fungal cap collapsing in a slow puff."}
+drop_table = "drop_mob_069"
+flavor = "A slow, snuffling browser whose humped back is a garden of pale fen-fungus. It bolts at the first shadow and leaves a drifting cloud of spores behind it."

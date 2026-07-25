@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_192"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Shardhawk"
+tier = "normal"
+element = "neutral"
+weak_to = ["arcane"]
+level = 63
+size_class = "medium"
+stats = {"life": 17424, "power": 195, "armor": 378, "warding": 378, "precision": 252, "evasion": 4.89, "exp": 873}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 5, "swoop_speed_mult": 2.3, "aggro_radius": 8}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Rides the haze-currents motionless, wings locked in a still glide.", "walk": "Circles a steady patrol lane on broad, silent wingbeats.", "jump": "Tips forward off its glide into a sudden climb.", "fall": "Drops into a controlled stall before leveling back out.", "attack": "Folds its wings and stoops in a fast, talons-first strike.", "hit": "Rocks off-balance mid-air, one wing flaring to recover.", "die": "Locks rigid and plummets, its wings never opening again."}
+drop_table = "drop_mob_192"
+flavor = "A raptor carved from drifting stone, cold and silent on the wing. It rides the haze-currents the shards throw off and stoops on whatever moves below."

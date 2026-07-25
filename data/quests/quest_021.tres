@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_021"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "The Mayor's Concern"
+region = "millbrook"
+quest_type = "main"
+giver_npc = "npc_023"
+level_requirement = 12
+recommended_level = 12
+steps = [{"type": "kill", "target": "mob_020", "count": 10}]
+rewards = {"exp": 2586, "shards": 315, "items": [{"id": "item_use_0002", "qty": 2}]}
+flavor = "Mayor Hune has had one too many reports of the millworks-yard vermin pressing closer to the square."
+offer_text = "Push them back from the yard before they reach the square proper. Millbrook's charter promises safer streets than this."
+complete_text = "Good. That buys us breathing room -- though I suspect the yard's only the beginning of it."

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_weaver_029"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Grave Chill"
+line = "weaver"
+tier = "second"
+kind = "active"
+targeting = {"shape": "aoe_circle", "radius": 3.5, "telegraph": true}
+cost = {"essence": 17}
+cooldown = 12.0
+max_level = 10
+level_data = [{"level": 1, "essence_cost": 17, "cooldown": 12.0, "effects": [{"op": "deal_damage", "element": "shadow", "mult": 1.1}, {"op": "apply_status", "status": "silence", "chance": 1.0, "dur": 3}]}, {"level": 4, "essence_cost": 21, "cooldown": 11.0, "effects": [{"op": "deal_damage", "element": "shadow", "mult": 1.4}, {"op": "apply_status", "status": "silence", "chance": 1.0, "dur": 3}]}, {"level": 7, "essence_cost": 25, "cooldown": 10.0, "effects": [{"op": "deal_damage", "element": "shadow", "mult": 1.7}, {"op": "apply_status", "status": "silence", "chance": 1.0, "dur": 3}]}, {"level": 10, "essence_cost": 28, "cooldown": 9.0, "effects": [{"op": "deal_damage", "element": "shadow", "mult": 2.0}, {"op": "apply_status", "status": "silence", "chance": 1.0, "dur": 3}]}]
+animation = "skill_weaver_029_cast"
+flavor = "The air in a whole room goes cold and quiet at once, and nothing in it can finish a word."

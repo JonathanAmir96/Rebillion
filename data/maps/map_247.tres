@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_247"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN"]
+name = "The Runewake"
+region = "arcane_reach"
+map_type = "interior"
+level_band = {"min": 53, "max": 68}
+biome = "arcane_reach"
+tileset = "tileset_arcane_reach"
+size_tiles = {"w": 38, "h": 20}
+bgm = "bgm_interior_hushed"
+ambience = ["amb_wind", "amb_arcane_hum"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [19, 14]}, {"id": "longship_deck", "tile": [19, 14]}]
+portals = [{"id": "to_tidewatch_pier", "kind": "longship", "at": {"tile": [8, 14]}, "target_map": "map_071", "target_spawn": "longship_dock", "route_id": "route_arcane_reach_tidewatch", "fare_ref": "fare_longship_medium", "cadence_s": 120.0, "sail_duration_s": 165.0}, {"id": "to_frosthaven_pier", "kind": "longship", "at": {"tile": [19, 6]}, "target_map": "map_204", "target_spawn": "longship_dock", "route_id": "route_frostpeak_arcane_reach", "fare_ref": "fare_longship_short", "cadence_s": 120.0, "sail_duration_s": 150.0}, {"id": "to_duskwatch_pier", "kind": "longship", "at": {"tile": [30, 14]}, "target_map": "map_285", "target_spawn": "longship_dock", "route_id": "route_arcane_reach_voidshore", "fare_ref": "fare_longship_short", "cadence_s": 120.0, "sail_duration_s": 150.0}]
+interactables = [{"type": "sign", "id": "sign_runewake_rail", "at_tile": [19, 13], "params": {"text": "Mind the rail past the third bell. The mist below doesn't always show you the drop.", "interact_prompt": "Read"}}]
+npcs = ["npc_103"]
+platform_brief = "One open deck, flat and railed, no verticality gimmick beyond the ship's own gentle list --\na social interlude, not a combat map (MAP_CONNECTIONS §8.2/§8.4). Foothold segments dressed\nin painted deckwork terrain_chunks (ART_BIBLE AB-001); the three gangways sit at bow, stern,\nand rail, one per route this vessel serves.\n"
+flavor = "The Reach's own longship, its hull threaded with the same dead runework that keeps the shards aloft."

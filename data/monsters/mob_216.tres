@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_216"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Bursting Voidmote"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 72
+size_class = "small"
+stats = {"life": 22500, "power": 222, "armor": 432, "warding": 432, "precision": 288, "evasion": 5.16, "exp": 1039}
+ai_profile = "kamikaze_burster"
+ai_params = {"aggro_radius": 6, "detonate_range": 1, "rush_speed_mult": 1.9}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die"]
+animation_notes = {"idle": "Drifts and bobs in place, its surface rippling with contained pressure.", "walk": "Drifts forward in an accelerating, unsteady beeline toward warmth.", "jump": "Bucks upward in an erratic lurch, riding its own instability.", "fall": "Sinks and wobbles, correcting itself back onto its rushing line.", "attack": "Rushes the last stretch and detonates in a sudden inward-out rupture.", "telegraph": "Stops and collapses inward on itself, edges fraying as the void-pressure builds.", "hit": "Shudders and swells, its surface straining visibly at the impact.", "die": "Deflates and winks out without ever completing its rupture."}
+drop_table = "drop_mob_216"
+flavor = "A drifting bead of unstable void that rushes any warmth it senses and unmakes itself in a rupture of cold dark. Its long telegraph is your window."

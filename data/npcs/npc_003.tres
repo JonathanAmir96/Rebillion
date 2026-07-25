@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "npc_003"
+schema = "20_schemas/npc.schema.md"
+references = ["WORLD_PLAN", "MAP_INTERACTABLES"]
+name = "Novice Guide Wick"
+region = "emberfoot"
+map = "map_004"
+role = "guide"
+dialog = {"greeting": "First time past the Hall doors? Talk to Perrin at the inn, then come find me if the fields confuse you.", "idle": "Every skill you'll ever learn starts with the same first swing.", "farewell": "Off with you, then -- the Elder's watching."}
+portrait = "portrait_npc_003"
+flavor = "Wick graduated Emberfoot herself only a few years back and stayed on to walk every new novice through their first uncertain steps."

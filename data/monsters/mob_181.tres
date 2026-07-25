@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_181"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Runedust Flitter"
+tier = "normal"
+element = "arcane"
+weak_to = ["shadow"]
+resists = ["arcane"]
+level = 54
+size_class = "small"
+stats = {"life": 12996, "power": 168, "spellpower": 168, "armor": 324, "warding": 324, "precision": 216, "evasion": 4.62, "exp": 715}
+ai_profile = "ranged_skirmisher"
+ai_params = {"preferred_range_min": 5, "preferred_range_max": 9, "attack_cooldown_s": 1.4}
+animation_states = ["idle", "walk", "jump", "fall", "cast", "hit", "die"]
+animation_notes = {"idle": "Hangs and spins slowly, its half-finished glyph guttering in place.", "walk": "Darts backward and sideways in short twitchy hops, always keeping its distance.", "jump": "Flicks upward in a sharp stutter-step to clear an obstacle.", "fall": "Drops in an uneven zigzag, glyph-light trailing behind it.", "cast": "Spins in place and spits a stuttering line of broken syllables at its target.", "hit": "Flinches into a scattering spiral of half-formed glyphs.", "die": "Unravels into loose sigils that fade out one by one."}
+drop_table = "drop_mob_181"
+flavor = "A palm-sized glyph that never finished its spell and now spits the leftover syllables at anything nearer than it likes."

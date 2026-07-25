@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_052"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Rime Jelly"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 16
+size_class = "medium"
+stats = {"life": 1444, "power": 54, "armor": 96, "warding": 96, "precision": 64, "evasion": 3.48, "exp": 147}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Drifts almost still in place, trailing veils swaying faintly with the current.", "walk": "Pulses forward in a slow, boneless drift, veils streaming behind.", "jump": "A brief upward pulse-bob, veils lifting with it.", "fall": "Sinks in a loose, weightless drift, veils trailing upward.", "attack": "Snaps its trailing veils forward in a sudden numbing lash.", "hit": "Contracts into a tighter, quivering knot before loosening again.", "die": "Goes limp and unravels, veils sinking and dissolving into the current."}
+drop_table = "drop_mob_052"
+flavor = "A near-invisible drift of frozen brine, its trailing veils numbing as glass-frost where they touch. You never see the first sting coming; the chill that follows makes sure you feel the rest."

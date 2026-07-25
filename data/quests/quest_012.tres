@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_012"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "JOBS"]
+name = "The Clockwork Reckoning"
+region = "millbrook"
+quest_type = "main"
+giver_npc = "npc_017"
+level_requirement = 40
+recommended_level = 40
+prereqs = ["quest_011"]
+steps = [{"type": "reach", "target": "map_180", "zone": "flicker_trial_ground"}, {"type": "talk", "target": "npc_017", "count": 1, "requires_step": 1}]
+rewards = {"exp": 58467, "shards": 945}
+flavor = "The Clockwork Ruins keep their own trials for a reason -- Vex says it's the only place that tells the truth about what you've become."
+offer_text = "You've grown past the first lesson. Reach the Mainspring's trial chamber, pass its judgment, and come tell me which road you'll walk for good."
+complete_text = "Then it's decided -- for life, mind you. Wear it well."

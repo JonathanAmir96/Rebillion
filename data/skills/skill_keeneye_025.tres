@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_keeneye_025"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Windlass"
+line = "keeneye"
+tier = "second"
+kind = "active"
+targeting = "self"
+cost = {"essence": 12}
+cooldown = 16.0
+max_level = 10
+level_data = [{"level": 1, "essence_cost": 12, "cooldown": 16.0, "effects": [{"op": "apply_status", "status": "empower", "chance": 1.0, "dur": 6}, {"op": "restore_essence", "pct": 0.08}]}, {"level": 4, "essence_cost": 12, "cooldown": 15.0, "effects": [{"op": "apply_status", "status": "empower", "chance": 1.0, "dur": 8}, {"op": "restore_essence", "pct": 0.11}]}, {"level": 7, "essence_cost": 12, "cooldown": 14.0, "effects": [{"op": "apply_status", "status": "empower", "chance": 1.0, "dur": 10}, {"op": "restore_essence", "pct": 0.14}]}, {"level": 10, "essence_cost": 12, "cooldown": 12.0, "effects": [{"op": "apply_status", "status": "empower", "chance": 1.0, "dur": 12}, {"op": "restore_essence", "pct": 0.18}]}]
+animation = "skill_keeneye_025_cast"
+flavor = "The crank-and-set between volleys. A Siegeshot's rhythm is not fast, but it never runs dry."

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_195"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN", "SPAWN", "RAID"]
+name = "Mainspring Trial, the Sundered Cogworks"
+region = "clockwork"
+map_type = "dungeon"
+level_band = {"min": 36, "max": 40}
+biome = "clockwork"
+tileset = "tileset_clockwork"
+size_tiles = {"w": 60, "h": 40}
+bgm = "bgm_clockwork"
+ambience = ["amb_gears"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [10, 30]}]
+portals = [{"id": "to_flywheel_vault", "kind": "door", "at": {"tile": [54, 12]}, "target_map": "map_196", "target_spawn": "main", "open_condition": "stage_objective_complete", "dead_end": true}]
+spawn_zones = [{"id": "sundered_cogworks_zone", "rect_tiles": {"x": 16, "y": 22, "w": 32, "h": 10}, "mobs": [{"mob": "mob_143", "count": 3}, {"mob": "mob_144", "count": 3}], "max_concurrent": 8}]
+npcs = []
+platform_brief = "Mainspring Trial stage 1 of 3 -- the PUZZLE (RAID.md §4 reach/quest_object), which\nteaches the signature: \"the beat\", a fixed clockwork cycle identical on every run.\nPressure plates must be reached in the order the escapement strikes them; the stage\nis learned, never out-statted. Cycle period is set in the content pass. Party-instanced per SPAWN §7.\n"
+flavor = "The outer cogworks, sundered long before any muster reached the Custodian's own gate."

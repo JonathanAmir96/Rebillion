@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_162"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Glimmerfrost Wisp"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 49
+size_class = "medium"
+stats = {"life": 10816, "power": 153, "armor": 294, "warding": 294, "precision": 196, "evasion": 4.5, "exp": 630}
+ai_profile = "kamikaze_burster"
+ai_params = {"aggro_radius": 6, "detonate_range": 1, "rush_speed_mult": 1.8}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "cast", "telegraph", "hit", "die"]
+animation_notes = {"idle": "Hovers in a slow, drifting bob, edges shimmering faintly.", "walk": "Drifts forward in an unhurried, weightless glide.", "jump": "A sudden upward flick, weightless and quick.", "fall": "Sinks slowly, drifting rather than dropping.", "attack": "Rushes forward and bursts apart in a spray of shrapnel.", "telegraph": "Freezes in place, rime racing outward as its light winds down to a hard point.", "cast": "Draws inward, pulling its glow tight before the rush begins.", "hit": "Scatters and reforms, edges flickering unevenly.", "die": "Dissolves outward into a thinning cloud of frost motes."}
+drop_table = "drop_mob_162"
+flavor = "A drifting mote of supercooled air that glitters prettily right up until it reaches you. It closes fast and bursts into a shrapnel of ice needles."

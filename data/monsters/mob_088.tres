@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_088"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Cinder Swarmling"
+tier = "normal"
+element = "fire"
+weak_to = ["frost"]
+resists = ["fire"]
+level = 26
+size_class = "medium"
+stats = {"life": 3364, "power": 84, "armor": 156, "warding": 156, "precision": 104, "evasion": 3.8, "exp": 276}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 9, "pack_max_size": 5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hovers as a loose knot of motes, sparks pulsing faintly in place.", "walk": "Drifts as a shifting cluster low over the ash, embers trailing behind.", "jump": "Puffs upward in a ragged burst, motes scattering and regrouping.", "fall": "Settles downward in a slow, drifting scatter.", "attack": "Surges forward as one knot and smothers the target in a quick swarming rush.", "hit": "Scatters apart in a spray of embers before knotting back together.", "die": "Unravels into a handful of drifting sparks that gutter out."}
+drop_table = "drop_mob_088"
+flavor = "A knot of living cinders that drifts the ash flats in twitching clouds, each mote too small to fear and never found alone. They settle on the skin and smoulder before you think to brush them off."

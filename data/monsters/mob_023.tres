@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_023"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Gravecap Lurker"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 13
+size_class = "medium"
+stats = {"life": 1024, "power": 45, "armor": 78, "warding": 78, "precision": 52, "evasion": 3.39, "exp": 112}
+ai_profile = "stationary_turret"
+ai_params = {"aggro_radius": 7, "attack_cooldown_s": 2.5, "windup_s": 0.6}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits rooted and fungal-still, its cap flexing faintly with each slow breath.", "walk": "Sways in place on its stalk, never actually leaving its rooted spot.", "jump": "Bulges upward briefly along its stalk without lifting free of the floor.", "fall": "Settles back down into its rooted crouch.", "attack": "Flexes its cap wide and coughs out a bursting cloud of spore.", "hit": "Shudders along its stalk, the cap contracting from the blow.", "die": "Crumples flat, its cap collapsing into rot."}
+drop_table = "drop_mob_023"
+flavor = "A shelf of pale deathcap fungus rooted in a cellar corpse, indistinguishable from rot until it flexes. It cannot move, but it coughs a burst of grave-spore at anything that lingers in its lane."

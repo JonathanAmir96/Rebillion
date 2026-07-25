@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_130"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Spark-Mote"
+tier = "normal"
+element = "arcane"
+weak_to = ["neutral"]
+resists = ["arcane"]
+level = 34
+size_class = "tiny"
+stats = {"life": 5476, "power": 108, "armor": 204, "warding": 204, "precision": 136, "evasion": 4.02, "exp": 392}
+ai_profile = "kamikaze_burster"
+ai_params = {"aggro_radius": 6, "detonate_range": 1, "rush_speed_mult": 1.9}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "cast", "telegraph", "hit", "die"]
+animation_notes = {"idle": "Hovers and bobs gently in place, a small mote of light pulsing.", "walk": "Drifts forward in an unsteady, weightless glide, trailing faint sparks.", "jump": "Bumps upward in a sudden weightless flicker.", "fall": "Sinks in a slow drifting spiral, its light guttering.", "attack": "Rushes the last stretch and bursts in a single flashing overload.", "telegraph": "Stops dead, arcing sparks whipping inward until the whole shell crackles.", "cast": "Gathers a bright coiling charge at its core before it lurches forward.", "hit": "Flinches into a jagged flicker, light stuttering before it settles.", "die": "Dims and drops from the air, its charge fizzling out unspent."}
+drop_table = "drop_mob_130"
+flavor = "A stray bead of the city's old arcane charge, drifting where a lamp-glyph once burned. It drifts toward warmth and bursts, discharging centuries of stored current at once."

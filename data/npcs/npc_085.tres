@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "npc_085"
+schema = "20_schemas/npc.schema.md"
+references = ["WORLD_PLAN", "MAP_INTERACTABLES", "ECONOMY", "PERSISTENCE", "MAP_CONNECTIONS"]
+name = "Deckwarden Halva"
+region = "frostpeak"
+map = "map_204"
+role = "pier_officer"
+services = ["longship"]
+dialog = {"greeting": "Frostwake sails on the tide, not your schedule. Pay the deckwarden and mind the rail.", "farewell": "Fair ice ahead. Don't lean over the side."}
+portrait = "portrait_npc_085"
+flavor = "Halva has crewed the far-isle longships since before Frosthaven had a name, and takes the fare from every soul who boards her deck."

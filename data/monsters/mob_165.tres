@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_165"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Frostquill Sentinel"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 51
+size_class = "medium"
+stats = {"life": 11664, "power": 159, "armor": 306, "warding": 306, "precision": 204, "evasion": 4.5, "exp": 664}
+ai_profile = "stationary_turret"
+ai_params = {"aggro_radius": 7, "attack_cooldown_s": 2.5, "windup_s": 0.6}
+animation_states = ["idle", "attack", "cast", "hit", "die"]
+animation_notes = {"idle": "Sits rooted and motionless, quills angling slowly to track nearby movement.", "attack": "Draws quills taut, then releases the full volley outward.", "cast": "Gathers a charge along its spine before the volley fires.", "hit": "Shudders along its full length, quills rattling.", "die": "Quills droop and the growth slumps in on itself."}
+drop_table = "drop_mob_165"
+flavor = "A rooted, spine-covered growth of blue ice that swivels to track and looses a volley of frozen quills. It never moves; it never has to."

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_058"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "The Last Loom Gate"
+region = "gloomwood"
+quest_type = "main"
+giver_npc = "npc_061"
+level_requirement = 28
+recommended_level = 28
+prereqs = ["quest_057"]
+steps = [{"type": "kill", "target": ["mob_083", "mob_084"], "count": 6}, {"type": "collect", "target": "item_etc_0080", "count": 5}, {"type": "reach", "target": "map_124", "zone": "broodloom_threshold", "requires_step": 2}]
+rewards = {"exp": 33014, "shards": 675}
+flavor = "The vault's last defenders guard the archway itself; past them lies the loom, and Mother Gloam."
+offer_text = "Prove yourself against the vault's last brood and stand at the archway's threshold. If you're steady enough, the loom will let you through."
+complete_text = "You're steady enough. Go -- the loom is hers to answer for now, not mine."

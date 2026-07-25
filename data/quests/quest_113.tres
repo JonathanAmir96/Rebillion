@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_113"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Hounds at the Threshold"
+region = "voidshore"
+quest_type = "main"
+giver_npc = "npc_118"
+level_requirement = 77
+recommended_level = 77
+steps = [{"type": "kill", "target": "mob_222", "count": 10}, {"type": "collect", "target": "item_etc_0173", "count": 5}]
+rewards = {"exp": 388735, "shards": 1770, "items": [{"id": "item_use_0017", "qty": 3}]}
+flavor = "The wraithtide hounds have massed at the Sunder Deeps' threshold, and Padrig won't clear anyone through until they scatter."
+offer_text = "No one walks into the Deeps past a hound pack that size. Break it, bring me their fangs, and the threshold's yours."
+complete_text = "Fangs enough for a season's count. The Deeps are yours to walk now -- mind every step of it."

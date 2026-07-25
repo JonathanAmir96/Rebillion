@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_045"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Banks Below the Tide"
+region = "tidewatch"
+quest_type = "side"
+giver_npc = "npc_053"
+level_requirement = 19
+recommended_level = 19
+steps = [{"type": "collect", "target": "item_etc_0060", "count": 6}]
+rewards = {"exp": 2006, "shards": 128}
+flavor = "Mirelle wants a fresh set of undertow-bank samples before she risks a deeper dive past the caves."
+offer_text = "Six samples off the undertow banks -- I want a baseline before I go looking for what's stirring the deep."
+complete_text = "Good, clean samples. Now I know what normal looks like down there, at least."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_028"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Sporeling Swarm"
+tier = "normal"
+element = "nature"
+weak_to = ["fire"]
+resists = ["nature"]
+level = 8
+size_class = "small"
+stats = {"life": 485, "power": 30, "armor": 48, "warding": 48, "precision": 32, "evasion": 3.2, "exp": 60}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 8, "pack_max_size": 5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Bobs and drifts as a loose cluster, individual caps rising and settling out of rhythm.", "walk": "Scuttles forward as a ragged knot, the cluster's edges lagging and bunching back together.", "jump": "The whole knot hops in a single ragged bounce, caps scattering apart mid-air.", "fall": "Drifts down loosely, the cluster re-knotting itself just before it lands.", "attack": "Lunges forward as one mass, caps butting in a short crowding shove.", "hit": "The knot flinches apart, caps scattering before drawing back together.", "die": "Pops apart cap by cap until the knot has nothing left holding it together."}
+drop_table = "drop_mob_028"
+flavor = "A drifting knot of ambulatory sporelings that pops loose from the hollow's rot-logs at a footfall. One is a puff of mold; a whole flush of them buries you in choking cap-dust."

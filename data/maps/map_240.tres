@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_240"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN", "SPAWN", "RAID"]
+name = "Deepfrost Vault, the Sundered Gate"
+region = "frostpeak"
+map_type = "dungeon"
+level_band = {"min": 50, "max": 55}
+biome = "frostpeak"
+tileset = "tileset_frostpeak"
+size_tiles = {"w": 60, "h": 40}
+bgm = "bgm_frostpeak"
+ambience = ["amb_wind"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [10, 30]}]
+portals = [{"id": "to_frozen_cistern", "kind": "door", "at": {"tile": [54, 12]}, "target_map": "map_241", "target_spawn": "main", "open_condition": "stage_objective_complete", "dead_end": true}]
+spawn_zones = [{"id": "sundered_gate_zone", "rect_tiles": {"x": 16, "y": 22, "w": 32, "h": 10}, "mobs": [{"mob": "mob_169", "count": 3}, {"mob": "mob_170", "count": 3}], "max_concurrent": 8}]
+npcs = []
+platform_brief = "Deepfrost stage 1 of 3 -- COLLECT-AND-DEPOSIT (RAID.md §4), which opens the signature\n\"the thaw\": embers carried from the outer fires to the gate braziers, melting the ice\nseal a stage at a time. An ember burns down while carried, so the route matters more\nthan the count. Brazier count and melt duration are set in the content pass. Party-instanced, SPAWN §7.\n"
+flavor = "The Deepfrost's outer gate, sundered by Skoldir's own coils long before any muster reached it."

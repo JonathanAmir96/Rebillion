@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_111"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Ruin Scuttler"
+tier = "normal"
+element = "neutral"
+level = 31
+size_class = "small"
+stats = {"life": 4624, "power": 99, "armor": 186, "warding": 186, "precision": 124, "evasion": 3.93, "exp": 347}
+ai_profile = "timid_grazer"
+ai_params = {"flee_radius": 5, "flee_speed_mult": 1.5, "corner_wait_s": 2}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hunkers low over the flagstones, claws working at the algae.", "walk": "Skitters sideways in short scrabbling bursts.", "jump": "A quick startled hop that barely clears the ground.", "fall": "Drops flat and skids, legs splaying for grip.", "attack": "Snaps one claw forward in a single defensive pinch.", "hit": "Flinches and pulls its legs in tight.", "die": "Curls its legs under its shell and goes still."}
+drop_table = "drop_mob_111"
+flavor = "A flat gray crab the size of a dinner plate, grazing the algae off sunken flagstones and skittering into the nearest crack at the first tremor of a footfall. It fights only when there is nowhere left to run."

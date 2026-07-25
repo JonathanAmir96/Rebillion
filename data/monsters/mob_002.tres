@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_002"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Meadow Leveret"
+tier = "normal"
+element = "neutral"
+level = 1
+size_class = "small"
+stats = {"life": 65, "power": 9, "armor": 6, "warding": 6, "precision": 4, "evasion": 3.0, "exp": 4}
+ai_profile = "timid_grazer"
+ai_params = {"flee_radius": 5, "flee_speed_mult": 1.5, "corner_wait_s": 2}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits tall with ears swiveling, dropping to nibble between glances.", "walk": "Quick low hops that stretch into a flat-out bolt, ears pinned.", "jump": "A long springing arc, hind legs kicked out behind.", "fall": "Legs splayed wide, ears streaming upward.", "attack": "Wheels and lashes out a panicked double-kick with both hind feet.", "hit": "Tumbles ears-over-tail and scrambles upright.", "die": "Folds mid-stride and skids to a stop, one ear still raised."}
+drop_table = "drop_mob_002"
+flavor = "A long-eared hare the color of dry hay, forever bolting for the nearest hedge. Cornering one is a novice's first lesson in cutting off an escape."

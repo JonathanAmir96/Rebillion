@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_169"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Stonejaw Gnawer"
+tier = "normal"
+element = "neutral"
+level = 54
+size_class = "medium"
+stats = {"life": 12996, "power": 168, "armor": 324, "warding": 324, "precision": 216, "evasion": 4.6, "exp": 715}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Squats at its burrow mouth, jaw working slowly side to side.", "walk": "Waddles a short loop before its burrow on thick, stumping legs.", "jump": "A short bracing hop, jaw already opening.", "fall": "Lands heavily, jaw snapping shut on landing.", "attack": "Clamps its jaw down in one crushing, grinding bite.", "hit": "Jaw locks and grinds, head barely moving.", "die": "Jaw finally slackens and it settles down over its burrow mouth."}
+drop_table = "drop_mob_169"
+flavor = "A squat, boulder-jawed beast that has chewed its burrow into the living rock and will die in its mouth before yielding it. Its bite folds iron."

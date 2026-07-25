@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_073"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Silkspitter"
+tier = "normal"
+element = "shadow"
+weak_to = ["fire"]
+resists = ["shadow"]
+level = 22
+size_class = "small"
+stats = {"life": 2500, "power": 72, "armor": 132, "warding": 132, "precision": 88, "evasion": 3.66, "exp": 222}
+ai_profile = "ranged_skirmisher"
+ai_params = {"preferred_range_min": 4, "preferred_range_max": 8, "attack_cooldown_s": 1.5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hangs low on splayed legs, its swollen gland pulsing with each slow breath.", "walk": "Backpedals in a careful sidelong scuttle, keeping its distance steady.", "jump": "A short hop to clear ground while never breaking its retreating rhythm.", "fall": "Drops with legs already braced to resume its wary backward creep.", "attack": "Rears its abdomen up and hurls a gobbet of clinging silk in a low arc.", "hit": "Recoils in a startled scuttle, gland twitching.", "die": "Sags flat, its swollen gland deflating slowly into the leaf-mold."}
+drop_table = "drop_mob_073"
+flavor = "A bloated spinner that hangs back and lobs gobbets of clinging silk from a swollen gland. It would rather glue you in place and let the pack close than face you itself."

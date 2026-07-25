@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_120"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Rimeguard Husk"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 36
+size_class = "medium"
+stats = {"life": 6084, "power": 114, "armor": 216, "warding": 216, "precision": 144, "evasion": 4.08, "exp": 422}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands rigid at its post, halberd grounded and still.", "walk": "Pivots and shifts within its stair in a stiff, mechanical patrol.", "jump": "A stiff-legged brace as it plants itself firmer.", "fall": "Drops back into its stance without breaking form.", "attack": "Swings its halberd through the same slow, certain arc.", "hit": "Staggers a half-step, then resets its stance.", "die": "Topples backward, halberd clattering from its grip."}
+drop_table = "drop_mob_120"
+flavor = "An armored corpse-soldier of the drowned garrison, frozen into its rusted plate and still standing its post at a flooded stair. It answers every intruder with the same slow, certain halberd-sweep it has practiced for centuries."

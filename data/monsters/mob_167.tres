@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_167"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Rimewrought Stalker"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 52
+size_class = "medium"
+stats = {"life": 12100, "power": 162, "armor": 312, "warding": 312, "precision": 208, "evasion": 4.6, "exp": 681}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 7, "charge_speed_mult": 2.7, "charge_recover_s": 2.4}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Crouches low with its rime coat rippling slightly, tail flicking once.", "walk": "Stalks forward in a slow, deliberate creep, weight held back.", "jump": "Gathers and springs in one low, coiled bound.", "fall": "Lands with all four limbs braced for an immediate lunge.", "attack": "Commits its full weight into a single frozen forward lunge.", "hit": "Flinches sideways, rime cracking and reforming over the wound.", "die": "Stiffens mid-stride and topples, the rime coat shattering as it falls."}
+drop_table = "drop_mob_167"
+flavor = "A lean predator sheathed in a living rime that grows back between kills. It stalks a beat, then commits its whole weight in a single frozen lunge."

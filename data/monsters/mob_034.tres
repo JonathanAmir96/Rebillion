@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_034"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Puffcap Burster"
+tier = "normal"
+element = "nature"
+weak_to = ["fire"]
+resists = ["nature"]
+level = 11
+size_class = "small"
+stats = {"life": 784, "power": 39, "armor": 66, "warding": 66, "precision": 44, "evasion": 3.3, "exp": 90}
+ai_profile = "kamikaze_burster"
+ai_params = {"aggro_radius": 6, "detonate_range": 1, "rush_speed_mult": 1.8}
+animation_states = ["idle", "walk", "jump", "fall", "telegraph", "attack", "hit", "die"]
+animation_notes = {"idle": "Sways gently on its root-legs, cap swelling and easing with each breath.", "walk": "Totters forward on stiff root-legs, cap wobbling with every step.", "jump": "A stiff single-legged hop, cap swaying wide overhead.", "fall": "Drops straight down, root-legs bracing stiffly on landing.", "attack": "Bursts outward in a single violent release, cap flying apart.", "hit": "Flinches and shrinks in on itself, cap wrinkling tight.", "die": "Deflates slowly, root-legs folding under the collapsing cap.", "telegraph": "Swells to full size and splits its cap wide open, straining at the seams."}
+drop_table = "drop_mob_034"
+flavor = "A swollen, gas-taut mushroom that has learned to walk on a knot of root-legs, hunting for something to pop against. It swells, splits its cap wide in warning, and bursts in a cloud of spores that were never meant to be breathed."

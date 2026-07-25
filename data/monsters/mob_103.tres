@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_103"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Cinderhulk"
+tier = "normal"
+element = "fire"
+weak_to = ["frost"]
+resists = ["fire"]
+level = 34
+size_class = "medium"
+stats = {"life": 5476, "power": 108, "armor": 204, "warding": 204, "precision": 136, "evasion": 4.0, "exp": 392}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 5, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands massive and still, banked coals along its limbs brightening with each slow breath.", "walk": "Trudges a short patrol loop in slow, ponderous steps.", "jump": "Hops with a short, heavy-footed jolt that shakes loose cinders.", "fall": "Comes down flat-footed with a deep, smoking thud.", "attack": "Swings one slab-like arm through in a slow, crushing backhand.", "hit": "Absorbs the blow with barely a stagger, coals flaring brighter.", "die": "Sinks slowly to its knees as its coals dim and go dark."}
+drop_table = "drop_mob_103"
+flavor = "A slab-limbed colossus of banked coals that stands watch over the deep vents nearest the ridge, glowing brighter as it wakes. Endurance is the whole of the fight; it simply does not tire."

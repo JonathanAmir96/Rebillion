@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_075"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN"]
+name = "Wick & Tallow Chandlery"
+region = "tidewatch"
+map_type = "interior"
+level_band = {"min": 14, "max": 14}
+biome = "tidewatch"
+tileset = "tileset_tidewatch"
+size_tiles = {"w": 32, "h": 18}
+bgm = "bgm_town_tidewatch"
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [16, 10]}]
+portals = [{"id": "to_port", "kind": "door", "at": {"tile": [16, 16]}, "target_map": "map_071", "target_spawn": "main", "dead_end": false}]
+npcs = ["npc_047"]
+platform_brief = "One flat room, no verticality -- a single-band interior reached by\nthe door back to the port quay.\n"
+flavor = "Coiled rope, tar, oil, and ship's candles stacked to the rafters -- everything a longship needs before sailing."

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_202"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "SKILL_SYSTEM", "SKILL_EFFECTS", "LEVELING"]
+name = "Prismwing Harrier"
+tier = "elite"
+element = "arcane"
+weak_to = ["shadow"]
+resists = ["arcane"]
+level = 67
+size_class = "medium"
+stats = {"life": 117600, "power": 311, "armor": 523, "warding": 523, "precision": 295, "evasion": 7.01, "exp": 4730}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 5, "swoop_speed_mult": 2.4, "climb_recover_s": 2.6}
+abilities = [{"id": "prism_dive", "name": "Prism Dive", "targeting": "line", "cooldown": 5.0, "telegraph_s": 1.0, "animation_note": "It gathers light along both wings until they blaze into a single lance, then dives that lance straight down the line, piercing anything in its path.", "effects": [{"op": "deal_damage", "element": "arcane", "mult": 2.1}, {"op": "apply_status", "status": "blind", "chance": 0.5, "dur": 4}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Hovers motionless, faceted wings throwing scattered light in every direction.", "walk": "Glides a steady patrol lane, wings catching and bending the haze.", "jump": "Tips forward off its glide into a sudden rising arc.", "fall": "Drops into a brief controlled stall before leveling out.", "attack": "Folds its wings and dives in a piercing lance of refracted light.", "hit": "Scatters into a burst of broken light before reassembling.", "die": "Shatters mid-air and its facets rain down, going dark.", "telegraph": "Gathers light along both wings until they blaze into a single point.", "spawn": "Refracts into being out of the haze, wings flaring bright."}
+drop_table = "drop_mob_202"
+flavor = "A crystalline harrier that dives in a lance of refracted light; the arcane glare that trails it pierces any veil and sears the eyes of the veiled."

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_040"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Bramblewing Harrier"
+tier = "normal"
+element = "neutral"
+level = 14
+size_class = "small"
+stats = {"life": 1156, "power": 48, "armor": 84, "warding": 84, "precision": 56, "evasion": 3.4, "exp": 124}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 5, "swoop_speed_mult": 2.2, "climb_recover_s": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Perches on an unseen updraft, wings held stiff and barely flexing.", "walk": "Cuts a steady patrolling circle high above, wingbeats broad and even.", "jump": "Tucks its wings and tips into a sharp, near-vertical stoop.", "fall": "Drops talons-first through the last stretch of its dive.", "attack": "Rakes through with both talons extended in a single raking pass.", "hit": "Breaks stride mid-air, wings flaring wide to catch itself.", "die": "Its wings crumple and it spirals down without any lift left."}
+drop_table = "drop_mob_040"
+flavor = "A gray-barred hunting bird that nests in the bramble-choked crowns and owns the air above the trail. It falls out of the canopy in a talon-first stoop, rakes once, and beats back up before you can bring a weapon round."

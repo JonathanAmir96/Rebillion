@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_065"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Harriers of the Vent Mouths"
+region = "ashfall"
+quest_type = "side"
+giver_npc = "npc_068"
+level_requirement = 30
+recommended_level = 30
+steps = [{"type": "kill", "target": "mob_096", "count": 8}, {"type": "collect", "target": "item_etc_0089", "count": 5}]
+rewards = {"exp": 9277, "shards": 192, "items": [{"id": "item_use_0015", "qty": 2}]}
+flavor = "Ashwing harriers wheel low over the vent mouths looking for anything the heat's already weakened, and Tolvic would rather they weren't watching his camp."
+offer_text = "Harriers have been circling closer every week. Thin the flock and bring me their pinions -- proof enough for my reports."
+complete_text = "That'll quiet the sky for a while. The vents are yours to brave from here, if you're fool enough."

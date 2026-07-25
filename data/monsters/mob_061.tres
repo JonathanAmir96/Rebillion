@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_061"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Reef Stalker"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 20
+size_class = "medium"
+stats = {"life": 2115, "power": 66, "armor": 120, "warding": 120, "precision": 80, "evasion": 3.6, "exp": 196}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 8, "charge_speed_mult": 3.0, "charge_recover_s": 2.3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hangs motionless at the kelp margin, fins working in slow, watchful sculls.", "walk": "Glides forward in a low, silent stalking prowl.", "jump": "A short powerful thrust that carries it clear over an obstacle.", "fall": "Angles down in a tight, controlled dive.", "attack": "Explodes forward in a straight, blistering run, jaws snapping at the end.", "hit": "Veers off its line with a sharp full-body flinch.", "die": "Goes rigid mid-glide, then rolls belly-up and drifts still."}
+drop_table = "drop_mob_061"
+flavor = "A sleek, silver reef-hunter that shadows the kelp margins and commits to a strike with terrifying speed. Sidestep the run and it overshoots, gills flaring, cold and furious."

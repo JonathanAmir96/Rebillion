@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_080"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Rustfall Culling"
+region = "clockwork"
+quest_type = "side"
+giver_npc = "npc_078"
+level_requirement = 35
+recommended_level = 35
+steps = [{"type": "kill", "target": "mob_131", "count": 8}]
+rewards = {"exp": 14131, "shards": 224}
+flavor = "The Sunken Cogyard pack has grown too bold, working its way toward the terrace line proper."
+offer_text = "Thin the cogyard pack before they start climbing toward the gate. I'll pay for the trouble."
+complete_text = "Quieter cogyard, fuller ledger. Good work -- keep pushing west when you're ready."

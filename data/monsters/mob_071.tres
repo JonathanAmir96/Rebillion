@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_071"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Fenmurk Newt"
+tier = "normal"
+element = "neutral"
+level = 21
+size_class = "small"
+stats = {"life": 2304, "power": 69, "armor": 126, "warding": 126, "precision": 84, "evasion": 3.63, "exp": 209}
+ai_profile = "passive_wanderer"
+ai_params = {"wander_radius": 6, "flee_duration_s": 4}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Floats low and still at the water's edge, throat pulsing in a slow rhythm.", "walk": "Noses forward in an aimless, low-slung waddle, oblivious to almost everything around it.", "jump": "A clumsy, flat-footed hop that barely lifts it off the mud.", "fall": "Drops without any attempt to right itself, legs splayed loose.", "attack": "A single feeble snap of the jaw, thrown only when there is nowhere left to flee.", "hit": "Flinches with a full-body shudder and a startled backward scoot.", "die": "Rolls onto its side, legs curling slowly inward as it stills."}
+drop_table = "drop_mob_071"
+flavor = "A dull gray amphibian that noses through the standing water for grubs, blind to almost everything. It fights only when cornered, and badly."

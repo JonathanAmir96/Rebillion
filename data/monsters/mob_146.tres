@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_146"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING", "SKILL_SYSTEM", "SKILL_EFFECTS"]
+name = "Runewarden Sentinel"
+tier = "elite"
+element = "arcane"
+weak_to = ["neutral"]
+resists = ["arcane"]
+level = 40
+size_class = "large"
+stats = {"life": 44376, "power": 189, "spellpower": 189, "armor": 312, "warding": 312, "precision": 176, "evasion": 6.2, "exp": 2420}
+ai_profile = "ranged_skirmisher"
+ai_params = {"preferred_range_min": 5, "preferred_range_max": 10, "attack_cooldown_s": 1.4}
+abilities = [{"id": "glyph_lance", "name": "Glyph Lance", "targeting": {"shape": "projectile", "speed": 13, "range": 14, "pierce": 1, "impact_radius": 1}, "cooldown": 4.0, "telegraph_s": 0.9, "animation_note": "Ring locks and a single glyph brightens before it streaks out in a piercing lance.", "effects": [{"op": "deal_damage", "element": "arcane", "mult": 1.6, "scaling": "spellpower"}]}, {"id": "warding_hex", "name": "Warding Hex", "targeting": {"shape": "aoe_circle", "radius": 4, "origin": "self"}, "cooldown": 13.0, "telegraph_s": 1.4, "animation_note": "Its whole ring flares outward and holds, a dimming pulse spreading from its center.", "effects": [{"op": "apply_status", "status": "weaken", "chance": 0.7, "dur": 6}, {"op": "apply_status", "status": "blind", "chance": 0.5, "dur": 3}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "cast", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Stands tall with its ring of glyphs rotating slowly overhead.", "walk": "Glides backward in smooth measured retreats, ring turning as it watches.", "jump": "Lifts briefly on a short glyph-thrust to clear an obstacle.", "fall": "Settles down in a controlled drift, ring steadying beneath it.", "attack": "Snaps a glyph free from its ring and hurls it forward like a blade.", "cast": "Draws its whole ring inward, glyphs flaring bright before release.", "telegraph": "Ring of glyphs locks into a tight formation, light building at its center.", "hit": "Ring scatters wide for an instant before snapping back into formation.", "die": "Ring stops turning, glyphs dim one by one, and it folds to the floor.", "spawn": "Descends through the vault ceiling, ring of glyphs igniting as it settles."}
+drop_table = "drop_mob_146"
+flavor = "A tall warden-frame crowned with a rotating ring of live glyphs, built to hold the inner vaults against exactly your kind. It keeps its distance and lets the old wards do the work."

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_keeneye_026"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Armor Splitter"
+line = "keeneye"
+tier = "second"
+kind = "passive"
+targeting = "self"
+cost = {"essence": 0}
+cooldown = 0.0
+max_level = 10
+level_data = [{"level": 1, "effects": [{"op": "passive_stat_bonus", "stats": {"precision": 6}, "mode": "flat"}, {"op": "on_hit_proc", "trigger": "on_deal", "chance": 1.0, "condition": "target_has_sunder", "effect": {"op": "deal_damage", "element": "neutral", "mult": 0.3, "can_crit": true}, "icd": 1.0}]}, {"level": 4, "effects": [{"op": "passive_stat_bonus", "stats": {"precision": 10}, "mode": "flat"}, {"op": "on_hit_proc", "trigger": "on_deal", "chance": 1.0, "condition": "target_has_sunder", "effect": {"op": "deal_damage", "element": "neutral", "mult": 0.42, "can_crit": true}, "icd": 1.0}]}, {"level": 7, "effects": [{"op": "passive_stat_bonus", "stats": {"precision": 14}, "mode": "flat"}, {"op": "on_hit_proc", "trigger": "on_deal", "chance": 1.0, "condition": "target_has_sunder", "effect": {"op": "deal_damage", "element": "neutral", "mult": 0.54, "can_crit": true}, "icd": 1.0}]}, {"level": 10, "effects": [{"op": "passive_stat_bonus", "stats": {"precision": 18}, "mode": "flat"}, {"op": "on_hit_proc", "trigger": "on_deal", "chance": 1.0, "condition": "target_has_sunder", "effect": {"op": "deal_damage", "element": "neutral", "mult": 0.68, "can_crit": true}, "icd": 1.0}]}]
+flavor = "Find the seam, widen the seam, put the next bolt through the seam."

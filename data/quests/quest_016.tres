@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_016"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Outskirts Watch"
+region = "millbrook"
+quest_type = "side"
+giver_npc = "npc_018"
+level_requirement = 9
+recommended_level = 9
+steps = [{"type": "kill", "target": "mob_014", "count": 8}]
+rewards = {"exp": 504, "shards": 68}
+flavor = "Alders keeps a standing watch on the roads out of Millbrook, and the west outskirts have been busier than he'd like."
+offer_text = "Clear the outskirts pack for me. I'd rather my watch reports stay boring."
+complete_text = "Quiet roads. That's exactly the kind of report I like filing."

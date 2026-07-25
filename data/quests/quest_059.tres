@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_059"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS", "JOBS"]
+name = "The Bulwark's Vow"
+region = "ashfall"
+quest_type = "main"
+giver_npc = "npc_062"
+level_requirement = 8
+recommended_level = 8
+steps = [{"type": "reach", "target": "map_126", "zone": "shield_rack", "count": 1}]
+rewards = {"exp": 1032, "shards": 225, "items": [{"id": "item_use_0001", "qty": 3}]}
+flavor = "Every novice who takes the coach this far is making the boldest trip of the pilgrimage, and Master Bram never lets one forget it."
+offer_text = "You came all this way on a novice's legs -- that already says something. Stand at the rack and swear the vow; I'll see you sworn a Bulwark."
+complete_text = "Said and meant. Wear that shield like it's already saved you once -- it will, soon enough."

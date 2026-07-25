@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_185"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Voidmoth"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 57
+size_class = "medium"
+stats = {"life": 14400, "power": 177, "armor": 342, "warding": 342, "precision": 228, "evasion": 4.71, "exp": 767}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 4, "swoop_speed_mult": 2.2, "aggro_radius": 8}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hangs in the haze with wings folded slow and heavy, barely stirring.", "walk": "Beats a wide, silent wingbeat as it patrols the air lane above the fight.", "jump": "Kicks off in a sudden upward wing-snap.", "fall": "Drops into a loose stall before catching itself on open wings.", "attack": "Folds its wings and stoops into a fast diving strike.", "hit": "Staggers mid-air, wings flaring wide to catch itself.", "die": "Goes rigid and drops out of the air like a snuffed light."}
+drop_table = "drop_mob_185"
+flavor = "A moth the size of a shield, its wings cut from the torn dark between the shards. It eats the light off your lantern before it eats you."

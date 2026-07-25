@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_002"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "The Elder's Charge"
+region = "emberfoot"
+quest_type = "main"
+giver_npc = "npc_004"
+level_requirement = 2
+recommended_level = 2
+prereqs = ["quest_001"]
+steps = [{"type": "kill", "target": "mob_002", "count": 6}, {"type": "collect", "target": "item_etc_0001", "count": 4}]
+rewards = {"exp": 68, "shards": 90}
+flavor = "The Elder wants proof a novice can both fight and carry their weight home."
+offer_text = "Thin the pests past the lower reach, and bring me back what's left of the kiln-ash on their hides."
+complete_text = "Good. You listen and you follow through. Not every novice manages both."

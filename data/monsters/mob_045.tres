@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_045"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING", "SKILL_SYSTEM", "SKILL_EFFECTS"]
+name = "Mirewarden Elder"
+tier = "elite"
+element = "nature"
+weak_to = ["fire"]
+resists = ["nature"]
+level = 15
+size_class = "large"
+stats = {"life": 7770, "power": 77, "spellpower": 77, "armor": 100, "warding": 134, "precision": 66, "evasion": 5.5, "exp": 675}
+ai_profile = "support_caller"
+ai_params = {"support_radius": 6, "cast_cooldown_s": 6, "retreat_range": 6}
+abilities = [{"id": "grove_ward", "name": "Grove Ward", "targeting": {"shape": "aoe_circle", "radius": 5, "origin": "self"}, "cooldown": 12.0, "telegraph_s": 1.3, "animation_note": "Plants both root-arms into the earth and bows low, then a ring of vigor washes outward over its kin.", "effects": [{"op": "apply_status", "status": "empower", "chance": 1.0, "dur": 8}, {"op": "apply_status", "status": "regen", "chance": 1.0, "dur": 10}]}, {"id": "venom_bloom", "name": "Venom Bloom", "targeting": {"shape": "aoe_circle", "radius": 3, "origin": "self"}, "cooldown": 8.0, "telegraph_s": 1.1, "animation_note": "Draws its moss-beard in tight and hunches low before blooming outward in a spore-cloud burst.", "effects": [{"op": "deal_damage", "element": "nature", "mult": 1.2}, {"op": "apply_status", "status": "poison", "chance": 0.8, "dur": 10, "stacks": 2}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "cast", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Stands hunched and rooted-looking, moss-beard swaying without any wind to stir it.", "walk": "Shuffles slowly on root-thick legs, leaning as if under an unseen weight.", "jump": "A stiff, effortful hop that barely clears the ground.", "fall": "Settles down heavily onto braced, root-like legs.", "attack": "Swipes a single slow root-arm in a defensive backhand.", "cast": "Raises both root-arms and draws them together above its bowed head.", "hit": "Sways and hunches further, root-arms drawing in close.", "die": "Folds down into itself, root-arms settling last against the ground.", "telegraph": "Draws itself up straight and spreads both root-arms wide before the cast releases.", "spawn": "Rises up out of the mire, moss-beard streaming with runoff."}
+drop_table = "drop_mob_045"
+flavor = "A moss-bearded elder of the mire, more root than limb, who would rather nurse its brood than notice you at all. Cross into its grove and it wreathes its kin in green vigor, then blooms a cloud of spores in your face and shuffles out of reach."

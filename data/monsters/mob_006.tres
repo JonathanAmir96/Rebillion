@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_006"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Emberfoot Prowler"
+tier = "normal"
+element = "neutral"
+level = 5
+size_class = "medium"
+stats = {"life": 255, "power": 21, "armor": 30, "warding": 30, "precision": 20, "evasion": 3.2, "exp": 32}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 6, "charge_speed_mult": 2.2, "charge_recover_s": 2.8}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Crouches low with shoulders rolling, tail-tip ticking.", "walk": "A silent flat-backed stalk that breaks into a full sprint.", "jump": "A flat pounce-arc, forepaws leading.", "fall": "Twists mid-air to land feet-first, back arched.", "attack": "Ends its rush in a paws-first slam and raking swipe.", "hit": "Rocks back onto its haunches with a spitting flinch.", "die": "Skids out of its stride and lies where it stops, one paw still stretched."}
+drop_table = "drop_mob_006"
+flavor = "A lean, soot-pawed lynx that stalks the warm scree and breaks into a headlong rush. Its charge is easy to read and easy to punish, once a novice trusts their feet."

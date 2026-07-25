@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_022"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Down Below"
+region = "millbrook"
+quest_type = "main"
+giver_npc = "npc_028"
+level_requirement = 13
+recommended_level = 13
+prereqs = ["quest_021"]
+steps = [{"type": "kill", "target": "mob_023", "count": 10}]
+rewards = {"exp": 3136, "shards": 345}
+flavor = "Ashe won't send anyone into the catacombs proper until they've proven they can handle the upper tunnels."
+offer_text = "Clear a path through the refuse tunnels first. I want to know the Herald's Hall is reachable before I let you past my post."
+complete_text = "Tunnels are clear. Straight on to the Herald's Hall, then -- and mind what's past it."

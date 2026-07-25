@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_003"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Spare Kindling"
+region = "emberfoot"
+quest_type = "side"
+giver_npc = "npc_002"
+level_requirement = 2
+recommended_level = 2
+steps = [{"type": "collect", "target": "item_etc_0002", "count": 5}]
+rewards = {"exp": 27, "shards": 24}
+flavor = "Tansy is always short on cure-stock, and the lower reach is thick with it."
+offer_text = "Bring me a handful of that pale kindling from the lower reach and I'll make it worth your trip."
+complete_text = "That'll cure a whole rack of leathers. My thanks."

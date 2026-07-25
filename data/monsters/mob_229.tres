@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_229"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING", "SKILL_SYSTEM", "SKILL_EFFECTS"]
+name = "Eclipsewright"
+tier = "elite"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 79
+size_class = "large"
+stats = {"life": 161376, "power": 365, "spellpower": 365, "armor": 616, "warding": 616, "precision": 348, "evasion": 7.37, "exp": 5860}
+ai_profile = "ranged_skirmisher"
+ai_params = {"preferred_range_min": 6, "preferred_range_max": 11, "attack_cooldown_s": 1.8}
+abilities = [{"id": "shadow_lance", "name": "Shadow Lance", "targeting": {"shape": "projectile", "speed": 16, "range": 14, "pierce": 2, "gravity": false}, "cooldown": 6.0, "telegraph_s": 0.8, "animation_note": "A single sigil burns bright at its fingertip before the lance streaks out and punches through anything in its path.", "effects": [{"op": "deal_damage", "element": "shadow", "mult": 1.8, "scaling": "spellpower"}]}, {"id": "gloom_hex", "name": "Gloom Hex", "targeting": {"shape": "aoe_circle", "radius": 3, "origin": "reticle", "reticle_range": 10}, "cooldown": 11.0, "telegraph_s": 1.2, "animation_note": "It traces a slow circle over the reticle zone, marking the ground with a dark sigil before the hex settles over it.", "effects": [{"op": "apply_status", "status": "weaken", "chance": 0.8, "dur": 6}, {"op": "apply_status", "status": "blind", "chance": 0.5, "dur": 4}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "cast", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Hovers in place, gaunt hands tracing slow sigils in the dark air.", "walk": "Drifts backward at a measured pace, robes unraveling like smoke.", "jump": "A short floating hop to clear ground while holding its range.", "fall": "Settles down without hurry, sigils still trailing from its fingers.", "attack": "Lashes out with a single sigil-slash when something closes the distance.", "cast": "Scribes a jagged sigil in the air that resolves into a lance of dark.", "telegraph": "Both hands rise and a sigil hangs burning in the air before it fires.", "hit": "Flickers and reels, its half-formed sigils scattering.", "die": "Unravels into scraps of torn sigil-light that fade into the dark.", "spawn": "Coalesces out of drifting shadow, sigils sparking to life around it."}
+drop_table = "drop_mob_229"
+flavor = "A gaunt sorcerer-shade that scribes the torn sky into lances of dark and unravels the sight of any who close the gap."

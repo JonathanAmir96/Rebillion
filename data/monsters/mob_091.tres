@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_091"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Cinder Adder"
+tier = "normal"
+element = "fire"
+weak_to = ["frost"]
+resists = ["fire"]
+level = 27
+size_class = "medium"
+stats = {"life": 3600, "power": 87, "armor": 162, "warding": 162, "precision": 108, "evasion": 3.8, "exp": 290}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Lies coiled and motionless, barely a ripple across the loose ash.", "walk": "Slides forward in a low, silent S-curve through the ash.", "jump": "Coils and springs into a short, sudden lunge.", "fall": "Lands in a loose coil, tongue flicking to test the air.", "attack": "Strikes out in a single fast, low lunging bite.", "hit": "Recoils into a tighter coil, hissing.", "die": "Uncoils and goes limp, stretched flat across the ash."}
+drop_table = "drop_mob_091"
+flavor = "A coal-black serpent that lies half-buried in warm ash until a boot comes near. Its bite leaves a welt that keeps on burning long after the fang is gone."

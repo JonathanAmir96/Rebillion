@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_078"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "The Last Door of a Drowned Kingdom"
+region = "sunken"
+quest_type = "main"
+giver_npc = "npc_075"
+level_requirement = 38
+recommended_level = 38
+prereqs = ["quest_076", "quest_077"]
+steps = [{"type": "kill", "target": "mob_128", "count": 1}]
+rewards = {"exp": 71030, "shards": 900}
+flavor = "Past the vault threshold, the Drowned Warden still keeps a door no living kingdom remembers needing kept."
+offer_text = "You've proven yourself to the archive and the guard both. The door's through there. Whatever's behind it, it's yours to face now."
+complete_text = "The Warden's watch is finally over. Sunken Depths owes you a debt it can't pay in shards alone."

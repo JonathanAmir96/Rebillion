@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_191"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Gloomdrift Shade"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 62
+size_class = "medium"
+stats = {"life": 16900, "power": 192, "armor": 372, "warding": 372, "precision": 248, "evasion": 4.86, "exp": 855}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 2}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hangs flat and motionless against a shadowed surface, barely a silhouette.", "walk": "Glides forward in a low, silent drift once it breaks cover.", "jump": "Stretches upward into a thin dark column to cross a gap.", "fall": "Pours downward and re-flattens against the nearest surface.", "attack": "Lunges out of stillness and wraps around its target in one grasping surge.", "hit": "Recoils into a ragged, smoke-like tear.", "die": "Unravels into thinning wisps that scatter on the haze."}
+drop_table = "drop_mob_191"
+flavor = "A smear of the shore's darkest mist that hangs motionless against a shadowed cliff until you pass, then wears your own shadow to strike."

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_204"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "SKILL_SYSTEM", "SKILL_EFFECTS", "LEVELING"]
+name = "Umbral Devourer"
+tier = "elite"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 69
+size_class = "large"
+stats = {"life": 124416, "power": 320, "armor": 538, "warding": 538, "precision": 304, "evasion": 7.07, "exp": 4915}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 3, "leash_radius": 4, "aggro_vertical_band": 2}
+abilities = [{"id": "umbral_rend", "name": "Umbral Rend", "targeting": "melee_arc", "cooldown": 5.0, "telegraph_s": 0.9, "animation_note": "The maw splits wide and hangs open a beat before tearing through in a wide silencing rake.", "effects": [{"op": "deal_damage", "element": "shadow", "mult": 2.2}, {"op": "apply_status", "status": "silence", "chance": 0.5, "dur": 3}]}, {"id": "shroud", "name": "Shroud", "targeting": "self", "cooldown": 14.0, "telegraph_s": 1.0, "animation_note": "It folds its bulk inward and dims to near-nothing, the void thickening around it until it is barely a shape at all.", "effects": [{"op": "apply_status", "status": "veil", "chance": 1.0, "dur": 6}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Sits hunched and near-invisible, a maw of dark barely stirring against the void.", "walk": "Slides forward in a slow, viscous crawl once revealed.", "jump": "Hauls itself across a gap in one heavy, lurching pull.", "fall": "Drops in a loose collapsing mass, reforming on landing.", "attack": "Rends forward in a wide, tearing swipe of its maw.", "hit": "Recoils and draws its bulk inward.", "die": "Collapses into a spreading stain that thins and vanishes.", "telegraph": "Splits open into a wide, waiting maw a beat before it strikes.", "spawn": "Rises up out of the void as a gathering knot of dark."}
+drop_table = "drop_mob_204"
+flavor = "A maw of congealed void that shrouds itself in stealth and waits, rending anything that stumbles onto it into silence. Only arcane light pierces its shroud."

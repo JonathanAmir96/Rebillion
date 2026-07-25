@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_008"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Down into the Kiln"
+region = "emberfoot"
+quest_type = "main"
+giver_npc = "npc_007"
+level_requirement = 6
+recommended_level = 6
+prereqs = ["quest_006"]
+steps = [{"type": "kill", "target": "mob_006", "count": 10}, {"type": "talk", "target": "npc_010", "requires_step": 1}]
+rewards = {"exp": 549, "shards": 180, "items": [{"id": "item_use_0011", "qty": 2}]}
+flavor = "Doss won't wave anyone down into the tunnels without the Marshal's say-so."
+offer_text = "Clear the verge one last time, then find the Marshal at the tunnel mouth. He'll want a word before he lets you through."
+complete_text = "The Marshal's satisfied. That's rarer than you'd think."

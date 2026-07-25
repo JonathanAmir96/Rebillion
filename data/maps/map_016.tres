@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_016"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN"]
+name = "The Kiln Heart"
+region = "emberfoot"
+map_type = "arena"
+level_band = {"min": 8, "max": 8}
+biome = "emberfoot"
+tileset = "tileset_emberfoot"
+size_tiles = {"w": 70, "h": 30}
+bgm = "bgm_boss_emberfoot"
+ambience = ["amb_ember_glow"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [10, 24]}]
+portals = [{"id": "to_furnace_depths", "kind": "door", "at": {"tile": [4, 24]}, "target_map": "map_013", "target_spawn": "main", "dead_end": false}]
+arena_config = {"boss_mob_id": "mob_012", "gate": {"type": "open"}, "hazards": [{"tier": "standard", "rect_tiles": {"x": 30, "y": 26, "w": 12, "h": 4}}]}
+platform_brief = "A single wide chamber around the old kiln bed, mostly one band with a low\n2-tile-rise lip circling the coal pit (single running jump, MAP_TRAVERSAL §1.1).\nThe coal-pit hazard sits centered, giving Cindermaw's charges room to telegraph.\n"
+flavor = "The old kiln's heart, still banked hot after all these years. Cindermaw wakes the moment anyone steps past the last door."

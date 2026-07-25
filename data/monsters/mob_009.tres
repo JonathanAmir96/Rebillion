@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_009"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Warmstone Warden"
+tier = "normal"
+element = "neutral"
+level = 7
+size_class = "medium"
+stats = {"life": 400, "power": 27, "armor": 42, "warding": 42, "precision": 28, "evasion": 3.2, "exp": 50}
+ai_profile = "support_caller"
+ai_params = {"support_radius": 6, "cast_cooldown_s": 6, "retreat_range": 6}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands planted, carved seams brightening and dimming with its slow hum.", "walk": "Rocks forward on alternating corners of its base, grinding as it goes.", "jump": "A grinding heave that barely clears the ground.", "fall": "Drops like the stone it is, landing with a squat thud.", "attack": "Shoves forward with its whole mass in one slow headlong butt.", "hit": "Chips visibly, the hum stuttering as it rocks back.", "die": "Splits along its seams and slumps into a pile of warm rubble."}
+drop_table = "drop_mob_009"
+flavor = "A squat stone-idol given a slow half-life by the isle's warmth, humming a rote that heartens the beasts around it. Novices learn to break it first, or fight everything else twice."

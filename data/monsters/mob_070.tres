@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_070"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Veilspinner Broodling"
+tier = "normal"
+element = "shadow"
+weak_to = ["fire"]
+resists = ["shadow"]
+level = 21
+size_class = "tiny"
+stats = {"life": 2304, "power": 69, "armor": 126, "warding": 126, "precision": 84, "evasion": 3.63, "exp": 209}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 9, "pack_max_size": 5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits low on splayed legs, antennae twitching toward the faintest vibration.", "walk": "Skitters forward in short, darting bursts, never quite moving in a straight line.", "jump": "A quick, twitchy hop that carries its whole tiny frame in one bound.", "fall": "Tumbles down loosely, legs already scrabbling before it touches ground.", "attack": "A fast, snapping bite thrown from a dead run with no wind-up at all.", "hit": "Jerks sideways in a full-body flinch, legs curling tight.", "die": "Curls into a tight knot and goes still."}
+drop_table = "drop_mob_070"
+flavor = "A skittering hatchling no bigger than a hand, harmless until the web-song of its kin answers. One is a nuisance; a whole clutch pouring from the dark is the wood's warning."

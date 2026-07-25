@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_043"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Elder Mossgorger"
+tier = "normal"
+element = "nature"
+weak_to = ["fire"]
+resists = ["nature"]
+level = 16
+size_class = "large"
+stats = {"life": 1444, "power": 54, "armor": 116, "warding": 76, "precision": 64, "evasion": 3.5, "exp": 147}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands planted and massive, moss-draped flanks barely stirring.", "walk": "Plods in a slow, deliberate lumber, each footfall landing heavy.", "jump": "A short, ponderous hop that shakes loose trailing moss.", "fall": "Comes down in a single heavy, settling thud.", "attack": "Swings its great bulk forward in one slow, crushing shove.", "hit": "Absorbs the blow with barely a shudder through its mossy hide.", "die": "Sinks down by degrees, its great bulk finally coming to rest."}
+drop_table = "drop_mob_043"
+flavor = "The oldest browser in Verdant Hollow, a moss-shagged bulk the size of a cart that has cropped the deep glades since before Mossmere had a name. It moves seldom and slow, but it plants itself in the last gap before the Sovereign's grove and lets nothing soft go by."

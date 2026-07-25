@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_044"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Foghorn Cull"
+region = "tidewatch"
+quest_type = "side"
+giver_npc = "npc_050"
+level_requirement = 19
+recommended_level = 19
+prereqs = ["quest_042"]
+steps = [{"type": "kill", "target": "mob_058", "count": 10}]
+rewards = {"exp": 4011, "shards": 128}
+flavor = "The icewater wisps drifting over the shoals have grown bold enough to pelt the watch patrols with ice splinters on sight."
+offer_text = "Ten of the wisps, popped before they can pelt another patrol -- they've taken to hurling ice at anyone who gets close."
+complete_text = "Quieter skies over the shoals already. My patrols thank you, even if they won't say it themselves."

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_014"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Ledger and Line"
+region = "millbrook"
+quest_type = "side"
+giver_npc = "npc_014"
+level_requirement = 9
+recommended_level = 9
+steps = [{"type": "collect", "target": "item_etc_0017", "count": 5}]
+rewards = {"exp": 504, "shards": 68}
+flavor = "Ferris says the harbor's ledger won't balance until someone accounts for what the dock rats have been dragging off."
+offer_text = "Bring back what they've been hoarding and I'll square the books -- and pay you for the trouble."
+complete_text = "Straight tally at last. Ferris hates an open column more than he hates rats."

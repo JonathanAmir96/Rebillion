@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_001"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "First Embers"
+region = "emberfoot"
+quest_type = "main"
+giver_npc = "npc_003"
+level_requirement = 1
+recommended_level = 1
+steps = [{"type": "talk", "target": "npc_001", "count": 1}, {"type": "kill", "target": "mob_001", "count": 5}]
+rewards = {"exp": 22, "shards": 75, "items": [{"id": "item_use_0001", "qty": 3}]}
+flavor = "Every novice starts the same way: a warm bed, a friendly face, and a first taste of the fields."
+offer_text = "Go say hello to Perrin at the inn, then clear a few of the cinder-pests out past the gate. Simple enough."
+complete_text = "Five down already? Good instincts. The fields only get warmer from here."

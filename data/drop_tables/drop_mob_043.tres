@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DropTableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/drop_table_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "drop_mob_043"
+schema = "20_schemas/drop_table.schema.md"
+references = ["DROPS", "ITEMS"]
+owner = "mob_043"
+rows = [{"ref": "shards", "chance": "guaranteed", "qty_min": 22, "qty_max": 32}, {"ref": "item_etc_0048", "chance": "common", "qty_min": 1, "qty_max": 2}, {"ref": "item_use_0002", "chance": "rare", "qty_min": 1, "qty_max": 1}]

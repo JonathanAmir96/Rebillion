@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_173"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING", "SKILL_SYSTEM", "SKILL_EFFECTS"]
+name = "Cragstorm Charger"
+tier = "elite"
+element = "neutral"
+level = 53
+size_class = "large"
+stats = {"life": 75264, "power": 248, "armor": 413, "warding": 413, "precision": 233, "evasion": 6.6, "exp": 3490}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 8, "charge_speed_mult": 3.0, "charge_recover_s": 2.6}
+abilities = [{"id": "avalanche_charge", "name": "Avalanche Charge", "targeting": "line", "cooldown": 9.0, "telegraph_s": 1.0, "animation_note": "Digs in and lowers its fused horn, holding the brace a beat before erupting into the ramming charge.", "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.8}, {"op": "knockback"}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Stands broad and still, breath steaming from flared nostrils.", "walk": "Plods forward with slow, deliberate, coach-sized strides.", "jump": "A heavy bracing hop before lowering into a charge stance.", "fall": "Lands with its full weight, horns already dropping.", "attack": "Drives its fused horn forward in a single, unstoppable ram.", "hit": "Barely staggers, shaking the impact off its horn.", "die": "Legs buckle mid-stride and it crashes down horn-first.", "telegraph": "Digs in its forelegs and lowers its fused horn, bracing for the charge.", "spawn": "Thunders into view and skids to a stop, horn lowering into line."}
+drop_table = "drop_mob_173"
+flavor = "A craghorn bull the size of a coach, its horns fused into a single ram of horn and ice. When it commits there is one safe place to be, and it is not in front of it."

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_059"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Urchin Roller"
+tier = "normal"
+element = "neutral"
+level = 19
+size_class = "small"
+stats = {"life": 1936, "power": 63, "armor": 114, "warding": 114, "precision": 76, "evasion": 3.57, "exp": 184}
+ai_profile = "kamikaze_burster"
+ai_params = {"aggro_radius": 6, "detonate_range": 1, "rush_speed_mult": 1.8}
+animation_states = ["idle", "walk", "jump", "fall", "telegraph", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits half-buried, quills lying flat against its rounded shell.", "walk": "Rolls forward in a slow, deliberate tumble, quills grazing the ground.", "jump": "Bounces up and over an obstacle mid-roll, quills flaring outward.", "fall": "Comes down still rolling, landing square on its curved shell.", "attack": "Cracks open in a sudden burst, quills driving outward in every direction.", "hit": "Jolts mid-roll, quills bristling tighter for an instant.", "die": "Stops rolling and settles, quills drooping loose against the shell.", "telegraph": "Bristles its quills wider and wider as it picks up rolling speed."}
+drop_table = "drop_mob_059"
+flavor = "A spiny tide-urchin that unmoors itself and rolls at a threat, quills bristling wider with every turn. It cracks itself open in a ring of barbs — one furious spend of a life."

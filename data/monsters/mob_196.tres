@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_196"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Runeflare Wisp"
+tier = "normal"
+element = "arcane"
+weak_to = ["shadow"]
+resists = ["arcane"]
+level = 66
+size_class = "small"
+stats = {"life": 19044, "power": 204, "armor": 396, "warding": 396, "precision": 264, "evasion": 4.98, "exp": 928}
+ai_profile = "kamikaze_burster"
+ai_params = {"aggro_radius": 6, "detonate_range": 1, "rush_speed_mult": 2.0}
+animation_states = ["idle", "walk", "jump", "fall", "telegraph", "attack", "hit", "die"]
+animation_notes = {"idle": "Pulses in place, its light swelling and receding like a held breath about to burst.", "walk": "Streaks forward in a bright, unwavering line toward its target.", "jump": "Crosses a gap in an unbroken burning arc.", "fall": "Tumbles through the air still trailing toward its target.", "attack": "Erupts in a searing flash that blinds everything close.", "hit": "Dims and staggers, its glow briefly guttering.", "die": "Collapses inward without releasing its charge, going dark all at once.", "telegraph": "Swells to a single overfull point, light climbing past what it can hold."}
+drop_table = "drop_mob_196"
+flavor = "A brighter, hungrier cousin of the glimmer wisps, so overfull of stolen light that its final flare can blind a whole ledge before it goes dark."

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_102"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Salvage Off the Second Shard"
+region = "arcane_reach"
+quest_type = "side"
+giver_npc = "npc_099"
+level_requirement = 54
+recommended_level = 54
+steps = [{"type": "collect", "target": "item_etc_0146", "count": 6}]
+rewards = {"exp": 51480, "shards": 336, "items": [{"id": "item_use_0017", "qty": 1}]}
+flavor = "Tass buys glass-clean salvage sight unseen, and the second shard field always turns up the cleanest cuts."
+offer_text = "Bring me whatever the glass-wisps are guarding out past the second shard. I pay fair for fair goods."
+complete_text = "Not a chip out of place. You've got an eye for salvage -- rare, out here."

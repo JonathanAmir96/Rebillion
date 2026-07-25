@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_223"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Abyssal Grasper"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 78
+size_class = "large"
+stats = {"life": 26244, "power": 240, "armor": 468, "warding": 468, "precision": 312, "evasion": 5.34, "exp": 1153}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Lies half-sunk and motionless in the surf, indistinguishable from wreckage.", "walk": "Drags itself forward on knotted limbs in a slow, waterlogged crawl.", "jump": "Heaves up out of the surf in one lurching burst.", "fall": "Slaps back down into the shallows in a loose, boneless sprawl.", "attack": "Snatches out with a tangle of limbs and hauls its catch under.", "hit": "Convulses and draws its limbs in tight against the impact.", "die": "Goes slack and sinks back beneath the surf without another twitch."}
+drop_table = "drop_mob_223"
+flavor = "A knot of drowned limbs half-sunk in the surf, motionless until a shadow falls across it, then all grip and drag."

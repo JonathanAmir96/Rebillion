@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "item_table_enhancement"
+schema = "20_schemas/item.schema.md"
+references = ["ITEMS", "ECONOMY", "ENHANCEMENT"]
+items = [{"id": "item_etc_0193", "name": "Emberstone I", "category": "etc", "rarity": "common", "req_level": 1, "price": {"sell": 200}, "source_hint": "emberfoot", "stack": 999, "flavor": "A dull red cinder that never cools, pulled warm from a kiln-hound's own hide."}, {"id": "item_etc_0194", "name": "Emberstone II", "category": "etc", "rarity": "uncommon", "req_level": 15, "price": {"sell": 500}, "source_hint": "verdant", "stack": 999, "flavor": "Moss-veined and faintly warm, as though it grew rather than formed."}, {"id": "item_etc_0195", "name": "Emberstone III", "category": "etc", "rarity": "rare", "req_level": 29, "price": {"sell": 1200}, "source_hint": "ashfall", "stack": 999, "flavor": "Ash-black and cracked through with a vein of steady orange heat."}, {"id": "item_etc_0196", "name": "Emberstone IV", "category": "etc", "rarity": "epic", "req_level": 43, "price": {"sell": 2500}, "source_hint": "frostpeak", "stack": 999, "flavor": "Cold to the eye and hot to the touch, as if the frost itself caught fire."}, {"id": "item_etc_0197", "name": "Emberstone V", "category": "etc", "rarity": "legendary", "req_level": 57, "price": {"sell": 5000}, "source_hint": "arcane_reach", "stack": 999, "flavor": "A shard of banked fire suspended in glass, humming faintly with dead sorcery."}]

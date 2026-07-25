@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_134"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Clockwork Ornithopter"
+tier = "normal"
+element = "arcane"
+weak_to = ["neutral"]
+resists = ["arcane"]
+level = 36
+size_class = "small"
+stats = {"life": 6084, "power": 114, "armor": 216, "warding": 216, "precision": 144, "evasion": 4.08, "exp": 422}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 4, "swoop_speed_mult": 2.1, "climb_recover_s": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hovers in place, rune-wings beating a slow, steady idle rhythm.", "walk": "Wings beat in a level cruising rhythm as it holds its patrol line overhead.", "jump": "Wings snap into a tighter, faster beat to gain sudden altitude.", "fall": "Wings fold briefly and it drops in a short, controlled stall.", "attack": "Folds its wings and stoops into a single ruled diving strike.", "hit": "Wings stutter and it tumbles off its line before righting itself.", "die": "Wings lock open and it spirals down in a slow, unpowered glide."}
+drop_table = "drop_mob_134"
+flavor = "A brass bird on rune-driven wings, still flying the survey routes of a mapmaker long dust. It winds up in a tight circle overhead, then folds and dives along a single ruled line."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_194"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Glyph Colossus"
+tier = "normal"
+element = "arcane"
+weak_to = ["neutral"]
+resists = ["arcane"]
+level = 65
+size_class = "large"
+stats = {"life": 18496, "power": 201, "armor": 390, "warding": 390, "precision": 260, "evasion": 4.95, "exp": 910}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 6, "leash_radius": 5, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands massive and still, runes along its plating pulsing in slow sequence.", "walk": "Stomps a short, ground-shaking patrol loop, plates grinding with each step.", "jump": "Heaves up and over a low gap with a heavy, deliberate lurch.", "fall": "Comes down flat-footed, the impact rippling through its plating.", "attack": "Swings one slab-like arm through in a slow, crushing arc.", "hit": "Absorbs the blow with a dull grinding shudder, runes flaring along the impact.", "die": "Locks rigid, runes going dark plate by plate, then topples."}
+drop_table = "drop_mob_194"
+flavor = "A slab-limbed giant of stacked rune-plate that holds a single crossing between two shards. Physical force cracks the glyphs that bind it; magic only feeds it."

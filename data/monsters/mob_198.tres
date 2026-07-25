@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_198"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Unmoored Warden"
+tier = "normal"
+element = "arcane"
+weak_to = ["neutral"]
+resists = ["arcane"]
+level = 68
+size_class = "large"
+stats = {"life": 20164, "power": 210, "armor": 408, "warding": 408, "precision": 272, "evasion": 5.04, "exp": 965}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 7, "charge_speed_mult": 2.7, "charge_recover_s": 2.3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hovers massive and still, its rune-plating drifting slightly out of alignment.", "walk": "Advances in a heavy, grinding drift before surging into a full charge.", "jump": "Crosses a gap mid-charge without breaking its line.", "fall": "Drops hard, rune-plating scattering sparks on impact.", "attack": "Rams forward in a full-body slam, plating flaring along the line of the charge.", "hit": "Shudders and a plate knocks loose, drifting free.", "die": "Comes apart plate by plate and settles into a drifting wreck."}
+drop_table = "drop_mob_198"
+flavor = "The last of the great wardens built to hold the archipelago in place, now torn loose and charging anything that nears the Anchor Vault. A grim rehearsal of what waits within."

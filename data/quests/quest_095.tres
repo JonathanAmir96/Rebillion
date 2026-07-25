@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_095"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Summit Trail Bounty"
+region = "frostpeak"
+quest_type = "side"
+giver_npc = "npc_093"
+level_requirement = 51
+recommended_level = 51
+steps = [{"type": "kill", "target": "mob_160", "count": 8}, {"type": "collect", "target": "item_etc_0136", "count": 5}]
+rewards = {"exp": 40763, "shards": 320}
+flavor = "The Summit Trail pack has taken to shadowing Wyrmcrag's own patrols."
+offer_text = "Our patrols keep losing ground to a pack working the summit trail. Cull them and bring back what they were guarding."
+complete_text = "The trail's clear again. The hold won't forget who cleared it."

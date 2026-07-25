@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_079"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Sign the Roster"
+region = "clockwork"
+quest_type = "main"
+giver_npc = "npc_078"
+level_requirement = 34
+recommended_level = 34
+steps = [{"type": "kill", "target": "mob_129", "count": 10}, {"type": "talk", "target": "npc_077", "count": 1, "requires_step": 1}]
+rewards = {"exp": 33587, "shards": 810}
+flavor = "The expedition roster wants every name accounted for before the gate opens wider. Voss won't sign in a stranger."
+offer_text = "Sign the roster properly and you're one of mine. Thin the east terrace first -- Yulla will vouch for you after."
+complete_text = "Yulla says you held the line. Welcome to the expedition -- the terraces are yours to work now."

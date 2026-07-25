@@ -71,7 +71,8 @@ and the `tower` shield class** — 84 IDs, the largest outstanding batch — plu
 | **Balance pass** | Economy/tonics/drops/capacity retune | ⬜ after E |
 | **Art pass** | PixelLab generation per runbook (compositing spike gate first) | ⬜ unblocked — 16 px tile scale + resolution laws locked |
 | **Backend coding pass** | Elixir/OTP server per the B-ladder; the four checklist flags are already ruled (`systemPatterns.md`), so this pass *implements* them rather than deciding them | ⬜ |
-| **Client coding pass** | Godot per ENGINEERING_STANDARDS + `CODING_PASS_BRIEF.md` M0–M7 | ⬜ next |
+| **Client coding pass — M0** | Godot project skeleton + data pipeline: 8 Resource classes, 5 autoloads, YAML→`.tres` converter, all content converting, `Database` loading at boot, validator gating CI, `push_error`-free boot, plus the #51 round-trip test | ✅ |
+| **Client coding pass — M1–M7** | Godot per ENGINEERING_STANDARDS + `CODING_PASS_BRIEF.md` §5. M1 is gated on the compositing spike (AB-002) | ⬜ next |
 | Live ops / autonomous maintenance | `70_integrations/OPERATIONS_RUNBOOK.md` (contracts landed, values TBD-by-owner) + `60_agents/AUTONOMOUS_MAINTENANCE.md` repair-loop wiring | ⬜ deferred to coding pass |
 
 ## What "done" means for the next milestones

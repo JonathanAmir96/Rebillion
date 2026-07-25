@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_159"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Icebound Acolyte"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 46
+size_class = "medium"
+stats = {"life": 9604, "power": 144, "armor": 276, "warding": 276, "precision": 184, "evasion": 4.4, "exp": 580}
+ai_profile = "support_caller"
+ai_params = {"support_radius": 6, "cast_cooldown_s": 6, "retreat_range": 6}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "cast", "hit", "die"]
+animation_notes = {"idle": "Stands hooded and still, hands folded before it in quiet prayer.", "walk": "Retreats in small careful steps, staying close to its kin.", "jump": "A short flinching hop, robes flaring.", "fall": "Lands with robes settling heavily around it.", "attack": "A weak, reluctant shove, thrown only when cornered.", "cast": "Raises both hands and traces a slow rite over a nearby ally.", "hit": "Stumbles and clutches its robes tighter.", "die": "Sinks to its knees, hood falling forward, and goes still."}
+drop_table = "drop_mob_159"
+flavor = "A hooded devotee of the summit-cold that hangs back and hardens its kin with a whispered rite. Alone it is nearly harmless; among a pack it is the reason the pack holds."

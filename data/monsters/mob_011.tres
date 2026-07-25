@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_011"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "SKILL_SYSTEM", "SKILL_EFFECTS", "LEVELING"]
+name = "Embermane Alpha"
+tier = "elite"
+element = "fire"
+weak_to = ["frost"]
+resists = ["fire"]
+level = 8
+size_class = "large"
+stats = {"life": 2910, "power": 45, "armor": 62, "warding": 62, "precision": 35, "evasion": 5.2, "exp": 300}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 7, "charge_speed_mult": 2.4, "charge_recover_s": 2.6}
+abilities = [{"id": "ember_charge", "name": "Ember Charge", "targeting": {"shape": "line", "length": 6, "width": 2}, "cooldown": 7.0, "telegraph_s": 1.2, "animation_note": "The dragged-paw ember line points straight down the charge lane before it commits.", "effects": [{"op": "deal_damage", "element": "fire", "mult": 1.5}, {"op": "apply_status", "status": "burn", "chance": 0.4, "dur": 5}]}, {"id": "cinder_burst", "name": "Cinder Burst", "targeting": {"shape": "aoe_circle", "radius": 3, "origin": "self"}, "cooldown": 10.0, "telegraph_s": 1.4, "animation_note": "Sits back on its haunches and shakes its whole mane once before the burst.", "effects": [{"op": "deal_damage", "element": "fire", "mult": 1.2}, {"op": "knockback", "distance": 2}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Paces a tight circle, smoldering mane flaring with each slow breath.", "walk": "A heavy wolfish lope, head low, loose cinders trailing off the mane.", "jump": "Bunches onto its haunches and springs long and flat, ears pinned.", "fall": "Drops with legs braced wide, mane streaming upward.", "attack": "A snapping lunge-bite that rakes one body length forward.", "hit": "Flinches sideways with a snarl, shaking sparks from its mane.", "die": "Buckles at the shoulders and collapses; the mane gutters out to smoke.", "telegraph": "Rears back and drags a forepaw, scoring an ember line along the ground.", "spawn": "Bounds in and lands stiff-legged, mane igniting as it snarls."}
+drop_table = "drop_mob_011"
+respawn_override = 120.0
+flavor = "A scarred pack-leader whose mane smolders when its blood is up, herding the field's lesser cinders by snarl and scent. It rakes a line of embers across the ground before it commits to the charge."
