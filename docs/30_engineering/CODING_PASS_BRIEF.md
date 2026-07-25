@@ -189,8 +189,10 @@ the slice goes wide:
 - **`save_version` migrations** (`10_systems/PERSISTENCE.md` §8, `ENGINEERING_STANDARDS.md`
   ES-005): **hits M6.** The framework's shape is fixed; write the version field and the v1→v1
   identity migration from the first save. That stub is cheaper than a format archaeology pass.
-- **`70_integrations/OPERATIONS_RUNBOOK.md`** is a first-milestone backend deliverable — it owns
-  APM and the budget-breach contract `docs/60_agents/AUTONOMOUS_MAINTENANCE.md` §2 consumes.
+- **`70_integrations/OPERATIONS_RUNBOOK.md`** owns APM and the budget-breach contract
+  `docs/60_agents/AUTONOMOUS_MAINTENANCE.md` §2 consumes. Its contracts are written; its
+  *values* are a first-milestone backend deliverable, because they are measured against a
+  running server rather than designed. Nothing in the client slice blocks on it.
 
 ## 7. Testing floor
 

@@ -203,8 +203,9 @@ owns that separately). Concretely:
 
 - **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
   appended here per CLAUDE.md Law 4.
-- **Resolved — operational telemetry is owned by a new `70_integrations/OPERATIONS_RUNBOOK.md`,
-  authored at the first backend milestone.** Nothing owned P95/P99 tick latency, query time,
+- **Resolved — operational telemetry is owned by `70_integrations/OPERATIONS_RUNBOOK.md`,
+  which has landed with its contracts fixed and its thresholds TBD-by-owner at the first backend
+  milestone.** Nothing owned P95/P99 tick latency, query time,
   throughput, CCU, pool saturation, memory growth, or alerting, while
   `docs/60_agents/AUTONOMOUS_MAINTENANCE.md` §2 already listed budget-breach alerts as a
   trigger source. It is a **separate doc, not a section here**: mixing player-behavior
@@ -212,8 +213,8 @@ owns that separately). Concretely:
   postures in one file, and this doc's §5 pseudonymization rules are meaningless for tick
   latency. Scope: the metric set and its budgets (sourced from `BACKEND_ARCHITECTURE.md`'s
   tick/latency numbers, not invented), alert thresholds and routing, dashboards, and the
-  on-call path. It owns AUTONOMOUS_MAINTENANCE §2's budget-breach contract; until it lands
-  that trigger class is disarmed, not fail-closed. The APM vendor is priced with the other
+  on-call path. It owns AUTONOMOUS_MAINTENANCE §2's budget-breach contract; until that contract
+  carries real thresholds the trigger class is disarmed, not fail-closed. The APM vendor is priced with the other
   hosting decisions (`70_integrations/BACKEND_ARCHITECTURE.md`).
 - **Resolved — raw retention is 90 days.** The §5 proposal is adopted as the launch value.
   It is long enough for a season-over-season balance read (30-day seasons,

@@ -34,8 +34,10 @@ Start here:
   `grill-report-2026-07-25.md`. The issues themselves are the spec; both files are working
   documents for that push, not rules of the tree
 - `docs/70_integrations/` — platform & pipeline design: backend, accounts/auth, telemetry,
-  build/distribution, PixelLab art-pass runbook, and the player-facing reference wiki
-  (`docs/70_integrations/WIKI_EXPORT.md`)
+  build/distribution, PixelLab art-pass runbook, the player-facing reference wiki
+  (`docs/70_integrations/WIKI_EXPORT.md`), and the operational failure-response surface —
+  APM budgets, anti-cheat response, kill-switches, GM tooling and the incident log
+  ([`OPERATIONS_RUNBOOK.md`](docs/70_integrations/OPERATIONS_RUNBOOK.md))
 - `tools/validate.py` — the
   batch validator, usage in `tools/README.md` (VALIDATION checks 1–6);
   `tools/md_graph.py` — the doc connectivity graph; `tools/wiki_gen.py` — static reference
