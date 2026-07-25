@@ -108,21 +108,40 @@ func _validate_references() -> void:
 				continue  # optional field, absent
 			if target.has(StringName(value)):
 				continue
-			_broken_reference(source, key, field, value)
+			_drop_row(source, key, field, value)
 	for key: StringName in _maps.keys():
-		for portal: Dictionary in _maps[key].portals:
+		# The referencing *row* for a portal is the portal, not the map that holds it
+		# (ES-008 "drop the referencing row"). Erasing the map instead cascades: the next map
+		# whose portal targets the erased one fails too, and so on in `DirAccess` order.
+		var portals: Array = _maps[key].portals
+		for portal: Dictionary in portals.duplicate():
 			var target_map: String = portal.get("target_map", "")
 			if target_map.is_empty() or _maps.has(StringName(target_map)):
 				continue
-			_broken_reference(_maps, key, &"portals.target_map", target_map)
+			_broken_reference("%s.portals.target_map" % key, target_map)
+			portals.erase(portal)
 
 
-func _broken_reference(table: Dictionary, key: StringName, field: StringName, value: String) -> void:
-	# ES-008 "Broken reference inside a loaded Resource": dev asserts; prod drops the referencing
-	# row from the loaded set and logs once, so boot continues without it.
-	var message := "Database: %s.%s -> '%s' does not resolve (VALIDATION.md check 2)" % [key, field, value]
-	assert(false, message)
+## Fail loud in dev, loud-and-continue in prod (ENGINEERING_STANDARDS directive 7 + ES-008).
+##
+## The `assert` lives here, alone, on purpose. A failed `assert` in a debug build does not halt —
+## it raises a SCRIPT ERROR and returns from the *enclosing* function with the return type's
+## default. Written inline, it therefore skipped the quarantine `return` below and handed callers
+## the bare `null` ES-008 outlaws, making dev and prod two different code paths. Contained in a
+## `void` helper it unwinds only this function, so both builds execute one path.
+func _fail(message: String) -> void:
 	push_error(message)
+	assert(false, message)
+
+
+func _broken_reference(where: String, value: String) -> void:
+	# ES-008 "Broken reference inside a loaded Resource": drop the referencing row, log once,
+	# boot continues without it.
+	_fail("Database: %s -> '%s' does not resolve (VALIDATION.md check 2)" % [where, value])
+
+
+func _drop_row(table: Dictionary, key: StringName, field: StringName, value: String) -> void:
+	_broken_reference("%s.%s" % [key, field], value)
 	table.erase(key)
 
 
@@ -134,9 +153,7 @@ func _lookup(table_key: StringName, id: StringName) -> Resource:
 	var quarantine_key := "%s/%s" % [table_key, id]
 	if not _quarantined.has(quarantine_key):
 		_quarantined[quarantine_key] = true
-		var message := "Database: unknown id '%s' in %s — quarantined (ENGINEERING_STANDARDS ES-008)" % [id, table_key]
-		assert(false, message)
-		push_error(message)
+		_fail("Database: unknown id '%s' in %s — quarantined (ENGINEERING_STANDARDS ES-008)" % [id, table_key])
 	return _placeholders[table_key]
 
 

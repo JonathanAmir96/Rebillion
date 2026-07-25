@@ -99,11 +99,23 @@ func _state_of(stream: StringName) -> PackedInt64Array:
 	if s == null:
 		# A roller never invents a stream name at the call site (ES-007): a new one adds a row to
 		# the standards' table first.
-		var message := "Rng: '%s' is not an ES-007 stream" % stream
-		assert(false, message)
-		push_error(message)
+		# A roller never invents a stream name at the call site (ES-007): a new one adds a row to
+		# the standards' table first.
+		#
+		# The `assert` is contained in `_fail` deliberately. Inline, it unwound `_state_of` and
+		# returned an EMPTY PackedInt64Array, which `next()` immediately indexed at `s[1]` —
+		# so dev crashed out of bounds while prod got a value. Same hazard, same fix, as
+		# `Database._fail`.
+		_fail("Rng: '%s' is not an ES-007 stream" % stream)
 		return _seed_state(run_seed)
 	return s
+
+
+## Fail loud in dev, loud-and-continue in prod. See `Database._fail` for why the `assert` is
+## isolated in a `void` helper rather than written at the call site.
+func _fail(message: String) -> void:
+	push_error(message)
+	assert(false, message)
 
 
 ## ES-007 `seed_state(k)`.
