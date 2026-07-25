@@ -497,6 +497,34 @@ animate_character(
   arrival — `walking-2` silently returned 4 frames, outside `walk`'s [6,8], and is an auto-reject.
   `ai_freedom: 0` keeps the template pose rigid; template-only, ignored in `v3`.
 
+### 3.1.0 The one rule that decides whether a v3 clip works: ANCHOR THE POSE
+
+Measured across every clip the wardrobe spike generated: **`v3` follows a pose anchor reliably and
+a limb description unreliably.** Same character, same mode, same budget — the difference is whether
+the shape came from an image or from words.
+
+| Clip | Shape came from | Result |
+|---|---|---|
+| `walk` | a template's contact pose, as `custom_start_frame_url` | two stride peaks, closed loop |
+| `attack` | the neutral rotation, as start **and** end | clean jab, returns to guard |
+| `idle` | the neutral rotation, as start **and** end | feet dead still, zero drift |
+| `walk` (earlier) | the words "walking" | feet never separated more than 9 px |
+| `cast` | the words "both arms push forward, palms out" | a crouch. Three times. |
+
+So the recipe is not "write a better description" — that was tried to the runbook's retry ceiling and
+failed on the same state three times. It is:
+
+1. Generate the nearest **template** (1 generation, flat) purely to obtain a pose.
+2. Pick the frame that holds the pose the state needs — the widest contact for a walk, the full
+   extension for a strike.
+3. Feed that frame to `v3` as `custom_start_frame_url` (and as `end_frame_url` too when the clip
+   must close), and let the description carry only *style and intent*, never the limb geometry.
+
+**A template is a pose source, not a candidate clip.** It does not matter that its frame count is
+illegal (`lead-jab` returns 3 against `attack`'s [4,6]) or that its drawing carries effects the
+brief forbids — neither survives into the interpolated output, because only the pose is used.
+Deleting a template because its *rendering* is wrong throws away the one thing it was for.
+
 ### 3.1.1 Two motion checks nothing else in the tree performs ⚠
 
 `tools/art_check.py` reads a sheet's *pixels* — palette, grid, frame count, registration, anchor.
