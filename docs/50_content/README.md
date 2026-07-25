@@ -1,6 +1,7 @@
 # 50_content — Machine-Loadable Content (values + references only)
 
-content. Every file here holds **values and references**, never rule text: it links to
+This directory is the tree's machine-loadable content. Every file here holds **values and
+references**, never rule text: it links to
 the system doc that owns a number/rule, and to the schema that owns its shape. No rule is restated
 (CLAUDE.md Law 2). US spelling everywhere; GLOSSARY tokens only (VALIDATION.md §1).
 
