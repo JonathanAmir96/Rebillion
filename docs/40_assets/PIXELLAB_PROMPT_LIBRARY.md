@@ -344,13 +344,35 @@ call** — roughly 10x a whole `v3` character. Against `CHARACTER_COMPOSITING.md
 anchored parts (12 hair + 8 face + 6 head + 6 shield + 24 weapon) the ruled route prices at
 **~1,344 generations for output that cannot be used**, for the asset class §9 exists to make cheap.
 
-**Ruled: anchored parts are authored in Lane A** (`ROLE_ART_QUARTERMASTER.md`'s self-generate
-contract) against the approved base body's exported frames. Zero generations, and registration is
-exact *by construction* — the part is drawn **on** the base frames rather than regenerated beside
-them, which is the property §2.2 wanted from `create_character_state` and did not get. `origin_px`
-is read off the authored part directly, and `tools/art_check.py --anchor x,y` holds it against the
-mirror law. The runtime model in `CHARACTER_COMPOSITING.md` is untouched by this: only the route
-that produces the part image changes.
+**Ruled: keep the route, but CLIP THE DIFFERENCE TO THE PART'S OWN REGION.** What fails above is
+differencing the *whole sprite* and keeping everything that changed. An anchored part occupies a
+known, small region by definition — that is what makes it anchored: `head_px` for `face`/`hair`/
+`head`, `torso_px` for `cape`, `offhand_px` for `shield`, `grip_px` for `weapon`
+(`CHARACTER_COMPOSITING.md` §4). Intersect the difference with that region and the contamination —
+which is entirely body re-render, and entirely outside the region — drops out.
+
+Measured on the same two hairstyles that failed the raw difference: clipping to the head band
+yielded 655 px of genuine hair, which composited onto the base body correctly and survived the
+facing flip (the `cw - 1 - x` check ran on exactly those pixels). So the recipe gains one step
+rather than losing a route:
+
+```
+create_character_state(...)  ->  difference against the base's matching rotation
+                             ->  INTERSECT with the part's anchor region      <- the added step
+                             ->  crop to the region's bounding box; that box's position
+                                 in the base frame gives origin_px, as before
+```
+
+Two properties survive this and one does not. Scale, palette and `origin_px` are still had for
+free. **Pixel-exact registration is not**: `create_character_state` re-renders the body, so the
+variant's head may sit a pixel or two off the base's. Verify the composited result rather than
+assuming it — `tools/art_check.py --anchor x,y` holds the mirror, and the composite is a
+`ART_GENERATION_RUNBOOK.md` §5 judgment call.
+
+**Lane A remains the fallback**, and is the right call when the region clip does not land cleanly
+or when budget is Red: authoring the part *on* the exported base frames is free and exact by
+construction. The runtime model in `CHARACTER_COMPOSITING.md` is untouched either way — only the
+route that produces the part image changes.
 
 `create_character_state` keeps exactly one use here — §3.2.1's `jump`/`fall`/`hit` held poses, where
 the output is used **whole** and never differenced, so the re-render is harmless. Price it before
@@ -533,6 +555,48 @@ animate_character(
   tops out at 8, so `walking-8-frames` is the smoothest legal walk. There is no smoother one, and
   the clip's on-screen duration is `ANIMATION_TIMING.md` §1's fps, not a rendering setting — what
   is authored is what ships.
+
+### 3.1.1 Two motion checks nothing else in the tree performs ⚠
+
+`tools/art_check.py` reads a sheet's *pixels* — palette, grid, frame count, registration, anchor.
+It cannot see whether the frames form a **cycle**, and neither can
+`ART_GENERATION_RUNBOOK.md` §5's checklist, which asks whether the required states are *present*,
+not whether they animate. A clip can pass every existing gate and still be unusable. Both defects
+below were found at the spike, on clips that passed `art_check` completely, and both are cheap to
+measure from the exported frames:
+
+**1. The loop seam.** For the three Loop states (`idle`, `walk`, `climb` —
+`ANIMATION_STATES.md` §1.1), compare the pixel delta from the last frame back to frame 0 against
+the mean delta of the interior steps. `v3` generates a sequence *forward from the reference pose*
+and nothing constrains it to close, so it usually does not:
+
+| Clip | seam / interior-mean | reads as |
+|---|---|---|
+| `v3`, 8-frame walk | **1.27x** | a visible pop every cycle |
+| template `walking-8-frames` | 1.04x | closes |
+
+Target roughly **<= 1.1x**. `v3`'s fix is its own interpolation mode — pass the same frame as both
+`custom_start_frame_url` and `end_frame_url` and the motion must return to its origin. (Use the
+`_url` forms, not `_base64`: the tool's contract warns that inline base64 is often truncated by MCP
+clients at these canvas sizes, which corrupts the image silently.)
+
+**2. Stride peaks — does the walk actually walk.** Measure the horizontal span of each frame's
+bottom-most opaque row (the feet). A real 8-frame walk oscillates through **two** contact poses and
+two passing poses, so the span sequence has **two clear maxima**. Measured at the spike:
+
+| Clip | feet span per frame | peaks |
+|---|---|---|
+| `v3` "walking" | 9, 9, 5, 6, 7, 7, 3, 9 | **none** — the feet never separate |
+| `v3`, gait described in detail | 9, 9, 5, 6, 7, 7, 3, 9 | **none** |
+| template `walking-8-frames` | 8, 8, 6, **35**, 5, 6, 14, 14 | one, irregular |
+
+A clip with no peak reads as shuffling or tiptoeing regardless of how good each individual frame
+looks — which is the failure a static QA screenshot is structurally unable to catch, and the whole
+reason this section exists. **A `walk` with fewer than two stride peaks is a reject.**
+
+Templates are **1 generation flat**, so sampling several gait templates and measuring them is the
+cheapest way to find one that strides; the winner can then seed `v3`'s interpolation if `v3` output
+is wanted for fidelity.
 
 ### 3.2 Frame count, and the `pro`-mode precondition ⚠
 

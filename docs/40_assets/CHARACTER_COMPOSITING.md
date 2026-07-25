@@ -22,8 +22,19 @@ everything here inherits it unchanged).
 
 ## 1. Compositing law
 
-- **One skeleton, many skins.** Every part is authored against the **single canonical pose
-  set** of the base body (`style_base_00`, §2): same content box, whose dimensions are
+- **Two bodies, and every part is authored against BOTH** (owner directive: male/female base
+  bodies). `style_base_00` (male) and `style_base_01` (female) are two skeletons, so each carries
+  its own frame set and its own §4 anchor map. **This is the single most expensive line in §9's
+  token economy and it is stated here so nobody rediscovers it mid-batch:** the five *animated*
+  layers (`base`, `body`, `legs`, `boots`, `gloves`) deform with the body, so an animated equip
+  part authored for one skeleton does not fit the other — §9's ~816-frame animated wardrobe
+  roughly **doubles**. The *anchored* layers (`cape`, `face`, `hair`, `head`, `shield`, `weapon`)
+  do **not** double if the two bodies are authored with their `head_px`/`grip_px`/`offhand_px`/
+  `torso_px` at matching offsets, because an anchored part is a rigid image placed by the anchor
+  rather than fitted to the body. **Author the two bodies to share anchor positions** — it is free
+  at generation time and it is what keeps hair, hats, weapons and shields single-authored.
+- **One skeleton per body, many skins.** Every part is authored against the **canonical pose
+  set** of its base body (§2): same content box, whose dimensions are
   `40_assets/ART_BIBLE.yaml` `sizing.size_classes[ sizing.player_frame ]` and are **not restated
   here** (Law 2 — amendment **AB-005** rescaled them and made that class non-square, so no reader
   may assume a square player frame), same feet-center pivot
@@ -73,7 +84,18 @@ verbatim** — no parallel naming. `ring`/`amulet`/`earring`/`face_accessory`/`e
 | 10 | `weapon` | `weapon`-slot equip | anchored (`grip_px` + `grip_pose`, §4.2) |
 
 - The base body includes simple neutral undergarb drawn within palette — an empty `body`/
-  `legs`/`boots`/`gloves` slot exposes the base layer, never a gap.
+  `legs`/`boots`/`gloves` slot exposes the base layer, never a gap. **Undergarb means undergarb**:
+  a plain sleeveless undershirt and short loose shorts, nothing that reads as an outfit. Anything
+  more (a tunic, a sash, wrist wraps) is `body`-slot art wearing the base layer's clothes, and it
+  shows through under every equip that does not fully cover it.
+
+- **The base body is BALD** (owner directive). The scalp is bare skin in the base's own skin ramp;
+  the `hair` layer (z=7) owns the entire head above it. This is not cosmetic tidiness — AB-002
+  restricts the hair swatches to the `hair` layer, so any hair-coloured pixel baked into the base
+  is a fixed-colour fringe that survives every `style_haircolor_NN` the player picks. It also makes
+  each `style_hair_NN` an additive part rather than one that must cover a shape it did not author.
+  The art pass measured this the hard way: two generated base bodies came back with hair despite
+  the brief, and the defect is invisible until a second hair colour is applied.
 - A `head` equip may declare `hides: [hair]` (full helms) and a `body` equip may declare
   `covers: [legs]` (a robe/overall look — the classic single-piece outfit): every layer named
   in `hides`/`covers` is skipped from the stack while that item is worn. `covers` on a `body`
@@ -225,8 +247,8 @@ Questions). Job lines share the one base body — job identity is worn equipment
 
 ## 7. Character creation choices
 
-At creation the player picks exactly: `style_hair_NN`, `style_face_NN`, `style_haircolor_NN`,
-`style_skin_NN` (base body is fixed at `style_base_00` this arc). The creation flow, the
+At creation the player picks exactly: **body** (`style_base_00` male / `style_base_01` female),
+`style_hair_NN`, `style_face_NN`, `style_haircolor_NN`, `style_skin_NN`. The creation flow, the
 roster it lands in, and the character-record fields these choices persist to are
 `10_systems/ACCOUNT.md`'s (§3/§5 there; server-authoritative per
 `10_systems/PERSISTENCE.md`). Appearance is re-stylable later only through systems a future
