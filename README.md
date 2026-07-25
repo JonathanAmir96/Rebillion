@@ -56,9 +56,10 @@ Start here:
   UI_ART_SPEC's UA-003 amendment still enumerates only the original six — extending that
   enumeration is an owner-directed edit to a change-controlled file (CLAUDE.md Law 5), flagged
   not made.
-- `memory.md` — generation state & decisions log (newest-first) · `memory/` — Memory Bank
-  (`projectbrief` → `systemPatterns` → `techContext` → `activeContext` → `progress`),
-  distilled current-state context for future sessions
+- `memory/` — the Memory Bank, the tree's live-state memory
+  (`projectbrief` → `systemPatterns` → `techContext` → `activeContext` → `progress`):
+  distilled current-state context for future sessions and the coding pass. Generation
+  *history* is not kept as a doc — it lives in `git log` and `docs/wave_reports/`
 
 Rules of the tree: `CLAUDE.md` Laws 1–6 (glossary tokens · single source of truth · immutable
 IDs · flag-don't-guess · change-controlled files · validate before landing).

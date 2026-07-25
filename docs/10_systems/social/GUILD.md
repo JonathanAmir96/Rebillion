@@ -98,7 +98,7 @@ roster that defines who is in the channel.
 The interim solo build ships only **roster, chat, crest, and MOTD** as live surfaces (§Server
 Dependency). The owner-directed social-package incentives — **`guild_contribution` & guild levels
 (§9), the grouping buff (§10), and the weekly guild goal (§11)** — are designed here but, like all
-guild state, server-deferred and dormant in that solo build (`memory.md`, 2026-07-24). They are the
+guild state, server-deferred and dormant in that solo build. They are the
 "guild activity" layer this section previously deferred, now designed at the owner's direction;
 they never gate content for solo or non-guild players (§9–§11, `00_vision/PILLARS.md` P2/P3).
 
@@ -112,7 +112,7 @@ guild-**wide** objective, not the per-member quest board, and is not blocked by 
 
 `guild_contribution` (`00_vision/GLOSSARY.md`) is a **guild-owned** point total — earned by members'
 grouped play, credited to the *guild*, never to the character — that drives a **guild level** and the
-perks below. It is the owner-directed social package's guild carrot (`memory.md`, 2026-07-24): a
+perks below. It is the owner-directed social package's guild carrot: a
 reason to log in *with* the guild, layered on the launch surfaces (§1–§7) and, like all guild state,
 server-deferred (§Server Dependency).
 

@@ -41,7 +41,7 @@
 
 | Type | Count | Type | Count |
 |---|---|---|---|
-| Maps | 324 | NPCs | 120 |
+| Maps | 333 | NPCs | 120 |
 | Monsters | 234 (178N/45E/11B) | Quests | 120 (exp regenerated 2026-07-24) |
 | Drop tables | 235 (+11 pools) | Skills | 98 (5 line files) |
 | Items | ~242 equip (T1–T12 ladder incl. `shield`/`overall`/`earring`/`face`/`eye`, uniques, raid gear), consumables | Schemas | 8, all authored |
@@ -60,8 +60,8 @@ equips at `0223`–`0230` + `0301`–`0302`, and earring/face/eye at `0341`–`0
 | D — Content | Full-world content, both arcs | ✅ strict-validated 0/0 |
 | F/G/H — Integrations, equipment, consistency | Merged from parallel sessions | ✅ |
 | I — Backend design suite | 70_integrations + opcode registry | ✅ 2026-07-23, audited 07-24 |
-| Sync audits | v3.1 full-tree sync; MD connectivity (117/117 BFS-reachable); backend checklist; **repo-wide md audit** (`MD_AUDIT_REPORT_2026-07-24.md`) | ✅ |
-| **Memory Bank** | `memory/` persistent context (this directory; linked from README/CLAUDE/memory.md since the md audit) | ✅ |
+| Sync audits | full-tree sync; MD connectivity (all files BFS-reachable, `tools/md_graph.py`); backend checklist; **repo-wide md audit** (`MD_AUDIT_REPORT_2026-07-24.md`) | ✅ |
+| **Memory Bank** | `memory/` persistent context (this directory) — the tree's only live-state memory; history is `git log` + wave reports | ✅ |
 | **Quest-exp regen** | Mechanical regen vs retuned curve (`tools/regen_quest_exp.py`, 120/120, FTUE budget verified) | ✅ 2026-07-24 (md audit) |
 | **E — Coding-pass briefs** | Implementation briefs + OQ rollup index | ⬜ |
 | **Balance pass** | Economy/tonics/drops/capacity retune | ⬜ after E |

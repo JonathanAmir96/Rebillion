@@ -8,7 +8,7 @@ docs/WORLD_PLAN.md, docs/ID_REGISTRY.md
 
 Owner doc for the **`party_finder`** board: the one cross-map listing board where players advertise
 and find groups so that party hunting and raids actually happen — the connective tissue of the
-owner-directed "encourage grouping" social package (`memory.md`, 2026-07-24). Party membership,
+owner-directed "encourage grouping" social package. Party membership,
 leadership, exp/loot share, and the size cap are entirely `10_systems/social/PARTY.md`'s; the raid
 itself (entry, herald, stage chain) is `10_systems/social/RAID.md`'s; the panel frame is
 `10_systems/HUD.md`'s; the input map is `10_systems/CONTROLS.md`'s; who owns the truth is

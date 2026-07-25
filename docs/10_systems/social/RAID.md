@@ -726,5 +726,5 @@ never across a save.
   MAPS_SYSTEM §8, the four schemas (`map`/`quest`/`item`/`drop_table`), WORLD_CHANNELS §1–§2/§7,
   NETWORK_PROTOCOL `op_0203`, and the `memory/` bank counts all read five. Where a doc merely
   named the roster in prose, the list was replaced with a pointer to §2 rather than recopied
-  (CLAUDE.md Law 2). `CLAUDE.md` was squared away with the bonus-room wave (2026-07-24); root
-  `memory.md` stays the parent session's. Still owed outside that sweep: items (b)/(c)/(d) above.
+  (CLAUDE.md Law 2). `CLAUDE.md` was squared away with the bonus-room wave. Still owed outside
+  that sweep: items (b)/(c)/(d) above.

@@ -118,8 +118,27 @@ landing · US spelling.
 - Object-pool hot paths; hierarchical state machines; canonical collision-layer enum;
   GUT tests + CI validator block merges.
 
+## Process patterns (learned the hard way — apply to every wave)
+
+- **A rendering inherits its source's changes.** Mock-ups, summaries, and index docs are
+  *renderings* of canon, so a long branch silently accumulates drift as the owning docs
+  move underneath it. Re-diff every rendering against its owning doc **at rebase time**,
+  not just at authoring time. (A mock-up wave landed with three facts drawn from
+  pre-rebase canon; all three were stale by merge.)
+- **A doc that restates a log will rot.** Anything hand-maintained that mirrors another
+  source goes stale at the next wave and nothing mechanical catches it — Law 2 is a
+  staleness defense, not just a tidiness rule. This is why there is no decisions-log doc:
+  history is `git log` + `docs/wave_reports/`; live state is this Bank.
+- **A gate only protects what it walks.** `validate.py` scans `docs/` + root, so `memory/`
+  is neither token- nor link-checked; `md_graph.py` had to be taught to prune nested git
+  worktrees (a worktree's `.git` is a *file*, so a name-only skip walked into them and
+  reported ~8x the real file count). When a count looks absurd, suspect the walker's
+  scope before the tree.
+
 ## Open Questions
 
 - None owned here. Live architectural flags (interest filtering S4, row-lock discipline
   S6/S9, APM ownership P9, snapshot delta-encoding) are indexed in `activeContext.md`
   and owned by their `70_integrations/` docs.
+- Should `memory/` join the validator's default scan scope, given it is now the tree's
+  only live-state memory? Default: yes, at the next tools revision.

@@ -1,9 +1,10 @@
 # projectbrief.md — What Rebillion Is and What We Are Building
 
 > Memory Bank file 1/5. Read first, then `systemPatterns.md` → `techContext.md` →
-> `activeContext.md` → `progress.md`. Root `memory.md` is the generation-history log
-> (newest-first decisions); this directory is the distilled persistent context for the
-> coding pass. On any conflict: the owning doc under `docs/` wins — link, never restate.
+> `activeContext.md` → `progress.md`. This directory is the tree's only live-state memory:
+> distilled persistent context for the coding pass. Generation *history* is not kept here —
+> it lives in `git log` and `docs/wave_reports/`. On any conflict: the owning doc under
+> `docs/` wins — link, never restate.
 
 ## Core vision
 
@@ -92,7 +93,7 @@ change-controlled files (owner-directed amendments only) · validate before land
 
 ## Reading order for a fresh session
 
-`README.md` → `docs/00_vision/GLOSSARY.md` → `docs/WORLD_PLAN.md` → root `memory.md` →
+`README.md` → `docs/00_vision/GLOSSARY.md` → `docs/WORLD_PLAN.md` →
 this directory. For code work: `docs/30_engineering/ENGINEERING_STANDARDS.md` (locked)
 and the `docs/70_integrations/` backend suite (see `techContext.md`).
 

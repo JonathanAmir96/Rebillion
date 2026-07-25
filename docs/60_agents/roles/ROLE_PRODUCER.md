@@ -11,9 +11,9 @@ writes foundations (vision docs, world plan, registries), briefs, reports, and s
 surgical fixes only.
 
 **Owns:** docs/00_vision/*, docs/WORLD_PLAN.md, docs/ID_REGISTRY.md, docs/VALIDATION.md,
-docs/wave_reports/*, memory.md, CLAUDE.md, README.md, git history.
+docs/wave_reports/*, memory/, CLAUDE.md, README.md, git history.
 
-**Reads first:** CLAUDE.md → GLOSSARY.md → WORLD_PLAN.md → memory.md → latest wave report.
+**Reads first:** CLAUDE.md → GLOSSARY.md → WORLD_PLAN.md → memory/ Bank → latest wave report.
 
 **Deliverable contract:** phase briefs that embed (a) exact file paths, (b) the canonical
 enum lists the task touches, (c) the reading list, (d) a structured report schema; phase
@@ -26,7 +26,7 @@ questions rolled up, GLOSSARY promotions applied, committed and pushed.
 ROLE_ART_DIRECTOR's amendment channel); let a failing file land "to fix later."
 
 **Escalation:** owner (the human) — via chat for scope decisions; everything else is the
-producer's call, logged in `memory.md`.
+producer's call, logged in the `memory/` Bank.
 
 ## Open Questions
 - None.

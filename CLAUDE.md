@@ -2,8 +2,8 @@
 
 Rebillion is a **design-documentation tree** for a 2D side-scrolling MMORPG platformer
 (Godot 4.3+ target). This run produces docs + machine-loadable YAML content only — no game
-code, no generated art. Read `README.md` for the tree map and
-`docs/wave_reports/`, `memory.md`, and the `memory/` Memory Bank for current generation state.
+code, no generated art. Read `README.md` for the tree map and the `memory/` Memory Bank for
+current generation state.
 
 ## Laws (apply to every edit, human or agent)
 
@@ -73,12 +73,14 @@ Standing commitments that constrain every wave:
   its designated feature branch, pushed with `git push -u origin <branch>` and merged to
   `main` when done. One concern per commit; content commits separate from doc/rule commits.
 - Generation runs in gated waves: vision → systems → schemas/assets → content → coding-pass
-  briefs. A wave records what it landed in `memory.md`; whatever it could not decide goes to
-  the owning doc's `## Open Questions`. No wave report is required.
-- Live generation state — what has landed, what is next — lives in `memory.md` (newest-first),
-  the authoritative live log; read it there rather than a copy here. `docs/wave_reports/` is the
-  frozen record of past waves, kept because live docs cite its decisions and findings — it is
-  not appended to.
+  briefs. A wave lands its *rules* in the owning doc and its *state* in the `memory/` Bank;
+  whatever it could not decide goes to the owning doc's `## Open Questions`. No wave report
+  is required.
+- Live generation state — what has landed, what is next — lives in the `memory/` Memory Bank;
+  read it there rather than a copy here. **There is no decisions-log doc:** wave history is
+  `git log`, and `docs/wave_reports/` is the frozen record of past waves, kept because live
+  docs cite its decisions and findings — it is not appended to. Do not recreate a root
+  `memory.md`; it duplicated both and went stale.
 - PixelLab (art generation, later pass): the claude.ai PixelLab connector, authorized
   interactively by the owner via `/mcp` — no API token is stored in this repo or the
   environment. Call recipes live in `docs/40_assets/PIXELLAB_PROMPT_LIBRARY.md`; run the
@@ -87,11 +89,10 @@ Standing commitments that constrain every wave:
 ## For future Claude sessions
 
 Start by reading: `README.md` → `docs/00_vision/GLOSSARY.md` → `docs/WORLD_PLAN.md` →
-`memory.md` (state + decisions log, newest-first) → `memory/` (Memory Bank:
-`projectbrief` → `systemPatterns` → `techContext` → `activeContext` → `progress` — distilled
-current-state context for future sessions and the coding pass). When
-continuing content generation, follow the established batch pattern: region-scoped
-sub-agents, exemplar-first, validator-gated.
+`memory/` (Memory Bank, in file order: `projectbrief` → `systemPatterns` → `techContext` →
+`activeContext` → `progress` — distilled current-state context for future sessions and the
+coding pass). When continuing content generation, follow the established batch pattern:
+region-scoped sub-agents, exemplar-first, validator-gated.
 
 **Doc connectivity (rule):** every markdown doc must be **reachable from `README.md`** by
 following links — README's "Start here" section is the tree's index (there is no `docs/` index

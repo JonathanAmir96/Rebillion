@@ -122,7 +122,7 @@ extended to operators).
   concurrent-session/retry caps (§5) are first-pass defaults; the owner ratifies or adjusts
   them before the loop is first armed. The ladder itself notes it is tier-C to change.
 - **Incident-history memory** — where closed incidents and their fixes are recorded so future
-  triage sessions can pattern-match (a `memory.md` section, a per-incident report file under
+  triage sessions can pattern-match (a `memory/activeContext.md` entry, a per-incident report file under
   `docs/wave_reports/`, or an external tracker) is undecided; default proposal: an
   `INCIDENTS.md` log at repo root, one line per closed incident, linking the fix commit.
 - **Rollback authority** — whether tier-A/B changes that *pass* gates but degrade a live
