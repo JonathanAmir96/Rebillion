@@ -542,6 +542,33 @@ illegal (`lead-jab` returns 3 against `attack`'s [4,6]) or that its drawing carr
 brief forbids — neither survives into the interpolated output, because only the pose is used.
 Deleting a template because its *rendering* is wrong throws away the one thing it was for.
 
+**The anchors must BRACKET the action, not sit at one end of it.** This is where `start = end`
+stops being free. It guarantees the clip closes and the legs cannot jump — but it also means the
+model is told *where the action begins and finishes* and nothing about its middle, so the peak is
+invented. Measured on `cast`, anchored `start = end = fireball`'s upright ready pose:
+
+| | result |
+|---|---|
+| legs f0 vs f7 | `(106,111)` = `(106,111)` — identical, no jump |
+| upright | height 114-121, steady — no crouch, no lunge |
+| FX | 65 source colours (an FX-laden attempt was 168) |
+| loop seam | 0.94x |
+| **forward thrust** | **-3,-3,-7,-12,-16,-13,-8,+1 — never extends forward** |
+
+Everything the anchors constrained came out right; the one thing they did not — the release —
+came out as arms thrown sideways. So:
+
+- **Loop states** (`idle`, `walk`, `climb`): `start = end`, and the *pose itself* is the whole
+  content. Nothing is left to invent. This works.
+- **A strike whose shape lives in the middle** (`attack`): `start = end` works **only** because a
+  jab's extension is the trivially obvious interpolation between two guard poses.
+- **An action with a distinctive release** (`cast`): `start = end` is not enough. Anchor
+  `start = the ready pose, end = the template's actual release frame`. The clip then ends extended
+  rather than closed — legal for a one-shot followed by `idle`, and the price of a real release.
+
+**Rule of thumb: if you cannot name the peak pose, you have not anchored the action — you have
+anchored its punctuation.**
+
 **Corollary — anchor on the ACTION'S OWN stance, not on the neutral rotation.** For a one-shot
 that must close, `start = end` is right (§3.1.1 rule 4) but *which* pose decides whether it works.
 The neutral idle rotation produced a punch v3 had to invent around; the same call anchored on the
