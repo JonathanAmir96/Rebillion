@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_096"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Glacierfront Cull"
+region = "frostpeak"
+quest_type = "side"
+giver_npc = "npc_094"
+level_requirement = 52
+recommended_level = 52
+steps = [{"type": "kill", "target": "mob_163", "count": 8}, {"type": "collect", "target": "item_etc_0138", "count": 5}]
+rewards = {"exp": 49250, "shards": 324}
+flavor = "The archive's old maps say the Glacierfront pack never used to range this far from the ice ridge."
+offer_text = "Bring me proof from the Glacierfront pack -- the archive needs fresh notes on how far they've spread."
+complete_text = "Exactly the kind of record the archive's been missing. My thanks, properly logged."

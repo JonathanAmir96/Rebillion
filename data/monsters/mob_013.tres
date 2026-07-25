@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_013"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Cellar Rat"
+tier = "normal"
+element = "neutral"
+level = 8
+size_class = "small"
+stats = {"life": 484, "power": 30, "armor": 48, "warding": 48, "precision": 32, "evasion": 3.24, "exp": 60}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 8, "pack_max_size": 5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Crouches low with whiskers and tail twitching, testing the air for a pack-mate's call.", "walk": "Scurries in short low-bellied dashes, pausing to sniff between bursts.", "jump": "A quick scrabbling hop over debris, tail flicking for balance.", "fall": "Tumbles loosely and rights itself the instant it lands.", "attack": "Darts in with a snapping bite, its whole body lunging behind the jaw.", "hit": "Recoils in a tight full-body flinch, tail snapping back.", "die": "Crumples sideways, legs kicking once before going still."}
+drop_table = "drop_mob_013"
+flavor = "A gray wharf-rat grown bold on Millbrook's spilled grain, no bigger than a boot and never found alone. One is a squeak in the dark; the dozen that answer it are the undervault's welcome."

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_208"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN", "SPAWN"]
+name = "Hoarfrost Flats, Lower Reach"
+region = "frostpeak"
+map_type = "field"
+level_band = {"min": 40, "max": 41}
+biome = "frostpeak"
+tileset = "tileset_frostpeak"
+size_tiles = {"w": 160, "h": 30}
+bgm = "bgm_frostpeak"
+ambience = ["amb_wind"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [16, 22]}]
+portals = [{"id": "to_frosthaven", "kind": "edge", "at": {"edge": "left"}, "target_map": "map_204", "target_spawn": "main", "dead_end": false}, {"id": "to_hoarfrost_climb", "kind": "edge", "at": {"edge": "right"}, "target_map": "map_209", "target_spawn": "main", "dead_end": false}]
+spawn_zones = [{"id": "hoarfrost_flats_lower", "rect_tiles": {"x": 34, "y": 18, "w": 64, "h": 8}, "mobs": [{"mob": "mob_151", "count": 4}], "max_concurrent": 6}]
+interactables = [{"type": "sign", "id": "sign_trailhead_208", "at_tile": [22, 21], "params": {"text": "Frosthaven behind you, the peaks ahead. Keep to the low flats until your legs learn the ice.", "interact_prompt": "Read"}}]
+npcs = []
+platform_brief = "Two low snow terraces stepped by ~2-tile rises, each crossable in a single running jump\n(MAP_TRAVERSAL §1.1: gaps <=5 tiles horizontal / <=3.5 tiles rise). Terrain is foothold\nsegments under painted snow terrain_chunks (ART_BIBLE AB-001). A one-way drop-ledge mid-map\nshortcuts down toward the lower spawn cluster; no rope/ladder needed on this opener.\n"
+flavor = "Wind-scoured hoarfrost flats where the isle's first frost-wolves den. The snow gives underfoot but the footing holds."

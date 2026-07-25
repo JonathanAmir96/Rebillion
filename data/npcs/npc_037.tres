@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "npc_037"
+schema = "20_schemas/npc.schema.md"
+references = ["WORLD_PLAN", "MAP_INTERACTABLES", "PERSISTENCE", "ECONOMY"]
+name = "Cobb Underroot"
+region = "verdant"
+map = "map_043"
+role = "banker"
+services = ["storage"]
+dialog = {"greeting": "Whatever you can't carry, I'll keep dry and out of root-rot.", "farewell": "It'll all still be there. The chest doesn't wander."}
+portrait = "portrait_npc_037"
+flavor = "Cobb keeps Mossmere's storage chest bone-dry against the hollow's damp, a small miracle nobody quite understands."

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_015"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Grainsack Crawler"
+tier = "normal"
+element = "neutral"
+level = 9
+size_class = "medium"
+stats = {"life": 576, "power": 33, "armor": 54, "warding": 54, "precision": 36, "evasion": 3.27, "exp": 70}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Lies coiled and motionless inside the split sack, only the faintest ripple betraying it.", "walk": "Drags itself forward in slow blind hunches once it has lost its cover.", "jump": "Heaves half its length off the ground in a clumsy lurch.", "fall": "Flops back down in a boneless heap.", "attack": "Erupts from the grain in one fast whipping strike before the sack finishes tearing.", "hit": "Recoils in a rippling full-body flinch, curling back toward its burrow.", "die": "Goes slack and pools flat, spilling grain from around it."}
+drop_table = "drop_mob_015"
+flavor = "A fat pale grub the length of a forearm, burrowed into a split grain-sack until a footstep passes. Its first strike is out before you see the sack move; after that it is only a slow, blind thing."

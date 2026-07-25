@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_131"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Brass Sentry"
+tier = "normal"
+element = "neutral"
+weak_to = ["arcane"]
+level = 35
+size_class = "medium"
+stats = {"life": 5776, "power": 111, "armor": 210, "warding": 210, "precision": 140, "evasion": 4.05, "exp": 407}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands rigid on braced pillar-legs, head-lens ticking side to side.", "walk": "Paces a short mechanical patrol, legs swinging in stiff locked steps.", "jump": "Hops stiffly upward on both pillar-legs at once.", "fall": "Drops straight down and lands with a jarring, locked-leg thud.", "attack": "Swings one heavy pillar-arm through a short, grinding arc.", "hit": "Rocks back on its legs, joints seizing for a beat before resetting.", "die": "Locks mid-stride and topples over as its last gear winds down."}
+drop_table = "drop_mob_131"
+flavor = "A pillar-legged watch-automaton still pacing the three tiles of floor it was set to guard. It does not pursue and it does not tire; it simply does not let you pass."

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_128"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING", "SKILL_SYSTEM", "SKILL_EFFECTS"]
+name = "The Drowned Warden"
+tier = "boss"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 38
+size_class = "boss"
+stats = {"life": 235340, "power": 240, "spellpower": 240, "armor": 365, "warding": 365, "precision": 182, "evasion": 4.14, "exp": 11325}
+ai_profile = "boss_scripted"
+abilities = [{"id": "warden_cleave", "name": "Warden's Cleave", "targeting": {"shape": "melee_arc", "radius": 3}, "cooldown": 8.0, "telegraph_s": 1.0, "animation_note": "Plants its feet and lifts the halberd high before sweeping it through a wide, armored arc.", "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.5}, {"op": "knockback"}]}, {"id": "rime_lantern", "name": "Rime Lantern", "targeting": {"shape": "line", "length": 8, "width": 2}, "cooldown": 7.0, "telegraph_s": 1.2, "animation_note": "Raises its lantern down the lane and holds as the light sharpens to a point before the beam sweeps forward.", "effects": [{"op": "deal_damage", "element": "frost", "mult": 1.6}, {"op": "apply_status", "status": "chill", "chance": 0.8, "dur": 4}]}, {"id": "drowning_grasp", "name": "Drowning Grasp", "targeting": {"shape": "aoe_circle", "radius": 4, "origin": "self"}, "cooldown": 12.0, "telegraph_s": 1.5, "animation_note": "Slams its halberd into the floor and holds as the water around it churns before the grasp closes in a ring.", "effects": [{"op": "deal_damage", "element": "frost", "mult": 1.4}, {"op": "apply_status", "status": "root", "chance": 0.6, "dur": 3}]}, {"id": "bulwark_of_the_deep", "name": "Bulwark of the Deep", "targeting": "self", "cooldown": 20.0, "telegraph_s": 1.5, "animation_note": "Plants halberd and lantern and holds still as frost climbs its plate into a locked shell.", "effects": [{"op": "grant_shield", "scaling": "max_life", "mult": 0.1}, {"op": "apply_status", "status": "fortify", "chance": 1.0, "dur": 12}]}, {"id": "tidal_crash", "name": "Tidal Crash", "targeting": {"shape": "aoe_circle", "radius": 5, "origin": "self"}, "cooldown": 9.0, "telegraph_s": 1.3, "animation_note": "Raises the lantern overhead and holds as the water rises around it before crashing down in a freezing ring.", "effects": [{"op": "deal_damage", "element": "frost", "mult": 1.9}, {"op": "apply_status", "status": "freeze", "chance": 0.5, "dur": 2}, {"op": "knockback"}]}, {"id": "drowned_muster", "name": "Drowned Muster", "targeting": "self", "cooldown": 25.0, "telegraph_s": 1.5, "animation_note": "Lifts its lantern high and holds as the light pulses outward before the silt below breaks open.", "effects": [{"op": "summon_entity", "entity_ref": "mob_109", "count": 3, "dur": 30}]}]
+phases = [{"phase_id": 1, "life_threshold_pct": 100, "base_profile": "territorial_guard", "added_abilities": ["warden_cleave", "rime_lantern", "drowning_grasp", "bulwark_of_the_deep"]}, {"phase_id": 2, "life_threshold_pct": 50, "base_profile": "aggressive_charger", "param_overrides": {"charge_speed_mult": 3.0, "charge_recover_s": 2.0}, "added_abilities": ["tidal_crash", "drowned_muster"], "enter_telegraph": true}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "cast", "telegraph", "hit", "die", "spawn", "phase_shift"]
+animation_notes = {"idle": "Looms at the vault-mouth, its lantern swaying faintly on the halberd.", "walk": "Pivots on its post in a slow guard-shift, holding its ground.", "jump": "A massive braced leap that shakes the flooded floor on landing.", "fall": "Crashes down with its full weight, sending a wave through the water.", "attack": "Swings its halberd through a wide, armored arc.", "cast": "Raises its lantern and holds, cold light gathering along the blade.", "telegraph": "Plants its feet and lifts halberd and lantern high, warning of the strike to come.", "hit": "Rocks under the blow but never loses its footing.", "die": "Sinks to one knee, its lantern guttering out as it topples at last.", "spawn": "Rises up before the vault door, lantern flaring to life in the dark.", "phase_shift": "Casts its guard aside and breaks from its post, plate cracking away as it surges into a mobile, relentless stance."}
+drop_table = "drop_mob_128"
+flavor = "An armored husk the size of a war-cog, still keeping the dead kingdom's last door with a lantern of cold blue fire and a halberd no rust could dull. It has stood the vault-mouth so long it has half-forgotten there is anyone left to keep the door from -- but it remembers, always, how to keep it."

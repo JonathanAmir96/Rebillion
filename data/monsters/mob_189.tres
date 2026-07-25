@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_189"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Rune Adept"
+tier = "normal"
+element = "arcane"
+weak_to = ["shadow"]
+resists = ["arcane"]
+level = 61
+size_class = "medium"
+stats = {"life": 16384, "power": 189, "spellpower": 189, "armor": 366, "warding": 366, "precision": 244, "evasion": 4.83, "exp": 838}
+ai_profile = "support_caller"
+ai_params = {"support_radius": 6, "cast_cooldown_s": 6, "retreat_range": 6}
+animation_states = ["idle", "walk", "jump", "fall", "cast", "hit", "die"]
+animation_notes = {"idle": "Sways gently in place, muttering wards under a bowed hood.", "walk": "Shuffles backward toward its kin, keeping its distance from any threat.", "jump": "Hops back over a gap without breaking its chant.", "fall": "Drifts down loosely, hood trailing, chant unbroken.", "cast": "Raises both hands and traces a ward-glyph over a nearby ally.", "hit": "Flinches and clutches its chant close, robes snapping.", "die": "Crumples mid-syllable, the unfinished ward flickering out."}
+drop_table = "drop_mob_189"
+flavor = "A robed husk of an apprentice who never left the Reach, still chanting the wards that keep its fellows aloft rather than lifting a hand against you."

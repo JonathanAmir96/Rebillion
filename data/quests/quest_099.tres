@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_099"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "RAID"]
+name = "The Deepfrost Muster"
+region = "frostpeak"
+quest_type = "side"
+giver_npc = "npc_095"
+level_requirement = 45
+recommended_level = 45
+steps = [{"type": "kill", "target": "mob_176", "count": 5}]
+rewards = {"exp": 24432, "shards": 284}
+flavor = "Skarn won't vouch for a party at the Deepfrost gate until they've proven themselves against the Rimevaults' own guardians."
+offer_text = "Clear a few of the Rimevaults' elites first. I won't muster anyone into the Deepfrost who hasn't shown me their steel."
+complete_text = "Good enough for me. Gather your party of three to six and the gate's yours whenever you're ready."

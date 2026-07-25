@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_044"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN"]
+name = "Mossmere Weaving Athenaeum"
+region = "verdant"
+map_type = "interior"
+level_band = {"min": 8, "max": 8}
+biome = "verdant_hollow"
+tileset = "tileset_verdant_hollow"
+size_tiles = {"w": 34, "h": 18}
+bgm = "bgm_town_verdant"
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [8, 14]}]
+portals = [{"id": "to_mossmere_square", "kind": "door", "at": {"tile": [3, 14]}, "target_map": "map_043", "target_spawn": "main", "dead_end": false}]
+interactables = [{"type": "lore_marker", "id": "marker_weaver_roots", "at_tile": [24, 13], "params": {"text": "Root-carved staves line the walls, each one a Weaver's first working, kept long after the hand that shaped it moved on.", "interact_prompt": "Read"}}]
+npcs = ["npc_033"]
+platform_brief = "A single vaulted room, root-beams overhead, no verticality gimmick. Study tables and a\nrune-worn lectern fill the floor; the only traversal is a flat walk from door to lectern.\n"
+flavor = "Sap-lamps hang from living root-beams overhead, and the air smells of dried herbs and warm parchment."

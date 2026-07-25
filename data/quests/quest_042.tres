@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_042"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Eyes on the Sand"
+region = "tidewatch"
+quest_type = "side"
+giver_npc = "npc_050"
+level_requirement = 17
+recommended_level = 17
+prereqs = ["quest_041"]
+steps = [{"type": "collect", "target": "item_etc_0055", "count": 5}]
+rewards = {"exp": 1813, "shards": 112}
+flavor = "Innes wants a set of lurker eye-stalks sent up the ring -- the harborwatch nails them over hatches as an old superstition against ambush."
+offer_text = "Five whole eye-stalks off the lurkers, undamaged if you can manage it."
+complete_text = "Still faintly glassy, every one. I'll have these up over the watch-post door by nightfall."

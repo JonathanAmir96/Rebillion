@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_208"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Pale Shoregrazer"
+tier = "normal"
+element = "neutral"
+weak_to = ["shadow"]
+resists = ["frost"]
+level = 66
+size_class = "medium"
+stats = {"life": 19044, "power": 204, "armor": 396, "warding": 396, "precision": 264, "evasion": 4.98, "exp": 928}
+ai_profile = "timid_grazer"
+ai_params = {"flee_radius": 6, "flee_speed_mult": 1.6, "corner_wait_s": 2}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Grazes with its blind head lowered, swaying gently over the kelp.", "walk": "Ambles in a slow, unhurried browse, pausing to graze between steps.", "jump": "Startles into a stiff-legged bound away from whatever spooked it.", "fall": "Lands off-balance and scrambles immediately upright.", "attack": "A single panicked headbutt thrown while cornered, then it recoils.", "hit": "Flinches and staggers sideways, head jerking up from the kelp.", "die": "Buckles at the knees and settles into the sand without a struggle."}
+drop_table = "drop_mob_208"
+flavor = "A blanched, eyeless browser that crops the bioluminescent kelp of the black beaches and bolts at the first footfall."

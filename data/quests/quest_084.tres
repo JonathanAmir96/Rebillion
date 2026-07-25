@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_084"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "The Escapement's Toll"
+region = "clockwork"
+quest_type = "side"
+giver_npc = "npc_082"
+level_requirement = 39
+recommended_level = 39
+steps = [{"type": "kill", "target": "mob_143", "count": 8}]
+rewards = {"exp": 24514, "shards": 248}
+flavor = "Sable wants the proving floor's approach thinned before she risks another survey pass through the deep."
+offer_text = "The escapement guardians have been swarming the approach again. Thin them before I take my next reading."
+complete_text = "Quiet enough to work by. Whatever the Custodian is, it built well -- these things don't stop for long."

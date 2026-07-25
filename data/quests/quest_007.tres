@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_007"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "The Forager's List"
+region = "emberfoot"
+quest_type = "side"
+giver_npc = "npc_007"
+level_requirement = 6
+recommended_level = 6
+steps = [{"type": "collect", "target": "item_etc_0004", "count": 6}]
+rewards = {"exp": 220, "shards": 48}
+flavor = "Doss trades favors for supplies same as anyone else posted this far from town."
+offer_text = "The smoking verge sheds a fair bit of scale. Bring me some and I'll square you for the trouble."
+complete_text = "That'll do for the tunnel torches. Much obliged."

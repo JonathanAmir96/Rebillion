@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_060"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS", "JOBS"]
+name = "The Ember Trial"
+region = "ashfall"
+quest_type = "main"
+giver_npc = "npc_062"
+level_requirement = 40
+recommended_level = 40
+prereqs = ["quest_059"]
+steps = [{"type": "kill", "target": "mob_107", "count": 1}, {"type": "reach", "target": "map_186", "zone": "bulwark_trial_ground", "requires_step": 1}]
+rewards = {"exp": 58467, "shards": 945, "items": [{"id": "item_use_0017", "qty": 2}]}
+flavor = "The specialization a Bulwark chooses at Lv 40 is permanent, and Master Bram makes every one of them face Karnothal again before he'll vouch for that choice."
+offer_text = "You've grown since your vow. Prove it against the Stoked Core one more time, then take the coach for the Clockwork -- the rest of the trial waits there."
+complete_text = "Karnothal still remembers your first visit, I'd wager. Go choose your path, Bulwark. Whichever it is, you've earned it."

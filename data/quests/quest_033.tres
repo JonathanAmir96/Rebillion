@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_033"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "The Heartwood's Tenants"
+region = "verdant"
+quest_type = "side"
+giver_npc = "npc_040"
+prereqs = ["quest_032"]
+level_requirement = 15
+recommended_level = 15
+steps = [{"type": "kill", "target": ["mob_040", "mob_041"], "count": 15}, {"type": "collect", "target": "item_etc_0046", "count": 6}]
+rewards = {"exp": 1328, "shards": 104}
+flavor = "The heartwood vault has its own tenants now, thick enough that Sable won't walk in without company."
+offer_text = "The vault past the deep roots is crawling worse than usual. Cull what's nesting in there and bring me proof -- I don't like sending anyone in blind."
+complete_text = "That's a proper dent in the vault's numbers. The Sovereign's grove is close now -- closer than most care to walk."

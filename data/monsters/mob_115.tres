@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_115"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Deepcurrent Ray"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 33
+size_class = "medium"
+stats = {"life": 5184, "power": 105, "armor": 198, "warding": 198, "precision": 132, "evasion": 3.99, "exp": 377}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 4, "swoop_speed_mult": 2.0, "climb_recover_s": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hangs in place with a slow, rolling wingbeat.", "walk": "Banks and glides in a broad patrol arc through the open water.", "jump": "Tilts sharply upward, wings cupping to climb.", "fall": "Folds its wings and lets itself sink in a controlled glide.", "attack": "Tucks its wings and dives in a fast, straight plunge.", "hit": "Staggers mid-glide, one wing dipping out of rhythm.", "die": "Goes rigid, wings splayed, and sinks without another beat."}
+drop_table = "drop_mob_115"
+flavor = "A pale ray that soars the flooded nave on wings of cold water, banking through the drowned rafters and diving on anything that stirs the silt below. Its underside glows a soft, deceptive blue."

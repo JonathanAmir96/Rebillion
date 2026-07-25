@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_020"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Tavern Rumors"
+region = "millbrook"
+quest_type = "side"
+giver_npc = "npc_022"
+level_requirement = 10
+recommended_level = 10
+steps = [{"type": "talk", "target": "npc_018", "count": 1}]
+rewards = {"exp": 636, "shards": 72}
+flavor = "The Millwheel's regulars won't stop talking about the noise coming up through the undervault seal at night."
+offer_text = "Go ask Captain Alders what the Watch makes of it. He'll talk straighter to you than he does to me."
+complete_text = "Just as I thought -- the Watch is worried too. Drinks are on the house tonight, for what that's worth."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_225"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Sable Tidecaller"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 79
+size_class = "medium"
+stats = {"life": 26896, "power": 243, "armor": 474, "warding": 474, "precision": 316, "evasion": 5.37, "exp": 1172}
+ai_profile = "support_caller"
+ai_params = {"support_radius": 7, "cast_cooldown_s": 6, "retreat_range": 7}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "cast", "hit", "die"]
+animation_notes = {"idle": "Stands with arms raised, robes stirring in an unfelt tide-wind.", "walk": "Retreats in unhurried steps toward the deep, staying near its kin.", "jump": "A short defensive hop back and away from an approaching foe.", "fall": "Lands lightly, robes settling, already resuming its retreat.", "attack": "Throws one weak, warding gesture when caught without an ally near.", "cast": "Sweeps both arms wide, wrapping a nearby ally in a shield of churning tide.", "hit": "Staggers and clutches its robes, chant broken for a beat.", "die": "Sinks to its knees as its tide-shield unravels into mist."}
+drop_table = "drop_mob_225"
+flavor = "A robed adept that calls the black tide to shield its kin and mend their wounds, retreating toward the deep whenever pressed."

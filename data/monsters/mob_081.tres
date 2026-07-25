@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_081"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Nightsilk Ambusher"
+tier = "normal"
+element = "shadow"
+weak_to = ["fire"]
+resists = ["shadow"]
+level = 26
+size_class = "small"
+stats = {"life": 3364, "power": 84, "armor": 156, "warding": 156, "precision": 104, "evasion": 3.78, "exp": 276}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits sealed beneath its trapdoor, legs coiled tight and ready.", "walk": "Creeps low along its tripline strands, testing each thread as it moves.", "jump": "A short, coiled spring that barely breaks its silhouette from the ground.", "fall": "Drops through its own trapdoor in a fast, controlled plunge.", "attack": "Bursts the trapdoor open and hauls its target down in one violent yank.", "hit": "Flinches back into its silk-lined pit, legs snapping tight.", "die": "Collapses into its own pit, silk settling over its stilled legs."}
+drop_table = "drop_mob_081"
+flavor = "A trapdoor spinner grown fat on the deep-hollow harvest, its pit strung with black tripline silk. It hauls prey under before the scream finishes."

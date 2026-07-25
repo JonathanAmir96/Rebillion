@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_316"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN", "SPAWN"]
+name = "Umbral Reach, Depth 1"
+region = "voidshore"
+map_type = "dungeon"
+level_band = {"min": 79, "max": 80}
+biome = "voidshore"
+tileset = "tileset_voidshore"
+size_tiles = {"w": 56, "h": 60}
+bgm = "bgm_voidshore"
+ambience = ["amb_drip"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [10, 50]}]
+portals = [{"id": "to_prev", "kind": "edge", "at": {"edge": "left"}, "target_map": "map_314", "target_spawn": "main"}, {"id": "to_next", "kind": "edge", "at": {"edge": "right"}, "target_map": "map_317", "target_spawn": "main"}]
+spawn_zones = [{"id": "umbral_depth_1", "rect_tiles": {"x": 14, "y": 10, "w": 36, "h": 36}, "mobs": [{"mob": "mob_226", "count": 1}, {"mob": "mob_229", "count": 1}], "max_concurrent": 4}]
+npcs = []
+platform_brief = "A narrowing gallery of drowned stone, its drops all within\nMAP_TRAVERSAL §1.1's crossable range. Terrain is foothold segments under\npainted terrain_chunks (ART_BIBLE AB-001), the density thinning near the\nsealed door into the Voidtide stage chain.\n"
+flavor = "The reach narrows to a single sealed door here, and the air past it tastes of the open void."

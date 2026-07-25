@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_053"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Spitting Barnacle"
+tier = "normal"
+element = "neutral"
+level = 16
+size_class = "small"
+stats = {"life": 1444, "power": 54, "armor": 96, "warding": 96, "precision": 64, "evasion": 3.48, "exp": 147}
+ai_profile = "stationary_turret"
+ai_params = {"aggro_radius": 7, "attack_cooldown_s": 2.5, "windup_s": 0.6}
+animation_states = ["idle", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits fused to the rock, its crusted maw shut and motionless.", "attack": "Its maw cracks open and hurls a jet of grit and brine down its firing line.", "hit": "Rattles in its crusted shell without loosening its grip on the rock.", "die": "Its maw sags open and the crusted shell goes still for good."}
+drop_table = "drop_mob_053"
+flavor = "A crusted cluster welded to the sea-cliff, harmless until you cross its arc — then it spits a jet of grit and brine hard enough to stagger. It cannot chase; it only waits for you to forget it's there."

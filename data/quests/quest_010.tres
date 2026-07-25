@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_010"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Graduation: the Cindermaw"
+region = "emberfoot"
+quest_type = "main"
+giver_npc = "npc_010"
+turn_in_npc = "npc_004"
+level_requirement = 8
+recommended_level = 8
+prereqs = ["quest_009"]
+steps = [{"type": "kill", "target": "mob_012", "count": 1}, {"type": "talk", "target": "npc_004", "requires_step": 1}]
+rewards = {"exp": 1548, "shards": 225, "items": [{"id": "item_use_0013", "qty": 1}]}
+flavor = "Every novice's last trial: wake the furnace-hound sleeping in the Kiln Heart, and walk back out."
+offer_text = "This is the one, novice. Go wake Cindermaw, put it down, and come tell Yarrow it's done."
+complete_text = "Cindermaw's quiet again, and so are you -- for now. Emberfoot's taught you all it can. Harthmoor's waiting across the water."

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_284"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN", "RAID"]
+name = "The Anchor Vault"
+region = "arcane_reach"
+map_type = "arena"
+level_band = {"min": 68, "max": 68}
+biome = "arcane_reach"
+tileset = "tileset_arcane_reach"
+size_tiles = {"w": 70, "h": 40}
+bgm = "bgm_boss_arcane_reach"
+ambience = ["amb_arcane_hum", "amb_void_hum"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [10, 34]}]
+portals = [{"id": "to_unmoored_stair", "kind": "door", "at": {"tile": [10, 36]}, "target_map": "map_282", "target_spawn": "main", "dead_end": false}, {"id": "to_orrery_reliquary", "kind": "door", "at": {"tile": [58, 34]}, "target_map": "map_329", "target_spawn": "main", "open_condition": "raid_finale_cleared", "dead_end": true}]
+interactables = []
+npcs = []
+platform_brief = "A vast anchor-ring chamber open to the void mist below, three broad platforms stacked at\n~3-tile rises for the boss's phase shifts (MAP_TRAVERSAL §1.1). No fall damage regardless\n(§2); the ring itself is the only floor that never drifts.\nAlso the raid_orrery finale instance (RAID.md §2), same dual role map_244/map_324 carry:\nthe open door below is the ordinary solo entry at reduced reward (RAID.md §7), while a raid\nentry arrives party-instanced from map_279 (SPAWN §7) and pays §6's raid rewards.\n"
+arena_config = {"boss_mob_id": "mob_206", "gate": {"type": "open"}, "reset_grace_s": 30, "hazards": [{"tier": "severe", "rect_tiles": {"x": 0, "y": 36, "w": 70, "h": 4}}]}
+flavor = "The last anchor-ring still holding the Reach's shards in their slow, failing orbit -- and the golem built to keep it that way."

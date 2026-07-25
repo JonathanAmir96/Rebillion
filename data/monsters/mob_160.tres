@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_160"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Hoarfrost Skitterling"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 47
+size_class = "medium"
+stats = {"life": 10000, "power": 147, "armor": 282, "warding": 282, "precision": 188, "evasion": 4.4, "exp": 597}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 9, "pack_max_size": 4}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits low on many legs, antennae twitching in short flicks.", "walk": "Skitters forward in quick, darting bursts.", "jump": "A tiny flicking hop, legs scrabbling.", "fall": "Drops and immediately scrabbles back upright.", "attack": "Darts in and delivers a fast, biting nip.", "hit": "Curls tight and skitters backward a short distance.", "die": "Legs seize and curl inward as it goes still."}
+drop_table = "drop_mob_160"
+flavor = "A skittering frost-mite no bigger than a fist, and never, ever alone. One is a crunch underfoot; the swarm its call brings is a different arithmetic."

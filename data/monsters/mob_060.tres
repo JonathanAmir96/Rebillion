@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_060"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Tidecaller Acolyte"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 20
+size_class = "medium"
+stats = {"life": 2115, "power": 66, "armor": 120, "warding": 120, "precision": 80, "evasion": 3.6, "exp": 196}
+ai_profile = "support_caller"
+ai_params = {"support_radius": 6, "cast_cooldown_s": 6, "retreat_range": 6}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands hunched in her salt-crusted hood, hands folded in quiet murmur.", "walk": "Backs away in a hurried shuffle, hood down, eyes on her wounded kin.", "jump": "A quick startled hop clear of danger, robes flaring.", "fall": "Drops and gathers her robes close as she lands.", "attack": "Flings out a single hasty tap, more shove than strike.", "hit": "Flinches and clutches her robes tighter without breaking her murmur.", "die": "Sinks to her knees, the hymn trailing off into silence."}
+drop_table = "drop_mob_060"
+flavor = "One of Morva's shore-cult faithful, hood salt-crusted, murmuring the Tidecaller's cold hymn over her wounded kin. She backs toward her coven and mends them; kill her first or fight forever."

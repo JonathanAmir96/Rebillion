@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_122"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Abyssal Ray"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 37
+size_class = "large"
+stats = {"life": 6400, "power": 117, "armor": 222, "warding": 222, "precision": 148, "evasion": 4.11, "exp": 437}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 5, "swoop_speed_mult": 2.2, "climb_recover_s": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hangs vast and still, wingtips barely stirring.", "walk": "Sweeps in slow, wide patrol banks across the vault.", "jump": "Tilts up sharply, wings cupping into a steep climb.", "fall": "Folds inward and glides downward in a broad, unhurried arc.", "attack": "Tucks its wings tight and plunges straight down on its target.", "hit": "Lists to one side, its wingbeat broken for a moment.", "die": "Goes still mid-glide and settles slowly to the floor."}
+drop_table = "drop_mob_122"
+flavor = "A great pale ray broad as a fishing sail, ruling the deepest flooded vault on slow, cold wingbeats and diving on anything that dares its water. The glow along its wings is the only light in that drowned dark."

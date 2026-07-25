@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_140"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Rune-Scuttler"
+tier = "normal"
+element = "arcane"
+weak_to = ["neutral"]
+resists = ["arcane"]
+level = 38
+size_class = "small"
+stats = {"life": 6724, "power": 120, "armor": 228, "warding": 228, "precision": 152, "evasion": 4.14, "exp": 453}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 10, "pack_max_size": 5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Clings low with glyph-etched legs twitching in a tight ready crouch.", "walk": "Scurries fast and low across the walls and floor alike.", "jump": "Springs off a wall in a sharp, glyph-lit hop.", "fall": "Drops and lands light, legs already scrabbling forward.", "attack": "Darts in and bites down with a quick glyph-edged snap.", "hit": "Curls tight for an instant, glyph-lines flickering before it uncurls.", "die": "Curls into a small dead knot, its glyph-lines fading out."}
+drop_table = "drop_mob_140"
+flavor = "A palm-sized glyph-etched crawler that swarms from the wall-conduits when one of its kin cries out. Each is trivial; the lattice of them moving as one is not."

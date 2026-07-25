@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_weaver_033"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Decay"
+line = "weaver"
+tier = "second"
+kind = "passive"
+targeting = "self"
+cost = {"essence": 0}
+cooldown = 0.0
+max_level = 10
+level_data = [{"level": 1, "effects": [{"op": "passive_stat_bonus", "stats": {"spellpower": 5}, "mode": "flat"}, {"op": "on_hit_proc", "trigger": "on_deal", "chance": 1.0, "condition": "target_has_weaken", "effect": {"op": "deal_damage", "element": "shadow", "mult": 0.28, "can_crit": true}, "icd": 1.0}]}, {"level": 4, "effects": [{"op": "passive_stat_bonus", "stats": {"spellpower": 9}, "mode": "flat"}, {"op": "on_hit_proc", "trigger": "on_deal", "chance": 1.0, "condition": "target_has_weaken", "effect": {"op": "deal_damage", "element": "shadow", "mult": 0.4, "can_crit": true}, "icd": 1.0}]}, {"level": 7, "effects": [{"op": "passive_stat_bonus", "stats": {"spellpower": 13}, "mode": "flat"}, {"op": "on_hit_proc", "trigger": "on_deal", "chance": 1.0, "condition": "target_has_weaken", "effect": {"op": "deal_damage", "element": "shadow", "mult": 0.52, "can_crit": true}, "icd": 1.0}]}, {"level": 10, "effects": [{"op": "passive_stat_bonus", "stats": {"spellpower": 17}, "mode": "flat"}, {"op": "on_hit_proc", "trigger": "on_deal", "chance": 1.0, "condition": "target_has_weaken", "effect": {"op": "deal_damage", "element": "shadow", "mult": 0.66, "can_crit": true}, "icd": 1.0}]}]
+flavor = "What the Gravecall curses, it then eats. Nothing weakened stays whole for long."

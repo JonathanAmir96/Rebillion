@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_210"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Gloomtide Spitter"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 68
+size_class = "medium"
+stats = {"life": 20164, "power": 210, "armor": 408, "warding": 408, "precision": 272, "evasion": 5.04, "exp": 965}
+ai_profile = "ranged_skirmisher"
+ai_params = {"preferred_range_min": 5, "preferred_range_max": 9, "attack_cooldown_s": 1.6}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "cast", "hit", "die"]
+animation_notes = {"idle": "Sits bloated and swaying, throat-sac pulsing with trapped dark.", "walk": "Waddles backward in short scuttling bursts to hold its distance.", "jump": "Hops stiffly, sac sloshing, to clear a low obstacle in retreat.", "fall": "Drops flat-footed, sac wobbling, and resumes its backward scuttle.", "attack": "Lunges forward to snap at anything that closes the gap.", "cast": "Rears back and hurls a glob of clotted dark from its distended throat.", "hit": "Deflates with a wet flinch, sac shuddering at the impact.", "die": "Bursts inward on itself, sac collapsing into a spreading stain."}
+drop_table = "drop_mob_210"
+flavor = "A bloated tidal thing that lobs globs of clotted dark from a safe distance and scuttles back whenever a foe closes."

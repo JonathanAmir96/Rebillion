@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_081"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "The Verdigris Ledger"
+region = "clockwork"
+quest_type = "main"
+giver_npc = "npc_079"
+level_requirement = 36
+recommended_level = 36
+steps = [{"type": "kill", "target": "mob_135", "count": 8}, {"type": "collect", "target": "item_etc_0117", "count": 5}]
+rewards = {"exp": 43635, "shards": 855}
+flavor = "Ione wants the plaza's statuary cleared of its guardians and its verdigris scraped for her ledger."
+offer_text = "Clear the plaza's guardians and bring me scrapings of the good verdigris -- the pale-green kind, not the black."
+complete_text = "Eleven relics logged this season, and now this. The plaza's more generous than it looks."

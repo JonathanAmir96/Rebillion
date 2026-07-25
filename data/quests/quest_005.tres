@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_005"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Warden's Favor"
+region = "emberfoot"
+quest_type = "side"
+giver_npc = "npc_006"
+level_requirement = 4
+recommended_level = 4
+steps = [{"type": "kill", "target": "mob_004", "count": 8}]
+rewards = {"exp": 96, "shards": 36}
+flavor = "Fenna keeps a running tally of every pest that strays too close to the trail."
+offer_text = "The ashen flat's overrun again. Thin them out and I'll see you're paid for it."
+complete_text = "That'll keep the trail quiet a while longer. Appreciated."

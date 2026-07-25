@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_bulwark_022"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Battle Standard"
+line = "bulwark"
+tier = "second"
+kind = "active"
+targeting = "self"
+cost = {"essence": 16}
+cooldown = 18.0
+level_data = [{"level": 1, "essence_cost": 16, "cooldown": 18.0, "effects": [{"op": "summon_entity", "entity_ref": "summon_tmpl_bulwark_banner", "count": 1, "dur": 20, "inherit_scaling": "power"}]}, {"level": 4, "essence_cost": 19, "cooldown": 16.0, "effects": [{"op": "summon_entity", "entity_ref": "summon_tmpl_bulwark_banner", "count": 1, "dur": 24, "inherit_scaling": "power"}]}, {"level": 7, "essence_cost": 22, "cooldown": 15.0, "effects": [{"op": "summon_entity", "entity_ref": "summon_tmpl_bulwark_banner", "count": 1, "dur": 28, "inherit_scaling": "power"}]}, {"level": 10, "essence_cost": 25, "cooldown": 14.0, "effects": [{"op": "summon_entity", "entity_ref": "summon_tmpl_bulwark_banner", "count": 1, "dur": 32, "inherit_scaling": "power"}]}]
+animation = "skill_bulwark_022_cast"
+flavor = "A banner planted in the thick of it, cap 1 per Warcaller, that keeps the warband's spirit anchored to one spot. Fight near the flag."

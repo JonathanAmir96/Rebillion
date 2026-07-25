@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "npc_106"
+schema = "20_schemas/npc.schema.md"
+references = ["WORLD_PLAN", "MAP_INTERACTABLES", "QUESTS", "RAID", "PERSISTENCE"]
+name = "Vault Warden Iskrel"
+region = "arcane_reach"
+map = "map_266"
+role = "handler"
+dialog = {"greeting": "The Shattered Orrery turns for no one alone -- bring me a full party and I'll time your crossing to the gears. Come short-handed and I'll send you back down the stair.", "farewell": "Watch the shards' turn, not the ground under you. Aetheron pulls the whole ring loose once he wakes."}
+portrait = "portrait_npc_106"
+flavor = "Iskrel has sealed and reopened the Rune Vaults' outer door more times than he'll admit, and now calls every muster that goes past it into the Orrery."

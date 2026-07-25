@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_094"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "The Long Climb to Wyrmcrag"
+region = "frostpeak"
+quest_type = "main"
+giver_npc = "npc_089"
+turn_in_npc = "npc_093"
+level_requirement = 48
+recommended_level = 48
+steps = [{"type": "kill", "target": "mob_156", "count": 10}, {"type": "talk", "target": "npc_093", "count": 1, "requires_step": 1}]
+rewards = {"exp": 97835, "shards": 1125, "items": [{"id": "item_use_0017", "qty": 2}]}
+flavor = "The road to Wyrmcrag Hold is clear enough, if you clear the Wind Scar pack that's taken to guarding it."
+offer_text = "Wyrmcrag's wardcaptain will want proof you can handle yourself before she'll open the gate log to you. Clear the Wind Scar, then present yourself."
+complete_text = "Ilse's word was good, then. Wyrmcrag's gate is yours to pass whenever you climb this far."

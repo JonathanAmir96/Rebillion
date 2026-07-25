@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_ironfist_018"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Backbreaker"
+line = "ironfist"
+tier = "second"
+kind = "active"
+targeting = {"shape": "melee_arc", "arc_degrees": 80, "radius": 1.25}
+cost = {"essence": 20}
+cooldown = 12.0
+max_level = 10
+level_data = [{"level": 1, "essence_cost": 20, "cooldown": 12.0, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.8}, {"op": "on_hit_proc", "trigger": "on_deal", "chance": 1.0, "condition": "target_immobilized", "effect": {"op": "deal_damage", "element": "neutral", "mult": 0.9, "can_crit": true}, "icd": 0.0}]}, {"level": 4, "essence_cost": 24, "cooldown": 11.5, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 2.3}, {"op": "on_hit_proc", "trigger": "on_deal", "chance": 1.0, "condition": "target_immobilized", "effect": {"op": "deal_damage", "element": "neutral", "mult": 1.2, "can_crit": true}, "icd": 0.0}]}, {"level": 7, "essence_cost": 27, "cooldown": 11.0, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 2.8}, {"op": "on_hit_proc", "trigger": "on_deal", "chance": 1.0, "condition": "target_immobilized", "effect": {"op": "deal_damage", "element": "neutral", "mult": 1.5, "can_crit": true}, "icd": 0.0}]}, {"level": 10, "essence_cost": 28, "cooldown": 10.0, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 3.2}, {"op": "on_hit_proc", "trigger": "on_deal", "chance": 1.0, "condition": "target_immobilized", "effect": {"op": "deal_damage", "element": "neutral", "mult": 1.8, "can_crit": true}, "icd": 0.0}]}]
+animation = "skill_ironfist_018_cast"
+flavor = "The payoff for all that holding. Something that cannot step back cannot do anything about this at all."

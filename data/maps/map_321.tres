@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_321"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN", "SPAWN"]
+name = "Voidtide Stage: the Eclipse Gallery"
+region = "voidshore"
+map_type = "dungeon"
+level_band = {"min": 81, "max": 82}
+biome = "voidshore"
+tileset = "tileset_voidshore"
+size_tiles = {"w": 66, "h": 74}
+bgm = "bgm_voidshore"
+ambience = ["amb_drip"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [10, 60]}]
+portals = [{"id": "to_stage_3", "kind": "door", "at": {"tile": [58, 12]}, "target_map": "map_322", "target_spawn": "main", "open_condition": "stage_objective_complete", "dead_end": true}]
+spawn_zones = [{"id": "voidtide_stage_2", "rect_tiles": {"x": 14, "y": 10, "w": 42, "h": 44}, "mobs": [{"mob": "mob_232", "count": 1}, {"mob": "mob_233", "count": 1}], "max_concurrent": 4}]
+npcs = []
+platform_brief = "Stage 2 of 3 -- the KILL GATE (RAID.md §4): the gallery door holds until the void-spawn\nare down, and \"the tide\" governs them -- each surge floods the low floor and brings the\nnext wave in with it, so the party fights the clock as much as the count. Party-\ninstanced per SPAWN §7.\n"
+flavor = "Black light pools in the Eclipse Gallery like standing water, and something in it is watching back."

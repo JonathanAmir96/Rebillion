@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_204"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN"]
+name = "Frosthaven Port"
+region = "frostpeak"
+map_type = "town"
+level_band = {"min": 40, "max": 40}
+biome = "frostpeak"
+tileset = "tileset_frostpeak"
+size_tiles = {"w": 130, "h": 24}
+bgm = "bgm_town_frostpeak"
+ambience = ["amb_wind"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [40, 18]}, {"id": "from_deepway", "tile": [14, 18]}, {"id": "longship_dock", "tile": [112, 18]}]
+portals = [{"id": "to_hoarfrost_flats", "kind": "edge", "at": {"edge": "right"}, "target_map": "map_208", "target_spawn": "main", "dead_end": false}, {"id": "to_deepway", "kind": "door", "at": {"tile": [12, 18]}, "target_map": "map_203", "target_spawn": "main", "dead_end": false}, {"id": "pier_frostwake", "kind": "longship", "at": {"tile": [116, 18]}, "target_map": "map_207", "target_spawn": "longship_deck", "route_id": "route_frostpeak_tidewatch", "fare_ref": "fare_longship_short", "cadence_s": 120.0, "sail_duration_s": 150.0}]
+interactables = [{"type": "lore_marker", "id": "marker_deepway_mouth", "at_tile": [16, 17], "params": {"text": "The Deepway's cold breath still rises from the tunnel mouth. You came up out of that dark.", "interact_prompt": "Read"}}]
+npcs = ["npc_085"]
+platform_brief = "Flat whale-bone quay on a single band, no verticality gimmick — a safe arrival town.\nTerrain is foothold segments dressed with painted terrain_chunks (ART_BIBLE AB-001,\nMAP_TRAVERSAL). The Deepway mouth sits west, the longship pier east, the field\ngate at the right edge; the whole walkable span is one continuous foothold, no gaps.\n"
+flavor = "The first town on the far ice, built on whale-bone piers where the Deepway breaks the surface. Longships ride at the frozen quay, waiting on the tide."

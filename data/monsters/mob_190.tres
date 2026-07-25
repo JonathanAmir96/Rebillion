@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_190"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Hexbinder"
+tier = "normal"
+element = "arcane"
+weak_to = ["shadow"]
+resists = ["arcane"]
+level = 62
+size_class = "medium"
+stats = {"life": 16900, "power": 192, "spellpower": 192, "armor": 372, "warding": 372, "precision": 248, "evasion": 4.86, "exp": 855}
+ai_profile = "ranged_skirmisher"
+ai_params = {"preferred_range_min": 4, "preferred_range_max": 8, "attack_cooldown_s": 1.6}
+animation_states = ["idle", "walk", "jump", "fall", "cast", "hit", "die"]
+animation_notes = {"idle": "Hangs suspended, its chained glyphs drifting and clinking in slow orbit.", "walk": "Reels backward on its chains, always widening the gap from its target.", "jump": "Yanks itself upward on a taut chain to clear an obstacle.", "fall": "Sinks in loose coils, its chains trailing slack.", "cast": "Draws its chains taut and hurls a fraying curse down the line.", "hit": "Jolts and rattles, chains snapping loose for a moment.", "die": "The chains go slack and the cage falls open, its glyphs scattering."}
+drop_table = "drop_mob_190"
+flavor = "A drifting cage of chained glyphs that hurls a fraying curse from afar, then reels away on its chains before the curse's owner can answer it."

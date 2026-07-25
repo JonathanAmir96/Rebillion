@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_200"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "SKILL_SYSTEM", "SKILL_EFFECTS", "LEVELING"]
+name = "Voidrift Stalker"
+tier = "elite"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 66
+size_class = "medium"
+stats = {"life": 114264, "power": 306, "armor": 515, "warding": 515, "precision": 290, "evasion": 6.98, "exp": 4640}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 8, "charge_speed_mult": 2.8, "charge_recover_s": 2.3}
+abilities = [{"id": "rift_lunge", "name": "Rift Lunge", "targeting": "line", "cooldown": 6.0, "telegraph_s": 1.0, "animation_note": "It tears a line of torn dark open along the charge lane, then rides it forward in a single lunging rush that saps whatever it clips.", "effects": [{"op": "deal_damage", "element": "shadow", "mult": 2.0}, {"op": "apply_status", "status": "weaken", "chance": 0.5, "dur": 6}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Hangs bloated and heavy in the mist, its form rippling slowly.", "walk": "Oozes forward in a low, silent glide before breaking into a sudden rush.", "jump": "Surges across a gap without breaking its line of pursuit.", "fall": "Drops in a loose, boneless tumble still bent toward its target.", "attack": "Lunges the full length of its rush in a grasping, torn-dark tear.", "hit": "Recoils in a ragged shudder, its edges fraying.", "die": "Comes apart into thinning tendrils that sink away into the mist.", "telegraph": "Tears open a rift of torn dark along its charge line.", "spawn": "Tears open out of the mist and coalesces into its bloated shape."}
+drop_table = "drop_mob_200"
+flavor = "A shade grown fat on the void between shards, lunging through the mist along a line of torn dark that saps the strength of whatever it clips."

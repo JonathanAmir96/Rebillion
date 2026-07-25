@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_142"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Sentinel Drone"
+tier = "normal"
+element = "arcane"
+weak_to = ["neutral"]
+resists = ["arcane"]
+level = 39
+size_class = "medium"
+stats = {"life": 7056, "power": 123, "armor": 234, "warding": 234, "precision": 156, "evasion": 4.17, "exp": 468}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 5, "swoop_speed_mult": 2.0, "climb_recover_s": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hovers motionless, its single lens rotating slowly to scan the vault.", "walk": "Glides in a smooth patrol arc along the high vault ceiling.", "jump": "Jerks upward a short distance on a sudden burst of lift.", "fall": "Sinks briefly, lens tilting downward as it tracks its target.", "attack": "Tucks its frame and dives straight down along a fixed line.", "hit": "Spins off-axis, lens flaring before it rights its hover.", "die": "Lens dims and it drops out of the air like dead weight."}
+drop_table = "drop_mob_142"
+flavor = "A floating eye-frame that patrols the high vaults on a hum of dead sorcery, watching for the trespass its makers forbade. When it finds you it stops watching and starts diving."

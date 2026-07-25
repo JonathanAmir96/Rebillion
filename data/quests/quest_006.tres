@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_006"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Ashfields Deep"
+region = "emberfoot"
+quest_type = "main"
+giver_npc = "npc_007"
+level_requirement = 5
+recommended_level = 5
+prereqs = ["quest_004"]
+steps = [{"type": "kill", "target": "mob_005", "count": 10}, {"type": "collect", "target": "item_etc_0003", "count": 5}]
+rewards = {"exp": 371, "shards": 165, "items": [{"id": "item_use_0007", "qty": 2}]}
+flavor = "Doss doesn't let anyone past his post without proof they've handled the hollow's worst."
+offer_text = "Cinder Hollow runs deeper trouble than the flats. Clear it out and bring me proof you didn't flinch."
+complete_text = "Deeper than most novices manage. You're closer to the tunnels than you think."

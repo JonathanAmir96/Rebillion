@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_082"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Relics Beneath the Green"
+region = "clockwork"
+quest_type = "side"
+giver_npc = "npc_079"
+level_requirement = 37
+recommended_level = 37
+prereqs = ["quest_081"]
+steps = [{"type": "collect", "target": "item_etc_0119", "count": 6}]
+rewards = {"exp": 18808, "shards": 232}
+flavor = "Deeper under the verdigris, Ione suspects, sits something the statues themselves were built to guard."
+offer_text = "Six clean relic-shards this time, no cracks. The good ones sit deeper than the surface scrapings."
+complete_text = "Not a single crack among them. The archive back home will want to see these properly."

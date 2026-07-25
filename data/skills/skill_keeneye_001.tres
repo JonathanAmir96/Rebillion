@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_keeneye_001"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Piercing Shot"
+line = "keeneye"
+tier = "first"
+kind = "active"
+targeting = {"shape": "line", "length": 8, "width": 1.0, "pierce": "all"}
+cost = {"essence": 5}
+cooldown = 2.5
+level_data = [{"level": 1, "essence_cost": 5, "cooldown": 2.5, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.0}]}, {"level": 4, "essence_cost": 7, "cooldown": 2.0, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.2}]}, {"level": 7, "essence_cost": 8, "cooldown": 1.5, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.4}]}, {"level": 10, "essence_cost": 9, "cooldown": 1.2, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.6}]}]
+animation = "skill_keeneye_001_cast"
+flavor = "A single, straight arrow driven clean through whatever stands in its path. Every Keeneye's first taught shot."

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_032"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "The Grub Hollows' Warden"
+region = "verdant"
+quest_type = "side"
+giver_npc = "npc_039"
+prereqs = ["quest_031"]
+level_requirement = 14
+recommended_level = 14
+steps = [{"type": "kill", "target": "mob_044", "count": 3}, {"type": "collect", "target": "item_etc_0044", "count": 4}]
+rewards = {"exp": 1508, "shards": 96}
+flavor = "Whatever hollowed that grub-den out is bigger and meaner than anything else down there so far."
+offer_text = "There's a den past the grub-tunnels that isn't grub-sized. Clear it, and bring back proof it won't be denning there again soon."
+complete_text = "Good -- that den was getting bolder by the week. The warren's a little safer for it."

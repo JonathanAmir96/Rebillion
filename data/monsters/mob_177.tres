@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_177"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING", "SKILL_SYSTEM", "SKILL_EFFECTS"]
+name = "Rimevault Sentinel"
+tier = "elite"
+element = "neutral"
+level = 57
+size_class = "large"
+stats = {"life": 86400, "power": 266, "armor": 445, "warding": 445, "precision": 251, "evasion": 6.7, "exp": 3835}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 5, "patrol_radius": 2}
+abilities = [{"id": "vault_slam", "name": "Vault Slam", "targeting": {"shape": "aoe_circle", "radius": 3, "origin": "self"}, "cooldown": 11.0, "telegraph_s": 1.4, "animation_note": "Raises both fists overhead, the pause held a beat before they slam down together and crack the ground outward.", "effects": [{"op": "deal_damage", "element": "neutral", "mult": 1.7}, {"op": "knockback"}, {"op": "apply_status", "status": "stun", "chance": 0.4, "dur": 1.5}]}, {"id": "stoneguard_stance", "name": "Stoneguard Stance", "targeting": "self", "cooldown": 17.0, "telegraph_s": 1.4, "animation_note": "Locks its stance and folds inward as a fresh layer of vault-stone visibly seals over it.", "effects": [{"op": "grant_shield", "scaling": "max_life", "mult": 0.15}, {"op": "apply_status", "status": "fortify", "chance": 1.0, "dur": 10}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Stands locked in place, faint cracks of light tracing along its stone seams.", "walk": "Grinds forward in a slow, mechanical stride, stone joints scraping.", "jump": "A short, heavy hop that lands with a stone-on-stone crack.", "fall": "Comes down flat-footed, the impact rippling through its frame.", "attack": "Swings its full stone bulk through in one grinding sweep.", "hit": "Barely shifts, stone absorbing the strike with a dull crack.", "die": "Seams fracture wide open as it locks upright, then topples.", "telegraph": "Plants both feet and raises both fists overhead, stonework groaning.", "spawn": "Grinds upright out of the vault door's stonework, fists closing."}
+drop_table = "drop_mob_177"
+flavor = "A construct of iron and vault-stone left to guard the Rimevaults' deepest door. It slams the ground to shatter footing, then locks down behind a wall of stoneguard."

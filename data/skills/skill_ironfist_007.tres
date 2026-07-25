@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_ironfist_007"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Hundred Hands"
+line = "ironfist"
+tier = "second"
+kind = "active"
+targeting = {"shape": "melee_arc", "arc_degrees": 100, "radius": 1.5}
+cost = {"essence": 14}
+cooldown = 6.0
+max_level = 10
+level_data = [{"level": 1, "essence_cost": 14, "cooldown": 6.0, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 0.4, "hits": 5}]}, {"level": 4, "essence_cost": 18, "cooldown": 5.5, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 0.5, "hits": 5}]}, {"level": 7, "essence_cost": 22, "cooldown": 5.0, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 0.58, "hits": 6}]}, {"level": 10, "essence_cost": 26, "cooldown": 4.5, "effects": [{"op": "deal_damage", "element": "neutral", "mult": 0.66, "hits": 6}]}]
+animation = "skill_ironfist_007_cast"
+flavor = "The Stormpalm's signature: more hits than anyone bothers to count, each one feeding the next."

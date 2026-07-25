@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_003"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Cinder Mite"
+tier = "normal"
+element = "fire"
+weak_to = ["frost"]
+resists = ["fire"]
+level = 2
+size_class = "tiny"
+stats = {"life": 100, "power": 12, "armor": 12, "warding": 12, "precision": 8, "evasion": 3.1, "exp": 10}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 7, "pack_max_size": 4}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Squats on splayed legs, abdomen pulsing with a slow inner glow.", "walk": "A skittering zigzag scuttle, legs blurring.", "jump": "Pings off the ground like a spark struck from flint.", "fall": "Tucks every leg in and drops as a glowing dot.", "attack": "Latches on in a quick full-body bite, abdomen flaring bright.", "hit": "Bounces away onto its back, legs cycling in the air.", "die": "Bursts in a small puff of ash, legs scattering pin-straight."}
+drop_table = "drop_mob_003"
+flavor = "A skittering coal-red tick that glows brighter when its swarm-kin are near. One is nothing; a boil of them chases the warmth of the living."

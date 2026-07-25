@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_100"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "RAID", "ITEMS"]
+name = "The Deepfrost Reckoning"
+region = "frostpeak"
+quest_type = "side"
+giver_npc = "npc_095"
+level_requirement = 45
+recommended_level = 45
+prereqs = ["quest_099"]
+steps = [{"type": "kill", "target": "mob_178", "count": 1}]
+rewards = {"exp": 32577, "shards": 284, "items": [{"id": "item_use_0017", "qty": 3}]}
+flavor = "Skarn keeps a tally of every muster that's put Skoldir down, and pays out of the herald's own cache for it."
+offer_text = "Bring the Rimewyrm down -- raid or open gate, I don't care which -- and I'll see the muster paid properly."
+complete_text = "Skoldir's down. Ice and iron, well earned. The Deepfrost's yours to run again whenever the cooldown clears."

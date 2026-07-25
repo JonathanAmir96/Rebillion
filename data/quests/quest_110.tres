@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_110"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Before the Anchor Slips"
+region = "arcane_reach"
+quest_type = "main"
+giver_npc = "npc_108"
+prereqs = ["quest_108"]
+level_requirement = 68
+recommended_level = 68
+steps = [{"type": "kill", "target": "mob_204", "count": 6}, {"type": "collect", "target": "item_etc_0160", "count": 5}]
+rewards = {"exp": 269042, "shards": 1575, "items": [{"id": "item_use_0017", "qty": 5}]}
+flavor = "The Unmoored Stair's last guardians circle closer to the Anchor Vault every season, and Rho fears Aetheron itself is what's stirring them."
+offer_text = "Clear the Stair's last watchers and bring me whatever's still humming on them. I need to know how much longer the Anchor Vault holds before someone faces what's inside."
+complete_text = "Just as I feared -- it's not sleeping, it's straining. Whoever goes into that Vault next should go in knowing that."

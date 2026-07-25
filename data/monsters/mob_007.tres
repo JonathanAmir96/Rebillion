@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_007"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Sparkcap Skulker"
+tier = "normal"
+element = "fire"
+weak_to = ["frost"]
+resists = ["fire"]
+level = 5
+size_class = "small"
+stats = {"life": 255, "power": 21, "armor": 30, "warding": 30, "precision": 20, "evasion": 3.2, "exp": 32}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits capped and still, passing for a mushroom but for a slow ember pulse.", "walk": "Waddles on stubby root-toes, cap wobbling.", "jump": "A stubby hop that lands cap-heavy.", "fall": "The cap flares wide like a parachute as it drops.", "attack": "The cap splits and a mouth of coals lunges up hip-high.", "hit": "Slams its cap shut and recoils into the ash.", "die": "Deflates fold by fold until only the empty cap remains."}
+drop_table = "drop_mob_007"
+flavor = "A capped ember-fungus that squats in the ash passing for a harmless mushroom until a boot lands too close. Then the cap splits and a mouth of coals lunges up."

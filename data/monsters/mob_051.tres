@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_051"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Dunerack Crab"
+tier = "normal"
+element = "neutral"
+level = 15
+size_class = "medium"
+stats = {"life": 1296, "power": 51, "armor": 108, "warding": 72, "precision": 60, "evasion": 3.45, "exp": 135}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Plants its shield-claw before it, braced and unmoving.", "walk": "A slow, deliberate sideways shuffle, shield-claw leading.", "jump": "A short bracing hop, shield-claw never dropping its guard.", "fall": "Lands squarely, shield-claw immediately swinging back into place.", "attack": "Swings its free claw forward in a heavy, close-range snap.", "hit": "Rocks back behind its raised shield-claw without breaking stance.", "die": "Slumps forward, the shield-claw finally sagging open."}
+drop_table = "drop_mob_051"
+flavor = "A slab-shelled crab the color of wet dune sand, one claw grown to a shield it plants like a door. It gives no ground and expects you to go around."

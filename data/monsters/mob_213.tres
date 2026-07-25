@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_213"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Sablesand Lurker"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 70
+size_class = "medium"
+stats = {"life": 21316, "power": 216, "armor": 420, "warding": 420, "precision": 280, "evasion": 5.1, "exp": 1002}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Lies utterly still beneath the sand, only a faint shadow-outline betraying it.", "walk": "Slides forward through the loose sand in a slow submerged glide.", "jump": "Bursts upward out of the sand in one explosive lunge.", "fall": "Settles back down and sinks flush into the sand once more.", "attack": "Erupts from concealment and drags a foe down in a sudden grasping strike.", "hit": "Recoils half-exposed, sand sloughing from its shoulders.", "die": "Sinks and stills, the sand closing back over where it lay."}
+drop_table = "drop_mob_213"
+flavor = "It lies buried in the black sand as a shadow among shadows until something steps within reach. The first strike is the only free one it gives."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_095"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Slagshell Tortoise"
+tier = "normal"
+element = "fire"
+weak_to = ["frost"]
+resists = ["fire"]
+level = 29
+size_class = "medium"
+stats = {"life": 4096, "power": 93, "armor": 174, "warding": 174, "precision": 116, "evasion": 3.9, "exp": 319}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits low and still, its fused shell ticking faintly as it cools.", "walk": "Plods forward in a slow, deliberate, heavy-shelled gait.", "jump": "Heaves off its forelegs in a short, effortful hop.", "fall": "Comes down flat-footed with a grinding thud.", "attack": "Lunges its neck out in a slow, heavy head-butt.", "hit": "Withdraws its neck sharply back into the shell.", "die": "Settles flat as the glow along its shell seams fades."}
+drop_table = "drop_mob_095"
+flavor = "A ponderous reptile whose shell has fused with cooled slag into a crust that glows dull red at the seams. It holds its patch of scalding rock and dares you to come take it."

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_322"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN", "SPAWN"]
+name = "Voidtide Stage: the Last Approach"
+region = "voidshore"
+map_type = "dungeon"
+level_band = {"min": 82, "max": 82}
+biome = "voidshore"
+tileset = "tileset_voidshore"
+size_tiles = {"w": 68, "h": 76}
+bgm = "bgm_voidshore"
+ambience = ["amb_drip"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [10, 62]}]
+portals = [{"id": "to_secret_323", "kind": "door", "at": {"tile": [20, 14]}, "target_map": "map_323", "target_spawn": "main"}, {"id": "to_maw", "kind": "door", "at": {"tile": [60, 12]}, "target_map": "map_324", "target_spawn": "main", "open_condition": "stage_objective_complete", "dead_end": true}]
+spawn_zones = [{"id": "voidtide_stage_3", "rect_tiles": {"x": 14, "y": 10, "w": 44, "h": 46}, "mobs": [{"mob": "mob_233", "count": 2}], "max_concurrent": 4}]
+npcs = []
+platform_brief = "Stage 3 of 3 -- COLLECT-AND-DEPOSIT (RAID.md §4): tide-pearls gathered off the floor\nand set into the Maw door, reachable only between surges, so \"the tide\" sets the whole\nstage's rhythm. Terrain is foothold segments under painted terrain_chunks (ART_BIBLE\nAB-001); the arena's single entrance door sits at the far wall.\n"
+flavor = "The last stretch before the Maw, where the stone itself seems to lean away from the door at its end."

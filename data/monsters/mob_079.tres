@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_079"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Blightpuff Crawler"
+tier = "normal"
+element = "neutral"
+level = 25
+size_class = "small"
+stats = {"life": 3136, "power": 81, "armor": 150, "warding": 150, "precision": 100, "evasion": 3.75, "exp": 263}
+ai_profile = "kamikaze_burster"
+ai_params = {"aggro_radius": 6, "detonate_range": 1, "rush_speed_mult": 1.8}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die"]
+animation_notes = {"idle": "Sits swollen and taut, its sides pulsing faintly with trapped pressure.", "walk": "Waddles forward in a slow, heavy-bellied rock from side to side.", "jump": "A stiff, straining hop that barely clears its own bloated bulk.", "fall": "Drops in a soft, boneless flop, sides still pulsing.", "attack": "Presses its swollen body forward and ruptures in a choking spore bloom.", "telegraph": "Halts and draws itself up, the blight-sacs along its back inflating past bursting.", "hit": "Shudders with a wet flinch, its taut sides rippling.", "die": "Deflates where it lies, sides settling flat and still."}
+drop_table = "drop_mob_079"
+flavor = "A swollen grub packed tight with pressurized spore-gas, waddling toward any heat it senses. It ruptures on contact in a choking gray bloom, indifferent to its own end."

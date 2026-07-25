@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_038"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS", "JOBS"]
+name = "Saela's Second Oath"
+region = "tidewatch"
+quest_type = "main"
+giver_npc = "npc_041"
+level_requirement = 40
+recommended_level = 40
+prereqs = ["quest_037"]
+steps = [{"type": "reach", "target": "map_190", "zone": "keeneye_trial_ground", "count": 1}, {"type": "talk", "target": "npc_041", "count": 1, "requires_step": 1}]
+rewards = {"exp": 58467, "shards": 945, "items": [{"id": "item_use_0010", "qty": 2}]}
+flavor = "The second oath routes every keeneye through a trial ground deep in the Clockwork Ruins, far from the harbor they swore the first oath in."
+offer_text = "Your line's next choice waits in the Ruins, not here. Walk the trial ground, come back whole, and tell me which path called to you."
+complete_text = "Pathstalker or Sureshot, the ring's roster has room for either. Wear it well -- it's yours for life now."

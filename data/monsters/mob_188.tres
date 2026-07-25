@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_188"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Orbweight Golem"
+tier = "normal"
+element = "neutral"
+weak_to = ["arcane"]
+resists = ["neutral"]
+level = 60
+size_class = "large"
+stats = {"life": 15876, "power": 186, "armor": 360, "warding": 360, "precision": 240, "evasion": 4.8, "exp": 820}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands planted and heavy, its stone anchor swaying faintly at its side.", "walk": "Trudges a slow, ground-shaking loop within its post.", "jump": "Heaves itself up and over a low obstacle in one lumbering motion.", "fall": "Drops straight down, landing with a flat-footed thud.", "attack": "Swings its stone anchor through in a wide, crushing sweep.", "hit": "Absorbs the blow with barely a stagger, its anchor rocking on its chain.", "die": "Sinks to its knees and folds forward, the anchor coming to rest atop it."}
+drop_table = "drop_mob_188"
+flavor = "A ballast-golem the old sorcerers built to weigh the shards down. It still holds its stone anchor, and will fold you into it if you crowd its post."

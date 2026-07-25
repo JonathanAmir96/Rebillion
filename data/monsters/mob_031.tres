@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_031"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Moss Prowler"
+tier = "normal"
+element = "neutral"
+weak_to = ["fire"]
+level = 9
+size_class = "medium"
+stats = {"life": 575, "power": 33, "armor": 54, "warding": 54, "precision": 36, "evasion": 3.3, "exp": 70}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 6, "pack_call_radius": 9, "pack_max_size": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Lies flattened and motionless, only a slow flank-rise giving away that it is alive.", "walk": "Slinks low to the ground in a silent, flat-backed stalk.", "jump": "Springs forward in a low flat pounce, ears pinned back.", "fall": "Twists to land paws-first, back arched and low.", "attack": "Snaps forward in a quick raking bite-and-claw.", "hit": "Recoils with a hissing flinch, haunches dropping low.", "die": "Sinks flat to the ground and stops moving, tail settling last."}
+drop_table = "drop_mob_031"
+flavor = "A low, moss-coated cat that reads as one more fallen log until it moves, and it never moves alone. The first you notice is usually the second one already at your flank."

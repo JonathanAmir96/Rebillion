@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_136"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Mending Engine"
+tier = "normal"
+element = "arcane"
+weak_to = ["neutral"]
+resists = ["arcane"]
+level = 37
+size_class = "medium"
+stats = {"life": 6400, "power": 117, "armor": 222, "warding": 222, "precision": 148, "evasion": 4.11, "exp": 437}
+ai_profile = "support_caller"
+ai_params = {"support_radius": 6, "cast_cooldown_s": 6, "retreat_range": 6}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "cast", "hit", "die"]
+animation_notes = {"idle": "Crouches low on folded spider-legs, welding-arm twitching idly.", "walk": "Scuttles sideways along the backline, keeping its allies between it and danger.", "jump": "Skitters up and over debris on a quick multi-legged hop.", "fall": "Drops and catches itself neatly on all its legs.", "attack": "Jabs its welding-arm forward in one sharp defensive stab.", "cast": "Extends its welding-arm toward an ally and traces a mending arc of sparks.", "hit": "Flinches back, legs scrabbling for footing before it steadies.", "die": "Folds its legs under itself one at a time and goes still."}
+drop_table = "drop_mob_136"
+flavor = "A spider-legged repair-frame that scuttles the backline welding its fellows whole. It never wanted the fight; it only ever wanted the machines kept running."

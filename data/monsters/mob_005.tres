@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_005"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Ashwing Flitter"
+tier = "normal"
+element = "neutral"
+level = 4
+size_class = "small"
+stats = {"life": 195, "power": 18, "armor": 24, "warding": 24, "precision": 16, "evasion": 3.1, "exp": 24}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 4, "swoop_speed_mult": 1.8, "climb_recover_s": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hangs in the air on slow, deep wingbeats, drifting on the spot.", "walk": "Its flight loop -- long gliding beats down the air lane.", "jump": "A sharp climbing flap back out of reach.", "fall": "Folds both wings flat and plummets into the dive.", "attack": "Buffets downward with both wings in a raking pass.", "hit": "Crumples one wing and staggers sideways through the air.", "die": "Spirals down in a loose, wing-torn spin."}
+drop_table = "drop_mob_005"
+flavor = "A gray moth broad as a spread hand, drifting on the thermals off the cinder fields. It dips to buffet anything that wanders under its lane, then climbs out of reach."

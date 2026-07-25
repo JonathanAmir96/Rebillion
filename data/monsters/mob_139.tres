@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_139"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Brass Sweeper"
+tier = "normal"
+element = "neutral"
+weak_to = ["arcane"]
+level = 38
+size_class = "small"
+stats = {"life": 6724, "power": 120, "armor": 228, "warding": 228, "precision": 152, "evasion": 4.14, "exp": 453}
+ai_profile = "passive_wanderer"
+ai_params = {"wander_radius": 6, "flee_duration_s": 4, "corner_wait_s": 2}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits low to the ground, its brush-skirt turning in a slow idle sweep.", "walk": "Rolls along its cleaning route in a smooth, unhurried glide.", "jump": "Bumps up over a low obstacle without breaking its glide.", "fall": "Drops off a ledge and settles flat without slowing its brushes.", "attack": "Rams forward in a single blind, low-angled bump.", "hit": "Spins in place, brush-skirt scattering dust before it rights itself.", "die": "Brush-skirt stops turning and it settles flat and still."}
+drop_table = "drop_mob_139"
+flavor = "A low disc-bodied cleaner still pushing centuries of dust down corridors no one walks. It ignores you utterly until struck, then trundles off in blind, mindless alarm."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_153"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Glacial Snapper"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 41
+size_class = "medium"
+stats = {"life": 7744, "power": 129, "armor": 246, "warding": 246, "precision": 164, "evasion": 4.2, "exp": 500}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 7, "charge_speed_mult": 2.5, "charge_recover_s": 2.5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Squats low on the ice, legs tucked, shell rocking with each breath.", "walk": "Scuttles forward on stubbed legs in short scraping bursts.", "jump": "Kicks off the ice in a low launching hop.", "fall": "Comes down shell-first, legs bracing wide on impact.", "attack": "Barrels forward and rams shell-first into whatever is ahead.", "hit": "Shell judders and legs skitter for new purchase.", "die": "Legs fold inward and the shell settles flat on the ice."}
+drop_table = "drop_mob_153"
+flavor = "A blue-shelled crustacean the size of a war-shield, it launches off the ice on stubbed legs and slams shell-first. Whiff its charge and the recovery is yours."

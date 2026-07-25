@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_064"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Trophies for the Stall"
+region = "ashfall"
+quest_type = "side"
+giver_npc = "npc_066"
+level_requirement = 29
+recommended_level = 29
+steps = [{"type": "collect", "target": "item_etc_0087", "count": 5}]
+rewards = {"exp": 8485, "shards": 184, "items": [{"id": "item_use_0014", "qty": 3}]}
+flavor = "Trophy hunters pay well for a clean stalker claw, and Petra's stall never seems to have enough to sell."
+offer_text = "Barrens Stalkers claw up something fierce out past the dunes. Bring me a set and I'll make it worth your trouble, shards and stock both."
+complete_text = "These'll sell before the week's out. You've got a trader's eye for salvage, whether you meant to or not."

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DropTableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/drop_table_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "drop_mob_205"
+schema = "20_schemas/drop_table.schema.md"
+references = ["DROPS", "ITEMS", "ENHANCEMENT"]
+owner = "mob_205"
+rows = [{"ref": "shards", "chance": "guaranteed", "qty_min": 346, "qty_max": 518}, {"ref": "item_etc_0160", "chance": "common", "qty_min": 1, "qty_max": 2}, {"ref": "item_etc_0154", "chance": "common", "qty_min": 1, "qty_max": 2}, {"ref": "item_etc_0159", "chance": "uncommon", "qty_min": 1, "qty_max": 1}, {"ref": "item_etc_0197", "chance": "uncommon", "qty_min": 1, "qty_max": 1}, {"ref": "pool_equip_r10", "chance": "guaranteed", "qty_min": 1, "qty_max": 1, "rarity_source": "elite"}, {"ref": "item_use_0018", "chance": "uncommon", "qty_min": 1, "qty_max": 1}]

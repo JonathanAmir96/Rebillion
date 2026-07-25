@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_218"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Drowned Tiderammer"
+tier = "normal"
+element = "neutral"
+weak_to = ["nature"]
+resists = ["frost"]
+level = 74
+size_class = "large"
+stats = {"life": 23716, "power": 228, "armor": 444, "warding": 444, "precision": 296, "evasion": 5.22, "exp": 1077}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 8, "charge_speed_mult": 2.8, "charge_recover_s": 2.6}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands heavy and dripping, bulk rocking with a slow waterlogged sway.", "walk": "Lumbers forward, building speed into a low, gathering trudge.", "jump": "Launches off any edge in its path without breaking stride.", "fall": "Plummets straight down still driving forward, unconcerned by the drop.", "attack": "Slams its full waterlogged bulk forward in an unstoppable ram.", "hit": "Staggers a half-step, momentum broken, water sheeting off its hide.", "die": "Sags and collapses in a spreading waterlogged slick."}
+drop_table = "drop_mob_218"
+flavor = "A waterlogged bulk that builds momentum across the flats and rams straight through, heedless of ledges. The charge is unstoppable; the wind-down is not."

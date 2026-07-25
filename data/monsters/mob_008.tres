@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_008"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Pebblethrow Imp"
+tier = "normal"
+element = "neutral"
+level = 6
+size_class = "small"
+stats = {"life": 325, "power": 24, "armor": 36, "warding": 36, "precision": 24, "evasion": 3.2, "exp": 41}
+ai_profile = "ranged_skirmisher"
+ai_params = {"preferred_range_min": 4, "preferred_range_max": 8, "attack_cooldown_s": 1.8}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Rocks heel to heel, juggling a hot pebble from hand to hand.", "walk": "A crouched backpedal that always keeps its throwing arm free.", "jump": "A gangly spring, all elbows and knees.", "fall": "Windmills both arms the whole way down.", "attack": "A full windup and overhand pebble throw, tongue out in concentration.", "hit": "Drops its pebble and clutches its head with both hands.", "die": "Sits down hard, wobbles once, and keels over sideways."}
+drop_table = "drop_mob_008"
+flavor = "A wiry, knuckle-cracking imp that never wants you within arm's reach, backpedaling and lobbing hot pebbles. The first foe that punishes a novice for standing still."

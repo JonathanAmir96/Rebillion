@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_072"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Thornhide Rooter"
+tier = "normal"
+element = "nature"
+weak_to = ["fire"]
+resists = ["nature"]
+level = 22
+size_class = "medium"
+stats = {"life": 2500, "power": 72, "armor": 132, "warding": 132, "precision": 88, "evasion": 3.66, "exp": 222}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 7, "charge_speed_mult": 2.5, "charge_recover_s": 2.5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands with head low and tusks forward, bracken-matted hide bristling with each snort.", "walk": "Ambles forward in a stiff-legged trudge, tusks swaying, ready to break into a rush.", "jump": "A short, driving hop over any obstacle in its charging line.", "fall": "Drops hard on stiff legs, bracken shedding loose from its hide on impact.", "attack": "Lowers its head and drives forward in a full-committed tusk-first ram.", "hit": "Rocks back on its haunches with a snort, bracken shaking loose.", "die": "Buckles at the forelegs and topples sideways, tusks digging into the loam."}
+drop_table = "drop_mob_072"
+flavor = "A tusked, bracken-matted boar gone half to bramble, blundering the fen trails with a temper. It lowers its head and comes at any light it doesn't like."

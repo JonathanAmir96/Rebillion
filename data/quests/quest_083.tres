@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_083"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Guard the Proving Floor"
+region = "clockwork"
+quest_type = "side"
+giver_npc = "npc_081"
+level_requirement = 38
+recommended_level = 38
+steps = [{"type": "kill", "target": "mob_145", "count": 5}]
+rewards = {"exp": 22831, "shards": 240}
+flavor = "The proving floor's guardian constructs have been drifting off their old patrol lines, right toward the sigil ring."
+offer_text = "Every line's trial deserves an undisturbed floor. Put the drifting guardians back to sleep for me."
+complete_text = "The sigils are quiet again. Whoever's oath is sworn here next will thank you, even if they never know it."

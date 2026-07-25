@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_120"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "What the Tidesunder Leaves"
+region = "voidshore"
+quest_type = "main"
+giver_npc = "npc_120"
+level_requirement = 70
+recommended_level = 70
+prereqs = ["quest_119"]
+steps = [{"type": "kill", "target": "mob_234", "count": 1}]
+rewards = {"exp": 263686, "shards": 1620}
+flavor = "Ossuin keeps a standing account with every party that walks the Voidtide chain to its end and comes back having felled Nyxaris herself."
+offer_text = "Fell Nyxaris at the end of the chain and come tell me yourself. I'll see the Redoubt hears of it too."
+complete_text = "The Tidesunder, felled. Rest a moment -- then gather your party again, if the Maw still calls to you."

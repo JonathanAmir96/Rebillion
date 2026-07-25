@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_076"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "What the Deep Archive Needs"
+region = "sunken"
+quest_type = "side"
+giver_npc = "npc_074"
+level_requirement = 36
+recommended_level = 36
+prereqs = ["quest_075"]
+steps = [{"type": "collect", "target": "item_etc_0108", "count": 4}]
+rewards = {"exp": 15272, "shards": 228}
+flavor = "Voss's archive is missing exactly the kind of specimen only the deep halls still produce."
+offer_text = "If you're going in deeper, bring back anything still intact. My archive's only as good as what survives the trip."
+complete_text = "Perfect condition, nearly. The archive is richer for it, and so am I."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_222"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Wraithtide Hound"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 77
+size_class = "medium"
+stats = {"life": 25600, "power": 237, "armor": 462, "warding": 462, "precision": 308, "evasion": 5.31, "exp": 1134}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 9, "pack_max_size": 5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Paces in place, ears back, half-transparent form flickering.", "walk": "Lopes forward in a loose, ghostly stride, baying at intervals.", "jump": "Springs across a gap in a smooth, weightless leap.", "fall": "Drifts down lighter than its size suggests, landing without a stumble.", "attack": "Snaps in with a quick, biting lunge alongside its packmates.", "hit": "Yelps and flinches sideways, form rippling like disturbed water.", "die": "Thins to a wisp and scatters into the dark on a final bay."}
+drop_table = "drop_mob_222"
+flavor = "A spectral courser that runs down prey in a baying pack, each hound leashed only to its own patch of the black strand."

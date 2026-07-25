@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_326"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN", "RAID", "DROPS"]
+name = "The Mainspring Treasury"
+region = "clockwork"
+map_type = "secret"
+level_band = {"min": 40, "max": 40}
+biome = "clockwork"
+tileset = "tileset_clockwork"
+size_tiles = {"w": 44, "h": 22}
+bgm = "bgm_clockwork"
+ambience = ["amb_gears"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [6, 16]}]
+portals = [{"id": "to_mainspring_staging", "kind": "door", "at": {"tile": [40, 16]}, "target_map": "map_194", "target_spawn": "main", "dead_end": true}]
+interactables = [{"type": "reactor", "id": "reactor_escrow_drum_a", "at_tile": [10, 16], "params": {"drop_table_ref": "drop_raid_bonus_mainspring", "respawn_timer_s": 120, "harvest_prompt": "Crack open"}}, {"type": "reactor", "id": "reactor_escrow_drum_b", "at_tile": [16, 16], "params": {"drop_table_ref": "drop_raid_bonus_mainspring", "respawn_timer_s": 120, "harvest_prompt": "Crack open"}}, {"type": "reactor", "id": "reactor_escrow_drum_c", "at_tile": [22, 16], "params": {"drop_table_ref": "drop_raid_bonus_mainspring", "respawn_timer_s": 120, "harvest_prompt": "Crack open"}}, {"type": "reactor", "id": "reactor_tool_chest_a", "at_tile": [28, 16], "params": {"drop_table_ref": "drop_raid_bonus_mainspring", "respawn_timer_s": 120, "harvest_prompt": "Crack open"}}, {"type": "reactor", "id": "reactor_tool_chest_b", "at_tile": [34, 16], "params": {"drop_table_ref": "drop_raid_bonus_mainspring", "respawn_timer_s": 120, "harvest_prompt": "Crack open"}}, {"type": "reactor", "id": "reactor_cog_reliquary", "at_tile": [22, 10], "params": {"drop_table_ref": "drop_raid_bonus_mainspring", "respawn_timer_s": 120, "harvest_prompt": "Crack open"}}]
+npcs = []
+platform_brief = "The Mainspring Trial's bonus room (RAID.md §6.E): the Custodian's escrow, opened by\nthe portal that appears in map_200 on a raid-entry kill. One screen, flat, no\ntraversal gimmick -- the 90 s bonus clock is the only pressure and no monsters spawn\nhere. Every node is one-shot (respawn_timer_s past the clock).\n"
+flavor = "The Custodian kept its accounts in brass drums, wound and sealed -- and never once spent them."

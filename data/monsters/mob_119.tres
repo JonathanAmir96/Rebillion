@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_119"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Glacial Lurker"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 35
+size_class = "large"
+stats = {"life": 5775, "power": 111, "armor": 210, "warding": 210, "precision": 140, "evasion": 4.05, "exp": 407}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 3, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Lies half-buried and motionless, its lure hanging still.", "walk": "Hauls its bulk forward in a slow, heavy drag across the floor.", "jump": "Heaves itself up and out of its ice shelf in one lunging burst.", "fall": "Crashes back down, ice and silt scattering around it.", "attack": "Snaps its jaws shut around the lure in a single crushing bite.", "hit": "Recoils its huge head, lure swinging wildly.", "die": "Sinks back under its shelf, jaws slack."}
+drop_table = "drop_mob_119"
+flavor = "A hulking anglerlike thing that lies half-buried under a shelf of ruin-ice, its lure a single cold star hung before a mouth of glass teeth. The bioluminescent bait is the last thing many divers ever admire."

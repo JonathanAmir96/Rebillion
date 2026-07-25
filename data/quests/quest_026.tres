@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_026"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Thinning the Outskirts"
+region = "verdant"
+quest_type = "side"
+giver_npc = "npc_038"
+level_requirement = 8
+recommended_level = 8
+steps = [{"type": "kill", "target": "mob_028", "count": 8}, {"type": "collect", "target": "item_etc_0033", "count": 5}]
+rewards = {"exp": 361, "shards": 60}
+flavor = "The outskirts are supposed to be the easy stretch. Petra would like them to stay that way."
+offer_text = "The path's crawling with root-stalkers past the marker. Thin the pack and bring back proof -- Mossmere folk walk this way too."
+complete_text = "That'll keep the path clear a while. You've a steadier hand than most fresh through here."

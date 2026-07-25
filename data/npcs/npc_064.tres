@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "npc_064"
+schema = "20_schemas/npc.schema.md"
+references = ["WORLD_PLAN", "MAP_INTERACTABLES", "ECONOMY", "PERSISTENCE", "DEATH_PENALTY"]
+name = "Innkeeper Sela"
+region = "ashfall"
+map = "map_127"
+role = "innkeeper"
+shop = {"items": ["item_use_0001", "item_use_0002", "item_use_0014"]}
+services = ["inn_rest"]
+dialog = {"greeting": "Warm bed, warmer stew -- the Kilnwarm never runs short of either.", "farewell": "Rest easy. The barrens will still be hot come morning."}
+portrait = "portrait_npc_064"
+flavor = "Sela keeps the Kilnwarm's hearth banked around the clock, and every traveler swears her stew tastes of woodsmoke and home."

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_172"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING", "SKILL_SYSTEM", "SKILL_EFFECTS"]
+name = "Frostplate Bulwark"
+tier = "elite"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 53
+size_class = "large"
+stats = {"life": 75264, "power": 248, "armor": 413, "warding": 413, "precision": 233, "evasion": 6.6, "exp": 3490}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 5, "patrol_radius": 3}
+abilities = [{"id": "rime_bulwark", "name": "Rime Bulwark", "targeting": "self", "cooldown": 16.0, "telegraph_s": 1.3, "animation_note": "Draws itself up and plants its stance as a fresh layer of rime visibly seals over its plating.", "effects": [{"op": "grant_shield", "scaling": "max_life", "mult": 0.15}, {"op": "apply_status", "status": "fortify", "chance": 1.0, "dur": 10}]}, {"id": "glacial_smash", "name": "Glacial Smash", "targeting": "melee_arc", "cooldown": 8.0, "telegraph_s": 1.1, "animation_note": "Raises its whole bulk overhead before slamming down in a grinding, ground-shaking smash.", "effects": [{"op": "deal_damage", "element": "frost", "mult": 1.6}, {"op": "knockback"}, {"op": "apply_status", "status": "chill", "chance": 0.7, "dur": 4}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Stands immovable, ice plating shifting faintly with each slow breath.", "walk": "Advances in a slow, grinding tread, plating scraping with every step.", "jump": "A short, heavy hop that lands with a jarring thud.", "fall": "Comes down flat-footed, plating settling with an audible crunch.", "attack": "Swings its full plated bulk through in one grinding arc.", "hit": "Barely rocks, plating absorbing most of the shock.", "die": "Plating cracks outward as it sinks straight down where it stood.", "telegraph": "Plants both feet and draws itself up, plating beginning to thicken.", "spawn": "Rises up out of the rampart it holds, ice plating locking into place."}
+drop_table = "drop_mob_172"
+flavor = "A warden grown into a walking rampart of blue ice, sworn to a pass it has held past all memory. It sheathes itself in rime and dares you to spend the day chipping through."

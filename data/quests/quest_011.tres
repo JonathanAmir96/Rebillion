@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_011"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS", "JOBS"]
+name = "A Flicker's First Lesson"
+region = "millbrook"
+quest_type = "main"
+giver_npc = "npc_017"
+level_requirement = 8
+recommended_level = 8
+steps = [{"type": "kill", "target": "mob_013", "count": 6}]
+rewards = {"exp": 1032, "shards": 225, "items": [{"id": "item_use_0001", "qty": 3}]}
+flavor = "Vex doesn't teach from the front of a room -- she teaches from wherever you didn't think to look."
+offer_text = "Quick feet first, quick hands after. Prove you can drop six of the dock rats without one seeing you coming."
+complete_text = "Not bad for a first lesson. Come back at Lv 40 and we'll talk about what you actually become."

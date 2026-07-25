@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_101"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Barrens Vulture"
+tier = "normal"
+element = "neutral"
+resists = ["fire"]
+level = 32
+size_class = "medium"
+stats = {"life": 4900, "power": 102, "armor": 192, "warding": 192, "precision": 128, "evasion": 4.0, "exp": 362}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 5, "swoop_speed_mult": 2.3, "climb_recover_s": 2.5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Perches heavy and hunched, head swiveling over the ground below.", "walk": "Wheels overhead in slow, heavy-winged circles.", "jump": "Labors into an upward flap to gain height.", "fall": "Drops a shoulder and slides downward on a tilted wing.", "attack": "Drops in a steep, heavy stoop and drives down with both talons.", "hit": "Lurches off-balance, wings flaring wide.", "die": "Tumbles from the air in a heavy sprawl of wing and bone."}
+drop_table = "drop_mob_101"
+flavor = "A heavy, bald-necked scavenger that has grown fat on all the barrens kills, wings dusted the same dead gray as the ground. It comes down hard and jealous of a carcass."

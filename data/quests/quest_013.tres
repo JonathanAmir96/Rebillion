@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_013"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Rats Off the Dock"
+region = "millbrook"
+quest_type = "side"
+giver_npc = "npc_012"
+level_requirement = 8
+recommended_level = 8
+steps = [{"type": "kill", "target": "mob_013", "count": 8}]
+rewards = {"exp": 387, "shards": 60}
+flavor = "Every crate that comes off the Rosen Harbor boats loses a little more to the dock rats than the last one."
+offer_text = "Cargo's crawling with them. Thin the pack out and the ledger might finally balance."
+complete_text = "Fewer rats, fuller crates. That's a morning's work well spent."

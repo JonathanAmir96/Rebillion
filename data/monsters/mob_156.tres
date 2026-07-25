@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_156"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Craghorn Ram"
+tier = "normal"
+element = "neutral"
+level = 44
+size_class = "medium"
+stats = {"life": 8836, "power": 138, "armor": 264, "warding": 264, "precision": 176, "evasion": 4.3, "exp": 548}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 7, "charge_speed_mult": 2.6, "charge_recover_s": 2.4}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands broad-legged with head lowered, horns angled forward.", "walk": "Plods in a heavy, deliberate stride, head swaying with each hoof-fall.", "jump": "A short bracing hop before dropping its head.", "fall": "Lands stiff-legged, horns already dipping toward the target.", "attack": "Drives forward head-first, the full charge landing through its horns.", "hit": "Staggers a half-step, shaking its head to clear the impact.", "die": "Knees buckle and it goes down horns-first into the snow."}
+drop_table = "drop_mob_156"
+flavor = "A heavy-browed mountain ram with horns like anvils, territorial to the point of stupidity. It lowers its head and comes, ledge or no ledge."

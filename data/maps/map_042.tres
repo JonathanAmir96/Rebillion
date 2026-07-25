@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_042"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN", "RAID"]
+name = "The Cellar Deep"
+region = "millbrook"
+map_type = "arena"
+level_band = {"min": 14, "max": 14}
+biome = "old_town"
+tileset = "tileset_old_town"
+size_tiles = {"w": 70, "h": 24}
+bgm = "bgm_boss_millbrook"
+ambience = ["amb_drip"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [10, 18]}]
+portals = [{"id": "to_herald_hall", "kind": "door", "at": {"tile": [4, 18]}, "target_map": "map_037", "target_spawn": "main", "dead_end": false}, {"id": "to_undervault_cache", "kind": "door", "at": {"tile": [60, 18]}, "target_map": "map_325", "target_spawn": "main", "open_condition": "raid_finale_cleared", "dead_end": true}]
+npcs = []
+platform_brief = "A single flooded grain-store throne room, one screen wide, the region's final\nstage. No verticality gimmick beyond the drowned grain-pit framing the fight;\nhazards are authored on arena_config, not the platform itself.\n"
+arena_config = {"boss_mob_id": "mob_027", "gate": {"type": "open"}}
+flavor = "The drowned grain stores where the Cellar King has throned himself on Millbrook's own hoarded harvest."

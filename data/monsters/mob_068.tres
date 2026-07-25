@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_068"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Silkcreep Lurker"
+tier = "normal"
+element = "shadow"
+weak_to = ["fire"]
+resists = ["shadow"]
+level = 20
+size_class = "small"
+stats = {"life": 2116, "power": 66, "armor": 120, "warding": 120, "precision": 80, "evasion": 3.6, "exp": 197}
+ai_profile = "ambush_lurker"
+ai_params = {"ambush_radius": 2, "leash_radius": 3, "aggro_vertical_band": 1}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Lies flush and flat inside its silk-lined pit, motionless but for a slow bristling of hidden legs.", "walk": "Creeps low and splay-legged across the leaf-mold, hugging every contour of the ground.", "jump": "A short, springing hop just enough to clear a root or stone in its path.", "fall": "Drops loosely with legs already tucking back beneath its flattened body.", "attack": "Bursts upward out of concealment in a single fang-first lunge with no warning at all.", "hit": "Flinches into a tighter crouch, legs snapping in against the jolt.", "die": "Curls its legs inward and sinks flat, folding back into the litter it hid in."}
+drop_table = "drop_mob_068"
+flavor = "A flat, leaf-colored spider that folds itself into a silk-lined pit and waits for a footfall overhead. The first you know of it is the ground giving way to fangs."

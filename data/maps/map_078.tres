@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_078"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN", "SPAWN"]
+name = "Brinewash Flats"
+region = "tidewatch"
+map_type = "field"
+level_band = {"min": 15, "max": 15}
+biome = "tidewatch"
+tileset = "tileset_tidewatch"
+size_tiles = {"w": 160, "h": 28}
+bgm = "bgm_tidewatch"
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [20, 20]}]
+portals = [{"id": "to_prev", "kind": "edge", "at": {"edge": "left"}, "target_map": "map_077", "target_spawn": "main", "dead_end": false}, {"id": "to_next", "kind": "edge", "at": {"edge": "right"}, "target_map": "map_079", "target_spawn": "main", "dead_end": false}, {"id": "to_coast_road_crossing", "kind": "door", "at": {"tile": [130, 19]}, "target_map": "map_332", "target_spawn": "from_brinewash"}]
+spawn_zones = [{"id": "field_main_078", "rect_tiles": {"x": 10, "y": 18, "w": 140, "h": 10}, "mobs": [{"mob": "mob_050", "count": 3}, {"mob": "mob_051", "count": 2}], "max_concurrent": 7}]
+platform_brief = "A single walkable band with gentle 1-2 tile rises, well within a standing jump.\nNo verticality gimmick beyond the coastal terrain dressing (ART_BIBLE AB-001) --\nopen exploration ground, gaps never exceed the 5-tile running-jump figure.\n"
+flavor = "Salt-crusted mudflats that flood at high tide, forcing a careful reading of the water line."

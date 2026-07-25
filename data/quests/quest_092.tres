@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_092"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "The Windward Shelf"
+region = "frostpeak"
+quest_type = "side"
+giver_npc = "npc_089"
+level_requirement = 42
+recommended_level = 42
+steps = [{"type": "kill", "target": "mob_152", "count": 8}, {"type": "collect", "target": "item_etc_0130", "count": 5}]
+rewards = {"exp": 23478, "shards": 264}
+flavor = "The shelf-dwelling prowlers have pushed further down the flats than the outfitter would like."
+offer_text = "Every season the pack pushes closer to Frosthaven's own doorstep. Thin the Windward Shelf pack and bring me their hides."
+complete_text = "Good hides, and a quieter shelf. The outfitter thanks you, even if she'll never say so twice."

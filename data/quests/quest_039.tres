@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_039"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Shredded Nets"
+region = "tidewatch"
+quest_type = "side"
+giver_npc = "npc_049"
+level_requirement = 14
+recommended_level = 14
+steps = [{"type": "collect", "target": "item_etc_0049", "count": 6}]
+rewards = {"exp": 1508, "shards": 96}
+flavor = "Addock's nets keep coming back in ribbons, and he's certain the shallows' rime-shelled crabs are behind it."
+offer_text = "Bring me six clean rimeshell claws and I'll know it's them chewing my nets, not something worse."
+complete_text = "Same cold little claw, every time. At least it's only crabs -- for now."

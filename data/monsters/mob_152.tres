@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_152"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Snowpelt Forager"
+tier = "normal"
+element = "neutral"
+level = 40
+size_class = "medium"
+stats = {"life": 7395, "power": 126, "armor": 240, "warding": 240, "precision": 160, "evasion": 4.2, "exp": 484}
+ai_profile = "passive_wanderer"
+ai_params = {"wander_radius": 6, "flee_duration_s": 4, "corner_wait_s": 2}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands hunched over the snow, head dipping to nose at buried growth.", "walk": "Plods forward at an unhurried, rolling gait, head swaying low.", "jump": "A stiff-legged hop, more startle than leap.", "fall": "Drops heavily, legs splaying to catch the landing.", "attack": "A clumsy shove of its shoulder, thrown without real commitment.", "hit": "Flinches upright and scrambles a step back.", "die": "Sags at the knees and folds down into the snow."}
+drop_table = "drop_mob_152"
+flavor = "A shaggy, plodding browser of the low snowfields that wants nothing to do with anyone. Struck, it bolts in a spray of powder rather than fight."

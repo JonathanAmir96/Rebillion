@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_036"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS", "JOBS"]
+name = "The Weaver's Second Rite"
+region = "verdant"
+quest_type = "main"
+giver_npc = "npc_033"
+prereqs = ["quest_025"]
+level_requirement = 40
+recommended_level = 40
+steps = [{"type": "reach", "target": "map_177", "zone": "weaver_trial_ground"}, {"type": "talk", "target": "npc_033", "count": 1, "requires_step": 1}]
+rewards = {"exp": 58467, "shards": 945, "items": [{"id": "item_use_0010", "qty": 2}]}
+flavor = "The hollow taught you the roots and the runes. What waits at the Ruins will ask which you've truly mastered."
+offer_text = "Whichever path you've grown into by now, the Ruins will test it properly. Walk the trial, then come back and tell me what you've chosen."
+complete_text = "The specialization is yours now, permanent as the choice always is. Wear it well."

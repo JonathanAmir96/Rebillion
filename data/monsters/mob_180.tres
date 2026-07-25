@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_180"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Shardling"
+tier = "normal"
+element = "neutral"
+weak_to = ["arcane"]
+level = 53
+size_class = "small"
+stats = {"life": 12544, "power": 165, "armor": 318, "warding": 318, "precision": 212, "evasion": 4.59, "exp": 698}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 8, "pack_max_size": 5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hangs motionless in the haze, its stone chips shivering faintly against each other.", "walk": "Clatters forward in an eager tumbling scuttle, always drifting toward its packmates' call.", "jump": "Hops in a stiff stone-on-stone lurch to clear a gap.", "fall": "Tumbles end over end, loose fragments knocking together as it drops.", "attack": "Butts forward in a blunt jabbing knock, chips grinding on impact.", "hit": "Shudders and sheds a loose chip of stone with each impact.", "die": "Crumbles apart mid-motion, its fragments scattering and settling still."}
+drop_table = "drop_mob_180"
+flavor = "A knuckle of drifting masonry that woke up and forgot it was ever a wall. Alone it is a pebble; the swarm that answers its clatter is a landslide with a grudge."

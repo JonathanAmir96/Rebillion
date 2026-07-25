@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_175"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING", "SKILL_SYSTEM", "SKILL_EFFECTS"]
+name = "Glacierwing Terror"
+tier = "elite"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 55
+size_class = "large"
+stats = {"life": 80730, "power": 257, "armor": 429, "warding": 429, "precision": 242, "evasion": 6.7, "exp": 3660}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 5, "swoop_speed_mult": 2.2, "climb_recover_s": 3}
+abilities = [{"id": "rime_dive", "name": "Rime Dive", "targeting": "line", "cooldown": 8.0, "telegraph_s": 1.0, "animation_note": "Hangs briefly at the top of its climb before folding its wings and dropping in a frost-trailing line.", "effects": [{"op": "deal_damage", "element": "frost", "mult": 1.9}, {"op": "apply_status", "status": "chill", "chance": 0.6, "dur": 4}]}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "telegraph", "hit", "die", "spawn"]
+animation_notes = {"idle": "Rides high on locked wings, head swiveling slowly over the glacier below.", "walk": "Wheels in broad, patient circles along its patrol lane.", "jump": "A sharp climbing wingbeat before angling into a stoop.", "fall": "Tucks fully and plummets in a steep dive.", "attack": "Drives down talons-first in a fast, frost-trailing stoop.", "hit": "Wings snap wide to catch itself mid-air.", "die": "Wings fold and it drops out of the sky in a long, uncontrolled spiral.", "telegraph": "Hangs motionless at the top of its climb, wings drawing in tight.", "spawn": "Drops out of high cloud and levels off into its patrol lane."}
+drop_table = "drop_mob_175"
+flavor = "A vast frost-raptor that owns the sky over the glacier and treats the ground as a larder. Its dive comes in cold and fast enough to frost the air behind it."

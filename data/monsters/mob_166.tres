@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_166"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Boulderback Grazer"
+tier = "normal"
+element = "neutral"
+level = 52
+size_class = "medium"
+stats = {"life": 12100, "power": 162, "armor": 312, "warding": 312, "precision": 208, "evasion": 4.6, "exp": 681}
+ai_profile = "timid_grazer"
+ai_params = {"flee_radius": 5, "flee_speed_mult": 1.5, "corner_wait_s": 2}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands with head low, the stone crust on its back rising and falling with each breath.", "walk": "Trots away in a nervous, uneven gait, glancing back over its shoulder.", "jump": "A panicked scrambling hop over any obstacle in its path.", "fall": "Lands off-balance, stumbling forward before catching itself.", "attack": "A single desperate headlong shove when it finds no way out.", "hit": "Flinches hard and bolts a step further away.", "die": "Legs give out and it sinks down heavily, crust settling last."}
+drop_table = "drop_mob_166"
+flavor = "A slab-shouldered herbivore that carries a crust of stone on its spine and a deep distrust of everything. It spends the fight looking for the exit."

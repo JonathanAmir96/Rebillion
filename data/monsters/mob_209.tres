@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_209"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Umbral Lunger"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 67
+size_class = "medium"
+stats = {"life": 19600, "power": 207, "armor": 402, "warding": 402, "precision": 268, "evasion": 5.01, "exp": 946}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 8, "charge_speed_mult": 2.8, "charge_recover_s": 2.6}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Crouches flat to the ground, haunches coiled and trembling.", "walk": "Slinks forward low and silent before breaking into a dead sprint.", "jump": "Launches into a flat, driving leap aimed straight at the target.", "fall": "Twists to land four-footed, already skidding into its next stride.", "attack": "Ends its rush in a full-body slam, jaws snapping shut on impact.", "hit": "Recoils onto its haunches, a ragged snarl breaking its charge.", "die": "Collapses mid-stride, legs folding out from under it one by one."}
+drop_table = "drop_mob_209"
+flavor = "A low, sprinting silhouette that commits to a headlong rush the instant it sights warm blood. Sidestep the lunge and its long recovery is yours to punish."

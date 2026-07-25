@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_062"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Wings Over the Flat"
+region = "ashfall"
+quest_type = "side"
+giver_npc = "npc_067"
+level_requirement = 27
+recommended_level = 27
+prereqs = ["quest_061"]
+steps = [{"type": "kill", "target": "mob_090", "count": 6}, {"type": "collect", "target": "item_etc_0083", "count": 5}]
+rewards = {"exp": 6983, "shards": 176, "items": [{"id": "item_use_0002", "qty": 2}]}
+flavor = "Embermoths swarm thick over Smoking Hollow, and their glowing wings fetch a fair price with any alchemist willing to handle one."
+offer_text = "Those moths past Cinderflat won't thin themselves. Bring me a handful of unburnt wings and I'll square you up."
+complete_text = "Still glowing -- good stock. You're getting quicker out there than I expected."

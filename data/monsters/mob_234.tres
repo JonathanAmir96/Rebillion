@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_234"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING", "SKILL_SYSTEM", "SKILL_EFFECTS"]
+name = "Nyxaris, the Tidesunder"
+tier = "boss"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 80
+size_class = "boss"
+stats = {"life": 964460, "power": 492, "spellpower": 492, "armor": 768, "warding": 768, "precision": 384, "evasion": 5.4, "exp": 29775}
+ai_profile = "boss_scripted"
+abilities = [{"id": "tide_pull", "name": "Tide-Pull", "targeting": {"shape": "aoe_circle", "radius": 7, "origin": "self"}, "cooldown": 10.0, "telegraph_s": 1.4, "animation_note": "The void draws inward around it in a slow inhale before the tide rips outward and hauls everything toward its maw.", "effects": [{"op": "pull", "distance": 5}, {"op": "deal_damage", "element": "shadow", "mult": 1.6}, {"op": "apply_status", "status": "chill", "chance": 0.6, "dur": 4}]}, {"id": "abyssal_barrage", "name": "Abyssal Barrage", "targeting": {"shape": "projectile", "speed": 14, "range": 16, "pierce": "all", "gravity": true, "impact_radius": 2}, "cooldown": 5.0, "telegraph_s": 1.0, "animation_note": "A cluster of void-motes gather overhead for a beat before raining down in a piercing barrage.", "effects": [{"op": "deal_damage", "element": "shadow", "mult": 1.5, "scaling": "spellpower"}]}, {"id": "eclipse_veil", "name": "Eclipse Veil", "targeting": {"shape": "aoe_circle", "radius": 8, "origin": "self"}, "cooldown": 14.0, "telegraph_s": 1.6, "animation_note": "It spreads wide and the torn sky darkens overhead before the veil of eclipse rolls out across the arena.", "effects": [{"op": "apply_status", "status": "blind", "chance": 0.8, "dur": 4}, {"op": "apply_status", "status": "weaken", "chance": 0.8, "dur": 6}]}, {"id": "summon_voidspawn", "name": "Summon Voidspawn", "targeting": "self", "cooldown": 22.0, "telegraph_s": 1.5, "animation_note": "It plunges a limb into the tide and drags a churn of surf that breaks apart into fresh voidspawn.", "effects": [{"op": "summon_entity", "entity_ref": "mob_216", "count": 2, "dur": "until_death"}]}, {"id": "tidesunder_slam", "name": "Tidesunder Slam", "targeting": {"shape": "aoe_circle", "radius": 6, "origin": "self"}, "cooldown": 12.0, "telegraph_s": 1.8, "animation_note": "It rears its full height against the torn sky before leaping down in a world-shaking slam.", "effects": [{"op": "leap", "distance": 5}, {"op": "deal_damage", "element": "shadow", "mult": 2.4}, {"op": "apply_status", "status": "sunder", "chance": 0.9, "dur": 8}, {"op": "knockback", "distance": 3, "vertical": 2}]}]
+phases = [{"phase_id": 1, "life_threshold_pct": 100, "base_profile": "territorial_guard", "param_overrides": {"aggro_radius": 12}, "added_abilities": ["tide_pull", "abyssal_barrage"]}, {"phase_id": 2, "life_threshold_pct": 66, "base_profile": "ranged_skirmisher", "param_overrides": {"preferred_range_min": 6, "preferred_range_max": 12, "attack_cooldown_s": 1.5}, "added_abilities": ["eclipse_veil", "summon_voidspawn"], "enter_telegraph": true}, {"phase_id": 3, "life_threshold_pct": 33, "base_profile": "aggressive_charger", "param_overrides": {"charge_speed_mult": 3.2, "charge_recover_s": 2.0}, "added_abilities": ["tidesunder_slam"], "enter_telegraph": true}]
+animation_states = ["idle", "walk", "jump", "fall", "attack", "cast", "telegraph", "hit", "die", "spawn", "phase_shift"]
+animation_notes = {"idle": "Looms vast and still over the arena, congealed void churning slow along its hide.", "walk": "Drags its immense bulk forward, the tide rising and dragging in its wake.", "jump": "Heaves its whole leviathan mass upward in a single arena-shaking breach.", "fall": "Crashes back down, driving a wall of void-tide out across the arena floor.", "attack": "Sweeps a colossal limb through the arena in a slow, devastating arc.", "cast": "Raises its bulk and gathers the void into a churning mass before releasing it.", "telegraph": "Goes rigid and the void around it draws inward, marking exactly where the blow will land.", "hit": "Shudders along its entire length, void-hide rippling outward from the impact.", "die": "Collapses in stages, its congealed void unraveling into the dark it hauled up.", "spawn": "Breaches up out of the torn sky itself, void-tide sheeting off its hide.", "phase_shift": "Goes briefly still and untouchable as the void around it churns and reforms into its next shape."}
+drop_table = "drop_mob_234"
+flavor = "A leviathan of congealed void that hauls the black shore up into the torn sky one wave at a time, drowning the world by inches. The last thing the known map remembers before the dark takes it."

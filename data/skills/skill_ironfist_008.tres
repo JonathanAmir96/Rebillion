@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skill_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "skill_ironfist_008"
+schema = "20_schemas/skill.schema.md"
+references = ["SKILL_SYSTEM", "SKILL_EFFECTS", "SKILL_ANIMATION", "STATUS_EFFECTS", "ELEMENTS"]
+name = "Rising Palm"
+line = "ironfist"
+tier = "second"
+kind = "active"
+targeting = {"shape": "melee_arc", "arc_degrees": 120, "radius": 1.5}
+cost = {"essence": 16}
+cooldown = 10.0
+max_level = 10
+level_data = [{"level": 1, "essence_cost": 16, "cooldown": 10.0, "effects": [{"op": "leap", "distance": 3.0, "height": 2.5}, {"op": "deal_damage", "element": "neutral", "mult": 1.4}, {"op": "apply_status", "status": "stun", "chance": 1.0, "dur": 1.0}]}, {"level": 4, "essence_cost": 20, "cooldown": 9.5, "effects": [{"op": "leap", "distance": 3.5, "height": 2.5}, {"op": "deal_damage", "element": "neutral", "mult": 1.8}, {"op": "apply_status", "status": "stun", "chance": 1.0, "dur": 1.2}]}, {"level": 7, "essence_cost": 24, "cooldown": 9.0, "effects": [{"op": "leap", "distance": 4.0, "height": 3.0}, {"op": "deal_damage", "element": "neutral", "mult": 2.2}, {"op": "apply_status", "status": "stun", "chance": 1.0, "dur": 1.4}]}, {"level": 10, "essence_cost": 28, "cooldown": 8.0, "effects": [{"op": "leap", "distance": 4.5, "height": 3.0}, {"op": "deal_damage", "element": "neutral", "mult": 2.6}, {"op": "apply_status", "status": "stun", "chance": 1.0, "dur": 1.5}]}]
+animation = "skill_ironfist_008_cast"
+flavor = "Up off the foothold and an open palm under the chin. Re-opens a chain the moment the target tries to leave."

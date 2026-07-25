@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_010"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Coalback Brute"
+tier = "normal"
+element = "fire"
+weak_to = ["frost"]
+resists = ["fire"]
+level = 8
+size_class = "large"
+stats = {"life": 485, "power": 30, "armor": 54, "warding": 42, "precision": 32, "evasion": 3.2, "exp": 60}
+ai_profile = "aggressive_charger"
+ai_params = {"aggro_radius": 6, "charge_speed_mult": 2.0, "charge_recover_s": 3.0}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Knuckles planted, shoulders heaving with slow bellows-breaths.", "walk": "A rolling knuckle-gallop that builds into the charge.", "jump": "Launches off both fists in a low, heavy arc.", "fall": "Comes down fists-first, mantled forward.", "attack": "Rears upright and hammers down with both fists together.", "hit": "Staggers a half-step, shaking its crusted back.", "die": "Drops to its knuckles, then folds chest-first into the ash."}
+drop_table = "drop_mob_010"
+flavor = "A broad-shouldered ape-thing with a back crusted in cooling coals that flare when it charges. The last real test of the fields before a novice dares the old kiln."

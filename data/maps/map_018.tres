@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_018"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN"]
+name = "Millbrook Central"
+region = "millbrook"
+map_type = "town"
+level_band = {"min": 8, "max": 9}
+biome = "old_town"
+tileset = "tileset_old_town"
+size_tiles = {"w": 150, "h": 26}
+bgm = "bgm_town_millbrook"
+ambience = ["amb_crowd"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [75, 20]}, {"id": "coach_stop", "tile": [140, 20]}]
+portals = [{"id": "to_rosen_harbor", "kind": "edge", "at": {"edge": "bottom"}, "target_map": "map_017", "target_spawn": "main", "dead_end": false}, {"id": "to_west_outskirts", "kind": "edge", "at": {"edge": "left"}, "target_map": "map_027", "target_spawn": "main", "dead_end": false}, {"id": "to_east_road", "kind": "edge", "at": {"edge": "right"}, "target_map": "map_028", "target_spawn": "main", "dead_end": false}, {"id": "to_farmland", "kind": "edge", "at": {"edge": "top"}, "target_map": "map_029", "target_spawn": "main", "dead_end": false}, {"id": "to_smithy", "kind": "door", "at": {"tile": [40, 20]}, "target_map": "map_022", "target_spawn": "main", "dead_end": false}, {"id": "to_market_hall", "kind": "door", "at": {"tile": [60, 20]}, "target_map": "map_023", "target_spawn": "main", "dead_end": false}, {"id": "to_guild_hall", "kind": "door", "at": {"tile": [90, 20]}, "target_map": "map_024", "target_spawn": "main", "dead_end": false}, {"id": "to_tavern", "kind": "door", "at": {"tile": [105, 20]}, "target_map": "map_025", "target_spawn": "main", "dead_end": false}, {"id": "to_mayors_house", "kind": "door", "at": {"tile": [120, 20]}, "target_map": "map_026", "target_spawn": "main", "dead_end": false}, {"id": "coach_millbrook_central", "kind": "coach", "at": {"tile": [140, 20]}, "target_map": "map_017", "target_spawn": "coach_stop", "dead_end": false}]
+interactables = [{"type": "coach_station", "id": "coach_station_018", "at_tile": [140, 20], "params": {}}, {"type": "lore_marker", "id": "marker_undervault_seal", "at_tile": [130, 19], "params": {"text": "A rust-sealed gate sinks below the square here -- the old undervault quarter, where the Flicker line trains and older things than rats are said to sleep.", "interact_prompt": "Read"}}]
+npcs = ["npc_016", "npc_017", "npc_018", "npc_031"]
+platform_brief = "A broad market square of timber and worn cobble, one long band with the sealed\nundervault gate set into the square's north wall. Terrain is foothold segments\nunder painted terrain_chunks (ART_BIBLE AB-001); no verticality gimmick, a hub town.\n"
+flavor = "Millbrook Central hums lantern-lit day and night, cart wheels and market cries echoing off a square built over older stone than anyone admits."

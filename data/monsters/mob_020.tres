@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_020"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Plague Rat"
+tier = "normal"
+element = "neutral"
+level = 11
+size_class = "small"
+stats = {"life": 784, "power": 39, "armor": 66, "warding": 66, "precision": 44, "evasion": 3.33, "exp": 90}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 9, "pack_max_size": 5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hunches low with matted fur bristling, black gums bared at the air.", "walk": "Scrabbles forward in a ragged, uneven scurry, keeping close to its pack.", "jump": "Lurches over debris in a sickly, off-balance hop.", "fall": "Drops in a loose tumble and scrambles straight back up.", "attack": "Lunges in with a snapping, foam-flecked bite.", "hit": "Jerks back in a shuddering flinch, fur standing on end.", "die": "Keels over twitching, legs kicking weakly before it stills."}
+drop_table = "drop_mob_020"
+flavor = "A rat gone sick and mean, fur matted and gums black, that runs with a larger and hungrier pack than its cellar cousins. Where these gather, the grain stores are already lost."

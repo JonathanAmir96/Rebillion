@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_110"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Rimewater Jelly"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 31
+size_class = "small"
+stats = {"life": 4624, "power": 99, "armor": 186, "warding": 186, "precision": 124, "evasion": 3.93, "exp": 347}
+ai_profile = "passive_wanderer"
+ai_params = {"wander_radius": 6, "flee_duration_s": 4, "leash_radius": 5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hangs motionless, its bell pulsing in a slow open-close rhythm.", "walk": "Drifts sideways on the current, trailing fringe swaying behind it.", "jump": "A soft upward pulse that barely breaks its drift.", "fall": "Settles downward without resistance, fringe streaming above it.", "attack": "Drifts forward and lets its fringe trail across the target.", "hit": "Contracts sharply, fringe snapping inward.", "die": "Goes slack and folds in on itself as it sinks."}
+drop_table = "drop_mob_110"
+flavor = "A drifting bell of near-clear ice-jelly, pulsing with a slow inner light as it wanders the cold currents. It means no harm and gives none, until you brush its freezing fringe."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_220"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Umbral Wardshell"
+tier = "normal"
+element = "shadow"
+weak_to = ["arcane"]
+resists = ["shadow"]
+level = 75
+size_class = "large"
+stats = {"life": 24336, "power": 231, "armor": 450, "warding": 450, "precision": 300, "evasion": 5.25, "exp": 1096}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands planted and armored, coral plates shifting with each slow breath.", "walk": "Plods a short, deliberate loop, plates grinding with every step.", "jump": "Heaves itself upward in a slow, plate-rattling hop.", "fall": "Lands solidly, coral plates settling back into place.", "attack": "Swings a plated limb in a wide, deliberate crushing arc.", "hit": "Rocks in place, coral cracking faintly at the impact.", "die": "Sinks to its knees and settles, plates locking still."}
+drop_table = "drop_mob_220"
+flavor = "A slow, plated sentinel grown thick with sable coral; it holds its stretch of shore against all comers and yields it to none."

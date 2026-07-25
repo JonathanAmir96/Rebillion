@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_062"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Frostshell Tortoise"
+tier = "normal"
+element = "neutral"
+resists = ["frost"]
+level = 21
+size_class = "large"
+stats = {"life": 2304, "power": 69, "armor": 164, "warding": 88, "precision": 84, "evasion": 3.63, "exp": 209}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 2}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits low and hunkered, humped shell settled heavily over its stretch of sand.", "walk": "Plods forward at an unhurried, deliberate pace, shell swaying.", "jump": "A slow, heavy heave that barely clears the ground.", "fall": "Comes down flat-footed with a heavy, grounded thud.", "attack": "Lunges its head forward in a slow, heavy snapping bite.", "hit": "Withdraws its head partway into its shell without breaking stance.", "die": "Settles flat, head and legs drawing still into the shell."}
+drop_table = "drop_mob_062"
+flavor = "An old shore tortoise whose humped shell has crusted over with a permanent glaze of sea-ice, near impossible to crack from the front. It plods, it endures, and it outlasts the impatient."

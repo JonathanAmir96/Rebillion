@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_091"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Wolves at the Waterline"
+region = "frostpeak"
+quest_type = "side"
+giver_npc = "npc_085"
+level_requirement = 40
+recommended_level = 40
+steps = [{"type": "kill", "target": "mob_151", "count": 8}, {"type": "collect", "target": "item_etc_0129", "count": 5}]
+rewards = {"exp": 21925, "shards": 252, "items": [{"id": "item_use_0017", "qty": 2}]}
+flavor = "The prowler pack has grown bold enough to hunt the quay itself. Thin them out before someone loses a boarding party."
+offer_text = "Those frost-wolves are working the waterline now, and I've cargo to load. Cull the pack and bring me their pelts -- I'll see you paid."
+complete_text = "Pelts and a quieter quay. That'll do. The peaks are yours to climb now, ice-walker."

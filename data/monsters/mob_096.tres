@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_096"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Ashwing Harrier"
+tier = "normal"
+element = "neutral"
+weak_to = ["frost"]
+resists = ["fire"]
+level = 30
+size_class = "medium"
+stats = {"life": 4356, "power": 96, "armor": 180, "warding": 180, "precision": 120, "evasion": 3.9, "exp": 333}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 5, "swoop_speed_mult": 2.2, "climb_recover_s": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Perches with wings folded, head cocked toward the ground below.", "walk": "Circles patiently on a slow, wide-winged glide.", "jump": "Snaps into a sharp upward flap to gain height.", "fall": "Drops a wing and side-slips downward.", "attack": "Folds into a steep stoop and rakes with outstretched talons.", "hit": "Jerks sideways, one wing flaring off-balance.", "die": "Tumbles from the air and lands in a sprawl of feathers."}
+drop_table = "drop_mob_096"
+flavor = "A gaunt carrion-bird that rides the thermals over the cinder fields, patient as the drought. It stoops on the fallen the instant the last kick goes out of them."

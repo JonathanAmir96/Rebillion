@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_030"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN"]
+name = "Twisting Roots, Twisting Trouble"
+region = "verdant"
+quest_type = "side"
+giver_npc = "npc_039"
+prereqs = ["quest_029"]
+level_requirement = 12
+recommended_level = 12
+steps = [{"type": "kill", "target": "mob_035", "count": 10}, {"type": "collect", "target": "item_etc_0040", "count": 5}]
+rewards = {"exp": 776, "shards": 84}
+flavor = "The tunnel forks so many times down there that Oskar keeps a tally just to be sure he's not walking in circles."
+offer_text = "Deeper in, the warren doubles back on itself. Thin what's nesting there and bring back a marker of it -- proof I can chart against."
+complete_text = "That matches what I'd charted, more or less. Deeper still, if you've got the nerve."

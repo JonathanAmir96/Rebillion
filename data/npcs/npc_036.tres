@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "npc_036"
+schema = "20_schemas/npc.schema.md"
+references = ["WORLD_PLAN", "MAP_INTERACTABLES", "ECONOMY"]
+name = "Bram Alderleaf"
+region = "verdant"
+map = "map_043"
+role = "merchant"
+shop = {"items": ["item_use_0001", "item_use_0002", "item_use_0006", "item_use_0007"]}
+dialog = {"greeting": "Tonics, cordage, whatever the hollow's about to take from you. Stock up before you need it, not after.", "farewell": "Come back with coin or with stories. I'll take either."}
+portrait = "portrait_npc_036"
+flavor = "Bram sells out of a moss-roofed stall in the square, restocked weekly by a supply cart that always arrives a little muddier than it left."

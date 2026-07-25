@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_211"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Brinebound Hulk"
+tier = "normal"
+element = "neutral"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 68
+size_class = "large"
+stats = {"life": 20164, "power": 210, "armor": 408, "warding": 408, "precision": 272, "evasion": 5.04, "exp": 965}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands rooted and hunched, barnacled shoulders shifting with slow tide-breaths.", "walk": "Drags itself in a heavy, grinding shamble along its short patrol line.", "jump": "Heaves upward in a stiff, barely-clearing hop.", "fall": "Comes down flat-footed with a weight that presses the sand.", "attack": "Swings one crusted arm in a slow, crushing overhead blow.", "hit": "Rocks back a half-step, barnacles rattling loose.", "die": "Topples backward into the sand in a single collapsing heap."}
+drop_table = "drop_mob_211"
+flavor = "A barnacle-crusted mass of drowned sailcloth and stone that plants itself at a chokepoint and refuses to be drawn off it."

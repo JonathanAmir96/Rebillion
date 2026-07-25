@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_024"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Cellar Warden"
+tier = "normal"
+element = "neutral"
+level = 14
+size_class = "medium"
+stats = {"life": 1156, "power": 48, "armor": 84, "warding": 84, "precision": 56, "evasion": 3.42, "exp": 124}
+ai_profile = "territorial_guard"
+ai_params = {"aggro_radius": 5, "leash_radius": 4, "patrol_radius": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands broad and scarred, surveying the vault with slow, deliberate weight.", "walk": "Prowls a short heavy patrol, claws scraping the flooded stone.", "jump": "Heaves itself over obstacles in a solid, weighty hop.", "fall": "Lands foursquare with a thud, its bulk settling immediately into a guard stance.", "attack": "Lunges forward with a heavy, scarred-jaw bite and raking claw.", "hit": "Absorbs the blow with a wide-legged brace, barely rocking back.", "die": "Sinks down heavily, haunches first, until it lies still."}
+drop_table = "drop_mob_024"
+flavor = "The biggest rat-thing the undervault has yet grown, dog-sized and scarred, that keeps the drowned grain vault as if it owned the stores. It is the last lesson before the throne room, and it knows it."

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_168"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Glaciermaw Prowler"
+tier = "normal"
+element = "frost"
+weak_to = ["fire"]
+resists = ["frost"]
+level = 53
+size_class = "medium"
+stats = {"life": 12544, "power": 165, "armor": 318, "warding": 318, "precision": 212, "evasion": 4.6, "exp": 698}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 9, "pack_max_size": 4}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Stands alert with head raised, scanning in short sweeping turns.", "walk": "Moves in a tight, coordinated lope alongside its line.", "jump": "A quick low leap across a break in the ice.", "fall": "Lands already running, barely breaking stride.", "attack": "Snaps forward in a fast, low bite.", "hit": "Flinches back with a snarl, regrouping toward its line.", "die": "Drops mid-stride and slides to a stop in the snow."}
+drop_table = "drop_mob_168"
+flavor = "A high-altitude cousin of the Rimefang, paler and hungrier, that works the glacier shelves in coordinated lines. The call it raises carries a long way over ice."

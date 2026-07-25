@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_001"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Tuftmoth Grub"
+tier = "normal"
+element = "neutral"
+level = 1
+size_class = "tiny"
+stats = {"life": 65, "power": 9, "armor": 6, "warding": 6, "precision": 4, "evasion": 3.0, "exp": 4}
+ai_profile = "passive_wanderer"
+ai_params = {"wander_radius": 5, "flee_duration_s": 4, "corner_wait_s": 2}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits plump and low, sides swelling and settling as it chews.", "walk": "Inches along in slow caterpillar scrunches, rear catching up to front.", "jump": "A single startled flex that barely clears the grass.", "fall": "Curls into a loose ball and drops without grace.", "attack": "Rears its front third and flops forward in a blunt headbutt.", "hit": "Squashes flat, then quivers back into shape.", "die": "Rolls over, legs curling inward one pair at a time."}
+drop_table = "drop_mob_001"
+flavor = "A fat, downy grub that chews the warm meadow grass and pays a passing adventurer no mind at all. The first thing every Emberfoot novice ever swings at."

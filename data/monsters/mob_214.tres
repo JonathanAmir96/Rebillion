@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_214"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Void-Barnacle Swarmer"
+tier = "normal"
+element = "neutral"
+resists = ["frost"]
+level = 71
+size_class = "small"
+stats = {"life": 21904, "power": 219, "armor": 426, "warding": 426, "precision": 284, "evasion": 5.13, "exp": 1020}
+ai_profile = "pack_hunter"
+ai_params = {"aggro_radius": 5, "pack_call_radius": 9, "pack_max_size": 5}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Sits closed and still, shell clicking faintly with each shallow breath.", "walk": "Scuttles in short clattering bursts, shell rocking side to side.", "jump": "Hops in a stiff shell-first bound to clear a gap in the sand.", "fall": "Drops and lands with a hard clack, already skittering onward.", "attack": "Snaps its shell shut on the target in one sharp pincer bite.", "hit": "Rattles violently and draws back into its shell for a beat.", "die": "Shell gapes open and goes still, legs curling inward."}
+drop_table = "drop_mob_214"
+flavor = "Detached from their reef, these snapping shells hunt in converging clusters, each answering the others' clicking call."

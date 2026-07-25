@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/monster_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mob_037"
+schema = "20_schemas/monster.schema.md"
+references = ["COMBAT_FORMULA", "STATUS_EFFECTS", "AI_BEHAVIOR", "DROPS", "ELEMENTS", "LEVELING"]
+name = "Pollenwing Moth"
+tier = "normal"
+element = "nature"
+weak_to = ["fire"]
+resists = ["nature"]
+level = 12
+size_class = "small"
+stats = {"life": 900, "power": 42, "armor": 72, "warding": 72, "precision": 48, "evasion": 3.4, "exp": 101}
+ai_profile = "aerial_swooper"
+ai_params = {"patrol_altitude": 4, "swoop_speed_mult": 2.0, "climb_recover_s": 3}
+animation_states = ["idle", "walk", "jump", "fall", "attack", "hit", "die"]
+animation_notes = {"idle": "Hovers in a slow drifting loop, wings beating in an unhurried rhythm.", "walk": "Circles steadily along its patrol height, wingbeats even and wide.", "jump": "Folds its wings tight and drops into a steep diving stoop.", "fall": "Angles into the last stretch of its dive, wings swept flat against the pull.", "attack": "Flares wide on contact, sweeping a dusting wingbeat across the target.", "hit": "Tumbles off its line, wings flailing before it rights itself.", "die": "Its wings stall and fold, and it drifts down without any beat left in them."}
+drop_table = "drop_mob_037"
+flavor = "A moth the size of a spread hand, wings furred in luminous pollen that sifts down as it circles. It rides the warm air above the path and folds into a dive when you pass beneath, dusting you with spores as it climbs away."

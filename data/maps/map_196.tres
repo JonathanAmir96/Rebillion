@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "map_196"
+schema = "20_schemas/map.schema.md"
+references = ["MAPS_SYSTEM", "MAP_CONNECTIONS", "MAP_INTERACTABLES", "MAP_LAYERS", "MAP_TRAVERSAL", "WORLD_PLAN", "SPAWN", "RAID"]
+name = "Mainspring Trial, the Flywheel Vault"
+region = "clockwork"
+map_type = "dungeon"
+level_band = {"min": 37, "max": 40}
+biome = "clockwork"
+tileset = "tileset_clockwork"
+size_tiles = {"w": 60, "h": 40}
+bgm = "bgm_clockwork"
+ambience = ["amb_gears", "amb_dust"]
+layers_preset = "standard"
+spawn_points = [{"id": "main", "tile": [10, 30]}]
+portals = [{"id": "to_escapement_antechamber", "kind": "door", "at": {"tile": [54, 12]}, "target_map": "map_197", "target_spawn": "main", "open_condition": "stage_objective_complete", "dead_end": true}]
+spawn_zones = [{"id": "flywheel_vault_zone", "rect_tiles": {"x": 16, "y": 22, "w": 32, "h": 10}, "mobs": [{"mob": "mob_145", "count": 2}, {"mob": "mob_146", "count": 2}], "max_concurrent": 8}]
+npcs = []
+platform_brief = "Stage 2 of 3 -- COLLECT-AND-DEPOSIT (RAID.md §4): loose cogs gathered off the vault\nfloor and fed to the stalled flywheel, elites guarding them. \"The beat\" runs through\nit -- the flywheel only accepts a cog on its up-stroke, so deposits are timed, not\nspammed. Party-instanced per SPAWN §7; no verticality gimmick.\n"
+flavor = "A vault of stalled flywheels where the muster gathers what the Custodian's guardians won't give up easily."

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "quest_067"
+schema = "20_schemas/quest.schema.md"
+references = ["QUESTS", "LEVELING", "ECONOMY", "DROPS", "WORLD_PLAN", "ITEMS"]
+name = "Coal from the Cinderhulk"
+region = "ashfall"
+quest_type = "side"
+giver_npc = "npc_068"
+level_requirement = 34
+recommended_level = 34
+prereqs = ["quest_066"]
+steps = [{"type": "kill", "target": "mob_103", "count": 6}, {"type": "collect", "target": "item_etc_0096", "count": 5}]
+rewards = {"exp": 13061, "shards": 216, "items": [{"id": "item_use_0004", "qty": 2}]}
+flavor = "A cinderhulk's coal-heart burns for a week once cut loose, and Tolvic's camp always needs one more for the long watches."
+offer_text = "The vents run hottest where the cinderhulks den. Bring me their coal and mind the antechamber -- they don't wander alone."
+complete_text = "Still glowing after all that. Whatever's making these things burn so steady, I don't want to know."
