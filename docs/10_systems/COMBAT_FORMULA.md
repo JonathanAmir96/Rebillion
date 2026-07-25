@@ -440,6 +440,13 @@ tax. That is the P2 line the anti-pillars draw: consumables matter, consumables 
   cut is a joint ITEMS/COMBAT_FORMULA call; default keeps STATS's uniform `2·G_phys`.
 - Heavy-hit cast interruption versus `normal`/`elite` super-armor flags needs the flag vocabulary
   from `10_systems/AI_BEHAVIOR.md`; default is "interruptible unless flagged."
+- **§16.2's four rates are first-pass and rest on an assumed rotation shape.** The *shape* of the
+  rule (percent-of-max, so it is scale-free) is robust and should survive tuning; the specific
+  **2.5 %/s** in-combat `essence` figure is derived in 16.3 from an assumed **≈ 3 casts of ≈ 20
+  `essence` per 4.5 s kill**, which no doc owns and only playtesting settles. If the real §15
+  rotation is denser or cheaper than that, 2.5 % is the number to move — not the percent-of-max
+  form, and not `10_systems/SKILL_SYSTEM.md` §5's cost bands. The `life` rates (0 %/s in combat,
+  6 %/s out) are a design stance rather than a derivation and are tunable on feel alone.
 - **Resolved (2026-07-25 owner ruling):** out-of-combat `life`/`essence` regen is **owned by this
   doc, §16** — no dedicated rest doc was needed. §16 also closes the `essence`-sustain gap
   (`docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3.2) with the 16.3 worked check;

@@ -363,6 +363,15 @@ Voidshore maps and the three arc-2 raids until arc 3 authors Lv 80+ regions (onl
   the quadratic from emitting absurd near-cap values. The real Lv 100–300 pacing is future-arc design
   and must be re-tabled per arc against that arc's content, quests, and the §4.1 rested-`exp` system,
   without touching the frozen Lv 1–100 curve. Owner: LEVELING.md, future arcs.
+- **§4.1's three rested numbers are first-pass.** The **5 %** of `exp_to_next` per offline hour, the
+  **150 %** cap, and the **×1.5** kill-`exp` multiplier are invented to a shape (fills in ≈ 30 h
+  offline; a returning player spends most of a short session inside the bonus, a continuous player
+  burns it in the first minutes) — none is derived from the §1 curve and none has been checked
+  against real session-length data, which does not exist yet. Tune all three together: raising the
+  multiplier without lowering the cap shortens the bonus window rather than deepening it. The rule
+  that must **not** drift is that rested multiplies **kill `exp` only** — extending it to quests or
+  the §3.1 raid grants would skew the §4 70/25/5 budget and make hoarding credit for one-time grants
+  correct play. Owner: this doc, with `10_systems/QUESTS.md` for the budget check.
 - **Resolved (2026-07-25 owner ruling): the solo recurring beat is rested `exp`, §4.1.** Chosen over
   a first-kill-of-day bonus (needs per-species daily flags across 234 monsters) and rotating hunt
   bounties (needs authored bounty content plus rotation infrastructure) purely on cost — all three
