@@ -15,6 +15,37 @@ manifesto — data-driven, `CombatMath` pure and stateless, the collision-layer 
 settings — but a manifesto does not tell an implementer what to build on day one, or what "done"
 looks like at the end of week one. That is this doc.
 
+## 0. Languages (settled — do not re-litigate at M0)
+
+| Side | Language | Owner doc |
+|---|---|---|
+| **Client** | **GDScript, statically typed.** No C#. | `30_engineering/ENGINEERING_STANDARDS.md` (owner ruling 2026-07-25 confirms it) |
+| **Server** | **Elixir/OTP on the BEAM**, Phoenix for socket/presence/channel tiers. The server does **not** embed Godot. | `70_integrations/BACKEND_ARCHITECTURE.md` §2 |
+| Server hot paths | Rust NIF/port, **escape hatch only** — a coding-pass optimization, never the default | `70_integrations/BACKEND_ARCHITECTURE.md` §2 |
+
+The client is GDScript-only. The repo's agent tooling carries C# guidance because that tooling is
+general-purpose Godot advice, not a signal about this project; ignore it here. Mixing C# in would
+change the Resource, signal, and `.tres` story for no benefit this project needs.
+
+### 0.1 `CombatMath` crosses a language boundary — build for that from day one
+
+`ENGINEERING_STANDARDS.md` says the pure stateless `CombatMath` exists "so it can move server-side
+untouched." Read that as intent, not literally: the server is **Elixir**, so it cannot move — it is
+**re-implemented**, and the two implementations are held together by **shared test vectors**
+(`70_integrations/GAMEPLAY_SIMULATION.md` §3; the Elixir port is `ROLE_BACKEND_ENGINEER`'s
+deliverable and must pass the same vectors as the client's).
+
+That changes how M2 writes it, so it matters now rather than later:
+
+- `CombatMath` takes and returns **plain numbers and dictionaries** — no `Node`, no `Resource`, no
+  Godot type in any signature. Anything Godot-shaped in the interface is a thing the Elixir port
+  cannot mirror.
+- The **test vectors are the artifact**, not the GDScript. Author them at M2 as language-neutral
+  data (the §13 stat-budget checksums are the natural seed) so the port has a target the day it
+  starts, and so a divergence is a failing shared test rather than a live desync nobody notices.
+- The **seeded RNG service** has the same constraint — client and server must agree on a sequence,
+  so the algorithm must be specified, not inherited from whatever `randi()` happens to do.
+
 ## 1. Prime rule: vertical slice before breadth
 
 Build **one map, one monster, one player, end to end** before building any second of anything.
@@ -125,7 +156,7 @@ Do not start a milestone until the previous one's Definition of Done is literall
 |---|---|---|---|
 | **M0** | Project skeleton + data pipeline | §2, §3, `ENGINEERING_STANDARDS` structure | All 1 162 content files convert to `.tres`; `Database` loads them at boot; validator gates the build in CI; `push_error`-free boot. |
 | **M1** | One map, one player, movement | `15_maps_system/MAP_TRAVERSAL.md`, `MAP_LAYERS.md`, `CONTROLS.md`, `CAMERA.md`, `DISPLAY.md` | A hand-picked Emberfoot map loads from `MapData`; player runs at **8 tiles/s**, jumps the authored 5-tile gap and 3.5-tile apex, climbs a rope via the **one** first-class climb state; pixel-snapped camera, integer scale, borderless fullscreen. |
-| **M2** | One monster, real combat | `COMBAT_FORMULA.md` §1–§12, `40_assets/ANIMATION_TIMING.md`, `AI_BEHAVIOR.md` | `CombatMath` is pure and stateless and unit-tested against §13's stat-budget checksums; damage fires off the **animation hit-frame**, never a duplicate timer; hurtbox/hitbox on the canonical collision layers; i-frames per §12. |
+| **M2** | One monster, real combat | `COMBAT_FORMULA.md` §1–§12, `40_assets/ANIMATION_TIMING.md`, `AI_BEHAVIOR.md` | `CombatMath` is pure, stateless, and **Godot-type-free in its signatures** (§0.1); its **language-neutral test vectors** are authored here, seeded from §13's stat-budget checksums, and pass; damage fires off the **animation hit-frame**, never a duplicate timer; hurtbox/hitbox on the canonical collision layers; i-frames per §12. |
 | **M3** | Pools, death, recovery | `STATS.md`, `COMBAT_FORMULA.md` §16, `DEATH_PENALTY.md` | `life`/`essence` from the STATS formulas; **§16 regen**: 0 %/s `life` and 2.5 %/s `essence` in combat, 6 %/s and 10 %/s out, combat flag clearing 5 s after last damage; death applies the graduated `exp` penalty with the no-de-level clamp and respawns at bind. |
 | **M4** | Kill → drop → equip | `DROPS.md`, `INVENTORY.md`, `ITEMS.md`, `ECONOMY.md` | Drop rolls run through the **one seeded RNG service**; drops obey ownership timers; the 3-tab inventory holds them; equipping recomputes derived stats. |
 | **M5** | Exp, levels, skills | `LEVELING.md`, `SKILL_SYSTEM.md`, `JOBS.md`, `COMBO_SYSTEM.md` | `exp_to_next` matches the ratified curve exactly (`exp_to_next(1) = 108`); kills pay §3 exp; level-up grants points; a first-job skill casts, costs `essence`, respects its own cooldown with **no GCD**; rested `exp` (§4.1) multiplies kill exp only. |
@@ -166,9 +197,14 @@ per function — a test per load-bearing number.
 - **Godot version pin.** The standards say "4.3+"; the coding pass should pin an exact minor
   version at M0 and record it here, since `4.3` → `4.7` changed animation and IK APIs the later art
   and animation work will touch. Owner: `30_engineering/ENGINEERING_STANDARDS.md` amendment channel.
-- **GDScript vs C#.** The standards fix "GDScript statically typed" and this brief assumes it; the
-  repo's agent tooling also carries C# guidance. If any C# is intended, it must be decided at M0 —
-  it changes the Resource, signal, and `.tres` story. Default: GDScript only, per the standards.
+- **Resolved (owner ruling 2026-07-25): GDScript only, no C#** — see §0, which also records the
+  already-settled server side (Elixir/OTP + Phoenix, `70_integrations/BACKEND_ARCHITECTURE.md` §2)
+  and the `CombatMath` cross-language consequence (§0.1).
+- **`ENGINEERING_STANDARDS.md`'s "move server-side untouched" wording is inaccurate** now that the
+  server stack is Elixir — `CombatMath` is ported against shared test vectors, not moved (§0.1).
+  The rule it is protecting (one pure stateless home for the formula) is right and unchanged; only
+  the word "untouched" misleads. That file is change-controlled (Law 5), so this is **flagged for
+  its amendment channel**, not edited here.
 - **Does a `player.schema.md` exist?** `40_assets/CHARACTER_COMPOSITING.md` flags this as open. M1
   needs *some* player data shape; if the answer is "no formal schema," the brief's §3 table stays at
   eight and player data lives in `GameState`. Flagged there, not decided here.

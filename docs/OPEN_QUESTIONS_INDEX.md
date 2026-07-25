@@ -8,10 +8,10 @@ Live open questions: **506** across **97** owner docs.
 
 | Bucket | Count | Meaning |
 |---|---|---|
-| `BLOCKS-CODE` | 43 | A rule or number the coding pass needs before it can implement the system. |
+| `BLOCKS-CODE` | 44 | A rule or number the coding pass needs before it can implement the system. |
 | `BLOCKS-CONTENT` | 44 | Needed before more content can be authored. |
 | `BLOCKS-ART` | 52 | Needed before the PixelLab art pass. |
-| `OPEN-DESIGN` | 271 | A real design decision nobody has made yet. |
+| `OPEN-DESIGN` | 270 | A real design decision nobody has made yet. |
 | `TUNE` | 86 | First-pass number, retune from playtest. Never blocking. |
 | `FUTURE-ARC` | 10 | Beyond the authored Lv 1–82 arcs. Out of scope this run. |
 
@@ -196,7 +196,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 - **Headless/scheduled runs may have no connector (§2).** The claude.ai PixelLab connector is authorized interactively against the owner's login; an unattended run (cron, CI, a background agent) may find the MCP absent, and there is no token fallback to substitute. Whether the art pass is therefore attended-only, or needs a separate unattended credential path from PixelLab, is unresolved — flagged for `docs/60_agents/roles/ROLE_INTEGRATION_ENGINEER.md`. Until settled, treat every batch as attended and let §2's halt rule fire rather than seeking a workaround.
 - **PixelLab job concurrency/credit-cost model** is unknown at doc-authoring time (no owner pricing data was available for this task); regional batch sizing may need revisiting once real quota/cost figures are known.
 
-## BLOCKS-CODE (43)
+## BLOCKS-CODE (44)
 
 ### `docs/10_systems/ACCOUNT.md`
 
@@ -254,6 +254,10 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 ### `docs/20_schemas/quest.schema.md`
 
 - **Trainer-quest mutual exclusivity has no schema field.** `10_systems/QUESTS.md` §2 fixes that the four 1st-advancement trainer quests are mutually exclusive "by authoring convention," wired through each trainer NPC's own quest-offer list — a different content file (NPC data) not covered by this schema or this task. Nothing here enforces it; flagged so it isn't assumed covered.
+
+### `docs/30_engineering/CODING_PASS_BRIEF.md`
+
+- **`ENGINEERING_STANDARDS.md`'s "move server-side untouched" wording is inaccurate** now that the server stack is Elixir — `CombatMath` is ported against shared test vectors, not moved (§0.1). The rule it is protecting (one pure stateless home for the formula) is right and unchanged; only the word "untouched" misleads. That file is change-controlled (Law 5), so this is **flagged for its amendment channel**, not edited here.
 
 ### `docs/40_assets/ANIMATION_STATES.md`
 
@@ -684,7 +688,7 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 - **§7's numeric targets (occupancy caps, max channels, teardown grace, cooldown/combat-lock windows in §4, raid headroom target) are first-pass**, sized from best-practice reasoning rather than live telemetry (and originally sized against the pre-Arc-2 two-island world — still valid as launch targets since world nodes scale horizontally, per `docs/wave_reports/BACKEND_WAVE_REPORT.md` §6) — retune once real concurrency data exists, matching the precedent `10_systems/SPAWN.md` §2/§4 sets for its own first-pass density defaults.
 
-## OPEN-DESIGN (271)
+## OPEN-DESIGN (270)
 
 ### `docs/00_vision/SCOPE.md`
 
@@ -1025,7 +1029,6 @@ notes, which is a deferral, not a blocker. Curated in `HEADLINE` in the generato
 
 ### `docs/30_engineering/CODING_PASS_BRIEF.md`
 
-- **GDScript vs C#.** The standards fix "GDScript statically typed" and this brief assumes it; the repo's agent tooling also carries C# guidance. If any C# is intended, it must be decided at M0 — it changes the Resource, signal, and `.tres` story. Default: GDScript only, per the standards.
 - **Does a `player.schema.md` exist?** `40_assets/CHARACTER_COMPOSITING.md` flags this as open. M1 needs *some* player data shape; if the answer is "no formal schema," the brief's §3 table stays at eight and player data lives in `GameState`. Flagged there, not decided here.
 
 ### `docs/30_engineering/ENGINEERING_STANDARDS.md`
