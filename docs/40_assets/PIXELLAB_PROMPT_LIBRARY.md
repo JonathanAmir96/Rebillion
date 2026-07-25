@@ -525,6 +525,18 @@ illegal (`lead-jab` returns 3 against `attack`'s [4,6]) or that its drawing carr
 brief forbids — neither survives into the interpolated output, because only the pose is used.
 Deleting a template because its *rendering* is wrong throws away the one thing it was for.
 
+**Corollary — the two endpoints do not have to be the same pose.** `start = end` closes a cycle
+(§3.1.1), but a strike is better served by `start = neutral guard, end = the template's peak
+extension`: both ends are then real poses and the interpolation traces the action instead of
+inventing it. The peak lands on the final frame, which is a legal `hit_frame`
+(`ANIMATION_TIMING.md` §3.1 override) and is how the value is written anyway (§3.1.1 rule 3).
+
+**This is also how a specific look is honoured without naming an IP.** `identity.anti_goals` bars
+cloning any existing IP and §1.2.1 makes a franchise name a rejected call before it is sent — but a
+requested *look* is nearly always a requested *pose*, and poses have generic template names. A
+two-handed charge-and-release beam is `pushing`; a straight punch is `lead-jab`. Anchor the pose,
+describe nothing but style, and the reference never reaches the prompt.
+
 ### 3.1.1 Two motion checks nothing else in the tree performs ⚠
 
 `tools/art_check.py` reads a sheet's *pixels* — palette, grid, frame count, registration, anchor.
