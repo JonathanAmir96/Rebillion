@@ -32,8 +32,10 @@ owns party exp/loot *distribution* — this doc rolls the drop and computes the 
 `70_integrations/ACCOUNTS_AUTH.md` §4 owns the gateway session bind — every request this layer trusts has
 already been proven to come from the authenticated character before simulation sees it.
 
-**Implemented when:** a live authoritative server exists (`70_integrations/BACKEND_ARCHITECTURE.md` §6/§10);
-until then the interim solo build runs this same logic *client-side* through the `GameState` facade
+**Implemented across B3–B4** — `70_integrations/BACKEND_ARCHITECTURE.md` §11's ladder is the single
+statement of backend build order and gating. **§3 is the exception that the client pass needs
+first:** its test vectors are authored at client M2, well before any backend milestone (§11.1).
+Until B3 the interim solo build runs this same logic *client-side* through the `GameState` facade
 (`10_systems/PERSISTENCE.md` §5) as a rehearsal for the boundary. The rates below become the server's
 authoritative cadence when networked; the solo client simulates at its own frame rate against the same
 rules, so the request→validate→apply shape (§14) is identical whether the "server" is in-process or real.
@@ -164,10 +166,36 @@ velocity-direction sanity check. A report inside the envelope is the common case
 comparison. A report outside it is **rejected**: the server keeps its own authoritative position and
 emits a correction.
 
+**A per-tick envelope alone is a ratchet, so it is paired with a cumulative budget.** The envelope
+above is a *per-report* plausibility check, and a client that rides its upper edge every tick is by
+construction never out of envelope. With `run_speed` 8 tiles/s, authored 5-tile gaps and a 3.5-tile
+jump apex, edge-riding buys a permanent, silent speed advantage of roughly the slack ratio — and it
+never trips a signal, because nothing accumulates. The reconciliation section covers combat well;
+movement is where a platformer is trivially cheated and where the payoff actually is.
+
+**The second check is therefore cumulative, not per-tick.** Over a rolling window, the total
+displacement a character claims is compared against the total the terrain and its own speed cap
+could produce over that same window. Two properties make it work where the per-tick check cannot:
+
+- **It is the sum that is bounded, so slack does not compound.** Riding the ½-tile edge for a
+  thousand ticks is a thousand half-tiles in the budget, which is exactly the signal the per-tick
+  check throws away.
+- **The window is long enough to contain a legitimate arc.** A jump, a rope climb, a moving-platform
+  ride and a rubber-banding connection all produce short bursts of above-average displacement and
+  none of them is cheating. A window shorter than the longest authored traversal would false-positive
+  on level geometry the game itself authored.
+
+The budget produces a **signal**, never a punishment: what a sustained overage costs the account is
+`70_integrations/OPERATIONS_RUNBOOK.md` §2's response ladder, and the window length and overage
+threshold are its config values, tuned against real telemetry rather than guessed here. This section
+owns the *shape* — cumulative, windowed, terrain-and-speed-cap derived — and that shape is the part
+that cannot be retrofitted cheaply, because a per-tick-only design keeps no history to accumulate.
+
 **Correction method — forward soft-correct, no world rollback.** A small overshoot rides the next 10 Hz
 snapshot as an authoritative position/velocity the client **error-blends** over 2–3 frames (no visible
 teleport). A gross divergence (teleport-scale — the speed-hack / hard-desync case) is pushed as an
-**immediate out-of-band correction event** the client **hard-snaps** to. The server never rewinds world
+**immediate out-of-band correction event** the client **hard-snaps** to (its *visual* treatment is
+§13.5.2's — placed immediately, never interpolated, and acknowledged rather than concealed). The server never rewinds world
 state to reconcile position: combat already resolves authoritatively on hit events (§5), so a mover's
 positional divergence affects only that mover's own coordinates and is corrected *forward*, never by
 replaying the map. *Rejected:* **deterministic lockstep / server-side rollback** (fighting-game style) —
@@ -203,10 +231,10 @@ roll and its `BASE_HIT`/`HIT_FLOOR`/`HIT_CEIL` clamps and `blind` penalty (§3);
 short-circuit (§2 step 2); the mitigation curve `K(L)/(K(L)+defense)` (§5); the element multiplier (§6);
 the crit multiply (§4); the **±8 % variance and the rounding** — the subtle one, since
 `rng.uniform(0.92, 1.08)`, `round()`, and the `max(1, round(raw))` floor must match exactly, so the
-vectors pin the RNG algorithm and a rounding convention — `10_systems/COMBAT_FORMULA.md` does not yet
-fix one for `round(raw)` (`10_systems/SKILL_SYSTEM.md` §4 fixes round-half-up only for rank
-interpolation), so the vectors pin **round-half-up** pending that doc's owner confirming it (Open
-Questions); the
+vectors pin the RNG algorithm and **cite** the rounding convention rather than choosing one:
+`10_systems/COMBAT_FORMULA.md` **§2** fixes `round(raw)` as **round-half-up** (`.5` always away from
+zero — not banker's rounding, not truncation), and `10_systems/SKILL_SYSTEM.md` §4 fixes the same
+convention for rank interpolation. Ratified, not pending; the
 `empower`/`weaken`/`combo_momentum` damage-dealt multipliers (§8; chain state per
 `10_systems/COMBO_SYSTEM.md`, tracked server-side per player like any other combat state); and the
 level-difference dampener (§9). Snapshotted DoT
@@ -224,7 +252,7 @@ stream to prove the algorithm; runtime authority handles the unknowable draws. *
 divergence on any vector fails CI; the server is authority, so the client is corrected to the server's
 result at runtime and the GDScript is fixed to match the fixtures before the divergent build ships.
 
-**Same fixture discipline extends** to the two other seeded rollers that move server-side unchanged
+**Same fixture discipline extends** to the two other seeded rollers that are ported server-side against shared vectors
 (`70_integrations/BACKEND_ARCHITECTURE.md` §2): the drop roller (§11) and the enhancement roller (§10)
 each carry their own seeded vector set for the same reason — no client may reproduce or pre-empt a roll
 it cannot seed.
@@ -265,6 +293,14 @@ event, no second timer.
   a basic attack within `base_attack_interval` cadence (`10_systems/COMBAT_FORMULA.md` §10); an
   i-framed target takes 0 (`10_systems/COMBAT_FORMULA.md` §12), and monsters get no i-frames so player
   combos land fully.
+- **Hit-frame timing** — `op_0500`'s `client_hit_frame_time`
+  (`70_integrations/NETWORK_PROTOCOL.md` §9.6) is checked against the skill's authored windup in
+  `40_assets/ANIMATION_TIMING.md`: the elapsed time from the cast request to the claimed hit frame
+  must be at least that windup, within a tolerance covering frame quantization and jitter. Too early
+  → the hit is **rejected**, not clamped. This field was on the wire with no section reading it,
+  which is a windup-free-attack exploit: a client that reports its hit frame the instant it requests
+  the cast fires every skill with zero telegraph, defeating P1's hit-frame honesty from the attacking
+  side. A field nobody reads is either a bug or dead weight; this one was a bug.
 - **Final stat blocks** — attacker and defender blocks are the server's own recomputed values (§7), with
   transient statuses already folded per `10_systems/STATS.md` §7; the client's stat numbers are never
   trusted as input (§14).
@@ -510,6 +546,113 @@ it requests only its *own* actions (§5/§6) and receives mob state as truth.
 
 ---
 
+## 13.5 Failure at the boundary — resume, rejection, timeout, disconnect
+
+The interim build is solo, but it is a **rehearsal** for the split: at the split every local call
+becomes a network call that can time out, fail, or return stale. §2 and §5–§13 above specify the
+happy path exhaustively and said nothing about any of these, which meant the sharpest question in
+the tree — *what state comes back on resume* — was undecided while `70_integrations/NETWORK_PROTOCOL.md`
+§6 designed the reconnect handshake in detail. Rule the resync first, because it is the one that
+decides the snapshot format and is the expensive one to retrofit.
+
+### 13.5.1 Resume resync — a keyframe, never a delta
+
+**Ruled: `op_0091 resume_accept` is followed by the same full-state set as fresh entry.** Not a
+delta from `last_ack_seq`, not a forced re-login.
+
+The reason is that the delta baseline is gone. The 10 Hz snapshot is delta-encoded against the
+client's previous snapshot (`70_integrations/NETWORK_PROTOCOL.md`), and a resume happens after up to
+the full 90 s grace, over which the visible-entity set turns over completely — mobs died and
+respawned, players walked away, the character's own map process may have restarted. A delta against
+a 90-second-old baseline is larger than a keyframe and wrong more often. This is the ordinary
+video-codec answer: **a resume is a keyframe.**
+
+It is also the cheapest, because the code path already exists and is already specified — the
+entering-character full-state push after `op_0291`/`op_0192`
+(`70_integrations/NETWORK_PROTOCOL.md` §9.2/§9.3). Resume reuses it verbatim. No new snapshot
+format, no per-client snapshot history retained across the grace window, no second serializer.
+
+**`last_ack_seq` is therefore not a delta request.** It carries the client's last *applied* server
+sequence and is used for exactly two things:
+
+1. **Suppression.** The server drops queued `s2c` events at or below it instead of re-sending them,
+   so a resumed client does not replay a level-up toast or a loot popup it already showed.
+2. **Telemetry.** How much a client missed is an `70_integrations/OPERATIONS_RUNBOOK.md` §1 signal.
+
+It is never a *request* for anything, which keeps it on the right side of §7's acquisition rule: a
+`c2s` field that made the server produce a differently-shaped reply would be a client statement
+about server behavior.
+
+### 13.5.2 Client stance per failure case
+
+Each row is the client's ruled behavior and the affordance the player sees.
+`10_systems/HUD.md` §9 owns the pixels; this table names which affordance, never how it looks.
+
+| Case | Client stance | What the player sees |
+|---|---|---|
+| **Request timeout** | The client has its own deadline — it never waits on the server's 15 s heartbeat or 30 s socket-dead clocks, which are liveness clocks, not request clocks. On expiry the optimistic effect is **rolled back** and the request is **not** silently retried: a mutating request is dedup-keyed on `(session, seq)`, so a blind retry is safe on the wire but wrong in the UI, where it doubles the player's uncertainty. | The action's in-flight state clears and a **warning** toast says it did not go through. Re-issuing is the player's choice. |
+| **Server rejects a locally-predicted action** | The client is corrected to the server's result (§2's principle) and **does not** rewind presentation that already played. An attack animation that fired keeps playing to its end and simply deals no damage; an item sprite that already moved snaps back to its origin slot. Rewinding the animation is a worse lie than letting it finish. | The correction is visible, not hidden: the rejected effect reverts and a **warning** toast names the reason from the server's own reject enum. |
+| **Disconnect mid-action** — trade, enhancement, market buy | Server-side atomicity and `(session, seq)` dedup already make the **data** correct: the operation either committed or did not (`70_integrations/DATABASE_PERSISTENCE.md` §4). The client's rule is that it **never shows a provisional outcome as final** for these three. On resume the client re-reads state and renders whatever actually committed, rather than reconciling its own optimistic guess. | The window closes on disconnect. On resume the outcome is shown once, from server state — *"your enhancement attempt succeeded / failed"*, not a spinner resumed mid-animation. |
+| **Reconnect with diverged state** | §13.5.1 — the keyframe replaces local world state wholesale. Local presentation state (camera, open windows, chat scrollback) is `authority: client` and survives untouched. | A brief reconnect indicator, then the world is simply correct. Divergence is not surfaced as an error; it is expected. |
+| **Connection error** | The client distinguishes **reconnecting** (inside the 90 s grace, recoverable, keep the session) from **session lost** (grace expired, full login required). These are different player situations and a single generic error message conflates them. | Reconnecting: a persistent, non-blocking indicator — not a toast, because toasts expire and this condition does not. Session lost: a blocking dialog whose only action is to return to login. |
+| **`movement_hard_snap` (gross divergence)** | §2's hard-snap stands as the position rule; this fixes only its **presentation**, which was specified for the soft path and left blank for the gross one. The character is placed at the authoritative position immediately — no interpolation, because interpolating a teleport-scale correction means rendering the character sliding through geometry. | The snap is **acknowledged, not concealed**: a brief screen-space effect at the arrival position so a legitimate player understands they were moved rather than assuming a rendering bug. It is deliberately not an error message — a legitimate player hitting this is usually a lag spike, not a cheater, and the anti-cheat response is `70_integrations/OPERATIONS_RUNBOOK.md` §2's, invisible here. |
+
+Two rules that bind every row:
+
+- **Never leave an in-flight action with no terminal state.** Every request either resolves, times
+  out, or is cancelled by a disconnect — and each of those three has a visible end. An action that
+  can hang forever is the failure mode all six rows exist to prevent.
+- **The client is the attacker's machine, so none of this is a security control.** These rules are
+  about a legitimate player on a bad connection. The validation is §14's and
+  `70_integrations/OPERATIONS_RUNBOOK.md` §2's, and none of it moves client-side because of anything
+  above.
+
+## 13.6 Paid travel — coach, ferry, longship
+
+**Owns:** fare validation and route legality for every paid crossing. This section exists because
+travel was the one `authority: server` surface in `70_integrations/NETWORK_PROTOCOL.md` that no
+section here owned — `op_0202 coach_travel_request` self-flagged it ("*no
+`70_integrations/GAMEPLAY_SIMULATION.md` section owns fare validation, flagged*"), and every fare in
+the game is paid or gated by design (CLAUDE.md: *all travel is paid or gated — no free warps*). An
+unvalidated fare is a free warp with extra steps, and it defeats the geography pillar P3 rather than
+just leaking `shards`.
+
+**Executes on:** the world/channel layer that owns the handoff
+(`70_integrations/WORLD_CHANNELS.md` §6), in the same transaction as the debit.
+
+**Triggered by:** `op_0202` (coach) and its ferry/longship siblings. The request names a
+**destination**, never a fare and never a route — a `c2s` packet carrying a price would be a client
+statement of outcome (§7's acquisition rule).
+
+### 13.6.1 What the server validates before moving anyone
+
+- **Route legality** — the named destination is actually reachable from the character's *current*
+  map by that mode. Coach, ferry and longship each have their own connected set
+  (`15_maps_system/MAP_CONNECTIONS.md`), and a destination outside the set is a rejection, never a
+  fallback: silently routing to the nearest legal town turns a bad request into a working warp.
+- **Gate satisfaction** — any level gate or unlock the route carries
+  (`15_maps_system/MAP_CONNECTIONS.md`, `docs/WORLD_PLAN.md`) is checked against server-held
+  character state.
+- **Schedule** — scheduled modes (the arc-2 longship network) validate that a departure is actually
+  available now. A client cannot board a vessel that has not arrived.
+- **Fare** — the price is looked up **server-side** from `10_systems/ECONOMY.md` §7's fare table for
+  that mode and route. The client's opinion of the price is never read; the request has no price
+  field, and if one ever appears it is ignored, not validated.
+- **Solvency and debit atomicity** — the debit and the transition commit together
+  (`70_integrations/DATABASE_PERSISTENCE.md` §4), so a crossing is never taken without payment and a
+  fare is never charged without arrival. Insufficient `shards` rejects before any state moves.
+- **`transit` bookkeeping** — for crossings with a duration, `transit` is set at boarding and the
+  fare is spent there (`10_systems/PERSISTENCE.md` §2.2). That is what makes logging out mid-sail
+  arrive at the destination rather than refund a free ride.
+
+Every accepted crossing writes one `wallet_ledger` row with its mode's own reason
+(`coach_fare` / `ferry_fare` / `longship_fare`,
+`70_integrations/DATABASE_PERSISTENCE.md` §3.2), so travel spend is auditable per mode rather than
+collapsed into one bucket. Fare **numbers** stay `10_systems/ECONOMY.md` §7's; route rules stay
+`15_maps_system/MAP_CONNECTIONS.md`'s; this section owns only who checks what, and when.
+
+---
+
 ## 14. PERSISTENCE §7 never-trust list → validating section (the acquisition rule)
 
 `10_systems/PERSISTENCE.md` §7 enumerates what the client may never mint, self-assign, or re-roll. The
@@ -526,6 +669,9 @@ optimistic prediction reconciles to (§3 explains why that is safe).
 | No client-recomputed derived stat treated as truth | §7 | Client requests an allocation; server recomputes the whole block and stores it as sole truth |
 | No "reroll until success" on enhancement | §10 | Client requests one attempt; server consumes fee+stone, rolls once against server-held pity, responds |
 | No skipped `essence_cost`/cooldown/prereq gate (skills) | §6 | Client requests a cast; server checks every gate before deducting `essence` and running effects |
+| No self-declared travel fare, route or gate | §13.6 | Client names a destination; server proves the route legal, prices the fare from ECONOMY §7, and commits debit and transition together |
+| No self-declared hit-frame timing | §5.1 | Client reports when its animation reached the damage frame; server checks it against `40_assets/ANIMATION_TIMING.md`'s authored windup and rejects an early one |
+| No edge-ridden movement envelope | §2 | Client reports position at 20 Hz; server checks each report against the per-tick envelope **and** the rolling cumulative budget, so slack cannot compound |
 
 Quest actions carry the same never-trust gate (`10_systems/PERSISTENCE.md` §7,
 `10_systems/QUESTS.md` §9) and follow this identical request→validate→delta shape in the quest-logic

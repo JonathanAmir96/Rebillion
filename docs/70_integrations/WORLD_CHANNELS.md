@@ -308,10 +308,9 @@ are dormant by construction, the same stance `10_systems/social/PARTY.md`,
 `10_systems/social/RAID.md`, `10_systems/social/CHAT.md`, and `10_systems/social/MARKET.md`
 already take for their own server dependency.
 
-**Implemented when:** a live authoritative server exists and world nodes run real map processes —
-i.e. after the interim solo build ships and the owner greenlights it
-(`70_integrations/BACKEND_ARCHITECTURE.md` §6/§10). Until then this doc is a forward contract that
-blocks nothing in the solo build.
+**Implemented at B6** — `70_integrations/BACKEND_ARCHITECTURE.md` §11's milestone ladder is the
+single statement of backend build order and gating; this doc does not repeat it. Until then this
+doc is a forward contract that blocks nothing in the solo build.
 
 ## Open Questions
 

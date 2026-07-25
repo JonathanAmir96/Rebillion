@@ -28,8 +28,9 @@ alternatives, per `docs/60_agents/roles/ROLE_INTEGRATION_ENGINEER.md`'s decision
 the wire is deferred to the owner; only vendor/hosting price tags live in
 `70_integrations/BACKEND_ARCHITECTURE.md`'s Open Questions.
 
-**Implemented when:** a live authoritative server / gateway exists
-(`70_integrations/BACKEND_ARCHITECTURE.md` §6/§10). Until then there is no wire — the interim solo
+**Implemented from B1 onward**, one opcode block per milestone as the behavior behind it lands —
+`70_integrations/BACKEND_ARCHITECTURE.md` §11's ladder is the single statement of backend build
+order and gating. Until B1 there is no wire — the interim solo
 build runs the same request→validate→delta shape (§7) in-process through the `GameState` facade
 (`10_systems/PERSISTENCE.md` §5); the facade's backing store swaps to a gateway client speaking this
 protocol at migration (`70_integrations/BACKEND_ARCHITECTURE.md` §6), and calling code does not change.
@@ -304,9 +305,9 @@ mostly `—` for this block.
 | Opcode | Name | Dir | Payload fields (`field: type` — wire annotation, §7.2) | Server validation | Response / delta packet(s) |
 |---|---|---|---|---|---|
 | `op_0001` | `heartbeat_ping` | `c2s` | `client_time: uint32 — intent` | `—` (liveness signal, §6) | `op_0090` |
-| `op_0002` | `resume_request` | `c2s` | `resume_ticket: bytes — intent` (bearer copy of the `70_integrations/ACCOUNTS_AUTH.md` §3.4 signed ticket), `last_ack_seq: uint32 — intent` | `—` (ticket signature + 90 s grace validity is `70_integrations/ACCOUNTS_AUTH.md` §4.3's; §6 here fixes the timing) | `op_0091` or `op_0092` |
+| `op_0002` | `resume_request` | `c2s` | `resume_ticket: bytes — intent` (bearer copy of the `70_integrations/ACCOUNTS_AUTH.md` §3.4 signed ticket), `last_ack_seq: uint32 — intent` (the client's last **applied** server sequence — used only to suppress already-shown `s2c` events and as a telemetry value; it is **not** a request for a delta, `70_integrations/GAMEPLAY_SIMULATION.md` §13.5.1) | `—` (ticket signature + 90 s grace validity is `70_integrations/ACCOUNTS_AUTH.md` §4.3's; §6 here fixes the timing) | `op_0091` or `op_0092` |
 | `op_0090` | `heartbeat_pong` | `s2c` | `server_time: uint32 — server` | `—` | `—` |
-| `op_0091` | `resume_accept` | `s2c` | `character_id: string — server`, `map_id: string — server`, `channel_index: uint8 — server` | `—` (`70_integrations/ACCOUNTS_AUTH.md` §4.3; sets envelope `flags.RESUMED`, §3) | `—` |
+| `op_0091` | `resume_accept` | `s2c` | `character_id: string — server`, `map_id: string — server`, `channel_index: uint8 — server`. **Followed immediately by a full-state keyframe** — the same `entity_snapshot`/`entity_spawn` set a fresh entry receives (§9.3), never a delta from the request's `last_ack_seq`: the delta baseline is gone after a grace-length gap (`70_integrations/GAMEPLAY_SIMULATION.md` §13.5.1). | `—` (`70_integrations/ACCOUNTS_AUTH.md` §4.3; sets envelope `flags.RESUMED`, §3) | `—` |
 | `op_0092` | `resume_reject` | `s2c` | `reason: enum{grace_expired, ticket_invalid} — server` | `—` (`70_integrations/ACCOUNTS_AUTH.md` §4.3) | client falls back to `op_0101` full login (§9.2) |
 | `op_0093` | `disconnect_notify` | `s2c` | `reason: enum{idle_timeout, kicked_duplicate_login, malformed_threshold, server_shutdown} — server` | `—` (§6 socket-dead 30 s; `70_integrations/ACCOUNTS_AUTH.md` §4.4 kick-on-second-login) | `—` |
 
@@ -347,7 +348,7 @@ handoff sequencing / what blocks); raid-instance allocation is `10_systems/SPAWN
 |---|---|---|---|---|---|
 | `op_0200` | `channel_switch_request` | `c2s` | `target_channel_index: uint8 — intent` | `—` (`70_integrations/WORLD_CHANNELS.md` §3 fill-lowest-first/party-aware assignment overrides a full target; §4 30 s cooldown + 5 s combat lock) | `op_0290` |
 | `op_0201` | `portal_transition_request` | `c2s` | `portal_id: string — intent`, `claimed_destination_map_id: string — intent` (advisory only — the server re-derives the real destination from the map's authored portal graph, never trusts this field, `docs/VALIDATION.md` §5) | `—` (`70_integrations/WORLD_CHANNELS.md` §6 blocking sequence: portal-target validation, §3 channel assignment) | `op_0291` |
-| `op_0202` | `coach_travel_request` | `c2s` | `destination_town_map_id: string — intent` | `—` (`70_integrations/WORLD_CHANNELS.md` §6 handoff; the fare charge itself is `10_systems/ECONOMY.md`'s — no `70_integrations/GAMEPLAY_SIMULATION.md` section owns fare validation, flagged) | `op_0291`, `op_0990` (§9.10, `reason: coach_fare`) |
+| `op_0202` | `coach_travel_request` | `c2s` | `destination_town_map_id: string — intent` (a destination only — **never** a fare or a route; a price field would be a client statement of outcome, §7) | `§13.6` (route legality, gates, schedule, server-side fare lookup from `10_systems/ECONOMY.md` §7, solvency, atomic debit-with-transition); handoff `70_integrations/WORLD_CHANNELS.md` §6 | `op_0291`, `op_0990` (§9.10, `reason: coach_fare`) |
 | `op_0203` | `raid_enter_request` | `c2s` | `raid_token: string — intent` (any `docs/ID_REGISTRY.md` "Raids" token — `raid_undervault` \| `raid_mainspring` \| `raid_deepfrost` \| `raid_orrery` \| `raid_voidtide`; acting party read server-side, not client-asserted) | `—` (`10_systems/SPAWN.md` §7 as scoped by `70_integrations/GAMEPLAY_SIMULATION.md` §13; party-size floor `10_systems/social/RAID.md` §2/§3, cap `10_systems/social/PARTY.md` §1) | `op_0292` |
 | `op_0204` | `raid_leave_request` | `c2s` | (empty map) | `—` (`10_systems/social/RAID.md` §5 fallen/Release/re-enter, fed by `70_integrations/GAMEPLAY_SIMULATION.md` §12) | `op_0292` |
 | `op_0290` | `channel_switch_result` | `s2c` | `accepted: bool — server`, `channel_index: uint8 — server`, `spawn_point: string — server`, `reject_reason: enum{cooldown, combat_lock, channel_full, all_channels_full} — server` | `—` (`70_integrations/WORLD_CHANNELS.md` §3/§4) | `—` |
@@ -491,7 +492,7 @@ soft-pity roll, no reroll) and §7 (free-point allocation fee, wallet); shop buy
 | `op_0902` | `enhancement_attempt_request` | `c2s` | `item_id: string — intent`, `from_slot: uint8 — intent` (the target equip; no outcome field, §7.1) | `§10` (matching-tier `emberstone` held + `shards` fee payable; consumed regardless of roll outcome) | `op_0991` |
 | `op_0903` | `shop_buy_request` | `c2s` | `vendor_npc_id: string — intent`, `sku: string — intent`, `qty: uint16 — intent` | `—` (`10_systems/ECONOMY.md` §4 vendor price bands; no `70_integrations/GAMEPLAY_SIMULATION.md` section owns shop pricing — flagged) | `op_0992` |
 | `op_0904` | `shop_sell_request` | `c2s` | `item_id: string — intent`, `from_slot: uint8 — intent`, `qty: uint16 — intent` | `—` (`10_systems/ECONOMY.md` §4 — vendor buys at 25 % of buy value) | `op_0992` |
-| `op_0990` | `wallet_delta` | `s2c` | `shards: uint32 — server`, `reason: enum{shop_buy, shop_sell, respec_fee, enhancement_fee, coach_fare} — server` | `—` (`10_systems/ECONOMY.md` sinks/faucets; `coach_fare` per `70_integrations/WORLD_CHANNELS.md` §6) | `—` |
+| `op_0990` | `wallet_delta` | `s2c` | `shards: uint32 — server`, `reason: enum{shop_buy, shop_sell, respec_fee, enhancement_fee, coach_fare, ferry_fare, longship_fare} — server` (all three `10_systems/ECONOMY.md` §7 transport modes, so travel spend is auditable per mode; the durable ledger's fuller reason set is `70_integrations/DATABASE_PERSISTENCE.md` §3.2's) | `—` (`10_systems/ECONOMY.md` sinks/faucets; fare validation `70_integrations/GAMEPLAY_SIMULATION.md` §13.6, handoff `70_integrations/WORLD_CHANNELS.md` §6) | `—` |
 | `op_0991` | `enhancement_result` | `s2c` | `item_id: string — server`, `success: bool — server`, `enhance_level: uint8 — server` (never destroys/downgrades, `10_systems/ENHANCEMENT.md` §2), `pity_counter: uint8 — server` (server-held persisted state, §3/§6) | `§10` | `—` |
 | `op_0992` | `shop_transaction_result` | `s2c` | `accepted: bool — server`, `item_id: string — server`, `qty: uint16 — server`, `reject_reason: enum{insufficient_shards, out_of_stock, inventory_full} — server` | `—` (`10_systems/ECONOMY.md` §4) | `op_0890` (§9.9), `op_0990` |
 
@@ -631,9 +632,12 @@ that cannot prove a `server` truth refuses the action, never fabricates it.
   bump, not a redesign.** §1's handshake already carries the version, which is the whole
   mechanism needed; nothing is scheduled.
 - **Resolved — the Stage-2 catalog is complete (106 opcodes across 13 domain blocks).**
-  Residue is filed at its own domain row: shop-pricing and coach-fare validation cite
-  `10_systems/ECONOMY.md` (which owns them) rather than a
-  `70_integrations/GAMEPLAY_SIMULATION.md` section; the `world` chat channel (§9.12) is now
+  Residue is now cleared rather than filed: **travel-fare validation is owned by
+  `70_integrations/GAMEPLAY_SIMULATION.md` §13.6** (route legality, gates, schedule, server-side
+  fare lookup, atomic debit) and `client_hit_frame_time` is validated by its §5.1 — both were wire
+  values with a named owner doc for the *number* and no named section reading them, which is the
+  same shape of gap in both cases. `10_systems/ECONOMY.md` still owns the fares themselves; the
+  `world` chat channel (§9.12) is now
   **promoted** (`70_integrations/CHAT_SOCIAL_BACKEND.md`), so its opcode is live; the
   party/guild `presence_update` (§9.13) ships with it; and the reward-arbitration boundary is
   ruled at `70_integrations/GAMEPLAY_SIMULATION.md` (synchronous, world process as caller).

@@ -22,7 +22,7 @@ bounding-box edges).
 
 | Constant | Value | Notes |
 |---|---|---|
-| `run_speed` | **8 tiles/s** (128 px/s) | This doc's authoritative figure for platforming/level design (see Open Questions re: `10_systems/COMBAT_FORMULA.md` §10 reconciliation) |
+| `run_speed` | **8 tiles/s** (128 px/s) | This doc's authoritative figure for platforming and level design; ruled (Open Questions) and reconciled with `10_systems/COMBAT_FORMULA.md` |
 | `jump_apex_height` | **3.5 tiles** | Max vertical rise reachable from a standing jump |
 | `jump_distance` | **5 tiles** | Horizontal distance of a full running jump (takeoff at `run_speed`) at equal launch/landing height |
 

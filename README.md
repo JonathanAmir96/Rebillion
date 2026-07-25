@@ -34,8 +34,10 @@ Start here:
   `grill-report-2026-07-25.md`. The issues themselves are the spec; both files are working
   documents for that push, not rules of the tree
 - `docs/70_integrations/` — platform & pipeline design: backend, accounts/auth, telemetry,
-  build/distribution, PixelLab art-pass runbook, and the player-facing reference wiki
-  (`docs/70_integrations/WIKI_EXPORT.md`)
+  build/distribution, PixelLab art-pass runbook, the player-facing reference wiki
+  (`docs/70_integrations/WIKI_EXPORT.md`), and the operational failure-response surface —
+  APM budgets, anti-cheat response, kill-switches, GM tooling and the incident log
+  ([`OPERATIONS_RUNBOOK.md`](docs/70_integrations/OPERATIONS_RUNBOOK.md))
 - `tools/validate.py` — the
   batch validator, usage in `tools/README.md` (VALIDATION checks 1–6);
   `tools/md_graph.py` — the doc connectivity graph; `tools/wiki_gen.py` — static reference
@@ -51,8 +53,9 @@ Start here:
   `monster_ai_bestiary_mockup.html` (tier readouts, AI state machine, aggro/leash, telegraph
   floors, all 12 profiles), `core_mechanics_mockup.html` (traversal, elements, status row,
   i-frames), `monetization_mockup.html` (charter, Cogwork Capsule, cosmetic loadout,
-  billboards), `job_lines_mockup.html` (all 19 jobs — `novice`, the 4 lines, the 10 Lv-40
-  specializations and the 4 reserved 3rd-tier names — as tabbed, animated sprite cards).
+  billboards), `job_lines_mockup.html` (all 20 authored jobs — `novice`, the 5 lines and the
+  14 Lv-40 specializations — plus the 14 reserved per-spec 3rd-tier capstones, as tabbed,
+  animated sprite cards).
   The `gameplay_scene_mockup.html` field scene also gained a motion pass.
   UI_ART_SPEC's UA-003 amendment still enumerates only the original six — extending that
   enumeration is an owner-directed edit to a change-controlled file (CLAUDE.md Law 5), flagged

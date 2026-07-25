@@ -130,9 +130,20 @@ live namespace, in this order — any stage's failure **rejects the whole save w
    now including the live global-uniqueness check the local namespace never had (§7). A collision
    forces a rename at import. The character is then minted a fresh server identity (§2.1) and bound to
    the account.
-7. **One-way idempotency lock.** Import consumes the local save's binding once: a server-side record
-   keyed to the save's identity marks it imported, so the same local save cannot be imported twice
-   (into the same or another account). It never exports back (`10_systems/PERSISTENCE.md` §9).
+7. **Provenance clamp (`10_systems/PERSISTENCE.md` §9.1).** Steps 1–6 establish that every value is
+   *legal*; they do not establish that it was *earned*, and a save built entirely of individually
+   legal maxima passes all six. Before the character is minted, the `shards` wallet and stackable
+   materials are **clamped** to what the recorded playtime could have produced at the maximum
+   authored acquisition rate (`10_systems/ECONOMY.md` / `10_systems/DROPS.md` rates against
+   `10_systems/LEVELING.md`'s hour anchors — a formula over owned numbers, never a constant minted
+   here), and a derived `level` unreachable in that playtime → reject. Progression carries; wealth
+   does not carry at face value.
+8. **One-way idempotency lock — keyed outside the save.** Import consumes the **account's** one
+   import: a server-side record keyed on `account_id` plus a server-minted import token marks it
+   spent, so no save can be imported twice into the same or another account. It is deliberately
+   **not** keyed on any identity carried inside the save file — that file is attacker-controlled and
+   a lock whose key the attacker can rewrite is not a lock (`10_systems/PERSISTENCE.md` §9.1). It
+   never exports back (`10_systems/PERSISTENCE.md` §9).
 
 **Rationale — combine (a)+(b), reject (c)-as-default, reject-not-repair.** Re-deriving `level` from
 raw `exp` (a) closes the single highest-value forgery (a hand-set `level` with an inflated stat
@@ -411,10 +422,10 @@ a re-homing (§2) and not a reshape. The name-*uniqueness* check (§5), all of a
 of session security (§4), the import *validation* pass (§2.4), and the privacy paths (§6) are dormant
 until a server exists.
 
-**Implemented when:** a live authoritative server / gateway exists to own the account namespace and
-adjudicate sessions — i.e. when `70_integrations/BACKEND_ARCHITECTURE.md` moves from design to a
-running service and `10_systems/PERSISTENCE.md`'s server-authority tags become real rather than
-rehearsed. Until then this doc is a forward contract, not a build target.
+**Implemented at B1** — `70_integrations/BACKEND_ARCHITECTURE.md` §11's ladder is the single
+statement of backend build order and gating; this doc does not repeat it. §7 above is the one part
+of this doc the interim solo build reads, and §11.1 lists it as such. Until B1 the rest is a
+forward contract, not a build target.
 
 ## 8. Field → authority-tag map
 

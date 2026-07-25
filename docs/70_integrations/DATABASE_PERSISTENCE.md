@@ -21,7 +21,8 @@ value atomic, and sets what the live server writes immediately versus on a check
 restates no system's rules or values: `enhance_level`/soft-pity **semantics** stay
 `10_systems/ENHANCEMENT.md`'s (this doc stores the counters), `shards` faucets/sinks stay
 `10_systems/ECONOMY.md`'s, the drop/combat roll math stays `10_systems/DROPS.md`/
-`10_systems/COMBAT_FORMULA.md`'s. **Implemented when:** after the interim solo build ships and the
+`10_systems/COMBAT_FORMULA.md`'s. **Implemented at B2** (`70_integrations/BACKEND_ARCHITECTURE.md`
+§11's ladder is the single statement of backend build order and gating): after the interim solo build ships and the
 owner greenlights a live server (`70_integrations/BACKEND_ARCHITECTURE.md` §6,
 `10_systems/PERSISTENCE.md` §5) — until then this is the forward contract the solo `GameState`
 facade's local-file store becomes, dormant by design and blocking nothing in the solo build.
@@ -114,6 +115,22 @@ Every row of `10_systems/PERSISTENCE.md` §2 (as mapped to a store by
 `70_integrations/BACKEND_ARCHITECTURE.md` §5) lands below. Owning docs keep their rules; this doc keeps
 only the shape.
 
+**Nothing in §2 is deliberately client-only.** That table is by definition the `authority: server`
+ledger — the `client` tag is §3 of that doc and never appears here. So a §2 row with no column is
+always a gap, never a design choice, and the check is mechanical: grep this section for the row's
+own vocabulary. It has failed that check before, which is why `ironfist`, the held spec and its
+re-choice cooldown, `rested_exp`, location, and the in-combat flag are all explicitly present
+below.
+
+**Naming, where the two docs drifted.** `10_systems/PERSISTENCE.md` is the client's authority and
+this doc is the server's, so each row below states which one won:
+
+| Field | Ruled | Why |
+|---|---|---|
+| `nickname` (not `name`) | **client doc wins** | `nickname` is a `00_vision/GLOSSARY.md` token and Law 1 makes tokens binding on both sides. The column is renamed here. |
+| `exp_total` + `exp_into_level` (not a bare `exp`) | **server doc wins** | A store needs a decomposition, and this is the one that is actually stored: `exp_total` is cumulative truth, `exp_into_level` is a materialization re-derivable from the `10_systems/LEVELING.md` curve. `10_systems/PERSISTENCE.md` §2 names them the same way. |
+| `face_accessory` / `eye_accessory` slot tokens | **client doc wins** | They are GLOSSARY equipment-slot tokens (Law 1); `equipment_worn`'s roster comment abbreviated them and now does not. Note this is *not* the `character.face` column, which is a `style_face_NN` appearance pick and an unrelated field that happens to share a word. |
+
 ### 3.1 `char` schema — character DB
 
 ```sql
@@ -121,8 +138,15 @@ only the shape.
 character(
   character_id      pk,            -- server-minted surrogate (ACCOUNTS_AUTH owns the format)
   account_id        fk,            -- binding to the account root (ACCOUNTS_AUTH §2)
-  name              text unique,   -- global uniqueness (ACCOUNTS_AUTH §5, enforced by this index)
-  job_line          enum,          -- novice|bulwark|keeneye|weaver|flicker (GLOSSARY; JOBS owns)
+  nickname          text unique,   -- global uniqueness (ACCOUNTS_AUTH §5, enforced by this index);
+                                   --   GLOSSARY token, not a local `name` (see the naming table above)
+  job_line          enum,          -- novice|bulwark|keeneye|weaver|flicker|ironfist (GLOSSARY; JOBS §0 owns)
+  spec              enum null,     -- the held Lv-40 specialization (JOBS §0's 14 tokens); NULL below Lv 40.
+                                   --   Permanent by default, changeable only via JOBS §1.2
+  spec_rechoice_available_at timestamptz null,
+                                   -- JOBS §1.2's 7-day re-choice cooldown. NULL = no re-choice taken yet,
+                                   --   so the gate is open; a future timestamp bars the re-choice until it
+                                   --   passes. Server-evaluated -- the client never decides this is expired.
   hair              text,          -- style_hair_NN   ┐ creation appearance picks (ACCOUNT §3);
   face              text,          -- style_face_NN   │ values range-checked against ID_REGISTRY
   hair_color        text,          -- style_haircolor │ "Appearance styles" on write (creation +
@@ -130,6 +154,18 @@ character(
                                    --   owns what they render as. Stored as ids, never art refs.
   bind_map          fk map_NNN,    -- bind point (DEATH_PENALTY §4)
   bind_spawn        text,          -- named spawn on bind_map
+
+  -- Location: where the character IS (PERSISTENCE §2 "Location" + §2.2's login ladder).
+  -- Distinct from position/velocity, which are authority:shared and never persisted (see below).
+  -- Without these three columns PERSISTENCE §2.2's login resolution cannot run at all: its rule 1
+  -- keys on `transit` being non-null, and rule 3 loads `current_map` at `spawn_point`.
+  current_map       fk map_NNN,    -- last committed map; rule 2 redirects to bind_map when this map is
+                                   --   instanced or absent from the world graph
+  spawn_point       text,          -- named spawn on current_map; falls back to that map's `main`
+  transit           jsonb null,    -- {route_id, boarded_at} while mid-crossing, else NULL. The fare is
+                                   --   spent at boarding, so a login here arrives at the DESTINATION dock
+                                   --   regardless of elapsed time (PERSISTENCE §2.2 rule 1)
+
   save_version      int,           -- §6 migration lineage
   created_ts        timestamptz )
 
@@ -138,7 +174,11 @@ character_progress(
   character_id      pk fk,
   level             int,
   exp_total         bigint,        -- cumulative; exp_into_level is derived from the LEVELING curve
-  exp_into_level    bigint )       -- stored for fast read; re-derivable from exp_total on import (§6)
+  exp_into_level    bigint,        -- stored for fast read; re-derivable from exp_total on import (§6)
+  rested_exp        bigint,        -- the LEVELING §4.1 credit balance. Accrual is computed SERVER-SIDE on
+                                   --   login from last_logout_ts; the client never banks it (PERSISTENCE §2)
+  last_logout_ts    timestamptz )  -- the accrual input above. Also the anti-replay anchor for the §9
+                                   --   import: it lives here, outside any file the player can edit
 
 -- primary stats + free-point allocation (PERSISTENCE §2; STATS §7-§8 owns)
 character_stats(
@@ -176,11 +216,29 @@ item_instance(
   enhance_level     int,           -- 0..9 (ENHANCEMENT §2 — this doc stores it, ENHANCEMENT owns the rule)
   soft_pity_fails   int,           -- consecutive fails at the current target + (ENHANCEMENT §3;
                                    --   resets to 0 on success, does not carry across + levels)
-  rolled_affixes    jsonb,         -- the §10 affix lines rolled once at creation (ITEMS §10) — immutable
+  rarity            enum,          -- the instance's OWN rarity (ITEMS §5). A pool drop rolls it at grant
+                                   --   time (DROPS §5.5), so it can differ from the base definition's
+                                   --   authored `rarity` -- see the rarity/affix ruling below
+  rolled_affixes    jsonb,         -- the §10 affix lines this instance carries: count from `rarity` above,
+                                   --   magnitudes per ITEMS §10. Rolled once at creation, then immutable
   tradeable         bool )         -- untradeable policy (TRADING §4; schema field pending, that doc's OQ)
 
--- Equipment worn, keyed by slot token (ITEMS §2 roster: weapon/head/body/legs/boots/gloves/cape/
--- ring/amulet/earring/face/eye + shield/overall, 14 slot tokens over 13 worn positions, ITEMS §2)
+-- RARITY AND AFFIXES ARE PER-INSTANCE, AND THE DEFINITION IS A TEMPLATE (ruled here, cited from
+-- `20_schemas/item.schema.md`). The two models looked contradictory: the schema authors `rarity` and
+-- `affixes` on the definition row, while this table rolls them per instance. Both are correct and
+-- they compose:
+--   * The DEFINITION's authored `rarity`/`affixes` are the baseline -- what a vendor sells, what a
+--     quest hands over, and the row the validator budget-checks against ITEMS §5/§10.
+--   * A POOL DROP picks a base equip and then rolls its rarity (DROPS §5.5, `fortune`-biased), which
+--     re-rolls the affix lines with it. That instance's truth is these columns, not the definition's.
+-- Consequence for M4: an equip in inventory is an `item_instance` reference, never a bare `item_id`.
+-- Two copies of the same `item_equip_NNNN` may legitimately differ in rarity, affixes and
+-- `enhance_level`. Stackables (`use`/`etc`) have no instance row and read straight from the definition.
+
+-- Equipment worn, keyed by slot token. The roster is ITEMS §2's -- 14 slot tokens over 13 worn
+-- positions, GLOSSARY spellings verbatim (`face_accessory`/`eye_accessory`, never abbreviated) --
+-- and is not restated here; `overall` occupies the body+legs positions at once, which is why the
+-- token count exceeds the position count.
 equipment_worn(
   character_id fk, slot enum, instance_id fk item_instance,
   primary key (character_id, slot) )
@@ -207,6 +265,11 @@ session_snapshot(
   character_id      pk fk,
   life_current      int,           -- current life/essence pools (STATS) — checkpoint value
   essence_current   int,
+  in_combat         bool,          -- the COMBAT_FORMULA §16 combat flag. It is persisted BECAUSE it must
+                                   --   survive logout (PERSISTENCE §2): the flag is what stops
+                                   --   quit-to-escape, so an in-memory-only flag would make logging out
+                                   --   the cheapest escape in the game
+  combat_last_hit_ts timestamptz,  -- §16's 5 s clear timer runs from here, so a relog cannot restart it
   cooldowns         jsonb,         -- skill_id → remaining s (SKILL_SYSTEM §5; in-memory truth, snapshotted)
   status_effects    jsonb,         -- active buffs/debuffs: token, remaining dur, stacks, snapshot
                                    --   source_power/crit_power per STATUS_EFFECTS §1 — written on save only
@@ -250,6 +313,38 @@ that window is that doc's §2.1 week boundary, the same one every weekly counter
 solo-build analog exists: the interim build ships no store (`10_systems/GACHAPON.md` §6), so this row
 is dormant until the live one (§9).
 
+**Live-ops and collection state** (`10_systems/PERSISTENCE.md` §2's remaining `server` rows). Each
+is a small per-character state blob whose *rules* stay with its owning doc; the shape is a set plus
+a counter in every case, so they share one pattern rather than four bespoke designs:
+
+```sql
+charter_state(                     -- Wayfarer's Charter (BATTLE_PASS §7). Excluded from the §9 import.
+  character_id pk fk, season_id fk season_NNN,
+  charter_level int, track enum,   -- free | paid  (BATTLE_PASS owns what each track grants)
+  charter_marks bigint,            -- the pass currency balance (BATTLE_PASS §7)
+  task_progress jsonb,             -- per-task counters for the active season day
+  claimed       jsonb )            -- claimed-reward set
+
+capsule_state(                     -- Cogwork Capsule (GACHAPON §7). Excluded from the §9 import.
+  character_id pk fk,              -- the WEEKLY PURCHASE CAP is account-scoped, not here:
+  capsule_pity  int,               --   it is `account_time_gate` above (amendment PA-002)
+  entitlements  jsonb )            -- SKU entitlements / receipts
+
+collection_state(                  -- Collection log (COLLECTIONS §8)
+  character_id fk, entry_key text, -- discovery + revealed-drop + claimed flags per entry
+  discovered bool, revealed jsonb, claimed bool,
+  primary key (character_id, entry_key) )
+
+cosmetic_state(                    -- Cosmetic ownership + worn loadout (COSMETICS §7)
+  character_id pk fk,
+  owned    jsonb,                  -- owned cosmetic ids
+  loadout  jsonb )                 -- the currently-worn appearance override per layer
+```
+
+None of these four holds a number this doc owns. `10_systems/GACHAPON.md`'s caps are
+amendment-locked and are **not** stored as tunable columns here — the pity counter is state, the
+pity *threshold* is that doc's.
+
 ### 3.2 `wallet` schema — wallet / economy ledger
 
 The `shards` wallet (`10_systems/PERSISTENCE.md` §2; per-character at launch, that doc's confirmed OQ)
@@ -271,7 +366,11 @@ wallet_ledger(                 -- append-only; every balance change writes one r
                                --   enhancement_fee | coach_fare | ferry_fare | respec_fee |
                                --   trade_in | trade_out | market_list_fee | market_proceeds |
                                --   market_purchase | mail_cod_in | mail_cod_out | mail_shards |
-                               --   guild_fee   (numbers all owned by ECONOMY / the social docs)
+                               --   longship_fare | guild_fee
+                               --   (all three ECONOMY §7 transport modes are present: coach_fare,
+                               --    ferry_fare, longship_fare. Every fare is paid or gated by design,
+                               --    so every fare writes a ledger row; numbers are ECONOMY's / the
+                               --    social docs')
   ref           text,          -- trade_id / listing_id / mail_id / enhancement audit-ref, when applicable
   ts            timestamptz )
 ```

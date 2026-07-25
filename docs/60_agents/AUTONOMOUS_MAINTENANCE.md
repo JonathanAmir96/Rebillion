@@ -40,7 +40,7 @@ The loop is not bolted on — it is what the tree's existing laws were already b
 | Source | Signal shape | Exists today in |
 |---|---|---|
 | **OTP supervisor crash reports** | Process identity (map/channel/instance/service), stack trace, restart count; escalation when a restart loops | `70_integrations/BACKEND_ARCHITECTURE.md` §1/§8 |
-| **APM / budget-breach alerts** | P95/P99 tick or query latency over budget, pool saturation, memory growth | Unowned — the flagged APM gap (`70_integrations/TELEMETRY_ANALYTICS.md` Open Questions); this loop is its consumer, which raises that item's priority |
+| **APM / budget-breach alerts** | P95/P99 tick or query latency over budget, pool saturation, memory growth | `70_integrations/OPERATIONS_RUNBOOK.md` §1 — the budget-breach contract, written against this table's payload shape; budget *values* are TBD-by-owner at the first backend milestone |
 | **Balance-telemetry anomalies** | An owning doc's first-pass number drifting outside its stated intent (e.g. `shards` faucet/sink ratio) | `70_integrations/TELEMETRY_ANALYTICS.md` §3/§6 |
 | **Ledger anomaly checks** | Wallet materialization ≠ Σ ledger deltas; orphaned escrow; audit-log gap for a committed roll | `70_integrations/DATABASE_PERSISTENCE.md` §3.4/§4 invariants |
 | **Player reports** | The moderation/report queue (message or bug reports) | `70_integrations/CHAT_SOCIAL_BACKEND.md` §2 report flow |
@@ -118,18 +118,22 @@ extended to operators).
   endpoint is stood up: a webhook needs a public listener, a secret, and its own uptime, and
   buys nothing over polling at this loop's cadence. The payload contract fixed by §2 —
   dedup key, severity, evidence, scrubbed secrets — is unchanged by the transport choice.
-- **Resolved — the APM dependency is owned and scheduled.**
-  `70_integrations/OPERATIONS_RUNBOOK.md` owns budget-breach signals and is a first-milestone
-  backend deliverable (ruled at `70_integrations/TELEMETRY_ANALYTICS.md`). Until it lands,
-  this loop's budget-breach trigger class is **disarmed** rather than fail-closed-escalating
-  on every incident — an unarmed trigger is silent, a fail-closed one pages a human nightly.
+- **Resolved — the APM dependency is owned, and its contract has landed.**
+  `70_integrations/OPERATIONS_RUNBOOK.md` §1 owns budget-breach signals and fixes the shape:
+  sustained excursion (never a single sample), this table's payload, a restart-stable dedup key,
+  budgets as config. The *values* are TBD-by-owner at the first backend milestone — they are
+  measured against production, not designed — so this loop's budget-breach trigger class stays
+  **disarmed** until they exist, rather than fail-closed-escalating on every incident: an
+  unarmed trigger is silent, a fail-closed one pages a human nightly.
 - **Resolved — the §4/§5 ladder values stand as authored.** The A/B/C boundaries, digest
   cadence and concurrency/retry caps are this doc's own defaults and this doc owns them; the
   ladder's own tier-C rule already governs changing them. Ratification is not a separate gate.
-- **Resolved — incident history is `docs/70_integrations/INCIDENTS.md`.** One line per closed
-  incident linking its fix commit, sitting with the ops docs rather than at repo root so it
-  stays reachable from `README.md` (CLAUDE.md connectivity law) and beside the runbook that
-  generates its entries.
+- **Resolved — incident history is `70_integrations/OPERATIONS_RUNBOOK.md` §6.** One line per
+  closed incident linking its fix commit. It sits *inside* the runbook rather than in a
+  standalone file: it is a by-product of the runbook's own procedures and has no readership that
+  does not also read the runbook, so a second file would be a second thing to keep reachable for
+  no benefit (Law 2). The substance of the earlier ruling — ops history is a tree doc under
+  `70_integrations/`, never a repo-root file — is unchanged.
 - **Resolved — clean self-reverts are tier-A.** A follow-up agent may autonomously revert the
   loop's own recent merge when the revert is clean and the degraded metric is one this loop is
   authorized to watch. Anything else — a revert with conflicts, or reverting a change this

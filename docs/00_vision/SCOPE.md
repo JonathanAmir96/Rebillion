@@ -22,7 +22,7 @@ does not cover.
 | Job lines | 5 | Over **four** primaries — `ironfist` shares `might` with `bulwark`; novice → 1st (Lv 8) → 2nd (Lv 40, **branching: choose 1 of 2–4 specializations**, 14 specs total) → 3rd (per-spec capstone, 14 names reserved, rosters deferred to future arcs) |
 | Skills | 133 | Per line: 6 first-job + 7 per specialization (weaver ×4, bulwark/keeneye ×3, flicker/ironfist ×2) + 5 novice |
 | Weapon types | 10 | 1–3 per line, hard-locked to it (ITEMS.md §3.1); every line but `ironfist` owns a one-handed and a two-handed type, so the shield-or-reach choice sits inside each line (ITEMS.md §2.4). Line-wide, never spec-locked (JOBS.md §1.2). No line weapon below Lv 8 |
-| Items — equip | 316 | 120 weapons (10 types × T1–T12) · 60 armor · 24 `shield` (12 `buckler`, all lines + 12 `tower`, `bulwark` only — ITEMS.md §2.3) + 12 `overall` · 32 accessories (`ring`/`amulet`/`cape`) + 12 `earring` + 12 `face_accessory` + 12 `eye_accessory` · 22 boss uniques · 10 raid exclusives. Every ladder slot is authored T1–T12 (Lv 1–78) — no slot is arc-2-only |
+| Items — equip | **232 minted** + 84 reserved = 316 designed | 120 weapons (10 types × T1–T12) · 60 armor · 24 `shield` (12 `buckler`, all lines + 12 `tower`, `bulwark` only — ITEMS.md §2.3) + 12 `overall` · 32 accessories (`ring`/`amulet`/`cape`) + 12 `earring` + 12 `face_accessory` + 12 `eye_accessory` · 22 boss uniques · 10 raid exclusives. Every ladder slot is designed T1–T12 (Lv 1–78) — no slot is arc-2-only. **The 84 reserved are the six new weapon types' ladders and the `tower` class** — ID blocks, level ladder, `W` column and affix rules all fixed (ID_REGISTRY.md); only the rows themselves are unwritten, which is a content batch, not a design gap |
 | Items — use | ~34 | Tonics (7 tiers), cleanses, scrolls, foods (batched table) |
 | Items — etc | ~185 | 16 materials per region (×11) + 5 raid tokens + emberstone tiers (batched tables) |
 | NPCs | 120 | Town-weighted; see ID_REGISTRY.md |
@@ -43,7 +43,8 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
 (formula-first) with detail tables for the authored range.
 
 ## In scope (this run)
-- All docs and content listed in GENERATE.md §2, including locked Appendices A–C verbatim.
+- All docs and content listed in the master brief `GENERATE.md` §2 — **kept outside this repo**
+  (`README.md`), so it is never a path in this tree — including locked Appendices A–C verbatim.
 - Social/economy systems (trading, party, guild, chat, mail, market): full design docs or
   honest stubs, all flagged server-dependent; **no implementation**.
 - The Wayfarer's Charter seasonal system (30-day battle pass, free + `shards`-purchased gilt
@@ -104,7 +105,7 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
   pass (terrain is Maple-style footholds + painted chunks per ART_BIBLE amendment
   AB-001 — a deliberate art-scope increase over reusable tilesets, owner-approved).
 
-## Phase deliverables (gates per GENERATE.md §5)
+## Phase deliverables (gates per the master brief's §5 — `GENERATE.md`, outside this repo)
 - **A** Vision & vocabulary: 00_vision/*, ID_REGISTRY.md, WORLD_PLAN.md, VALIDATION.md seed.
 - **B** Systems: all 10_systems/* and 15_maps_system/*.
 - **C** Schemas & asset specs: 20_schemas/*, 40_assets/*, Appendices A–C placed verbatim.

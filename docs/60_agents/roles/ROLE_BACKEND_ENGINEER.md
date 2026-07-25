@@ -19,7 +19,8 @@ concurrency/transaction code, and any incident fix touching the `shards` wallet/
 
 **Owns:** the Elixir/OTP server codebase, which lives in **this repo** alongside the Godot client
 (`CLAUDE.md`, owner directive), its CI configuration, and the operational runbooks authored during
-the coding pass (`70_integrations/OPERATIONS_RUNBOOK.md`, unwritten). It owns **no** existing
+the coding pass — `70_integrations/OPERATIONS_RUNBOOK.md` carries the contracts today and this
+role fills in its TBD-by-owner values against a running server. It owns **no** existing
 `70_integrations` design doc — those are ROLE_INTEGRATION_ENGINEER's, cited from the code side and
 never rewritten there.
 
@@ -63,14 +64,13 @@ hosting/vendor/cost decisions and ledger-data corrections.
 
 - **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
   appended here per CLAUDE.md Law 4.
-- **Resolved — APM is owned by `70_integrations/OPERATIONS_RUNBOOK.md`.** That doc is a
-  first-milestone deliverable of the backend coding pass (ruled at
-  `70_integrations/TELEMETRY_ANALYTICS.md`), and this role authors it. The dependency is
-  scheduled, not unowned.
-- **Resolved — ops docs and the incident log live under `70_integrations/`.** The runbook
-  above sits beside `BACKEND_ARCHITECTURE.md`, and the incident history is
-  `docs/70_integrations/INCIDENTS.md`, not a repo-root file — the tree keeps its docs under
-  `docs/` and reachable from `README.md` (CLAUDE.md connectivity law).
+- **Resolved — APM is owned by `70_integrations/OPERATIONS_RUNBOOK.md` §1.** Its contract has
+  landed (ruled at `70_integrations/TELEMETRY_ANALYTICS.md`); this role supplies the budget
+  *values* at the first backend milestone, since they are percentiles of observed production
+  behavior rather than a design call.
+- **Resolved — ops docs and the incident log live under `70_integrations/`.** The runbook sits
+  beside `BACKEND_ARCHITECTURE.md` and carries the incident history as its own §6 — the tree
+  keeps its docs under `docs/` and reachable from `README.md` (CLAUDE.md connectivity law).
 - **Resolved — pooling is per-role PgBouncer transaction pools.** Caps are sized at the
   coding pass against measured concurrency (`70_integrations/DATABASE_PERSISTENCE.md` §4);
   the *discipline* is fixed, only the numbers are measured.

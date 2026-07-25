@@ -23,10 +23,10 @@ open. Storage schema is `70_integrations/DATABASE_PERSISTENCE.md`'s (authored in
 wave); cross-channel/cross-map reach for chat and market conforms to
 `70_integrations/WORLD_CHANNELS.md`'s cross-channel state section (authored in parallel); the wire
 format for every packet named below is `70_integrations/NETWORK_PROTOCOL.md`'s (authored later,
-cited by name wherever the wire begins). **Implemented when:** the interim solo build has shipped
-and the owner greenlights a live server (`70_integrations/BACKEND_ARCHITECTURE.md` §10) — nothing
-here blocks or precedes the solo build, matching every social/ stub's own "ships present but
-dormant" stance.
+cited by name wherever the wire begins). **Implemented at B7** —
+`70_integrations/BACKEND_ARCHITECTURE.md` §11's ladder is the single statement of backend build
+order and gating. Nothing here blocks or precedes the solo build, matching every social/ stub's own
+"ships present but dormant" stance.
 
 ## 1. Chat channels — roster and the world-channel gap
 

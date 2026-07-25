@@ -201,7 +201,7 @@ Swapping a one-handed weapon for a two-handed one auto-unequips the worn `shield
 the **same** full-tab rule as the `overall` swap (§2.1) — the mechanism already exists and is
 `10_systems/INVENTORY.md`'s; it is not restated here.
 
-## 3. Weapon types (six over five lines)
+## 3. Weapon types (ten over five lines)
 
 **One to three weapon types per job line** (`10_systems/JOBS.md` §0) — **ten** types over five lines.
 A weapon of a given type is equippable only by its line (§3.1); before the 1st advancement (Lv 8) a
@@ -335,27 +335,14 @@ rather than replace it.
 Exact per-region level bands are owned by `docs/WORLD_PLAN.md`; the arc-2 island bands cited above
 are the owner revision of.
 
-**ID-block layout** within `item_equip` (`docs/ID_REGISTRY.md` owns the ranges; this is the
-intra-block convention). **Arc 1 (`0001`–`0180`):** weapons `0001`–`0040` = **6 types** × 6 tiers,
-contiguous by type as minted in `50_content/items/equip/weapons.yaml` (`blade 0001`–`0006`,
-`bow 0007`–`0012`, `staff 0013`–`0018`, `dirk 0019`–`0024`, **`knuckle 0025`–`0030`,
-`armbow 0031`–`0036`**, each T1→T6; the block's reserve is now the tail `0037`–`0040` — the
-Ironfist expansion consumed `0025`–`0036` of the former `0025`–`0040` intra-line growth reserve,
-which had nothing minted in it per `docs/ID_REGISTRY.md`); armor `0041`–`0140` = 5 slots
-× 6 tiers (`head`, `body`, `legs`, `boots`, `gloves`, then reserved growth for intermediate/
-region-variant pieces); accessories `0141`–`0176` = `cape`/`ring`/`amulet` × tiers plus growth.
-**Both arcs, one block:** `shield` `0177`–`0188` and `overall` `0189`–`0200`, then `earring`
-`0341`–`0352`, `face_accessory` `0353`–`0364`, `eye_accessory` `0365`–`0376` — each **T1–T12**
-in one contiguous run rather than split by arc, because these five slots joined the roster after
-both arcs were authored, so their ladders were minted whole (`docs/ID_REGISTRY.md`). **Arc 2
-(`0231`–`0300`, re-blocked from the old `0231`–`0300` growth reserve — no content was ever minted
-there, so re-blocking is legal; proposed to `docs/ID_REGISTRY.md`, see Open Questions):** weapons
-`0231`–`0254` (the original 4 types × T7–T12), armor `0255`–`0284` (5 slots × T7–T12), accessories
-`0285`–`0300` (16). Boss uniques `0201`–`0222` (§11). The two **new** types' arc-2 halves sit apart
-at **`knuckle 0303`–`0308`, `armbow 0309`–`0314`**, appended into the never-minted `0303`–`0340`
-growth reserve because `0231`–`0254` was exactly full and `0255`–`0300` is minted — so the weapon
-family is deliberately discontiguous in arc 2, the same shape the raid-exclusive family already has
-(`docs/ID_REGISTRY.md`, Law 3: extend, never renumber).
+**ID-block layout is `docs/ID_REGISTRY.md`'s, in full** — every sub-block, its range, and the
+reasoning behind each contiguity or arc-split decision. This section deliberately keeps **no
+second copy** (Law 2). It used to carry one, and that copy is what drifted: it described the
+`knuckle` and `armbow` ladders at `0025`–`0036` and `0303`–`0314`, said arc-1 weapons were "6
+types" when four are minted, and cited an Open Question that had already landed. Owner ruling on
+the resulting three-way conflict: **`docs/ID_REGISTRY.md` wins** — the six new weapon types each
+get one contiguous T1–T12 block inside the `0401`–`0484` run, and the restatement is deleted
+rather than corrected, because the restatement was the bug.
 
 ## 5. Rarity ladder
 

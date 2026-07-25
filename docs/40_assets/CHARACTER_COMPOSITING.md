@@ -221,7 +221,8 @@ shop, no monetization).
 
 ## 8. Style catalog (content file shape)
 
-One content file, `50_content/styles/style_catalog.yaml`, values-only per tree law:
+One content file at `50_content/styles/style_catalog.yaml` — **reserved and unauthored**, the
+path being its future home rather than a file that exists today — values-only per tree law:
 
 ```yaml
 id: style_catalog

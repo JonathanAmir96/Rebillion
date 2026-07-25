@@ -154,6 +154,7 @@ role's: a coding-pass engineer could estimate the work from the doc alone.
 - **Resolved — live-ops gets its own doc, not a seventh kickoff deliverable.** Deploys,
   hotfix, rollback and GM tooling land in `70_integrations/OPERATIONS_RUNBOOK.md` at the
   backend coding pass, alongside the APM ownership ruled in
-  `70_integrations/TELEMETRY_ANALYTICS.md` — the same doc, not a new one. Until it is
-  authored, `70_integrations/BACKEND_ARCHITECTURE.md`'s failure-mode sections hold the
-  failure-handling half.
+  `70_integrations/TELEMETRY_ANALYTICS.md` — the same doc, not a new one. That doc has landed
+  with its contracts fixed and its numbers TBD-by-owner; this pass supplies the numbers, and
+  `70_integrations/BACKEND_ARCHITECTURE.md`'s failure-mode sections hold the failure-handling
+  half until it does.

@@ -48,8 +48,9 @@ mail COD, enhance fees) commit as ordinary single-DB multi-schema **ACID transac
 no 2PC**. Append-only `wallet_ledger` (balance = same-transaction sum of deltas);
 append-only off-Postgres RNG audit log, written *before* the applying transaction.
 Redis/ETS are cache tiers, **never truth**. Explicit row-lock/isolation discipline for
-multi-row swap paths is a filed Open Question (checklist S6) — resolve before writing
-trade/market code. Note: the owner checklist named Supabase/Colyseus as references;
+multi-row swap paths is **ruled and landed** in `DATABASE_PERSISTENCE.md` §4.1
+(`SELECT … FOR UPDATE` before any eligibility check, one global lock order, a
+`lock_timeout` refusal, mandatory parameterized SQL). Note: the owner checklist named Supabase/Colyseus as references;
 **owner-confirmed that the Elixir/OTP + Phoenix + PostgreSQL decision
 stands** — those names were illustrative only.
 
@@ -110,7 +111,8 @@ landing · US spelling.
 - YAML → `.tres` Resources at **build time**; content Resources immutable at runtime;
   `Database` autoload hard-errors on broken refs at load.
 - All damage math lives only in pure stateless `CombatMath`; all randomness through one
-  seeded RNG service — both movable server-side unchanged.
+  seeded RNG service — both **ported** server-side against shared test vectors, never moved
+  (the server is Elixir; ES-006).
 - Solo build writes all state through the `GameState` facade so the backing store swaps
   from local file to gateway client at migration with calling code unchanged
   (`PERSISTENCE.md` §5).
@@ -136,10 +138,18 @@ landing · US spelling.
 
 ## Open Questions
 
-- **None.** Every architectural flag this file used to index is ruled in its owning doc:
-  per-client interest filtering (S4) and snapshot delta-encoding are adopted
-  (`70_integrations/GAMEPLAY_SIMULATION.md`, `NETWORK_PROTOCOL.md`); the row-lock discipline
-  (S6/S9) is fixed in `70_integrations/DATABASE_PERSISTENCE.md` §4.1; APM ownership (P9) belongs
-  to `70_integrations/OPERATIONS_RUNBOOK.md`, a first-milestone backend deliverable.
+- **None.** All four backend-checklist flags are ruled in their owning docs, and this is the
+  Bank's single answer on them — `activeContext.md` and `progress.md` defer here rather than
+  keeping their own copy:
+  - **S4 / P2** — per-client area-of-interest filtering and snapshot delta-encoding are
+    **adopted** (`70_integrations/NETWORK_PROTOCOL.md`, `GAMEPLAY_SIMULATION.md`,
+    `WORLD_CHANNELS.md`).
+  - **S6 / S9** — row-lock, lock-order and parameterized-SQL discipline is **fixed** in
+    `70_integrations/DATABASE_PERSISTENCE.md` §4.1.
+  - **P9** — APM is **owned** by `70_integrations/OPERATIONS_RUNBOOK.md` §1, whose contract has
+    landed; only its budget *values* are outstanding, and they are measured against a running
+    server rather than designed. Nothing in the client slice blocks on them.
+  What remains genuinely open is not a flag but a **deliverable**: the `moderation_report`
+  durable table owed to `70_integrations/DATABASE_PERSISTENCE.md` §3.3.
 - **Resolved — `memory/` is in the validator's default scan scope**
   (`memory/activeContext.md`).
