@@ -12,8 +12,8 @@ overridden per-bullet via OVERRIDES — the guess is a sorting aid, the override
 the reviewed truth.
 
 It lives at the docs root next to VALIDATION.md / ID_REGISTRY.md, not under
-docs/wave_reports/, because wave_reports is the frozen record of past waves and is not
-appended to (CLAUDE.md); this index is live and regenerated. wave_reports is excluded
+nothing, because the frozen per-wave report directory was removed; this index is live and
+regenerated from the living docs only. Historical wave records are excluded
 from the harvest for the same reason — its questions are history, not backlog.
 
 Run: python3 tools/oq_index.py     (rewrites the report, prints a summary)
@@ -95,7 +95,7 @@ def harvest(root="."):
     files += [os.path.join(root, f) for f in ("CLAUDE.md", "README.md")]
     for path in files:
         rel = os.path.relpath(path, root)
-        if "wave_reports" in rel or not os.path.exists(path):
+        if not os.path.exists(path):
             continue
         text = open(path, encoding="utf-8").read()
         m = re.search(r"^## Open Questions\s*$(.*?)(?=^## |\Z)", text, re.M | re.S)

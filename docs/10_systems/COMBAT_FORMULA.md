@@ -373,7 +373,7 @@ intended tutorial pacing (P2) and stays inside the "snappy" spirit of the band.
 ## 16. Combat state & pool recovery (owner)
 
 Owner ruling 2026-07-25 (owner-directed, closing the `10_systems/STATS.md` regen flag and the
-`essence`-sustain gap raised in `docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3.1/§3.2).
+`essence`-sustain gap raised by the gameplay-loop review).
 `10_systems/STATS.md` owns the pool *formulas*; this section owns how pools **refill**, because
 "in combat" is a combat-state concept this doc already tracks for i-frames (§12) and cadence (§10).
 
@@ -449,6 +449,6 @@ tax. That is the P2 line the anti-pillars draw: consumables matter, consumables 
   6 %/s out) are a design stance rather than a derivation and are tunable on feel alone.
 - **Resolved (2026-07-25 owner ruling):** out-of-combat `life`/`essence` regen is **owned by this
   doc, §16** — no dedicated rest doc was needed. §16 also closes the `essence`-sustain gap
-  (`docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3.2) with the 16.3 worked check;
+  (gameplay-loop review) with the 16.3 worked check;
   `10_systems/SKILL_SYSTEM.md` §5 cost bands stand unchanged. Remaining downstream item is
   `10_systems/ECONOMY.md`'s tonic re-pricing, filed there (§16.4).

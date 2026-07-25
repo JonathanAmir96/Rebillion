@@ -26,16 +26,7 @@ Start here:
   loop (`AUTONOMOUS_MAINTENANCE.md`) · `docs/VALIDATION.md` — pass/fail rules
 - `docs/70_integrations/` — platform & pipeline design (backend, accounts/auth, telemetry,
   build/distribution, PixelLab art-pass runbook, wiki export)
-- `docs/wave_reports/` — per-wave generation reports (`VISION_WAVE_REPORT.md`,
-  `SYSTEMS_WAVE_REPORT.md`, `CONTENT_WAVE_ARC2_REPORT.md`, `ARC2_PLAN_REPORT.md`,
-  `INTEGRATIONS_WAVE_REPORT.md`, `EQUIPMENT_WAVE_REPORT.md`,
-  `CONSISTENCY_WAVE_REPORT.md`, `BACKEND_WAVE_REPORT.md`,
-  `SYNC_AUDIT_2026-07-23.md`, `MD_CONNECTIVITY_REPORT.md`,
-  `BACKEND_CHECKLIST_AUDIT_2026-07-24.md`, `DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md`,
-  `GAMEPLAY_LOOP_REVIEW_2026-07-24.md`, `MD_AUDIT_REPORT_2026-07-24.md`), plus
-  `docs/wave_reports/design_reviews/` — the standing Design Critic passes
-  (`REVIEW_2026-07-24_01.md`) ·
-  `tools/validate.py` — the
+- `tools/validate.py` — the
   batch validator, usage in `tools/README.md` (VALIDATION checks 1–6);
   `tools/md_graph.py` — the doc connectivity graph; `tools/wiki_gen.py` — static reference
   wiki built from `docs/50_content/` (gitignored `wiki/` output); `tools/regen_quest_exp.py`
@@ -59,12 +50,11 @@ Start here:
 - `memory/` — the Memory Bank, the tree's live-state memory
   (`projectbrief` → `systemPatterns` → `techContext` → `activeContext` → `progress`):
   distilled current-state context for future sessions and the coding pass. Generation
-  *history* is not kept as a doc — it lives in `git log` and `docs/wave_reports/`
+  *history* is not kept as a doc at all — it lives in `git log`
 
 Rules of the tree: `CLAUDE.md` Laws 1–6 (glossary tokens · single source of truth · immutable
 IDs · flag-don't-guess · change-controlled files · validate before landing).
 
 **There is only one canon.** The design tree has no versioned editions — every doc under `docs/`
-is current as written. Where `docs/wave_reports/` still says "v2" / "v3", those
-are *generation-wave vintages* in a dated historical record, never document versions; the living
-docs carry no such tags. Dates and owner directives are the only change markers that matter.
+is current as written. There are no version tags anywhere in the tree; owner directives are
+the only change markers that matter.

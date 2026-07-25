@@ -69,7 +69,7 @@ The generator's input set is closed, which doubles as its disclosure boundary:
 - **May read:** `50_content/*` YAML (the only source of entity values), `docs/20_schemas/*`
   (field shapes and which fields are public), `docs/WORLD_PLAN.md` (region ordering for
   indexes), and `docs/00_vision/GLOSSARY.md` (display spellings of tokens).
-- **May not read:** internal process docs — `docs/60_agents/*`, `docs/wave_reports/*`,
+- **May not read:** internal process docs — `docs/60_agents/*`,
   the `memory/` Bank, role charters, and any `## Open Questions` section anywhere. Design rationale,
   unresolved questions, and agent workflow never leak into player-facing pages.
 - Flavor text renders verbatim from content fields; the generator never composes new prose

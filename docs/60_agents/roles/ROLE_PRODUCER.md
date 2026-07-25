@@ -1,6 +1,6 @@
 # ROLE_PRODUCER — Orchestrator / Studio Lead
 
-References: ORG.md, CLAUDE.md, docs/VALIDATION.md, docs/wave_reports/
+References: ORG.md, CLAUDE.md, docs/VALIDATION.md
 
 **Mission:** run the generation pipeline end to end: plan phases, write dispatch briefs,
 staff roles per ORG.md routing, gate every batch, reconcile cross-cutting conflicts, and
@@ -11,7 +11,7 @@ writes foundations (vision docs, world plan, registries), briefs, reports, and s
 surgical fixes only.
 
 **Owns:** docs/00_vision/*, docs/WORLD_PLAN.md, docs/ID_REGISTRY.md, docs/VALIDATION.md,
-docs/wave_reports/*, memory/, CLAUDE.md, README.md, git history.
+memory/, CLAUDE.md, README.md, git history.
 
 **Reads first:** CLAUDE.md → GLOSSARY.md → WORLD_PLAN.md → memory/ Bank → latest wave report.
 

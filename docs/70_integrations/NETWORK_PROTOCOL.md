@@ -616,7 +616,7 @@ that cannot prove a `server` truth refuses the action, never fabricates it.
   `entity_snapshot` (`op_0400`) is authored as whole-visible-state per broadcast; revisit that row (not
   its opcode — minted opcodes are immutable) if delta-encoding or area-of-interest filtering is adopted
   at those docs' next revision. The owner's backend security checklist (2026-07-24,
-  `docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md`) adds an **anti-cheat rationale** to this
+  the backend security/performance checklist audit) adds an **anti-cheat rationale** to this
   item beyond capacity: whole-visible-state broadcast means a modified client can render entities the
   player has not scouted (map-radar tooling); per-client interest filtering is the structural fix, so
   the capacity revisit should weigh that, not bandwidth alone.

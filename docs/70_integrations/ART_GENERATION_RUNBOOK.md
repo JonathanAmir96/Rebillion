@@ -72,7 +72,7 @@ previously described was a forward guess that never materialized). Rules, no exc
 ## 3. Batch order — region-scoped, exemplar-first
 
 Generation follows the same region-scoped, exemplar-first, validator-gated discipline the content
-phases already use (`docs/wave_reports/VISION_WAVE_REPORT.md`, `SYSTEMS_WAVE_REPORT.md`): nothing bulk-
+phases already use: nothing bulk-
 generates before a small, representative sample has cleared QA.
 
 **Region order** follows `docs/WORLD_PLAN.md`'s numbering exactly — Emberfoot Isle (`emberfoot`,

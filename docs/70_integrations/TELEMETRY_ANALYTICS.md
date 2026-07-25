@@ -242,7 +242,7 @@ owns that separately). Concretely:
   time per map process, database query/transaction latency percentiles, WebSocket throughput and
   payload-size distributions, per-node memory/process counts, connection/CCU gauges, and
   alerting on budget breaches (the owner's backend performance checklist, 2026-07-24, requires
-  them: `docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md`). Proposed owner: the backend
+  them: the backend security/performance checklist audit). Proposed owner: the backend
   coding pass, as an ops runbook beside `70_integrations/BACKEND_ARCHITECTURE.md` — flagged, not
   designed here (this doc's event taxonomy and privacy stance are unaffected; process metrics
   observe servers, not players).

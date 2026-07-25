@@ -56,7 +56,7 @@ names, spec #2/#3 are **new** and proposed for promotion):
   Level cap **300** (`00_vision/SCOPE.md`); this run authors two arcs to Lv 80 (Voidshore
   elites overshoot to 82).
 - **One permanent choice, one weighty-but-reversible choice** (owner ruling 2026-07-25, resolving
-  `docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3.3). The **line** is chosen at the 1st
+  the gameplay-loop review). The **line** is chosen at the 1st
   advancement (Lv 8) and is **permanent**. The **specialization** is chosen at the 2nd advancement
   (Lv 40) and is **default-permanent but re-choosable** at the line's own instructor under §1.2's
   fee and cooldown — the choice stays heavy without becoming the trap build P2 promises not to

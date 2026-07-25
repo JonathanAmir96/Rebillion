@@ -2,7 +2,7 @@
 
 > Memory Bank file 4/5. Distills what the *next* session must know before generating
 > anything. This is a **snapshot, not a log** — it states what is true now, never how it
-> got that way. Wave-by-wave history lives in `git log` and `docs/wave_reports/`; do not
+> got that way. Wave-by-wave history lives in `git log`; do not
 > replay it here (Law 2 — a restated log rots the moment the next wave lands).
 
 ## Current repository state
@@ -14,9 +14,8 @@
   (`python3 tools/validate.py`, entry `map_001`, global reachability) passes
   **0 failures / 0 warnings**.
 - **backend-design suite is landed and gated** (`docs/70_integrations/`), and
-  audited against the owner's security/performance checklist
-  (`BACKEND_CHECKLIST_AUDIT_2026-07-24.md`): 14 of 18 requirements fully covered by the
-  suite; 4 flags filed (below). Stack decision owner-confirmed.
+  audited against the owner's security/performance checklist: 14 of 18 requirements fully
+  covered by the suite; 4 flags filed (below). Stack decision owner-confirmed.
 - **Design layers on top of the base world** (each has an owner doc; read it, not a
   summary): social suite + `COSMETICS.md` · live-ops — `BATTLE_PASS.md` (Wayfarer's
   Charter) + `GACHAPON.md` (Cogwork Capsule) · `COMBO_SYSTEM.md` ·
@@ -29,8 +28,8 @@
 - **Pacing retune is ratified and content matches it:** anchors and curve frozen in
   `LEVELING.md` §1; quest `exp` regenerated against it (`tools/regen_quest_exp.py`,
   120/120). Per-kill exp, monster stats, economy, drops, and TTK are curve-invariant.
-- **Standing design critic:** `docs/wave_reports/design_reviews/` holds the recurring
-  review passes; the newest one is the live one.
+- **Standing design critic:** the recurring review passes run against the live tree; their
+  rulings land in the owning docs, and the runs themselves are in `git log`.
 
 ## Immediate priorities (ordered)
 
@@ -40,7 +39,7 @@
 2. **Balance pass (D-gate retune).** ECONOMY prices/fees, tonic bite (overshoots
    ~20–30% target past Superior), DROPS anchors, WORLD_CHANNELS capacity targets
    (sized against the old two-island world), raid band vs Millbrook ceiling; input:
-   the regenerated quest-exp table (MD_AUDIT_REPORT Appendix A).
+   the regenerated quest-`exp` table (`tools/regen_quest_exp.py`).
 3. **Art pass.** PixelLab briefs per `ART_GENERATION_RUNBOOK.md` — no longer blocked:
    the 16 px tile-scale lock and the DISPLAY.md resolution law are resolved; the
    compositing spike gate (base body + 1 outfit + 2 hairs, COMPOSITING §9) runs first.
@@ -88,8 +87,7 @@ providers · character-slot expansion pricing · platform priority sign-off
   grants verified, `ONBOARDING_FTUE.md` §2), the ITEMS/JOBS registry re-blocks, and all
   six md-audit calls (icon derived-implicit · SPAWN absolute-count model · `trigger_zones`
   · **shield/overall — was tracked debt, landed with the equipment wave** · Agent-3 runs
-  AB-/UA-/ES- · coach 3+-tier is future headroom — rulings in
-  `docs/wave_reports/MD_AUDIT_REPORT_2026-07-24.md` §8).
+  AB-/UA-/ES- · coach 3+-tier is future headroom — all six applied to their owning docs).
 
 **Known design debts (non-blocking, tracked in owning docs):** scroll content
 (`item_use_0061`–`0078` reserved, vocabulary still GLOSSARY-Provisional; the validator

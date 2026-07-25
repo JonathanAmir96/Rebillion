@@ -284,10 +284,10 @@ above; set false only if a specific boss needs a softer transition — flag it i
 ## Open Questions
 - **Boss/monster ability ID prefix — resolved at the C gate:** the per-monster
   `mob_ability_<mob_NNN>_01`–`_08` namespace was adopted
-  (`docs/wave_reports/CONSISTENCY_WAVE_REPORT.md`). Summon templates, by contrast, have
+  (consistency wave). Summon templates, by contrast, have
   **no minted `mob_NNN` block** — `mob_151`–`mob_178` belongs to the Frostpeak roster
   (`docs/ID_REGISTRY.md`, immutable) — so content references them via `summon_tmpl_*`
-  placeholders (`docs/wave_reports/CONTENT_WAVE_ARC2_REPORT.md`), real IDs pending (next item).
+  placeholders (arc-2 content wave), real IDs pending (next item).
 - **Summon-template ID block — request to `docs/ID_REGISTRY.md`:** summon templates need a
   dedicated ID block outside the regional `mob_NNN` rosters; once ID_REGISTRY mints one (in
   its own commit — not minted here), the `summon_tmpl_*` placeholders re-point to real IDs.

@@ -719,7 +719,7 @@ never across a save.
   (≈ 53.7 `/played` h** — `10_systems/LEVELING.md` §1 cum 118.2 h @ Lv 70 − 64.5 h @ Lv 55),
   the third being 5.5× either other and ≈ 1.6× the whole of Arc 1, covering all of Arcane
   Reach — no `raid_token` faucet and no §6.D daily group beat for the game's longest stretch
-  (`docs/wave_reports/design_reviews/REVIEW_2026-07-24_01.md` Proposal 2). The owner chose
+  (design-critic pass, Proposal 2). The owner chose
   **option A**: `raid_orrery` at band 56–69 reusing `map_277`–`map_279` → `map_284`
   (Aetheron, `mob_206`), minting no map or mob IDs. Option B (widening the neighboring bands
   to meet) was rejected — it would seat over-leveled parties in under-leveled raids, which is

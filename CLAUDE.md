@@ -62,10 +62,9 @@ Standing commitments that constrain every wave:
   (`docs/10_systems/ITEMS.md` §8/§9) — extra worn positions, not extra power, with affix
   eligibility restricted to keep it that way. Every slot is authored across the whole T1–T12
   ladder; equipment is never arc-2-only.
-- **One canon, no versioned editions.** `v2`/`v3` tags are stripped from every living doc.
-  Where they survive in `docs/wave_reports/` they are *generation-wave vintages in a frozen
-  record*, never document versions. Do not reintroduce them — use owner directives as change
-  markers. (PixelLab's `mode: "v3"` and MAP_TRAVERSAL's `v0` are real values, not tags.)
+- **One canon, no versioned editions.** `v2`/`v3` tags are stripped tree-wide. Do not
+  reintroduce them — use owner directives as change markers. (PixelLab's `mode: "v3"` and
+  MAP_TRAVERSAL's `v0` are real values, not tags.)
 
 ## Git & generation workflow
 
@@ -77,10 +76,9 @@ Standing commitments that constrain every wave:
   whatever it could not decide goes to the owning doc's `## Open Questions`. No wave report
   is required.
 - Live generation state — what has landed, what is next — lives in the `memory/` Memory Bank;
-  read it there rather than a copy here. **There is no decisions-log doc:** wave history is
-  `git log`, and `docs/wave_reports/` is the frozen record of past waves, kept because live
-  docs cite its decisions and findings — it is not appended to. Do not recreate a root
-  `memory.md`; it duplicated both and went stale.
+  read it there rather than a copy here. **Wave history is `git log`, and nothing else.** There
+  is no decisions-log doc and no per-wave report directory: both duplicated the commit history,
+  went stale, and were removed. Do not recreate a root `memory.md` or `docs/wave_reports/`.
 - PixelLab (art generation, later pass): the claude.ai PixelLab connector, authorized
   interactively by the owner via `/mcp` — no API token is stored in this repo or the
   environment. Call recipes live in `docs/40_assets/PIXELLAB_PROMPT_LIBRARY.md`; run the
@@ -97,8 +95,8 @@ region-scoped sub-agents, exemplar-first, validator-gated.
 **Doc connectivity (rule):** every markdown doc must be **reachable from `README.md`** by
 following links — README's "Start here" section is the tree's index (there is no `docs/` index
 file; README is the root). Run `python3 tools/md_graph.py` to rebuild the link graph and
-BFS-check it (report: `docs/wave_reports/MD_CONNECTIVITY_REPORT.md`); the tree is currently
-one connected component. After any wave that adds docs — especially a
+BFS-check it; it must report one connected component with zero unreferenced files. After any
+wave that adds docs — especially a
 parallel-session merge — re-run it and link any new "unreferenced" file from its natural index
 (that is exactly how the integrations/equipment/consistency wave reports and the role files
 first slipped in undiscoverable).

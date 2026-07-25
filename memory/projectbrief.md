@@ -3,7 +3,7 @@
 > Memory Bank file 1/5. Read first, then `systemPatterns.md` → `techContext.md` →
 > `activeContext.md` → `progress.md`. This directory is the tree's only live-state memory:
 > distilled persistent context for the coding pass. Generation *history* is not kept here —
-> it lives in `git log` and `docs/wave_reports/`. On any conflict: the owning doc under
+> it lives in `git log`. On any conflict: the owning doc under
 > `docs/` wins — link, never restate.
 
 ## Core vision

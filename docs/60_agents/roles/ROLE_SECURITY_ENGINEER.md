@@ -4,7 +4,6 @@ References: ORG.md, docs/10_systems/PERSISTENCE.md §7,
 docs/70_integrations/GAMEPLAY_SIMULATION.md §5–§14, docs/70_integrations/NETWORK_PROTOCOL.md,
 docs/70_integrations/DATABASE_PERSISTENCE.md §4, docs/70_integrations/ACCOUNTS_AUTH.md,
 docs/60_agents/AUTONOMOUS_MAINTENANCE.md,
-docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md
 
 **Mission:** the adversarial/assurance role — prove the backend design and (later) server
 code honor the never-trust-the-client contract, and keep the owner's own game hard to
@@ -16,9 +15,8 @@ tooling aimed at third parties.
 **Opus** (blast radius is the whole game's economy and trust). Mechanical scans
 (secret-pattern greps, dependency-CVE list checks) → **Haiku/Sonnet** per the demotion rule.
 
-**Owns:** the security-audit lineage — successors to
-`docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md` land as new dated
-`docs/wave_reports/` files; red-team abuse-scenario briefs for the coding pass; the
+**Owns:** the security-audit lineage — findings land in the owning `docs/70_integrations/`
+docs' Open Questions; red-team abuse-scenario briefs for the coding pass; the
 security-reviewer verdict inside the AUTONOMOUS_MAINTENANCE loop. Owns no
 `docs/70_integrations/` design doc (ROLE_INTEGRATION_ENGINEER's) and no feature code
 (ROLE_BACKEND_ENGINEER's).

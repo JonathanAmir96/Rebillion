@@ -278,7 +278,7 @@ curve.
 
 ### 4.1 Rested `exp` — the solo recurring beat (owner ruling 2026-07-25)
 
-Resolves `docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3.5. P2 promises a rewarding
+Resolves the gameplay-loop review's recurring-`exp` finding. P2 promises a rewarding
 20-minute session, but arc-2 levels cost 1.8–5.4 h each (§1.1), quests are strictly one-time
 (`10_systems/QUESTS.md` §7 — no dailies by explicit decision), and collection/bestiary grants are
 one-time §4 "other". That left the **raid first-clear-of-day as the only recurring beat**, and it
@@ -381,7 +381,7 @@ Voidshore maps and the three arc-2 raids until arc 3 authors Lv 80+ regions (onl
   `docs/50_content/quests/*.yaml` `exp` integers were mechanically regenerated against this §1
   curve by `tools/regen_quest_exp.py` (authored `pct`s preserved and round-trip-verified; inline
   comments refreshed; two Phase-D authoring slips healed; 0 out-of-band pcts). Before/after table
-  and the FTUE budget verification: `docs/wave_reports/MD_AUDIT_REPORT_2026-07-24.md`. Monster
+  and the FTUE budget verification landed with the md-audit wave. Monster
   `stats.exp` (per-kill `exp_per_kill_normal`, §3) was never stale and is untouched.
 - **Resolved (2026-07-24 contradiction fix): the FTUE Lv 1→8 reconciliation.**
   `10_systems/ONBOARDING_FTUE.md` §2 now fixes the lever: the Emberfoot intro front-loads scripted

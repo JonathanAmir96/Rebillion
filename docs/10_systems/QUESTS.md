@@ -214,7 +214,6 @@ without its accept gates (§2, §6) and step-completion criteria (§3) actually 
   (`10_systems/LEVELING.md` §1): authored `pct`s preserved (round-trip-verified against the old
   curve), §4 bands unchanged with 0 out-of-band pcts, comments refreshed, two Phase-D authoring
   slips healed. `shards` rewards (§5) and monster `stats.exp` were never stale and are untouched.
-  Report: `docs/wave_reports/MD_AUDIT_REPORT_2026-07-24.md`.
 - `quest_object` full mechanics (respawn timer, whether non-questers can see/interact with it) are
   owned by `15_maps_system/MAP_INTERACTABLES.md`, not yet authored; this doc only fixes the
   grant-on-interact contract (§3.1).
@@ -264,7 +263,7 @@ without its accept gates (§2, §6) and step-completion criteria (§3) actually 
   - **Repeatable endgame content — split correctly.** The **Wayfarer's Charter**
     (`10_systems/BATTLE_PASS.md`) provides repeatable *cosmetic/item* engagement but pays **no `exp`
     and no `shards`** (its §3/§5), so it does **not** close the *recurring-`exp`* beat the Lv 60+ grind
-    wants (`docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §3.5). That beat — a rotating hunt
+    wants (gameplay-loop review). That beat — a rotating hunt
     bonus / first-kill-of-day / rested-`exp` — is a **deferred `10_systems/LEVELING.md` §4 owner
     item**, not resolved by this wave or the Charter. One-time "bounty-ladder" side chains (the
     `quest_018`/`quest_095` flavor) are in scope; a hub bounty-board, if wanted, would *surface*

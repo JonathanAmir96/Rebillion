@@ -208,7 +208,7 @@ system already uses. This keeps the FTUE fully inside the authority model
   60-minute promise. **Budget verified at the 2026-07-24 quest-exp regen:** the authored
   `quest_001`–`010` block sums to 3,804 `exp` on the ratified curve — ≥ the 3,800 §2 target even
   before the one-time first-clear grants (`tools/regen_quest_exp.py`;
-  `docs/wave_reports/MD_AUDIT_REPORT_2026-07-24.md`). Still open: sanity-check real
+  the md-audit wave). Still open: sanity-check real
   kills-to-Lv-8 against LEVELING's unmeasured ≈480-kills/hour assumption once playable.
 - Whether the Kiln Heart arena portal (`map_016`) should carry a soft level-suggestion gate (a
   sign/dialogue warning, not a hard block) for a player who rushes there under-leveled is undecided

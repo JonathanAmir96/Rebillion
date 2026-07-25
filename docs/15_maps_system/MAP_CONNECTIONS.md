@@ -270,8 +270,7 @@ Authored by the content-pass world-graph reconciler after every map in the set (
   `10_systems/HUD.md`'s design call, not decided here.
 - ~~The in-raid release destination carries retired "R12" staging-shard map refs.~~
   **Resolved — the flag outlived the defect.** `10_systems/DEATH_PENALTY.md` §5.3 was rebuilt
-  from its original state by the full-tree sync audit
-  (`docs/wave_reports/SYNC_AUDIT_2026-07-23.md`), which removed the Rift/R12 staging-shard
+  from its original state by the full-tree sync audit, which removed the Rift/R12 staging-shard
   death flow. §5.3 now routes Release to the raid's staging area by citing
   `10_systems/social/RAID.md` §3 and repeats no map IDs at all, so there is nothing left to
   contradict the raid roster. §4 here still cites the rule without repeating any map IDs.

@@ -60,7 +60,7 @@ equips at `0223`–`0230` + `0301`–`0302`, and earring/face/eye at `0341`–`0
 | D — Content | Full-world content, both arcs | ✅ strict-validated 0/0 |
 | F/G/H — Integrations, equipment, consistency | Merged from parallel sessions | ✅ |
 | I — Backend design suite | 70_integrations + opcode registry | ✅ 2026-07-23, audited 07-24 |
-| Sync audits | full-tree sync; MD connectivity (all files BFS-reachable, `tools/md_graph.py`); backend checklist; **repo-wide md audit** (`MD_AUDIT_REPORT_2026-07-24.md`) | ✅ |
+| Sync audits | full-tree sync; MD connectivity (all files BFS-reachable, `tools/md_graph.py`); backend checklist; **repo-wide md audit** | ✅ |
 | **Memory Bank** | `memory/` persistent context (this directory) — the tree's only live-state memory; history is `git log` + wave reports | ✅ |
 | **Quest-exp regen** | Mechanical regen vs retuned curve (`tools/regen_quest_exp.py`, 120/120, FTUE budget verified) | ✅ 2026-07-24 (md audit) |
 | **E — Coding-pass briefs** | Implementation briefs + OQ rollup index | ⬜ |

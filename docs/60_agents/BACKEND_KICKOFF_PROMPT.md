@@ -1,7 +1,7 @@
 # BACKEND_KICKOFF_PROMPT.md — Kickoff Prompt for the Backend Design Session
 
 **STATUS: EXECUTED 2026-07-23 — backend wave complete; results in
-`docs/wave_reports/BACKEND_WAVE_REPORT.md` and the landed `docs/70_integrations/` suite.
+the landed `docs/70_integrations/` suite.
 Kept verbatim as the historical prompt; do not re-run.**
 
 References: CLAUDE.md, docs/60_agents/roles/ORG.md,
@@ -126,7 +126,7 @@ LAWS (from CLAUDE.md, restated because they bind every sub-agent):
   `git push -u origin <branch>`.
 
 DONE WHEN: all seven docs are gated and pushed; a wave report lands in
-docs/wave_reports/ (routing used, gate results, open questions rolled up); and
+the wave's state is recorded (routing used, gate results, open questions rolled up); and
 memory.md is updated with the decisions taken. Definition of done for each doc is the
 role's: a coding-pass engineer could estimate the work from the doc alone.
 ```

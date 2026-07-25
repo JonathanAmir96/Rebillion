@@ -7,12 +7,11 @@ docs/60_agents/roles/ROLE_GAMEPLAY_DEVELOPER.md, docs/60_agents/roles/ROLE_INTEG
 70_integrations/BACKEND_ARCHITECTURE.md, 70_integrations/GAMEPLAY_SIMULATION.md,
 70_integrations/DATABASE_PERSISTENCE.md, 70_integrations/TELEMETRY_ANALYTICS.md,
 70_integrations/CHAT_SOCIAL_BACKEND.md,
-docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md
 
 Owner doc for the **autonomous maintenance loop**: how, once the game is live, production
 incidents trigger agent sessions that diagnose, fix, gate, and land repairs in this repository
 with minimal owner involvement. Set by owner direction (2026-07-24, recorded in
-`docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md`): reliability is prioritized over
+the backend security/performance checklist audit): reliability is prioritized over
 build speed, the Elixir/OTP stack decision stands, and **the end-state of this git tree is an
 autonomous, agent-maintained system**. Design only — the trigger transport and CI wiring are
 coding-pass work; this doc fixes the loop's shape, contracts, and guardrails so every later
@@ -123,7 +122,7 @@ extended to operators).
   them before the loop is first armed. The ladder itself notes it is tier-C to change.
 - **Incident-history memory** — where closed incidents and their fixes are recorded so future
   triage sessions can pattern-match (a `memory/activeContext.md` entry, a per-incident report file under
-  `docs/wave_reports/`, or an external tracker) is undecided; default proposal: an
+  a per-incident report file, or an external tracker) is undecided; default proposal: an
   `INCIDENTS.md` log at repo root, one line per closed incident, linking the fix commit.
 - **Rollback authority** — whether tier-A/B changes that *pass* gates but degrade a live
   metric may be autonomously reverted by a follow-up agent (a revert is itself a change) is

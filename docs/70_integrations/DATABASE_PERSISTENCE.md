@@ -515,7 +515,7 @@ table's stances (fail-loud in dev, fail-safe in prod; refuse rather than fabrica
   worst races fail closed, but the two-party swap and market-buy paths touch multiple rows across
   schemas and need one declared discipline before implementation (owner's backend security
   checklist, 2026-07-24 — anti-duplication requirement;
-  `docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md`). Same home should state the
+  the backend security/performance checklist audit). Same home should state the
   (assumed, currently unwritten) rule that all SQL is parameterized/prepared — never
   string-concatenated. Owner: this doc at its next revision, with the coding pass.
 - **Account/credential store placement.** The password hash and account root

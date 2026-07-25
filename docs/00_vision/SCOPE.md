@@ -88,6 +88,6 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
 
 ## Open Questions
 - Should secret maps count toward region completion metrics used by quests? Default: no.
-- The B-revision wave landed (docs/wave_reports/); the straggler sync is
-  tracked in docs/wave_reports/SYNC_AUDIT_2026-07-23.md — flag any remaining straggler
+- The systems-revision wave landed; the straggler sync completed with the full-tree
+  sync audit — flag any remaining straggler
   references there.

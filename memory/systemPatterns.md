@@ -1,8 +1,7 @@
 # systemPatterns.md — Architecture & Non-Negotiable Laws
 
-> Memory Bank file 2/5. Backend decisions here were gated in the backend wave
-> (`docs/wave_reports/BACKEND_WAVE_REPORT.md`) and audited against the owner's
-> security/performance checklist (`docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md`).
+> Memory Bank file 2/5. Backend decisions here were gated in the backend wave and audited
+> against the owner's security/performance checklist.
 > Owning docs win on detail; this file is the map.
 
 ## System architecture overview
@@ -128,7 +127,7 @@ landing · US spelling.
 - **A doc that restates a log will rot.** Anything hand-maintained that mirrors another
   source goes stale at the next wave and nothing mechanical catches it — Law 2 is a
   staleness defense, not just a tidiness rule. This is why there is no decisions-log doc:
-  history is `git log` + `docs/wave_reports/`; live state is this Bank.
+  history is `git log`; live state is this Bank.
 - **A gate only protects what it walks.** `validate.py` scans `docs/` + root, so `memory/`
   is neither token- nor link-checked; `md_graph.py` had to be taught to prune nested git
   worktrees (a worktree's `.git` is a *file*, so a name-only skip walked into them and

@@ -160,7 +160,7 @@ above). Rules:
   same as damage numbers (§11).
 
 This resolves the monster-`life`-feedback gap flagged in
-`docs/wave_reports/GAMEPLAY_LOOP_REVIEW_2026-07-24.md` §4.1, per owner direction (bar beneath
+the gameplay-loop review, per owner direction (bar beneath
 the animation, non-boss tiers only).
 
 ## 6.2 Raid clocks — top-center, above `boss_bar`
