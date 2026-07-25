@@ -41,7 +41,7 @@ Design pillars (`docs/00_vision/PILLARS.md` — a pillar wins any conflict):
   Lv 100–300 leveling is a provisional softcap sketch only. 3rd-tier jobs are
   named-and-reserved, gate Lv 80, future arcs.
 - World: **5 islands / 11 regions (r01–r11) / 333 maps / 234 monsters (178 normal,
-  45 elite, 11 boss) / 5 raids / 120 NPCs / 120 quests / 98 skills**. Arc 1: Emberfoot
+  45 elite, 11 boss) / 5 raids / 120 NPCs / 120 quests / 133 skills**. Arc 1: Emberfoot
   Isle (1–8) → paid ferry → Harthmoor Isle Victoria-style ring (Millbrook ↔ Verdant ↔
   Gloomwood ↔ Ashfall ↔ Tidewatch) around Clockwork Ruins, Sunken Depths spur. Arc 2:
   Deepway (free, Lv-40 gate) → Frostpeak (40–55), Arcane Reach (53–68), Voidshore
@@ -53,15 +53,18 @@ Design pillars (`docs/00_vision/PILLARS.md` — a pillar wins any conflict):
 ## High-level mechanics
 
 - **Stats** (`docs/10_systems/STATS.md`): 4 primaries — `might`/`finesse`/`focus`/
-  `fortune` — one per job line; 11 derived (`life`, `essence`, `power`, `spellpower`,
+  `fortune` — across **five** lines, so the mapping is not one-per-line: `bulwark` and
+  `ironfist` share `might` (`JOBS.md`, Ironfist directive). 11 derived (`life`, `essence`, `power`, `spellpower`,
   `armor`, `warding`, `precision`, `evasion`, `crit_rate`, `crit_power`, `haste`).
 - **Combat** (`docs/10_systems/COMBAT_FORMULA.md`): pure stateless
   `CombatMath.resolve(attacker, defender, skill, rng)`; mitigation `K(L)/(K(L)+def)`,
   K(L)=50+20·L; 6 elements; ±8% variance; level-diff dampener; monster stat *budget*
   formulas are load-bearing for all 234 monsters.
 - **Progression** (`docs/10_systems/LEVELING.md`, `JOBS.md`): novice → 1st job Lv 8
-  (lines `bulwark`/`keeneye`/`weaver`/`flicker`) → branching 2nd-job specialization
-  Lv 40 (10 specs). Anchors: Lv 40 ≈ 30 h, Lv 80 ≈ 166 h `/played`.
+  (lines `bulwark`/`keeneye`/`weaver`/`flicker`/`ironfist`) → branching 2nd-job
+  specialization Lv 40 (**14** specs, 2–4 per line; default-permanent, re-choosable for a
+  fee under JOBS §1.2) → per-spec 3rd-tier capstone (14, named-and-reserved). 20 authored
+  jobs in all. Anchors: Lv 40 ≈ 30 h, Lv 80 ≈ 166 h `/played`.
   `kills_per_level = round(20 + 6.6L + 0.20L²)`, `exp_per_kill = round(4·L^1.3)`.
 - **Skills** (`docs/10_systems/SKILL_SYSTEM.md`): +1 point/level, rank cap 10, free
   respec at town trainers, no global cooldown; skills compose 14 effect primitives.
@@ -86,10 +89,11 @@ Design pillars (`docs/00_vision/PILLARS.md` — a pillar wins any conflict):
 
 ## Fundamental constraints (laws — every edit, human or agent)
 
-The six laws live in `CLAUDE.md` ("Laws") — the single source; headline recall only:
+The **seven** laws live in `CLAUDE.md` ("Laws") — the single source; headline recall only:
 tokens are law · single source of truth · IDs immutable · flag-don't-guess ·
 change-controlled files (owner-directed amendments only) · validate before landing
-(US spelling). On any doubt, read `CLAUDE.md`, not this summary.
+(US spelling) · **no dates in prose** (`git log` is the timestamp authority). On any
+doubt, read `CLAUDE.md`, not this summary.
 
 ## Reading order for a fresh session
 

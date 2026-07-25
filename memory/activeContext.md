@@ -12,19 +12,28 @@
   cap 300 reserved. The tree reads as one design; no competing versions, no version tags.
 - **content is complete for the whole world** and the strict validator
   (`python3 tools/validate.py`, entry `map_001`, global reachability) passes
-  **0 failures / 0 warnings**.
+  **0 failures**. Warnings are advisory and non-gating — run the tool for the live count
+  rather than trusting a number written here.
+- **One equipment batch is outstanding:** the six new weapon types and the `tower` shield
+  class are reserved in `docs/ID_REGISTRY.md` and **unauthored** — names, flavor and per-row
+  affix picks against a fixed recipe (`50_content/items/equip/weapons.yaml` header).
+  `ironfist` content is likewise partial: its instructor NPC and advancement quests are
+  reserved and unauthored.
 - **backend-design suite is landed and gated** (`docs/70_integrations/`), and
-  audited against the owner's security/performance checklist: 14 of 18 requirements fully
-  covered by the suite; 4 flags filed (below). Stack decision owner-confirmed.
+  audited against the owner's security/performance checklist. All four filed flags
+  (S4/P2, S6, S9, P9) are **ruled** — `systemPatterns.md`'s Open Questions section is the
+  Bank's single answer and this file does not keep a second copy. Stack decision
+  owner-confirmed.
 - **Design layers on top of the base world** (each has an owner doc; read it, not a
   summary): social suite + `COSMETICS.md` · live-ops — `BATTLE_PASS.md` (Wayfarer's
   Charter) + `GACHAPON.md` (Cogwork Capsule) · `COMBO_SYSTEM.md` ·
   `CHARACTER_COMPOSITING.md` + `ACCOUNT.md` + `DISPLAY.md` · `UI_WINDOWS.md` ·
   `WORLD_MAP.md` (Island/World map view, derived visibility, view-only).
-- **Amendments in force:** MON-001 · PA-001 · **PA-002** (capsule cap is account-wide;
+- **Amendments in force:** MON-001 · PA-001…003 (**PA-002**: capsule cap is account-wide;
   prizes *and* tickets bind-on-dispense — no vendor, no trade, no market listing) ·
-  AB-001 · AB-002 · UA-001/002/003 · ES-001/002. Changing a PA- cap is a new amendment,
-  not a tune.
+  AB-001…003 · UA-001…006 · ES-001…006. The ledgers in each change-controlled file are
+  authoritative; this line is a roster, not a summary of what each one says. Changing a
+  PA- cap is a new amendment, not a tune.
 - **Pacing retune is ratified and content matches it:** anchors and curve frozen in
   `LEVELING.md` §1; quest `exp` regenerated against it (`tools/regen_quest_exp.py`,
   120/120). Per-kill exp, monster stats, economy, drops, and TTK are curve-invariant.
@@ -33,9 +42,9 @@
 
 ## Immediate priorities (ordered)
 
-1. **the coding pass — coding-pass briefs.** The remaining generation phase: per-feature
-   implementation briefs + the VALIDATION §7 Open-Questions rollup index. Route to
-   Opus-tier per ORG.md.
+1. **The client coding pass.** `docs/30_engineering/CODING_PASS_BRIEF.md` is landed and
+   gates it — start at its M0 and do not begin a milestone until the previous Definition of
+   Done is literally true. Route to Opus-tier per ORG.md.
 2. **Balance pass (D-gate retune).** ECONOMY prices/fees, tonic bite (overshoots
    ~20–30% target past Superior), DROPS anchors, WORLD_CHANNELS capacity targets
    (sized against the old two-island world), raid band vs Millbrook ceiling; input:
@@ -46,19 +55,15 @@
 4. **Backend coding pass** (post-briefs): Elixir/OTP skeleton per the backend-wave suite;
    resolve the four audit flags before the affected subsystems are written.
 
-## Active architectural gaps (filed flags — resolve before coding that area)
+## Active architectural gaps
 
-- **S4 / P2 — snapshot interest filtering + delta encoding**: 10 Hz snapshot is
-  whole-visible-state; per-client area-of-interest filtering carries the anti-map-radar
-  rationale. Owner: `NETWORK_PROTOCOL.md` / `WORLD_CHANNELS.md` OQs.
-- **S6 / S9 — DB concurrency discipline**: explicit row-lock/lock-order/serializable-
-  retry rules for multi-row swaps + the parameterized-SQL-only rule. Owner:
-  `DATABASE_PERSISTENCE.md` OQ (next revision of that doc).
-- **P9 — operational APM unowned**: P95/P99 tick latency, query time, throughput, CCU,
-  alerting have no owning doc (`TELEMETRY_ANALYTICS.md` is balance-only). Proposed for
-  the backend coding pass as an ops runbook.
-- **Report/moderation durable schema** missing from `social` schema
-  (`DATABASE_PERSISTENCE.md` §3.3).
+The four backend-checklist flags (S4/P2, S6, S9, P9) are **ruled** — see
+`systemPatterns.md`'s Open Questions section, which is the Bank's single answer. What is
+left is one **deliverable**, not a design gap:
+
+- **Report/moderation durable schema** missing from the `social` schema
+  (`DATABASE_PERSISTENCE.md` §3.3) — the report queue has a consumer
+  (`OPERATIONS_RUNBOOK.md` §5) and no table.
 
 ## Open technical decisions (by decider)
 

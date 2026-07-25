@@ -34,7 +34,7 @@ triggers, `docs/60_agents/AUTONOMOUS_MAINTENANCE.md`).
   `(session, seq)` — mutating replays fail closed); `flags` bit0 COMPRESSED,
   bit1 RESUMED.
 - Opcodes: `op_0001`–`op_9999` reserved in `docs/ID_REGISTRY.md`; **13 domain blocks,
-  103 minted** (§9): system 0001–0099, auth 0100–0199, channel/instance 0200–0299,
+  106 minted** (§9): system 0001–0099, auth 0100–0199, channel/instance 0200–0299,
   movement 0300–0399, snapshot 0400–0499, combat 0500–0599, skill 0600–0699, loot
   0700–0799, inventory 0800–0899, shards/enhance 0900–0999, quest 1000–1099, chat
   1100–1199, party/social 1200–1299. Immutable, never reused.
@@ -93,7 +93,7 @@ triggers, `docs/60_agents/AUTONOMOUS_MAINTENANCE.md`).
   timers; parked when empty; combat queue drained once per tick (≤50 ms added latency).
 - Movement: `base_move_speed` 128 px/s (8 tiles/s, 16 px grid); reconciliation
   envelope ±½ tile + speed-cap displacement margin.
-- Capacity (launch targets, sized pre-v3 — re-check at balance pass): channel caps 5
+- Capacity (launch targets, sized against the two-island world — re-check at balance pass): channel caps 5
   per map, 150 town / 60 field occupancy, ~2,000 players/node.
 - Daily reset 00:00 UTC, weekly Monday 00:00 UTC. Character slots: 4 (raised 3→4 by owner
   directive; owner `ACCOUNTS_AUTH.md` §2.2).
