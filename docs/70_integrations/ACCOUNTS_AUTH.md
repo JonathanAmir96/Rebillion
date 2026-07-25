@@ -411,10 +411,10 @@ a re-homing (§2) and not a reshape. The name-*uniqueness* check (§5), all of a
 of session security (§4), the import *validation* pass (§2.4), and the privacy paths (§6) are dormant
 until a server exists.
 
-**Implemented when:** a live authoritative server / gateway exists to own the account namespace and
-adjudicate sessions — i.e. when `70_integrations/BACKEND_ARCHITECTURE.md` moves from design to a
-running service and `10_systems/PERSISTENCE.md`'s server-authority tags become real rather than
-rehearsed. Until then this doc is a forward contract, not a build target.
+**Implemented at B1** — `70_integrations/BACKEND_ARCHITECTURE.md` §11's ladder is the single
+statement of backend build order and gating; this doc does not repeat it. §7 above is the one part
+of this doc the interim solo build reads, and §11.1 lists it as such. Until B1 the rest is a
+forward contract, not a build target.
 
 ## 8. Field → authority-tag map
 

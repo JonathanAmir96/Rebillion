@@ -21,7 +21,9 @@ math stays `10_systems/COMBAT_FORMULA.md`'s, spawn timing stays `10_systems/SPAW
 balance stays `10_systems/ECONOMY.md`'s. Schema detail, tick rates, wire protocol, channel capacity,
 auth flows, and chat internals are each a named sibling's (§9). **Implemented when:** the interim
 solo build has shipped and the owner greenlights a live server; nothing here blocks or precedes the
-solo build (`00_vision/SCOPE.md` puts networking/backend out of this run's scope).
+solo build (`00_vision/SCOPE.md` puts networking/backend out of this run's scope). **What to build
+first, once greenlit, is §11's B0→B7 ladder** — this doc owns that ordering because the ladder
+sequences the architecture it describes.
 
 ## 1. Topology
 
@@ -330,8 +332,57 @@ this doc deliberately does not decide. Each is cited above where its boundary is
   storefront/SSO secrets live in environment-managed configuration and are set/rotated in ops, never
   in this tree.
 - **Implemented when:** a live authoritative server exists — i.e. after the interim solo build
-  ships and the owner greenlights it (§6). Until then this topology is a forward contract, dormant
-  by design, and blocks nothing in the solo build.
+  ships and the owner greenlights it (§6). That is the *entry gate*; the build **order** past it is
+  §11's B0→B7 ladder, and the nine sibling docs that used to repeat this paragraph now cite their
+  own B-milestone instead. Until the greenlight this topology is a forward contract, dormant by
+  design, and blocks nothing in the solo build.
+
+## 11. Backend milestone ladder (B0→B7)
+
+The client has M0→M7 (`30_engineering/CODING_PASS_BRIEF.md` §5). The backend had one binary gate,
+repeated near-verbatim in nine files: *implemented when the solo build ships and the owner
+greenlights a live server*. That says when the pass may **start**, and nothing about what to build
+first — the only ordering anywhere in `70_integrations/` was doc-authoring order, which is
+explicitly not a build order. This section is the missing ordering.
+
+**Every B is a runnable increment, not a layer.** That is what makes the client ladder work and it
+is the whole discipline here: not "the persistence layer" but "a character logs in, moves, and the
+position survives a restart." A milestone whose Definition of Done cannot be demonstrated by doing
+something is written wrong. Each B names the docs it implements; it never restates their rules.
+
+| # | Milestone | Implements | Done when |
+|---|---|---|---|
+| **B0** | The BEAM skeleton | §1 topology, §2 stack | A supervised OTP release boots, serves a health endpoint over TLS through the gateway, and survives `kill -9` on a worker via its supervisor. No game logic. |
+| **B1** | Identity and a session | `ACCOUNTS_AUTH.md` §2–§5, `NETWORK_PROTOCOL.md` §1–§2 auth block | A real client logs in, gets a session, creates a character through the §5 name gate, and sees it in the roster on relog. Credentials are hashed per §3; nothing gameplay exists yet. |
+| **B2** | Persistence under a real database | `DATABASE_PERSISTENCE.md` §3.1/§3.5, `10_systems/PERSISTENCE.md` §2 | `GameState`'s `server` fields (`30_engineering/CODING_PASS_BRIEF.md` §4.3) round-trip through Postgres. The proof is the location trio and `in_combat`: quit mid-fight, relog, and the combat flag is still set and §2.2's login ladder places the character correctly. |
+| **B3** | One map process, one moving character | §1's unit-of-simulation rule, `GAMEPLAY_SIMULATION.md` §1–§2, `NETWORK_PROTOCOL.md` movement block | A character enters a map, moves at 20 Hz against a 10 Hz snapshot, and the server reconciles. Two clients on the same map see each other move. Killing the map process restarts it and re-routes both without dropping the session. |
+| **B4** | Server-authoritative combat | `GAMEPLAY_SIMULATION.md` §3/§5/§6, `10_systems/COMBAT_FORMULA.md` | The Elixir `CombatMath` passes the **same** test vectors as the client's (`GAMEPLAY_SIMULATION.md` §3 — authored at client M2, so they already exist). A skill request is checked, resolved through the one seeded RNG service, written to the audit log, and pushed as an event; the client's prediction is corrected when it disagrees. |
+| **B5** | Value that cannot be minted | `DATABASE_PERSISTENCE.md` §3.2/§4, `10_systems/DROPS.md`, `ECONOMY.md`, `ENHANCEMENT.md` | Kill → drop → loot → equip → enhance → vendor, every step server-rolled and every `shards` change writing a `wallet_ledger` row in the same transaction. The check is arithmetic: `wallet.balance` equals `Σ delta` after a scripted session, and §4.1's lock discipline holds under two clients racing the same item. |
+| **B6** | Channels, instances, and travel | `WORLD_CHANNELS.md`, `10_systems/social/RAID.md`, `15_maps_system/MAP_CONNECTIONS.md` | A full map hands a player to another channel without losing state; a party enters a raid instance that is torn down on exit; a paid crossing debits the fare server-side, sets `transit`, and lands the player at the destination dock even if they log out mid-sail. |
+| **B7** | The social suite | `CHAT_SOCIAL_BACKEND.md`, `10_systems/social/*` | Party, guild, chat, mail, market and trading over the live transport. Named as one phase deliberately: each is one milestone's worth of work once B3's transport and B5's transactional value exist, and none of them can be built before both. |
+
+**Then, and only then:** `OPERATIONS_RUNBOOK.md`'s TBD-by-owner values become fillable, because
+they are percentiles of observed behavior and B0–B7 is what produces the behavior.
+
+`10_systems/PERSISTENCE.md` §9's one-way offline→online import is **not** a B-milestone. It runs
+once, at the migration itself, and it depends on B2's schema being final — build it after B2 and
+run it at the cutover.
+
+### 11.1 What the client pass actually needs from `70_integrations/`
+
+Twelve docs live in `70_integrations/`. The client coding pass is blocked by **three sections**, and
+knowing which three is worth more to a client dev than reading the other nine:
+
+| Needed by the client | Why |
+|---|---|
+| `ACCOUNTS_AUTH.md` §7 | States what of the account system ships in the interim solo build. Everything else in that doc is post-greenlight. |
+| `BUILD_DISTRIBUTION.md`'s `save_version` policy | The solo build writes `save_version` from its first save (`10_systems/PERSISTENCE.md` §8), and the load/refuse rules are that doc's. Getting this wrong at client M6 is a format-archaeology pass later. |
+| `GAMEPLAY_SIMULATION.md` §3 | The `CombatMath` test vectors are authored at client **M2**, not at the backend pass — they are the artifact that keeps the two implementations honest, and they must exist before the port starts. |
+
+Everything else here — topology, wire protocol, channel capacity, chat internals, the database
+schema, logging, telemetry — is a **forward contract**. The client is written so those become true
+later (`10_systems/PERSISTENCE.md`'s authority tags, the `GameState` facade); it is not written
+*against* them. A client dev who reads this directory cover to cover has spent the day badly.
 
 ## Open Questions
 

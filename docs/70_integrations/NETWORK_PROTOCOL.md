@@ -28,8 +28,9 @@ alternatives, per `docs/60_agents/roles/ROLE_INTEGRATION_ENGINEER.md`'s decision
 the wire is deferred to the owner; only vendor/hosting price tags live in
 `70_integrations/BACKEND_ARCHITECTURE.md`'s Open Questions.
 
-**Implemented when:** a live authoritative server / gateway exists
-(`70_integrations/BACKEND_ARCHITECTURE.md` §6/§10). Until then there is no wire — the interim solo
+**Implemented from B1 onward**, one opcode block per milestone as the behavior behind it lands —
+`70_integrations/BACKEND_ARCHITECTURE.md` §11's ladder is the single statement of backend build
+order and gating. Until B1 there is no wire — the interim solo
 build runs the same request→validate→delta shape (§7) in-process through the `GameState` facade
 (`10_systems/PERSISTENCE.md` §5); the facade's backing store swaps to a gateway client speaking this
 protocol at migration (`70_integrations/BACKEND_ARCHITECTURE.md` §6), and calling code does not change.

@@ -21,7 +21,8 @@ value atomic, and sets what the live server writes immediately versus on a check
 restates no system's rules or values: `enhance_level`/soft-pity **semantics** stay
 `10_systems/ENHANCEMENT.md`'s (this doc stores the counters), `shards` faucets/sinks stay
 `10_systems/ECONOMY.md`'s, the drop/combat roll math stays `10_systems/DROPS.md`/
-`10_systems/COMBAT_FORMULA.md`'s. **Implemented when:** after the interim solo build ships and the
+`10_systems/COMBAT_FORMULA.md`'s. **Implemented at B2** (`70_integrations/BACKEND_ARCHITECTURE.md`
+§11's ladder is the single statement of backend build order and gating): after the interim solo build ships and the
 owner greenlights a live server (`70_integrations/BACKEND_ARCHITECTURE.md` §6,
 `10_systems/PERSISTENCE.md` §5) — until then this is the forward contract the solo `GameState`
 facade's local-file store becomes, dormant by design and blocking nothing in the solo build.

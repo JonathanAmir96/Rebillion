@@ -32,8 +32,10 @@ owns party exp/loot *distribution* — this doc rolls the drop and computes the 
 `70_integrations/ACCOUNTS_AUTH.md` §4 owns the gateway session bind — every request this layer trusts has
 already been proven to come from the authenticated character before simulation sees it.
 
-**Implemented when:** a live authoritative server exists (`70_integrations/BACKEND_ARCHITECTURE.md` §6/§10);
-until then the interim solo build runs this same logic *client-side* through the `GameState` facade
+**Implemented across B3–B4** — `70_integrations/BACKEND_ARCHITECTURE.md` §11's ladder is the single
+statement of backend build order and gating. **§3 is the exception that the client pass needs
+first:** its test vectors are authored at client M2, well before any backend milestone (§11.1).
+Until B3 the interim solo build runs this same logic *client-side* through the `GameState` facade
 (`10_systems/PERSISTENCE.md` §5) as a rehearsal for the boundary. The rates below become the server's
 authoritative cadence when networked; the solo client simulates at its own frame rate against the same
 rules, so the request→validate→apply shape (§14) is identical whether the "server" is in-process or real.

@@ -21,9 +21,10 @@ manual-forensics companion to three existing records it must never duplicate:
 | Truth ledger (Postgres) | `70_integrations/DATABASE_PERSISTENCE.md` | The authoritative state itself | Logs are observability **about** the ledger, never a second source of truth |
 
 Everything here is design; the writer/decoder implementation is coding-pass territory
-(`docs/60_agents/roles/ROLE_INTEGRATION_ENGINEER.md`). **Implemented when:** a live authoritative
-server exists (`70_integrations/BACKEND_ARCHITECTURE.md` §6/§10). The interim solo build may reuse
-the §3 encoder for local debug logs, but no channel below is a solo-build requirement.
+(`docs/60_agents/roles/ROLE_INTEGRATION_ENGINEER.md`). **Implemented from B0 onward**, growing with
+each milestone that produces events — `70_integrations/BACKEND_ARCHITECTURE.md` §11's ladder is the
+single statement of backend build order. The interim solo build may reuse the §3 encoder for local
+debug logs, but no channel below is a solo-build requirement.
 
 **Prime constraint (owner directive): log size is optimized as far as possible.** The canonical
 JSON schemas in §2/§4 are the *logical* contract — what a record means. The *physical* format on
