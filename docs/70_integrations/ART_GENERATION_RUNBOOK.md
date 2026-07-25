@@ -198,3 +198,20 @@ number guessed here.
 
 Bounded retries only (2 regeneration attempts per asset before escalation, per §5); an asset is
 never shipped "close enough" to a failed checklist line.
+
+## Open Questions
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4. This doc had no such section at all until issue #47, against
+  `docs/VALIDATION.md` §7.
+- **Resolved (issue #47) — §5 opens with a machine pre-filter, `tools/art_check.py`.** The human
+  checklist is unchanged and still decides; the tool only spends a reviewer's attention on assets
+  that already pass the mechanical lines. It is stdlib-only and runs offline, so it costs nothing
+  per asset and cannot become a reason to skip §5.
+- **Resolved — the pass is attended-only and has no unattended credential path (§2).** Scheduled
+  or CI-triggered generation is out of scope by design, not by omission.
+- **Resolved — generated binaries land in this repo under the Godot project's `assets/` tree
+  (§1).** Per owner directive there is no separate game repo; the staging discipline survives and
+  is what keeps a rejected asset out of that tree.
+- **Resolved — batch sizing and per-tool cost are measured, not predicted (§6).**
+  `docs/60_agents/roles/ROLE_ART_QUARTERMASTER.md` records measured cost after each first use.

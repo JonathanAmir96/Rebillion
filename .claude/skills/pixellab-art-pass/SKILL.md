@@ -61,8 +61,8 @@ Full detail in library §0.1 and §5.2.
 1. **Canvas ≠ content box, both ways.** Output is larger than the requested character size — crop
    every frame to its `SPRITESHEET_SPEC.md` §4 content box and register the feet-contact line on
    §5's pivot row. Crop to the *content box*, not the sprite's bounding box, or the character bobs
-   between states. The inverse case — the 32px object floor — is why the base body is sized to
-   the part rather than the other way round (below).
+   between states. The inverse case — the 32px object floor — is why anchored parts do not come
+   from the object tools at all (below).
 2. **No palette parameter exists.** Conformance is a post-generation indexed remap plus QA, never
    a generation-time guarantee. Style params are soft; `shading` is ignored outright in `v3`/`pro`;
    `create_1_direction_object` has no style params at all.
@@ -77,15 +77,19 @@ Full detail in library §0.1 and §5.2.
 
 ## Nothing is blocked — apply these rulings, do not re-litigate them
 
-The whole backlog was ruled and closed (owner directive), and the art docs carry no
-`## Open Questions` section at all — **every ruling is stated in the section that owns the rule**,
-so a value you cannot find is a ruling you have not read, not a gap to flag. Read the recipe, not a
+The whole backlog was ruled and closed (owner directive). Every art doc **does** end with a
+`## Open Questions` section — read it, because that is where a doc records what it ruled and why —
+and it is closed: `tools/oq_check.py` fails the build on any bullet that is not a landed ruling. A
+value you cannot find is a ruling you have not read, not a gap to flag. Read the recipe, not a
 backlog. The rulings that decide a call:
 
-- **Anchored parts** (`cape`/`face`/`hair`/`head`/`weapon`): the object tools floor at a 32px
-  canvas the subject fills, so **the base body is generated to match that floor** and the stack is
-  composited at frame scale. The gap is closed on the body's side, never the part's — no
-  downscaling (library §0.1(4), §2.2).
+- **Anchored parts** (`cape`/`face`/`hair`/`head`/`shield`/`weapon` — **six**, `shield` included):
+  generated as `create_character_state` edits of the approved base body and differenced out, never
+  through the object tools. Those floor at a 32px canvas the subject fills, which no legal step
+  brings back to the locked 32×32 player frame — downscaling is barred twice. The state route keeps
+  scale, skeleton registration and palette by construction, and hands you `origin_px` for free
+  (library §0.1(4), §2.2). `create_1_direction_object` grids are silhouette **exploration**, not
+  shippable parts (§2.2.1).
 - **Animated equip parts** (`body`/`legs`/`boots`/`gloves`): **Lane C** —
   `custom_start_frame_base64` + `end_frame_base64` in `v3`. The only primitive that takes a
   part-only layer without a `character_id`. Untested by definition; the wardrobe spike tests it and
@@ -99,8 +103,13 @@ backlog. The rulings that decide a call:
   unchanged. The runbook's old hold on those three states is lifted — generate them normally.
 - **Parallax:** bands are composited and **mirrored in-engine**. Do not chase a seamless band; no
   tool produces one (§4.4).
-- **Anchors** are pixel indices in `[0, cw-1]` and mirror as `cw - 1 - x`. Anchor-map arity comes
-  from the frames you actually generated, not `CHARACTER_COMPOSITING.md` §4's example.
+- **Anchors** are pixel indices in `[0, cw-1]` and mirror as `cw - 1 - x` — measured on a real
+  sprite flip, not derived. `cw - x` shifts every anchored layer 1px when the character turns, and
+  a static QA screenshot cannot see it. Anchor-map arity comes from the frames you actually
+  generated, not `CHARACTER_COMPOSITING.md` §4's example.
+- **Scale factors** are integer-only at any factor from 1x up (`ART_BIBLE.yaml` AB-004);
+  `10_systems/DISPLAY.md` §2 picks the factor. **`shading.ramp_steps: 4`** is the per-surface
+  shading budget, not a ramp's length — `palette.ramps` entries are 5-color pools (AB-004).
 
 **Two things still gate the first batch, and neither is a decision — both are measurements:**
 
