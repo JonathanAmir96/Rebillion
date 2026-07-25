@@ -7,6 +7,22 @@ references: [ITEMS, ECONOMY, ENHANCEMENT]
 # weapons contiguous by line, blade 0231-0236 / bow 0237-0242 / staff 0243-0248 / dirk
 # 0249-0254, each T7->T12.
 #
+# WEAPON LEVEL LADDER (owner directive, ITEMS §7): weapons start at **Lv 8**, the 1st advancement --
+# no line weapon is equippable before a character has a line. Arc-1 weapon req_levels are therefore
+# 8/15/22/29/36/42 (one rung above the armor ladder's 1/8/15/22/29/36); arc 2 is unchanged at
+# 43..78. Every arc-1 row below was shifted accordingly and its `base` W recomputed from ITEMS §7's
+# curve at the NEW req_level, and its affix value from u(L)=round(1.5+0.22L) capped by
+# cap(L)=round(1.4*u(L)). PRICES DID NOT MOVE: ECONOMY §4.2 keys base_buy on **tier**, not on
+# req_level, so the tier->price mapping is untouched. No ID was renumbered (Law 3) and no tier was
+# added or removed -- T1 simply now means Lv 8, and T6 is the new arc-1 capstone at Lv 42 (W 189).
+#
+# STILL TO AUTHOR (flagged, not silently skipped): the six NEW weapon types from the same directive
+# -- spear/crossbow/armbow/wand/claw/knuckle, item_equip_0401-0472, each T1-T12 -- plus the `tower`
+# shield class (item_equip_0473-0484, armor.yaml). Their ID blocks, req_level ladder, W column and
+# affix rules are all fixed by ID_REGISTRY.md and ITEMS §2.3/§3/§7; only the 84 rows themselves
+# (names, flavor, per-row affix picks) remain. That is an equipment content batch, separate from the
+# jobs batch this file's shift belongs to.
+#
 # Arc-1 block (this batch): item_equip_0001-0024, contiguous by line -- blade 0001-0006 / bow
 # 0007-0012 / staff 0013-0018 / dirk 0019-0024, each T1->T6 (req_level 1/8/15/22/29/36, ITEMS §4).
 # 0025-0040 stays reserved (intra-line growth). NB: ITEMS §4's own "ID-block layout" prose
@@ -33,12 +49,12 @@ items:
     weapon_type: blade
     line_hint: bulwark
     tier: 1
-    req_level: 1
+    req_level: 8
     rarity: uncommon
     stats:
-      base: { power: 8 }          # ITEMS §7 T1 blade W = round(0.055*1^2 + 2.05*1 + 6)
+      base: { power: 26 }          # ITEMS §7 T1 blade W at the WEAPON req_level 8 = round(0.055*8^2 + 2.05*8 + 6)
       affixes:
-        - { stat: might, value: 2 }  # u(1)=2 pe; cap(1)=3; 2<=3 OK
+        - { stat: might, value: 3 }  # u(8)=3 pe; cap(8)=4; 3<=4 OK
     enhance_max: 9
     price:
       buy: 75
@@ -52,12 +68,12 @@ items:
     weapon_type: blade
     line_hint: bulwark
     tier: 2
-    req_level: 8
+    req_level: 15
     rarity: uncommon
     stats:
-      base: { power: 26 }          # ITEMS §7 T2 blade W = round(0.055*8^2 + 2.05*8 + 6)
+      base: { power: 49 }          # ITEMS §7 T2 blade W at the WEAPON req_level 15 = round(0.055*15^2 + 2.05*15 + 6)
       affixes:
-        - { stat: might, value: 3 }  # u(8)=3 pe; cap(8)=4; 3<=4 OK
+        - { stat: might, value: 5 }  # u(15)=5 pe; cap(15)=7; 5<=7 OK
     enhance_max: 9
     price:
       buy: 300
@@ -71,12 +87,12 @@ items:
     weapon_type: blade
     line_hint: bulwark
     tier: 3
-    req_level: 15
+    req_level: 22
     rarity: uncommon
     stats:
-      base: { power: 49 }          # ITEMS §7 T3 blade W = round(0.055*15^2 + 2.05*15 + 6)
+      base: { power: 78 }          # ITEMS §7 T3 blade W at the WEAPON req_level 22 = round(0.055*22^2 + 2.05*22 + 6)
       affixes:
-        - { stat: might, value: 5 }  # u(15)=5 pe; cap(15)=7; 5<=7 OK
+        - { stat: might, value: 6 }  # u(22)=6 pe; cap(22)=8; 6<=8 OK
     enhance_max: 9
     price:
       buy: 750
@@ -90,12 +106,12 @@ items:
     weapon_type: blade
     line_hint: bulwark
     tier: 4
-    req_level: 22
+    req_level: 29
     rarity: uncommon
     stats:
-      base: { power: 78 }          # ITEMS §7 T4 blade W = round(0.055*22^2 + 2.05*22 + 6)
+      base: { power: 112 }          # ITEMS §7 T4 blade W at the WEAPON req_level 29 = round(0.055*29^2 + 2.05*29 + 6)
       affixes:
-        - { stat: might, value: 6 }  # u(22)=6 pe; cap(22)=8; 6<=8 OK
+        - { stat: might, value: 8 }  # u(29)=8 pe; cap(29)=11; 8<=11 OK
     enhance_max: 9
     price:
       buy: 1500
@@ -109,12 +125,12 @@ items:
     weapon_type: blade
     line_hint: bulwark
     tier: 5
-    req_level: 29
+    req_level: 36
     rarity: uncommon
     stats:
-      base: { power: 112 }          # ITEMS §7 T5 blade W = round(0.055*29^2 + 2.05*29 + 6)
+      base: { power: 151 }          # ITEMS §7 T5 blade W at the WEAPON req_level 36 = round(0.055*36^2 + 2.05*36 + 6)
       affixes:
-        - { stat: might, value: 8 }  # u(29)=8 pe; cap(29)=11; 8<=11 OK
+        - { stat: might, value: 9 }  # u(36)=9 pe; cap(36)=13; 9<=13 OK
     enhance_max: 9
     price:
       buy: 2625
@@ -128,12 +144,12 @@ items:
     weapon_type: blade
     line_hint: bulwark
     tier: 6
-    req_level: 36
+    req_level: 42
     rarity: uncommon
     stats:
-      base: { power: 151 }          # ITEMS §7 T6 blade W = round(0.055*36^2 + 2.05*36 + 6)
+      base: { power: 189 }          # ITEMS §7 T6 blade W at the WEAPON req_level 42 = round(0.055*42^2 + 2.05*42 + 6)
       affixes:
-        - { stat: might, value: 9 }  # u(36)=9 pe; cap(36)=13; 9<=13 OK
+        - { stat: might, value: 11 }  # u(42)=11 pe; cap(42)=15; 11<=15 OK
     enhance_max: 9
     price:
       buy: 4500
@@ -147,12 +163,12 @@ items:
     weapon_type: bow
     line_hint: keeneye
     tier: 1
-    req_level: 1
+    req_level: 8
     rarity: uncommon
     stats:
-      base: { power: 8 }          # ITEMS §7 T1 bow W
+      base: { power: 26 }          # ITEMS §7 T1 bow W at the WEAPON req_level 8 = round(0.055*8^2 + 2.05*8 + 6)
       affixes:
-        - { stat: finesse, value: 2 }  # u(1)=2 pe; cap(1)=3; 2<=3 OK
+        - { stat: finesse, value: 3 }  # u(8)=3 pe; cap(8)=4; 3<=4 OK
     enhance_max: 9
     price:
       buy: 75
@@ -166,12 +182,12 @@ items:
     weapon_type: bow
     line_hint: keeneye
     tier: 2
-    req_level: 8
+    req_level: 15
     rarity: uncommon
     stats:
-      base: { power: 26 }          # ITEMS §7 T2 bow W
+      base: { power: 49 }          # ITEMS §7 T2 bow W at the WEAPON req_level 15 = round(0.055*15^2 + 2.05*15 + 6)
       affixes:
-        - { stat: finesse, value: 3 }  # u(8)=3 pe; cap(8)=4; 3<=4 OK
+        - { stat: finesse, value: 5 }  # u(15)=5 pe; cap(15)=7; 5<=7 OK
     enhance_max: 9
     price:
       buy: 300
@@ -185,12 +201,12 @@ items:
     weapon_type: bow
     line_hint: keeneye
     tier: 3
-    req_level: 15
+    req_level: 22
     rarity: uncommon
     stats:
-      base: { power: 49 }          # ITEMS §7 T3 bow W
+      base: { power: 78 }          # ITEMS §7 T3 bow W at the WEAPON req_level 22 = round(0.055*22^2 + 2.05*22 + 6)
       affixes:
-        - { stat: finesse, value: 5 }  # u(15)=5 pe; cap(15)=7; 5<=7 OK
+        - { stat: finesse, value: 6 }  # u(22)=6 pe; cap(22)=8; 6<=8 OK
     enhance_max: 9
     price:
       buy: 750
@@ -204,12 +220,12 @@ items:
     weapon_type: bow
     line_hint: keeneye
     tier: 4
-    req_level: 22
+    req_level: 29
     rarity: uncommon
     stats:
-      base: { power: 78 }          # ITEMS §7 T4 bow W
+      base: { power: 112 }          # ITEMS §7 T4 bow W at the WEAPON req_level 29 = round(0.055*29^2 + 2.05*29 + 6)
       affixes:
-        - { stat: finesse, value: 6 }  # u(22)=6 pe; cap(22)=8; 6<=8 OK
+        - { stat: finesse, value: 8 }  # u(29)=8 pe; cap(29)=11; 8<=11 OK
     enhance_max: 9
     price:
       buy: 1500
@@ -223,12 +239,12 @@ items:
     weapon_type: bow
     line_hint: keeneye
     tier: 5
-    req_level: 29
+    req_level: 36
     rarity: uncommon
     stats:
-      base: { power: 112 }          # ITEMS §7 T5 bow W
+      base: { power: 151 }          # ITEMS §7 T5 bow W at the WEAPON req_level 36 = round(0.055*36^2 + 2.05*36 + 6)
       affixes:
-        - { stat: finesse, value: 8 }  # u(29)=8 pe; cap(29)=11; 8<=11 OK
+        - { stat: finesse, value: 9 }  # u(36)=9 pe; cap(36)=13; 9<=13 OK
     enhance_max: 9
     price:
       buy: 2625
@@ -242,12 +258,12 @@ items:
     weapon_type: bow
     line_hint: keeneye
     tier: 6
-    req_level: 36
+    req_level: 42
     rarity: uncommon
     stats:
-      base: { power: 151 }          # ITEMS §7 T6 bow W
+      base: { power: 189 }          # ITEMS §7 T6 bow W at the WEAPON req_level 42 = round(0.055*42^2 + 2.05*42 + 6)
       affixes:
-        - { stat: finesse, value: 9 }  # u(36)=9 pe; cap(36)=13; 9<=13 OK
+        - { stat: finesse, value: 11 }  # u(42)=11 pe; cap(42)=15; 11<=15 OK
     enhance_max: 9
     price:
       buy: 4500
@@ -261,12 +277,12 @@ items:
     weapon_type: staff
     line_hint: weaver
     tier: 1
-    req_level: 1
+    req_level: 8
     rarity: uncommon
     stats:
-      base: { spellpower: 9 }      # ITEMS §7 T1 staff W (round(1.10*8))
+      base: { spellpower: 29 }          # ITEMS §7 T1 staff W at the WEAPON req_level 8 = round(0.055*8^2 + 2.05*8 + 6), x1.10 staff
       affixes:
-        - { stat: focus, value: 2 }  # u(1)=2 pe; cap(1)=3; 2<=3 OK
+        - { stat: focus, value: 3 }  # u(8)=3 pe; cap(8)=4; 3<=4 OK
     enhance_max: 9
     price:
       buy: 75
@@ -280,12 +296,12 @@ items:
     weapon_type: staff
     line_hint: weaver
     tier: 2
-    req_level: 8
+    req_level: 15
     rarity: uncommon
     stats:
-      base: { spellpower: 29 }     # ITEMS §7 T2 staff W (round(1.10*26))
+      base: { spellpower: 54 }          # ITEMS §7 T2 staff W at the WEAPON req_level 15 = round(0.055*15^2 + 2.05*15 + 6), x1.10 staff
       affixes:
-        - { stat: focus, value: 3 }  # u(8)=3 pe; cap(8)=4; 3<=4 OK
+        - { stat: focus, value: 5 }  # u(15)=5 pe; cap(15)=7; 5<=7 OK
     enhance_max: 9
     price:
       buy: 300
@@ -299,12 +315,12 @@ items:
     weapon_type: staff
     line_hint: weaver
     tier: 3
-    req_level: 15
+    req_level: 22
     rarity: uncommon
     stats:
-      base: { spellpower: 54 }     # ITEMS §7 T3 staff W (round(1.10*49))
+      base: { spellpower: 86 }          # ITEMS §7 T3 staff W at the WEAPON req_level 22 = round(0.055*22^2 + 2.05*22 + 6), x1.10 staff
       affixes:
-        - { stat: focus, value: 5 }  # u(15)=5 pe; cap(15)=7; 5<=7 OK
+        - { stat: focus, value: 6 }  # u(22)=6 pe; cap(22)=8; 6<=8 OK
     enhance_max: 9
     price:
       buy: 750
@@ -318,12 +334,12 @@ items:
     weapon_type: staff
     line_hint: weaver
     tier: 4
-    req_level: 22
+    req_level: 29
     rarity: uncommon
     stats:
-      base: { spellpower: 86 }     # ITEMS §7 T4 staff W (round(1.10*78))
+      base: { spellpower: 123 }          # ITEMS §7 T4 staff W at the WEAPON req_level 29 = round(0.055*29^2 + 2.05*29 + 6), x1.10 staff
       affixes:
-        - { stat: focus, value: 6 }  # u(22)=6 pe; cap(22)=8; 6<=8 OK
+        - { stat: focus, value: 8 }  # u(29)=8 pe; cap(29)=11; 8<=11 OK
     enhance_max: 9
     price:
       buy: 1500
@@ -337,12 +353,12 @@ items:
     weapon_type: staff
     line_hint: weaver
     tier: 5
-    req_level: 29
+    req_level: 36
     rarity: uncommon
     stats:
-      base: { spellpower: 123 }    # ITEMS §7 T5 staff W (round(1.10*112))
+      base: { spellpower: 166 }          # ITEMS §7 T5 staff W at the WEAPON req_level 36 = round(0.055*36^2 + 2.05*36 + 6), x1.10 staff
       affixes:
-        - { stat: focus, value: 8 }  # u(29)=8 pe; cap(29)=11; 8<=11 OK
+        - { stat: focus, value: 9 }  # u(36)=9 pe; cap(36)=13; 9<=13 OK
     enhance_max: 9
     price:
       buy: 2625
@@ -356,12 +372,12 @@ items:
     weapon_type: staff
     line_hint: weaver
     tier: 6
-    req_level: 36
+    req_level: 42
     rarity: uncommon
     stats:
-      base: { spellpower: 166 }    # ITEMS §7 T6 staff W (round(1.10*151))
+      base: { spellpower: 208 }          # ITEMS §7 T6 staff W at the WEAPON req_level 42 = round(0.055*42^2 + 2.05*42 + 6), x1.10 staff
       affixes:
-        - { stat: focus, value: 9 }  # u(36)=9 pe; cap(36)=13; 9<=13 OK
+        - { stat: focus, value: 11 }  # u(42)=11 pe; cap(42)=15; 11<=15 OK
     enhance_max: 9
     price:
       buy: 4500
@@ -375,12 +391,12 @@ items:
     weapon_type: dirk
     line_hint: flicker
     tier: 1
-    req_level: 1
+    req_level: 8
     rarity: uncommon
     stats:
-      base: { power: 8 }          # ITEMS §7 T1 dirk W
+      base: { power: 26 }          # ITEMS §7 T1 dirk W at the WEAPON req_level 8 = round(0.055*8^2 + 2.05*8 + 6)
       affixes:
-        - { stat: fortune, value: 2 }  # u(1)=2 pe; cap(1)=3; 2<=3 OK
+        - { stat: fortune, value: 3 }  # u(8)=3 pe; cap(8)=4; 3<=4 OK
     enhance_max: 9
     price:
       buy: 75
@@ -394,12 +410,12 @@ items:
     weapon_type: dirk
     line_hint: flicker
     tier: 2
-    req_level: 8
+    req_level: 15
     rarity: uncommon
     stats:
-      base: { power: 26 }          # ITEMS §7 T2 dirk W
+      base: { power: 49 }          # ITEMS §7 T2 dirk W at the WEAPON req_level 15 = round(0.055*15^2 + 2.05*15 + 6)
       affixes:
-        - { stat: fortune, value: 3 }  # u(8)=3 pe; cap(8)=4; 3<=4 OK
+        - { stat: fortune, value: 5 }  # u(15)=5 pe; cap(15)=7; 5<=7 OK
     enhance_max: 9
     price:
       buy: 300
@@ -413,12 +429,12 @@ items:
     weapon_type: dirk
     line_hint: flicker
     tier: 3
-    req_level: 15
+    req_level: 22
     rarity: uncommon
     stats:
-      base: { power: 49 }          # ITEMS §7 T3 dirk W
+      base: { power: 78 }          # ITEMS §7 T3 dirk W at the WEAPON req_level 22 = round(0.055*22^2 + 2.05*22 + 6)
       affixes:
-        - { stat: fortune, value: 5 }  # u(15)=5 pe; cap(15)=7; 5<=7 OK
+        - { stat: fortune, value: 6 }  # u(22)=6 pe; cap(22)=8; 6<=8 OK
     enhance_max: 9
     price:
       buy: 750
@@ -432,12 +448,12 @@ items:
     weapon_type: dirk
     line_hint: flicker
     tier: 4
-    req_level: 22
+    req_level: 29
     rarity: uncommon
     stats:
-      base: { power: 78 }          # ITEMS §7 T4 dirk W
+      base: { power: 112 }          # ITEMS §7 T4 dirk W at the WEAPON req_level 29 = round(0.055*29^2 + 2.05*29 + 6)
       affixes:
-        - { stat: fortune, value: 6 }  # u(22)=6 pe; cap(22)=8; 6<=8 OK
+        - { stat: fortune, value: 8 }  # u(29)=8 pe; cap(29)=11; 8<=11 OK
     enhance_max: 9
     price:
       buy: 1500
@@ -451,12 +467,12 @@ items:
     weapon_type: dirk
     line_hint: flicker
     tier: 5
-    req_level: 29
+    req_level: 36
     rarity: uncommon
     stats:
-      base: { power: 112 }          # ITEMS §7 T5 dirk W
+      base: { power: 151 }          # ITEMS §7 T5 dirk W at the WEAPON req_level 36 = round(0.055*36^2 + 2.05*36 + 6)
       affixes:
-        - { stat: fortune, value: 8 }  # u(29)=8 pe; cap(29)=11; 8<=11 OK
+        - { stat: fortune, value: 9 }  # u(36)=9 pe; cap(36)=13; 9<=13 OK
     enhance_max: 9
     price:
       buy: 2625
@@ -470,12 +486,12 @@ items:
     weapon_type: dirk
     line_hint: flicker
     tier: 6
-    req_level: 36
+    req_level: 42
     rarity: uncommon
     stats:
-      base: { power: 151 }          # ITEMS §7 T6 dirk W
+      base: { power: 189 }          # ITEMS §7 T6 dirk W at the WEAPON req_level 42 = round(0.055*42^2 + 2.05*42 + 6)
       affixes:
-        - { stat: fortune, value: 9 }  # u(36)=9 pe; cap(36)=13; 9<=13 OK
+        - { stat: fortune, value: 11 }  # u(42)=11 pe; cap(42)=15; 11<=15 OK
     enhance_max: 9
     price:
       buy: 4500

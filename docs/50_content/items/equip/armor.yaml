@@ -966,6 +966,7 @@ items:
     name: Kilnward Buckler
     category: equip
     slot: shield
+    shield_class: buckler       # ITEMS §2.3 — the all-lines class; `tower` (bulwark-only) is 0473-0484, unauthored
     tier: 1
     req_level: 1
     rarity: uncommon
@@ -980,6 +981,7 @@ items:
     name: Harborwind Targe
     category: equip
     slot: shield
+    shield_class: buckler       # ITEMS §2.3 — the all-lines class; `tower` (bulwark-only) is 0473-0484, unauthored
     tier: 2
     req_level: 8
     rarity: uncommon
@@ -994,6 +996,7 @@ items:
     name: Mossmere Roundshield
     category: equip
     slot: shield
+    shield_class: buckler       # ITEMS §2.3 — the all-lines class; `tower` (bulwark-only) is 0473-0484, unauthored
     tier: 3
     req_level: 15
     rarity: uncommon
@@ -1008,6 +1011,7 @@ items:
     name: Brinewatch Kiteshield
     category: equip
     slot: shield
+    shield_class: buckler       # ITEMS §2.3 — the all-lines class; `tower` (bulwark-only) is 0473-0484, unauthored
     tier: 4
     req_level: 22
     rarity: uncommon
@@ -1022,6 +1026,7 @@ items:
     name: Cinderreach Bulwark
     category: equip
     slot: shield
+    shield_class: buckler       # ITEMS §2.3 — the all-lines class; `tower` (bulwark-only) is 0473-0484, unauthored
     tier: 5
     req_level: 29
     rarity: uncommon
@@ -1036,6 +1041,7 @@ items:
     name: Ironspring Towershield
     category: equip
     slot: shield
+    shield_class: buckler       # ITEMS §2.3 — the all-lines class; `tower` (bulwark-only) is 0473-0484, unauthored
     tier: 6
     req_level: 36
     rarity: uncommon
@@ -1050,6 +1056,7 @@ items:
     name: Rimeguard Buckler
     category: equip
     slot: shield
+    shield_class: buckler       # ITEMS §2.3 — the all-lines class; `tower` (bulwark-only) is 0473-0484, unauthored
     tier: 7
     req_level: 43
     rarity: uncommon
@@ -1064,6 +1071,7 @@ items:
     name: Frostcrown Targe
     category: equip
     slot: shield
+    shield_class: buckler       # ITEMS §2.3 — the all-lines class; `tower` (bulwark-only) is 0473-0484, unauthored
     tier: 8
     req_level: 50
     rarity: uncommon
@@ -1078,6 +1086,7 @@ items:
     name: Runeglass Aegis
     category: equip
     slot: shield
+    shield_class: buckler       # ITEMS §2.3 — the all-lines class; `tower` (bulwark-only) is 0473-0484, unauthored
     tier: 9
     req_level: 57
     rarity: uncommon
@@ -1092,6 +1101,7 @@ items:
     name: Skyshard Kiteshield
     category: equip
     slot: shield
+    shield_class: buckler       # ITEMS §2.3 — the all-lines class; `tower` (bulwark-only) is 0473-0484, unauthored
     tier: 10
     req_level: 64
     rarity: uncommon
@@ -1106,6 +1116,7 @@ items:
     name: Voidshroud Wardshield
     category: equip
     slot: shield
+    shield_class: buckler       # ITEMS §2.3 — the all-lines class; `tower` (bulwark-only) is 0473-0484, unauthored
     tier: 11
     req_level: 71
     rarity: uncommon
@@ -1120,6 +1131,7 @@ items:
     name: Tidesunder Bulwark
     category: equip
     slot: shield
+    shield_class: buckler       # ITEMS §2.3 — the all-lines class; `tower` (bulwark-only) is 0473-0484, unauthored
     tier: 12
     req_level: 78
     rarity: uncommon
