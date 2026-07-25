@@ -262,13 +262,20 @@ def demo():
     def rgba(hexstr, a=255):
         return (int(hexstr[1:3], 16), int(hexstr[3:5], 16), int(hexstr[5:7], 16), a)
 
+    # The blob is sized as a FRACTION of the frame, never in literal pixels: it has to land inside
+    # check 5's middle third at whatever sizing.size_classes currently says, and ART_BIBLE.yaml
+    # rescaled those once already (AB-005). Hardcoded coordinates made this selftest fail on the
+    # amendment rather than on a real defect.
+    bx0, bx1 = fw * 2 // 5, fw * 3 // 5
+    by0 = fh // 4
+
     def sheet(n=2, colors=None, ground=True, corner=None, alpha=255):
         colors = colors or [ink] + ember[:3]
         rows = [[(0, 0, 0, 0)] * (fw * n) for _ in range(fh)]
         for i in range(n):
             ox = i * fw
-            for y in range(8, fh):                      # a blob standing on the bottom edge
-                for x in range(12, 20):
+            for y in range(by0, fh):                    # a blob standing on the bottom edge
+                for x in range(bx0, bx1 + 1):
                     if not ground and y >= fh - 1:
                         continue
                     rows[y][ox + x] = rgba(colors[(x + y) % len(colors)], alpha)
@@ -284,7 +291,7 @@ def demo():
             fh_.write(png)
         return check_sheet(tmp, "small", bible=bible, **kw)
 
-    ok = run(sheet(), state="idle", frames=2, anchor=(16, 20))
+    ok = run(sheet(), state="idle", frames=2, anchor=(fw // 2, fh * 5 // 8))
     assert ok == [], ok
 
     bad = [
