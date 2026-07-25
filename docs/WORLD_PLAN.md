@@ -209,16 +209,28 @@ file (edge table) + 15_maps_system/MAP_CONNECTIONS.md §9 (gating).
 | `keeneye` | Tidewatch Port (`map_071`) | Warden Saela of the harborwatch |
 | `weaver` | Mossmere (`map_043`, Verdant) | Elder Yewna, root-and-rune weaver |
 | `flicker` | Millbrook Central (`map_018`, undervault quarter) | "Whisper" Vex |
+| `ironfist` | Rosen Harbor (`map_017`, dockside) | Old Marta, a cargo-hauler who never owned a weapon (`npc_121`) |
 
 Novices take the ferry at ~Lv 8 and make an **advancement pilgrimage** to their line's town
-(one free coach ride from Rosen Harbor; Cindershelf is deliberately the boldest trip). The
-Lv 40 **2nd advancement** is issued by the same instructor and routes through a trial in
+(one free coach ride from Rosen Harbor; Cindershelf is deliberately the boldest trip).
+
+**`ironfist` is the deliberate exception**: its instructor stands in **Rosen Harbor**, the ferry
+arrival town and the pilgrimage's own starting point, so that line's "pilgrimage" is the sea
+crossing itself and costs no coach ride. Rosen Harbor was the one ring town without an instructor,
+and a working cargo dock is where a line that fights with its hands would actually be taught. The
+free-ride exception in §Harthmoor Coachworks is unchanged — an ironfist novice simply has no reason
+to spend it, and may still bank it for any other town.
+
+The Lv 40 **2nd advancement** is issued by the same instructor and routes through a trial in
 the Clockwork Ruins: each line keeps its own **trial ground** there (zone
 `<line>_trial_ground` — quest-line anatomy 10_systems/JOBS.md §1.1) — `bulwark` map_186
 (The Last Archive) · `keeneye` map_190 (Flywheel Hall) · `weaver` map_177 (East Gate) ·
-`flicker` map_180 (Brassvein Terraces). 3rd-advancement geography (the far-isle pilgrimage,
+`flicker` map_180 (Brassvein Terraces) · `ironfist` map_194 (Cogwork Muster — a gearworks
+parade floor, fittingly the one chamber built for bodies rather than machines).
+3rd-advancement geography (the far-isle pilgrimage,
 JOBS §1.1) is reserved for the future arc — no map IDs assigned. Rules owned by
-10_systems/JOBS.md; instructor NPCs are authored in the content pass inside each region's NPC block.
+10_systems/JOBS.md; instructor NPCs are authored in the content pass inside each region's NPC block,
+except `ironfist`'s, whose `npc_121` is an ID_REGISTRY range extension past the minted region blocks.
 A novice guide lives in Emberfoot Village's elder's hall.
 
 ## Map order & monster gradient law

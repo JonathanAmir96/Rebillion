@@ -93,26 +93,65 @@ Cleanse tags (promoted at B gate): `burn_type` · `poison_type` · `chill_type` 
 Fourteen slot tokens across thirteen worn positions — an `overall` fills the `body` **and** `legs`
 positions at once (rule: 10_systems/ITEMS.md §2.1).
 
-## Weapon types (owner: 10_systems/ITEMS.md; one per job line)
-`blade` (might) · `bow` (finesse) · `staff` (focus) · `dirk` (fortune)
+## Weapon types (owner: 10_systems/ITEMS.md; one to three per job line)
+`blade` (might) · `spear` (might) · `bow` (finesse) · `crossbow` (finesse) · `armbow` (finesse) ·
+`staff` (focus) · `wand` (focus) · `dirk` (fortune) · `claw` (fortune) · `knuckle` (might)
+
+**Ten** types across five lines, hard-locked to their line (10_systems/ITEMS.md §3.1 — no
+advancement or purchase ever grants another line's type) but **line-wide, never spec-locked**
+(10_systems/JOBS.md §1.2). Routing is per **line**, so all of a line's types read the same primary
+and feed the same rating. `knuckle` is the `ironfist` line's hand-wrap — worn in the existing
+`weapon` slot, so an unarmed line adds no slot and no budget. No line weapon is equippable below
+**Lv 8**, the 1st advancement (ITEMS §4/§7).
+
+**Hands** (owner: 10_systems/ITEMS.md §2.4)
+`one_handed` — `blade` · `armbow` · `wand` · `two_handed` — `spear` · `bow` · `crossbow` · `staff` ·
+`dirk` (paired) · `claw` (paired) · `knuckle` (paired)
+
+Only a one-handed weapon leaves the `shield` slot equippable. Every line except `ironfist` owns one
+of each, so "shield or reach" is a choice inside every line.
+
+## Shield classes (owner: 10_systems/ITEMS.md §2.3)
+`buckler` (all lines) · `tower` (`bulwark` only)
+
+The `shield` slot's two families — the tree's only class-locked worn piece. Both share one slot
+weight and one affix budget; they differ in access and in the `armor`/`warding` split of their base.
 
 ## Size classes (locked by 40_assets/ART_BIBLE.yaml `sizing.size_classes`)
 `tiny` · `small` · `medium` · `large` · `boss`
 
 ## Job lines (owner: 10_systems/JOBS.md; branching 2nd jobs)
 
-| Stat | Line token | 1st job (Lv 8) | 2nd-job specializations (Lv 40, choose one) | 3rd tier (future arc) |
-|---|---|---|---|---|
-| `might` | `bulwark` | Bulwark | Ironbrand (`ironbrand`) · Stoneguard (`stoneguard`) · Warcaller (`warcaller`) | Aegis |
-| `finesse` | `keeneye` | Keeneye | Pathstalker (`pathstalker`) · Sureshot (`sureshot`) | Skypiercer |
-| `focus` | `weaver` | Weaver | Runeweaver (`runeweaver`) · Cindercall (`cindercall`) · Frostbind (`frostbind`) | Highweaver |
-| `fortune` | `flicker` | Flicker | Duskstep (`duskstep`) · Wildcard (`wildcard`) | Nightdancer |
+| Stat | Line token | 1st job (Lv 8) | 2nd-job specializations (Lv 40, choose one) |
+|---|---|---|---|
+| `might` | `bulwark` | Bulwark | Ironbrand (`ironbrand`) · Stoneguard (`stoneguard`) · Warcaller (`warcaller`) |
+| `finesse` | `keeneye` | Keeneye | Pathstalker (`pathstalker`) · Sureshot (`sureshot`) · Siegeshot (`siegeshot`) |
+| `focus` | `weaver` | Weaver | Runeweaver (`runeweaver`) · Cindercall (`cindercall`) · Frostbind (`frostbind`) · Gravecall (`gravecall`) |
+| `fortune` | `flicker` | Flicker | Duskstep (`duskstep`) · Wildcard (`wildcard`) |
+| `might` | `ironfist` | Ironfist | Stormpalm (`stormpalm`) · Anvilhold (`anvilhold`) |
 
-`novice` is the shared pre-advancement class (Lv 1–7). The 2nd advancement (Lv 40) is a
-permanent choice of one specialization within the line (rules: 10_systems/JOBS.md). Skill
-IDs: `skill_<line>_NNN` plus `skill_novice_NNN`. 3rd-tier jobs are named-and-reserved only —
-this run authors two arcs to Lv 80 (Voidshore elites overshoot to 82); the game cap is 300
-(initial design; see SCOPE.md).
+Five lines over four primaries — `ironfist` shares `might` with `bulwark`, which repeals the
+earlier one-line-per-primary invariant (SCOPE.md). `novice` is the shared pre-advancement class
+(Lv 1–7). The 2nd advancement (Lv 40) is a default-permanent choice of one specialization within
+the line, re-choosable under 10_systems/JOBS.md §1.2. Skill IDs: `skill_<line>_NNN` plus
+`skill_novice_NNN`.
+
+### 3rd-tier jobs (owner: 10_systems/JOBS.md §0; **per spec**, named-and-reserved, rosters unauthored)
+
+One capstone per specialization — **14** total. The 3rd advancement is a rename-and-deepen of the
+spec already held, not a third branch point.
+
+| Line | Capstone tokens, by spec slot #1 → #4 |
+|---|---|
+| `bulwark` | Vanguard (`vanguard`) · Aegis (`aegis`) · Warmarshal (`warmarshal`) |
+| `keeneye` | Wildwarden (`wildwarden`) · Skypiercer (`skypiercer`) · Shieldbreaker (`shieldbreaker`) |
+| `weaver` | Highweaver (`highweaver`) · Pyrelord (`pyrelord`) · Rimebinder (`rimebinder`) · Voidcaller (`voidcaller`) |
+| `flicker` | Nightdancer (`nightdancer`) · Fatespinner (`fatespinner`) |
+| `ironfist` | Worldbreaker (`worldbreaker`) · Mountainhold (`mountainhold`) |
+
+Aegis / Skypiercer / Highweaver / Nightdancer were promoted earlier as per-*line* names and are
+re-bound here to one spec each — no promoted token changed spelling. This run authors two arcs to
+Lv 80 (Voidshore elites overshoot to 82); the game cap is 300 (initial design; see SCOPE.md).
 
 ## Guild crest shapes (owner: 40_assets/UI_ART_SPEC.md; data rules in social/GUILD.md)
 `heater` · `round` · `banner` · `diamond` · `crest_ornate`
