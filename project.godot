@@ -26,10 +26,85 @@ Rng="*res://autoload/rng.gd"
 
 [display]
 
+; The render base is 640x360 — `40_assets/ART_BIBLE.yaml` `resolution_policy.render_base`
+; (amendment AB-004), which `10_systems/DISPLAY.md` §2's arithmetic depends on: "1080p -> 3x =
+; 1920x1080 exact; 1440p -> 4x = 2560x1440 exact; 4K -> 6x". Without it Godot defaults to
+; 1152x648 and the integer scaler below scales from the wrong base — 1x with a 384 px letterbox
+; at 1080p — so every sprite renders at the wrong density and pixel snapping snaps to the wrong
+; grid.
+window/size/viewport_width=640
+window/size/viewport_height=360
+
+; DISPLAY.md §1: "launches fullscreen (owner directive): borderless fullscreen at the desktop
+; resolution — never exclusive-mode with a display-mode switch, so alt-tab is instant and
+; multi-monitor setups are undisturbed." Godot 4's mode 3 is borderless fullscreen; mode 4 is the
+; exclusive variant the doc rules out.
+window/size/mode=3
+
 ; ENGINEERING_STANDARDS "Pixel rendering": integer window scaling.
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
 window/stretch/scale_mode="integer"
+
+[physics]
+
+; MAP_TRAVERSAL.md §1's jump arc is integrated discretely, so the launch velocity that actually
+; reaches the 3.5-tile apex depends on the tick rate (the semi-implicit Euler half-step is
+; `g*dt/2`). Leaving this implicit would let a tick-rate change silently move the apex.
+; `systems/traversal.gd` derives `v0` from this value; they must be changed together.
+common/physics_ticks_per_second=60
+
+[input]
+
+; 10_systems/CONTROLS.md §1's default keyboard map. Only the actions M1 actually uses are wired —
+; an action defined for a milestone that does not exist yet is dead flexibility. Note §1's
+; context rule: drop-through is `Down`/`S` held + `Space`, and climb is `W`/`S` near a climbable,
+; so the same four move actions serve both and context disambiguates them; no separate binds.
+; `Alt+Enter` fullscreen toggle (DISPLAY.md §3) is deliberately absent: its other half is the
+; HUD system menu, which is not this milestone.
+move_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194319,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+move_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":68,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194321,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+move_up={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":87,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194320,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+move_down={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":83,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194322,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+jump={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+
+[importer_defaults]
+
+; ENGINEERING_STANDARDS "Pixel rendering" (match 40_assets/SPRITESHEET_SPEC.md): Mipmaps OFF,
+; Fix Alpha Border ON. "Filter OFF" is the project-wide `default_texture_filter=0` below —
+; Godot 4 moved per-texture filtering to the CanvasItem/project level, so there is no per-import
+; filter flag to set. `detect_3d/compress_to=0` stops Godot silently re-importing a 2D texture
+; with VRAM compression the first time it is seen by a 3D node, which destroys pixel art.
+texture={
+"compress/mode": 0,
+"detect_3d/compress_to": 0,
+"mipmaps/generate": false,
+"process/fix_alpha_border": true
+}
 
 [layer_names]
 
