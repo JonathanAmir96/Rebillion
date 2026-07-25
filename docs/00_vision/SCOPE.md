@@ -80,7 +80,7 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
   ladder one rung above armor's in arc 1 (ITEMS.md §7). Below Lv 8 a `novice` has only the granted
   starter weapon.
 - Every restricted piece names its owning line in its **tooltip**, bold when the viewer can equip it
-  (ITEMS.md §3.2; construction UI_ART_SPEC.md UA-004).
+  (ITEMS.md §3.2; construction UI_ART_SPEC.md UA-006).
 - Armor is class-agnostic with stat leans, **except the `shield` slot** (owner directive): it carries
   two classes — `buckler` (all lines) and `tower` (`bulwark` only) — the tree's one class-locked
   worn piece. Both share one slot weight and one affix budget, so it is a sidegrade, not extra power

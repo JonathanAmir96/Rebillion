@@ -117,6 +117,12 @@ just works.
   `exp` fraction mirroring the bottom-edge strip (`10_systems/HUD.md` §3).
 - An equipped item's tooltip includes its enhancement `+n` state (`10_systems/ENHANCEMENT.md`);
   the enhancement *process* happens at its own NPC flow, not in this window.
+- Tooltips on **class-restricted** pieces (all ten weapon types, plus the `tower` shield class) carry
+  a **usable-by row** naming the owning job line, **bold** when this character can equip it and flat
+  when it cannot — rule and copy `10_systems/ITEMS.md` §3.2, construction
+  `40_assets/UI_ART_SPEC.md` (UA-006). It applies in **every** window that raises an item tooltip —
+  this one, the inventory grid (§2), vendor and market lists, and drop/loot popups — so the answer to
+  "can I use this?" never depends on where the item is being looked at.
 
 ## 4. Party panel (`P`, shared window with the party finder)
 
