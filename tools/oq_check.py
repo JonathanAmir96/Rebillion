@@ -20,7 +20,13 @@ open while the guard reports clean:
 * a **closed** bullet that defers the question to a file that does not exist — the word
   "Resolved" in front of a dangling path is a deferral wearing a ruling's clothes.
 
+`--prose-flags` reports the third way: a flag written into a doc **body**, where no
+section-scoped guard can see it. Same debt, no gate. Reported on request rather than
+wired into the default run, because the standing hit list has to be triaged before
+failing on it means anything.
+
 Run: python3 tools/oq_check.py     (exit 0 = clean, 1 = open questions found)
+     python3 tools/oq_check.py --prose-flags
      python3 tools/oq_check.py --selftest
 """
 
@@ -45,6 +51,12 @@ BULLET = re.compile(r"^[ \t]*[-*] .*(?:\n(?![ \t]*[-*] |#).*)*", re.M)
 # A backticked path citation. Requires a real stem before the extension, so a bare `.tres`
 # is not read as a file.
 CITED = re.compile(r"`([\w.-]+(?:/[\w.-]+)*\.(?:md|ya?ml|json|py|gd|tscn|tres))`")
+
+# The markers the tree already uses to flag an unresolved item in prose. Short and literal
+# on purpose: anything trying to detect uncertainty semantically drowns in false positives
+# across 236k words. \s+ between words because a flag routinely wraps across a line break.
+FLAG = re.compile(r"\bflagged\b|\bunowned\b|\(\*{0,2}Open\s+Questions\*{0,2}\)"
+                  r"|\bnot\s+yet\s+fixed\b|\bTBD\b", re.I)
 
 
 def drop_gitignored(root, paths):
@@ -125,6 +137,26 @@ def open_questions(root=REPO):
     return out, len(owned) + len(extra)
 
 
+def prose_flags(root=REPO):
+    """Return [(relative path, line no, line)] for flag markers outside an OQ section."""
+    out = []
+    owned, extra = scan_files(root)
+    for path in owned + extra:
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        skip = [m.span(1) for m in SECTION.finditer(text)]
+        lines, seen = text.split("\n"), set()
+        for m in FLAG.finditer(text):
+            if any(s <= m.start() < e for s, e in skip):
+                continue
+            # one entry per line: a line carrying two markers is still one place to fix
+            n = text.count("\n", 0, m.start()) + 1
+            if n not in seen:
+                seen.add(n)
+                out.append((os.path.relpath(path, root), n, lines[n - 1].strip()))
+    return out
+
+
 FIXTURE = {
     # a live question nested under a closed parent: the H2 bypass
     "docs/nested.md": """# N
@@ -148,6 +180,15 @@ text
 ## Open Questions
 - **Resolved — owned by a new `70_integrations/NOPE.md`.**
 - **Resolved — see `docs/nested.md`.**
+""",
+    # a flag in the body, wrapped across a line break, vs. the same word inside a section
+    "docs/prose.md": """# P
+## Open Questions
+- **Resolved — the APM gap was flagged, and is now owned.**
+
+## Routing
+Proceeds may route through MAIL (flagged,
+unresolved).
 """,
 }
 
@@ -179,6 +220,12 @@ def selftest():
         assert not any("nested.md`" in h for h in hits), hits
         assert len(found) == 4, hits
 
+        # the body flag is caught across its line break; the same word inside the
+        # section is not, and neither is the `## Open Questions` heading itself
+        assert prose_flags(root) == [
+            ("docs/prose.md", 6, "Proceeds may route through MAIL (flagged,")
+        ], prose_flags(root)
+
     # H1: the default root is the repo, not the cwd — a run from anywhere scans the tree
     assert open_questions()[1] > 100
     print("oq_check selftest ok")
@@ -188,6 +235,14 @@ def selftest():
 def main(argv):
     if "--selftest" in argv:
         return selftest()
+    if "--prose-flags" in argv:
+        # Reported, not gated: this list is a backlog to triage, not a build to break.
+        flags = prose_flags()
+        for path, line, text in flags:
+            print("  %s:%d: %s" % (path, line, text[:130]))
+        print("\n%d flag marker(s) outside an Open Questions section, in %d doc(s)."
+              % (len(flags), len({f[0] for f in flags})))
+        return 1 if flags else 0
     found, count = open_questions()
     if not found:
         print("scanned %d docs: no open questions" % count)
