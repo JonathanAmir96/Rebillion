@@ -64,12 +64,14 @@ integrity, schema conformance, ID uniqueness, world-graph) and blocks merges in 
 code; a schema change updates Resource class + validator + content + doc together, or files an
 Open Question; never edit ART_BIBLE (Agent-3 only) or read-only docs (copy locally).
 
-**Amendments:** ES-001 (2026-07-24, owner-directed contradiction fix C-27c,
-`docs/wave_reports/DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md`): the survival-pool component is
-named `Life` (was `Health`), per prime directive 6's stat-names-from-GLOSSARY rule and the `life`
-token. · ES-002 (2026-07-24, owner-directed md audit): added the closing `## Open Questions`
-section required of every doc (CLAUDE.md Law 4 / `docs/VALIDATION.md` §7) — structural
-conformance only, no standard changed.
+**Amendments:** ES-001 (2026-07-24, owner-directed contradiction fix C-27c): the survival-pool
+component is named `Life` (was `Health`), per prime directive 6's stat-names-from-GLOSSARY rule
+and the `life` token. · ES-002 (2026-07-24, owner-directed md audit): added the closing
+`## Open Questions` section required of every doc (CLAUDE.md Law 4 / `docs/VALIDATION.md` §7) —
+structural conformance only, no standard changed. · ES-003 (2026-07-25, owner directive "the
+wave reports should not be part of the repository"): dropped ES-001's citation of the
+now-removed per-wave report directory. Provenance for that fix is the commit history; the
+amendment's substance is unchanged and no standard was touched.
 
 **Definition of Done:** data-driven, typed, tested, validates, respects client/server boundary,
 uses only GLOSSARY tokens, no `push_error` on load, Open Questions resolved or logged.
