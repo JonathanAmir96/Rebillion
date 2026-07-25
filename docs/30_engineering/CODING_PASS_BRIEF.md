@@ -9,8 +9,8 @@ schema→Resource mapping. **What it does not own:** any rule in `ENGINEERING_ST
 change-controlled, owner Agent-3) and any entity shape in `20_schemas/` — both are cited, never
 copied (Law 2).
 
-**Why it exists.** The tree is ~245 k words of design across 114 docs with 1 100+ content files
-that validate clean, and exactly one engineering doc. `ENGINEERING_STANDARDS.md` is a good
+**Why it exists.** The tree is a few hundred thousand words of design across ~110 docs and ~1 200
+content files that validate clean, and exactly one engineering doc. `ENGINEERING_STANDARDS.md` is a good
 manifesto — data-driven, `CombatMath` pure and stateless, the collision-layer enum, the pixel
 settings — but a manifesto does not tell an implementer what to build on day one, or what "done"
 looks like at the end of week one. That is this doc.
@@ -60,9 +60,10 @@ wear the thing."
 `ENGINEERING_STANDARDS.md` fixes that `50_content/*.yaml` becomes `.tres` at build time and that
 runtime loads `.tres` only. The concrete step:
 
-1. **`tools/validate.py` runs first and gates.** It already implements `docs/VALIDATION.md` and is
-   currently clean (0 failures / 0 warnings across 1 162 content files). A failing validate must
-   fail the build — never import unvalidated content.
+1. **`tools/validate.py` runs first and gates.** It already implements `docs/VALIDATION.md` and
+   currently reports **0 failures**. Warnings are advisory and do not gate — run the tool for the
+   live numbers rather than trusting a figure written here. A failing validate must fail the
+   build — never import unvalidated content.
 2. **A Godot `@tool` script (`addons/` or `tools/`, editor-side, never shipped) converts** each
    YAML file to a `.tres` of the matching Resource class, preserving the content ID as the resource
    filename so `Database` can index by ID without parsing.
@@ -81,16 +82,20 @@ see YAML.
 Eight schemas, eight `Resource` subclasses. Fields, types, and required/optional status are
 **exactly** what the schema doc says; this table owns only the naming and nothing else.
 
+Counts are `ls | wc -l` on the content dir at the time of writing — they move whenever a content
+batch lands, so treat them as scale, not as a target. The only count that gates anything is M0's,
+and §5 computes that one.
+
 | Schema (`docs/20_schemas/`) | Resource class | Content dir (`docs/50_content/`) | Count |
 |---|---|---|---|
 | `monster.schema.md` | `MonsterData` | `monsters/` | 234 |
 | `map.schema.md` | `MapData` | `maps/` | 333 |
 | `item.schema.md` | `ItemData` | `items/` | 17 files |
-| `skill.schema.md` | `SkillData` | `skills/` | 98 |
+| `skill.schema.md` | `SkillData` | `skills/` | 133 |
 | `quest.schema.md` | `QuestData` | `quests/` | 120 |
 | `npc.schema.md` | `NpcData` | `npcs/` | 120 |
 | `drop_table.schema.md` | `DropTableData` | `drop_tables/` | 240 |
-| `job.schema.md` | `JobData` | (15 job resources) | 15 |
+| `job.schema.md` | `JobData` | (generated, not `50_content/`) | 20 |
 
 Rules: every class declares `class_name`; every field carries a `##` doc comment naming its owning
 schema section; content Resources are **immutable at runtime** (a live entity holds a reference plus
@@ -156,7 +161,7 @@ Do not start a milestone until the previous one's Definition of Done is literall
 
 | # | Milestone | Implements | Done when |
 |---|---|---|---|
-| **M0** | Project skeleton + data pipeline | §2, §3, `ENGINEERING_STANDARDS` structure | All 1 162 content files convert to `.tres`; `Database` loads them at boot; validator gates the build in CI; `push_error`-free boot. |
+| **M0** | Project skeleton + data pipeline | §2, §3, `ENGINEERING_STANDARDS` structure | **Every** `docs/50_content/**/*.yaml` converts to a `.tres`, checked as a count equality in CI — `find docs/50_content -name '*.yaml' \| wc -l` must equal the converter's emitted-resource count, and the build fails if they differ. No literal target here: a number written into this doc is a number that goes stale the next time a content batch lands, and a wrong target makes the check unable to tell a duplicated file from a stale doc. Then: `Database` loads them at boot; validator gates the build in CI; `push_error`-free boot. |
 | **M1** | One map, one player, movement | `15_maps_system/MAP_TRAVERSAL.md`, `MAP_LAYERS.md`, `CONTROLS.md`, `CAMERA.md`, `DISPLAY.md` | A hand-picked Emberfoot map loads from `MapData`; player runs at **8 tiles/s**, jumps the authored 5-tile gap and 3.5-tile apex, climbs a rope via the **one** first-class climb state; pixel-snapped camera, integer scale, borderless fullscreen. |
 | **M2** | One monster, real combat | `COMBAT_FORMULA.md` §1–§12, `40_assets/ANIMATION_TIMING.md`, `AI_BEHAVIOR.md` | `CombatMath` is pure, stateless, and **Godot-type-free in its signatures** (§0.1); its **language-neutral test vectors** are authored here, seeded from §13's stat-budget checksums, and pass; damage fires off the **animation hit-frame**, never a duplicate timer; hurtbox/hitbox on the canonical collision layers; i-frames per §12. |
 | **M3** | Pools, death, recovery | `STATS.md`, `COMBAT_FORMULA.md` §16, `DEATH_PENALTY.md` | `life`/`essence` from the STATS formulas; **§16 regen**: 0 %/s `life` and 2.5 %/s `essence` in combat, 6 %/s and 10 %/s out, combat flag clearing 5 s after last damage; death applies the graduated `exp` penalty with the no-de-level clamp and respawns at bind. |

@@ -51,8 +51,9 @@ Start here:
   `monster_ai_bestiary_mockup.html` (tier readouts, AI state machine, aggro/leash, telegraph
   floors, all 12 profiles), `core_mechanics_mockup.html` (traversal, elements, status row,
   i-frames), `monetization_mockup.html` (charter, Cogwork Capsule, cosmetic loadout,
-  billboards), `job_lines_mockup.html` (all 19 jobs — `novice`, the 4 lines, the 10 Lv-40
-  specializations and the 4 reserved 3rd-tier names — as tabbed, animated sprite cards).
+  billboards), `job_lines_mockup.html` (all 20 authored jobs — `novice`, the 5 lines and the
+  14 Lv-40 specializations — plus the 14 reserved per-spec 3rd-tier capstones, as tabbed,
+  animated sprite cards).
   The `gameplay_scene_mockup.html` field scene also gained a motion pass.
   UI_ART_SPEC's UA-003 amendment still enumerates only the original six — extending that
   enumeration is an owner-directed edit to a change-controlled file (CLAUDE.md Law 5), flagged
