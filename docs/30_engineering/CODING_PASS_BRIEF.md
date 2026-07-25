@@ -145,8 +145,52 @@ Loads once at boot; never mutated.
 ### 4.3 `GameState` — the save facade
 
 Owns the character record `10_systems/PERSISTENCE.md` §2 enumerates, and **is the only writer**.
-Tag every field `client` / `server` / `shared` at declaration per that doc, so the later server split
-is a mechanical move rather than an audit. Nothing else in the codebase touches save data directly.
+Nothing else in the codebase touches save data directly.
+
+**Tag every field `client` / `server` / `shared` at declaration.** That is the whole point of the
+facade: `10_systems/PERSISTENCE.md`'s tag taxonomy exists so the later server split is a mechanical
+move — delete the `server` fields, point them at the gateway — rather than an audit of every call
+site. A field declared without a tag is the bug.
+
+The field list below is a **name-and-authority contract, not a second copy of the schema.** Every
+shape — types, ranges, semantics — stays in the cited section, and the server-side column names are
+`70_integrations/DATABASE_PERSISTENCE.md` §3.1's, so a field named here is a field that already
+exists on both sides of the split. Do not invent a name from prose; if something is missing, it is
+missing from `PERSISTENCE.md` §2 and belongs there first.
+
+| Field | Tag | Shape owned by |
+|---|---|---|
+| `nickname`, appearance picks, roster slot | `server` | `70_integrations/ACCOUNTS_AUTH.md` §2/§5; `10_systems/ACCOUNT.md` |
+| `job_line`, `spec`, `spec_rechoice_available_at` | `server` | `10_systems/JOBS.md` §0/§1.2 |
+| `level`, `exp_total`, `exp_into_level` | `server` | `10_systems/LEVELING.md` §1 |
+| `rested_exp`, `last_logout_ts` | `server` | `10_systems/LEVELING.md` §4.1 — accrual is computed on login from the timestamp; the client never banks it |
+| `life_current`, `essence_current`, `in_combat`, `combat_last_hit_ts` | `server` | `10_systems/COMBAT_FORMULA.md` §16. `in_combat` **persists across logout** — it is what stops quit-to-escape, so a session-only flag is a live exploit |
+| Primary stats: the free-point allocation only | `server` | `10_systems/STATS.md` §7–§8. Derived stats are **never stored** — recompute from level + free points + worn gear on load |
+| Inventory (3 tabs + bank), tab-expansion state | `server` | `10_systems/INVENTORY.md` §1/§7 |
+| Equipment worn, per-slot | `server` | `10_systems/ITEMS.md` §2 — keyed by slot token, holding an **item instance**, never a bare item id (see below) |
+| Per-instance equip state: `enhance_level`, soft-pity counter, rolled `rarity`, rolled affixes | `server` | `10_systems/ENHANCEMENT.md` §3/§6; `10_systems/ITEMS.md` §5/§10; storage shape `70_integrations/DATABASE_PERSISTENCE.md` §3.1 |
+| `shards` wallet | `server` | `10_systems/ECONOMY.md`; `10_systems/INVENTORY.md` §3 |
+| Quest flags, step progress, completed set | `server` | `10_systems/QUESTS.md` §3 |
+| Skill ranks | `server` | `10_systems/SKILL_SYSTEM.md` §2/§3 — the point pool is derived, never stored |
+| Skill cooldown timers, active status effects | `server` | `10_systems/SKILL_SYSTEM.md` §5; `10_systems/STATUS_EFFECTS.md` §1 — snapshot on save, in-memory at runtime |
+| Bind point (`bind_map`, `bind_spawn`) | `server` | `10_systems/DEATH_PENALTY.md` §4 |
+| **Location**: `current_map`, `spawn_point`, `transit` | `server` | `10_systems/PERSISTENCE.md` §2.2 — and §2.2's login ladder **reads all three**, so all three must be written |
+| Charter state; capsule state | `server` | `10_systems/BATTLE_PASS.md` §7; `10_systems/GACHAPON.md` §7 — both excluded from `PERSISTENCE.md` §9's import |
+| Collection log; cosmetic ownership + loadout | `server` | `10_systems/COLLECTIONS.md` §8; `10_systems/COSMETICS.md` §7 |
+| Daily/weekly gate counters | `server` | `10_systems/PERSISTENCE.md` §2.1 |
+| `save_version` | `server` | `10_systems/PERSISTENCE.md` §8 — written from the **first** save, not retrofitted |
+| Position, velocity | `shared` | `10_systems/PERSISTENCE.md` §4 — client predicts, server reconciles. **Not persisted mid-run**: a restart resumes at the location fields above, never at the last pixel |
+| Keybind map; camera mode/state; UI preferences (window layout, toggles, tracked quest, damage-number visibility) | `client` | `10_systems/CONTROLS.md` §5; `10_systems/CAMERA.md` §9; `10_systems/HUD.md`. Account-level, not per-character — rebinding a key is not a character edit |
+
+Two consequences worth stating because they change code shape rather than field names:
+
+- **An equip in inventory is an instance reference.** Two copies of the same `item_equip_NNNN` may
+  differ in rarity, affixes and `enhance_level`, because a pool drop rolls them per instance
+  (`10_systems/DROPS.md` §5.5). A design that stores bare item ids cannot represent that and gets
+  found out at M4, not M6.
+- **Store inputs, never outputs.** Free points and worn gear are saved; derived stats are not. This
+  is the same rule that makes a client-recomputed derived stat untrusted server-side, and following
+  it at M6 is what makes the migration a move rather than a rewrite.
 
 ### 4.4 `SceneManager` — map transitions
 
@@ -167,7 +211,7 @@ Do not start a milestone until the previous one's Definition of Done is literall
 | **M3** | Pools, death, recovery | `STATS.md`, `COMBAT_FORMULA.md` §16, `DEATH_PENALTY.md` | `life`/`essence` from the STATS formulas; **§16 regen**: 0 %/s `life` and 2.5 %/s `essence` in combat, 6 %/s and 10 %/s out, combat flag clearing 5 s after last damage; death applies the graduated `exp` penalty with the no-de-level clamp and respawns at bind. |
 | **M4** | Kill → drop → equip | `DROPS.md`, `INVENTORY.md`, `ITEMS.md`, `ECONOMY.md` | Drop rolls run through the **one seeded RNG service**; drops obey ownership timers; the 3-tab inventory holds them; equipping recomputes derived stats. |
 | **M5** | Exp, levels, skills | `LEVELING.md`, `SKILL_SYSTEM.md`, `JOBS.md`, `COMBO_SYSTEM.md` | `exp_to_next` matches the ratified curve exactly (`exp_to_next(1) = 108`); kills pay §3 exp; level-up grants points; a first-job skill casts, costs `essence`, respects its own cooldown with **no GCD**; rested `exp` (§4.1) multiplies kill exp only. |
-| **M6** | Save / load | `PERSISTENCE.md` | Quit and relaunch restores level, exp, stats, inventory, equipment, position, quest flags, rested credit, and spec cooldown; `save_version` present from the first write (see §6). |
+| **M6** | Save / load | `PERSISTENCE.md` | Quit and relaunch restores **every `server`-tagged field in §4.3's list** — that table is the DoD, so "restores the character" is checkable rather than a phrase. Includes the two that are easy to miss and expensive to add later: `in_combat` (it is the anti-quit-to-escape rule) and the location trio (`PERSISTENCE.md` §2.2's login ladder reads all three). `save_version` present from the first write (see §6). |
 | **M7** | Second map + spawn + portals | `SPAWN.md`, `MAP_CONNECTIONS.md`, `MAP_INTERACTABLES.md` | Portal moves between two maps with correct arrival spawn; spawn density drives off `MapData` zones; off-screen-only respawn; monsters pooled, not instantiated in hot paths. |
 
 **Slice complete** = M0–M7 running as one loop on Emberfoot Isle. Only then go wide (all maps, all
