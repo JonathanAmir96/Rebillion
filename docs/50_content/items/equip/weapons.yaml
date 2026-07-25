@@ -25,13 +25,11 @@ references: [ITEMS, ECONOMY, ENHANCEMENT]
 #
 # Arc-1 block (this batch): item_equip_0001-0024, contiguous by line -- blade 0001-0006 / bow
 # 0007-0012 / staff 0013-0018 / dirk 0019-0024, each T1->T6 (req_level 1/8/15/22/29/36, ITEMS §4).
-# 0025-0040 stays reserved (intra-line growth). NB: ITEMS §4's own "ID-block layout" prose
-# describes arc-1 with gaps instead (blade 0001-0006, bow 0011-0016, staff 0021-0026, dirk
-# 0031-0036, with 0007-0010/0017-0020/... reserved between lines) -- this batch instead follows
-# the task brief's explicit contiguous layout, which matches the pattern this file already uses
-# for arc-2 above (lines packed together, reserved tail at the end, not interleaved). Both
-# layouts mint the same 24 IDs inside the same 0001-0040 ID_REGISTRY block; flagged here for
-# ITEMS.md §4 to reconcile its prose with the as-authored convention, not resolved in this file.
+# 0025-0040 stays reserved (intra-line growth) and is NOT where the new types go -- owner ruling:
+# ID_REGISTRY.md is the placement authority, and the six new types sit contiguously at 0401-0472
+# (see the STILL TO AUTHOR note above, which already targets that block). The old NB here flagged
+# ITEMS §4's competing "ID-block layout" prose for reconciliation; that prose is deleted rather
+# than corrected, so there is one layout again and nothing left to reconcile.
 #
 # All arc-1 rows: rarity uncommon (1 affix line, ITEMS §5), enhance_max 9 (ENHANCEMENT §2). Base
 # W (ITEMS §7 closed-form, tabulated exactly at these six req_levels) and affix +primary u(L)

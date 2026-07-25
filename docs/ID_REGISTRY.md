@@ -164,13 +164,22 @@ range where a summary doc claimed content that does not exist; the honest state 
 content batch with a fixed recipe (`50_content/items/equip/weapons.yaml`'s STILL-TO-AUTHOR header),
 not a design question — with one exception, below.
 
-**⚠️ `knuckle` and `armbow` placement is under owner ruling — do not author those two ladders.**
-`10_systems/ITEMS.md` §4 describes the same two ladders at two other blocks (`0025`–`0036` as arc-1
-halves, `0303`–`0314` as arc-2 halves) against this file's `0425`–`0436` / `0461`–`0472`. Nothing is
-minted in any of the three, so the conflict is still free to resolve — but under Law 3 whichever is
-authored **first** permanently forecloses the others, so the ruling must land before a row does. The
-other four new types and the `tower` ladder are unaffected and may be authored at any time. Once
-ruled, ITEMS §4 and this file are reconciled to the single ruled placement in one commit.
+**`knuckle` and `armbow` placement — ruled, and this file is the placement.** `10_systems/ITEMS.md`
+§4 used to describe the same two ladders at two other blocks (`0025`–`0036` as arc-1 halves,
+`0303`–`0314` as arc-2 halves) against this file's `0425`–`0436` / `0461`–`0472`. Nothing was minted
+in any of the three, so the conflict was still free to resolve — and under Law 3 whichever was
+authored first would have foreclosed the others permanently. **Owner ruling: this file wins**, on
+three grounds — it is the Law-3 authority, `50_content/items/equip/weapons.yaml`'s to-author header
+already targets `0401`+, and it is the only option that creates **zero permanent holes**. The
+alternatives would have stranded 24 (`0425`–`0436` + `0461`–`0472`) or 12 (`0425`–`0430` +
+`0461`–`0466`) IDs inside a block whose whole argument is contiguity. `10_systems/ITEMS.md` §4's
+restatement is deleted rather than corrected: a second copy of this table is what produced the
+conflict, so removing it is the fix, not editing it to agree.
+
+All six new types therefore keep one convention — a single contiguous T1→T12 run each, never
+arc-split — and the three pre-existing reserves (`0037`–`0040`, `0303`–`0340`, `0377`–`0400`) stay
+untouched and still reserved. All 84 remain **unauthored**; the ruling settles *where* they will go,
+not that they exist.
 
 Each new type is one contiguous T1→T12 run, so unlike the original four it is **not** arc-split.
 `req_level` follows ITEMS §7's **weapon** column (`8/15/22/29/36/42` then `43`…`78` — weapons start
