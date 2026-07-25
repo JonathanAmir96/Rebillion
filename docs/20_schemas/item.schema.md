@@ -91,7 +91,8 @@ Front-matter obeys `docs/VALIDATION.md` check 3.
 | Field | Type | Required | References | Notes |
 |---|---|---|---|---|
 | `items[].slot` | enum | yes | `10_systems/ITEMS.md` §2 (GLOSSARY Equipment slots) | One of the 14 tokens. `overall` fills the `body`+`legs` worn positions at once (ITEMS §2.1) — a data fact for the equip/inventory code, not a second row. `server`. |
-| `items[].weapon_type` | enum | `slot: weapon` only | `10_systems/ITEMS.md` §3 (GLOSSARY Weapon types) | `blade`\|`bow`\|`staff`\|`dirk`. Forbidden on non-weapon slots (Validation). `server`. |
+| `items[].weapon_type` | enum | `slot: weapon` only | `10_systems/ITEMS.md` §3 (GLOSSARY Weapon types) | `blade`\|`spear`\|`bow`\|`crossbow`\|`armbow`\|`staff`\|`wand`\|`dirk`\|`claw`\|`knuckle` — ten types. Forbidden on non-weapon slots (Validation). `server`. |
+| `items[].shield_class` | enum | `slot: shield` only | `10_systems/ITEMS.md` §2.3 (GLOSSARY Shield classes) | `buckler` (all lines) \| `tower` (`bulwark` only). Forbidden on non-shield slots (Validation). Together with `weapon_type` this is what the tooltip's **usable-by row** is derived from (ITEMS §3.2) — the row is never authored. `server`. |
 | `items[].line_hint` | enum | `slot: weapon` only | `10_systems/JOBS.md` / GLOSSARY Job lines | The job line this weapon equips (fixed 1:1 by `weapon_type`, `10_systems/ITEMS.md` §3). Redundant with `weapon_type` by design — authored explicitly so tooling/UI never re-derives the mapping (see Open Questions). Must equal the fixed mapping (Validation, hard). `server`/`client`. |
 | `items[].tier` | int 1–12 | yes | `10_systems/ITEMS.md` §4 | The `T1`–`T12` gear tier (T1–T6 arc 1, T7–T12 arc 2); keys the §7–§9 base-line lookup. Must correspond to `req_level` per the §4 table (Validation). `server`. |
 | `items[].stats` | map `{base, affixes}` | yes | `10_systems/ITEMS.md` §6–§10 | The base+affix stat-line budget (§6: "base lines + affix lines"). Sub-fields below. `server`. |
@@ -128,8 +129,9 @@ Every enum value comes from its owning registry; this schema points, never redef
 | `items[].category` | **This schema** (`10_systems/ITEMS.md` §1 token set): `equip`·`use`·`etc`. |
 | `items[].rarity` | `10_systems/ITEMS.md` §5 (GLOSSARY Rarity): `common`·`uncommon`·`rare`·`epic`·`legendary`. |
 | `items[].slot` | `10_systems/ITEMS.md` §2 (GLOSSARY Equipment slots), 9 tokens. |
-| `items[].weapon_type` | `10_systems/ITEMS.md` §3 (GLOSSARY Weapon types): `blade`·`bow`·`staff`·`dirk`. |
-| `items[].line_hint` | `10_systems/JOBS.md` / GLOSSARY Job lines: `bulwark`·`keeneye`·`weaver`·`flicker` (fixed to `weapon_type`, no `novice`). |
+| `items[].weapon_type` | `10_systems/ITEMS.md` §3 (GLOSSARY Weapon types): `blade`·`spear`·`bow`·`crossbow`·`armbow`·`staff`·`wand`·`dirk`·`claw`·`knuckle`. |
+| `items[].shield_class` | `10_systems/ITEMS.md` §2.3 (GLOSSARY Shield classes): `buckler`·`tower`. |
+| `items[].line_hint` | `10_systems/JOBS.md` / GLOSSARY Job lines: `bulwark`·`keeneye`·`weaver`·`flicker`·`ironfist` (fixed to `weapon_type`, no `novice`). |
 | `items[].stats.base`/`affixes[].stat` keys | `10_systems/STATS.md` (GLOSSARY primary/derived stat tokens); slot eligibility `10_systems/ITEMS.md` §10. |
 | `items[].stats.affixes[].op` (flourish) | `10_systems/SKILL_EFFECTS.md` §13/§16 only: `passive_stat_bonus`·`on_hit_proc` (not the full 14-op set — flourishes are stat-adjacent, `ITEMS` §11). |
 | `items[].unique_of` | `docs/ID_REGISTRY.md` Monsters (must resolve to a `tier: boss` entry, `20_schemas/monster.schema.md`). |
@@ -210,7 +212,7 @@ referential integrity, §3 schema conformance/front-matter/unknown-fields, §4 I
    `docs/ID_REGISTRY.md` sub-block for the table it's authored in (File conventions table); the
    file's own `id` equals `item_table_<its stem>`.
 2. **Category ↔ field gating (hard).** `items[].category` matches the table's category (`equip`
-   rows only in `equip/*.yaml`, etc.). `equip`-only fields (`slot`, `weapon_type`, `line_hint`,
+   rows only in `equip/*.yaml`, etc.). `equip`-only fields (`slot`, `weapon_type`, `shield_class`, `line_hint`,
    `tier`, `stats`, `enhance_max`, `unique_of`) are forbidden on `use`/`etc` rows; `use`-only
    (`effects`, `use_cooldown`) and `etc`-only (`source_hint`) fields are forbidden outside their
    category; `unique_of` is additionally forbidden outside `equip/uniques.yaml`.
@@ -227,7 +229,9 @@ referential integrity, §3 schema conformance/front-matter/unknown-fields, §4 I
    uniques.
 5. **`enhance_max` (hard).** Always `9` (`10_systems/ENHANCEMENT.md` §2 — no per-item variance
    exists today).
-6. **`weapon_type`/`line_hint` pairing (hard).** Present if and only if `slot: weapon`;
+6. **`shield_class` (hard).** Present if and only if `slot: shield`, and one of `buckler`/`tower`
+   (`10_systems/ITEMS.md` §2.3). `tower` is the tree's only class-locked armor piece.
+6b. **`weapon_type`/`line_hint` pairing (hard).** Present if and only if `slot: weapon`;
    `line_hint` equals the fixed `weapon_type`→line mapping (`10_systems/ITEMS.md` §3 / GLOSSARY Job
    lines): `blade`→`bulwark`, `bow`→`keeneye`, `staff`→`weaver`, `dirk`→`flicker`.
 7. **`tier` ↔ `req_level` (hard).** `tier` corresponds to `req_level` per the `10_systems/ITEMS.md`
@@ -284,8 +288,9 @@ items:
 
     # --- equip only (forbidden on use/etc): ---
     # slot: {weapon|head|body|legs|boots|gloves|cape|ring|amulet}
-    # weapon_type: {blade|bow|staff|dirk}      # weapon slot only
-    # line_hint: {bulwark|keeneye|weaver|flicker}   # weapon slot only; = fixed weapon_type mapping
+    # weapon_type: {blade|spear|bow|crossbow|armbow|staff|wand|dirk|claw|knuckle}  # weapon slot only
+    # line_hint: {bulwark|keeneye|weaver|flicker|ironfist}   # weapon slot only; = fixed weapon_type mapping
+    # shield_class: {buckler|tower}            # shield slot only (ITEMS §2.3)
     # tier: {1..12}
     # stats:
     #   base: { {stat_token}: {value} }        # ITEMS §7-§9, exact per slot x tier

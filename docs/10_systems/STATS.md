@@ -59,12 +59,29 @@ Notes:
 `power` for physical weapons and to `spellpower` for the `staff`. `G_phys` is the physical
 weapon's governing primary:
 
-| Weapon line | Governing primary `G_phys` | Feeds |
-|---|---|---|
-| `blade` | `might` | `power` |
-| `bow` | `finesse` | `power` |
-| `dirk` | `fortune` | `power` |
-| `staff` | — (uses `focus`) | `spellpower` |
+| Weapon type | Line (`10_systems/JOBS.md`) | Governing primary `G_phys` | Feeds |
+|---|---|---|---|
+| `blade` | `bulwark` | `might` | `power` |
+| `spear` | `bulwark` | `might` | `power` |
+| `bow` | `keeneye` | `finesse` | `power` |
+| `crossbow` | `keeneye` | `finesse` | `power` |
+| `armbow` | `keeneye` | `finesse` | `power` |
+| `dirk` | `flicker` | `fortune` | `power` |
+| `claw` | `flicker` | `fortune` | `power` |
+| `knuckle` | `ironfist` | `might` | `power` |
+| `staff` | `weaver` | — (uses `focus`) | `spellpower` |
+| `wand` | `weaver` | — (uses `focus`) | `spellpower` |
+
+**Ten types over five lines, but only four routings.** Routing is a property of the **line**, not the
+type: every type a line owns reads the same `G_phys` and feeds the same rating, so switching weapons
+inside your line never re-routes a stat and never invalidates a build. The types differ in
+**handedness** (`10_systems/ITEMS.md` §2.4 — whether the `shield` slot stays open) and in which spec's
+kit is written for them, not in stat math. That is deliberate: it keeps this table four rows deep in
+substance no matter how wide the roster grows.
+
+`knuckle` shares `might` with `blade`/`spear`: two lines routing `power` off one primary is intended
+(`10_systems/JOBS.md` §6 separates `ironfist` from `bulwark` by kit and range, not by stat) and
+changes no formula here.
 
 The `dirk` line scales `power` off `fortune`, which also feeds `crit_rate`/`crit_power`. This
 double-dip is the intended assassin fantasy; balancing it (weapon base `W`, coefficients) is a

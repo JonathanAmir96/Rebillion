@@ -24,7 +24,9 @@ warn=`#c8461f`, good=`#3f9a45`.
 **Windows:** NPC dialog (bottom-center, portrait slot, clickable keyword links, ▼ more-text
 blinker); quest window+tracker (ribbon tab, objectives checklist, reward icons; compact top-right
 tracker); text input (sunken, 1px caret, tide-dark selection); system toast (color-coded left
-edge); tooltip (dark, item layout: name in rarity color→type/req→stat lines→flavor); confirm modal
+edge); tooltip (dark, item layout: name in rarity color→type/hands/req→**usable-by row**→stat
+lines→flavor — the usable-by row is present on every class-restricted piece and renders **bold in
+`emphasis`** when the viewer's own line can equip it, flat `ash` when it cannot, UA-006); confirm modal
 (screen dimmer). Buttons: normal/hover(emphasis+glow)/pressed(sunken,+1px)/disabled(flat,desat);
 sizes 64/96/128; icon-only squares 20/24/28 for HUD/skill bar.
 
@@ -68,7 +70,8 @@ UA-003 (owner-directed md audit): the `docs/mockups/*.html` wireframes (gameplay
 scene · entry/roster/creation · Millbrook hub · inventory+character windows · world map/travel ·
 raid boss HUD) are referenced from here as **non-binding visual aids** — this spec and
 ART_BIBLE.yaml remain the only binding UI/art law; where a mock-up and this spec differ, the
-spec wins. · **UA-004** (owner-directed, grill roast): **accessibility floor**, below.
+spec wins. · **UA-004** (owner-directed, grill roast): **accessibility floor**, below. ·
+**UA-006** (owner-directed, the Ironfist expansion): the item tooltip's **usable-by row**, below.
 
 ## Accessibility floor (UA-004)
 
@@ -95,6 +98,34 @@ coding passes:
    font choice) plus the largest-integer-factor window rule, not a scale control. If this proves
    insufficient, it is an `ART_BIBLE.yaml` amendment on the render base — the same constraint
    `10_systems/WRITING_STYLE.md` §7 flags for string expansion.
+
+## Usable-by row + hands on the item tooltip (UA-006)
+
+Owner directive, verbatim: *"per weapon when there's tooltip should see what supported (to which
+class) — should bold it."*
+
+The item tooltip layout gains a **usable-by row**, and its type line gains a **hands** field. With
+ten weapon types hard-locked to five lines (`10_systems/ITEMS.md` §3/§3.1) plus the `bulwark`-only
+`tower` shield class (ITEMS §2.3), a dropped weapon is now *usually* unusable by the character who
+looted it — and the old layout (name → type/req → stat lines → flavor) gave no way to see that
+without reading the type and already knowing the roster.
+
+- **Layout** becomes: name in rarity color → type/**hands**/req → **usable-by row** → stat lines →
+  flavor.
+- **The row names the owning line** and renders **bold in `emphasis`** when the viewer's own line can
+  equip the piece, **flat `ash`** when it cannot. Copy is identical in both states; only weight and
+  color change. That is the point of the directive — usability must be a glance, not a lookup.
+- **Class-agnostic pieces omit the row entirely** rather than print "all lines" on every armor drop.
+  A row that is always true teaches nothing and costs a line on the majority of items.
+- **Hands rides the type line** because handedness is what decides whether the `shield` slot stays
+  available (ITEMS §2.4) — it belongs next to the type, not in the usable-by row.
+- **`req_level` failure renders independently** of line failure, so "not yet" never reads as
+  "not ever".
+
+This amendment applies to **every** surface that raises an item tooltip — equip window, inventory
+grid, vendor and market lists, drop popups (`10_systems/UI_WINDOWS.md` §2–§3). Rule and copy owner is
+`10_systems/ITEMS.md` §3.2; this spec owns only the construction. The row is **derived** from
+`weapon_type`/`shield_class` (`20_schemas/item.schema.md`), never authored in content.
 
 ## Open Questions
 

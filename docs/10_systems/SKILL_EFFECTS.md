@@ -22,8 +22,14 @@ the skill, defaulting to the caster's line weapon:
 
 | Line / weapon (`10_systems/JOBS.md`) | Default scaling |
 |---|---|
-| `bulwark`/`blade`, `keeneye`/`bow`, `flicker`/`dirk` | `power` |
-| `weaver`/`staff` (and any spell skill) | `spellpower` |
+| `bulwark` (`blade`/`spear`), `keeneye` (`bow`/`crossbow`/`armbow`), `flicker` (`dirk`/`claw`), `ironfist` (`knuckle`) | `power` |
+| `weaver` (`staff`/`wand`) and any spell skill | `spellpower` |
+
+Scaling is fixed by **line**, not by which of its types is equipped (`10_systems/STATS.md` §2.1), so a
+weapon swap inside a line never changes which rating a skill reads.
+
+`skill_novice_*` scales on `power` off the granted starter weapon — including `005` Bare Fist, which
+is an ordinary `power` skill and does **not** bypass this rule (`10_systems/JOBS.md` §7).
 
 A skill may override with `scaling: power \| spellpower`. This is identical to
 `10_systems/COMBAT_FORMULA.md` §5's offense selection and `10_systems/STATUS_EFFECTS.md` §1's

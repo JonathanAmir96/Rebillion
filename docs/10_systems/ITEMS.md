@@ -7,7 +7,7 @@ References: 00_vision/GLOSSARY.md, 00_vision/PILLARS.md, 00_vision/SCOPE.md,
 10_systems/social/RAID.md, 20_schemas/item.schema.md, 40_assets/ART_BIBLE.yaml,
 docs/ID_REGISTRY.md, docs/WORLD_PLAN.md
 
-Owner doc for **items**: the three categories, the fourteen equipment slot tokens and four weapon types
+Owner doc for **items**: the three categories, the fourteen equipment slot tokens and ten weapon types
 (semantics for the GLOSSARY tokens whose owner is this doc), the `rarity` ladder, and — the
 load-bearing part — the **equip stat-line budget** every equip is built from and that content-pass
 copies verbatim. Stat *definitions* and the formulas that sum gear into derived values are
@@ -66,7 +66,7 @@ budget is `body > legs > head > shield > boots = gloves` (torso protects most; �
 | Slot | Worn | Base line(s) | Equip restriction |
 |---|---|---|---|
 | `weapon` | main hand | `power` or `spellpower` = `W` (§7) | weapon **type** gates by job line (§3) + `req_level` |
-| `shield` | off hand | `armor` + `warding` | `req_level` only (class-agnostic, `00_vision/SCOPE.md`) |
+| `shield` | off hand | `armor` + `warding` | `req_level` + **shield class** (§2.3) + a **free off hand** (§2.4) |
 | `head` | head | `armor` + `warding` | `req_level` only (class-agnostic, `00_vision/SCOPE.md`) |
 | `body` | torso | `armor` + `warding` | `req_level` |
 | `legs` | legs | `armor` + `warding` | `req_level` |
@@ -80,11 +80,15 @@ budget is `body > legs > head > shield > boots = gloves` (torso protects most; �
 | `face_accessory` | face | one primary (§9) | `req_level` |
 | `eye_accessory` | eyes | one primary (§9) | `req_level` |
 
-Armor, `shield`, `overall`, and accessory slots are **class-agnostic** (`00_vision/SCOPE.md`):
-any line may wear any piece that meets `req_level` — including a `bulwark` blade and a `weaver`
-staff both pairing with a `shield`, since no piece in this run carries an equip lock. Build
-identity on shared gear comes from **which primary** its affixes roll (the "stat lean," §10),
-not from a class lock.
+Armor, `overall`, and accessory slots are **class-agnostic** (`00_vision/SCOPE.md`): any line may
+wear any piece that meets `req_level`, since no such piece carries an equip lock. Build identity on
+shared gear comes from **which primary** its affixes roll (the "stat lean," §10), not from a class
+lock.
+
+The `shield` slot is the **one exception** (owner directive, §2.3): it splits into two classes, one
+of them `bulwark`-only, and it additionally requires a **free off hand** (§2.4) — so a `weaver`
+holding a `wand` still pairs it with a shield, but one holding a two-handed `staff` cannot, and
+neither can a `bow`, `crossbow`, `spear`, `dirk`, `claw` or `knuckle` wielder.
 
 ### 2.1 The `overall` dual-position rule
 
@@ -114,7 +118,7 @@ refusals.
 | cap / topwear / bottomwear / shoes / gloves / cape | map to `head` / `body` / `legs` / `boots` / `gloves` / `cape` | existing tokens, semantics unchanged |
 | pendant | maps to `amulet` | name mapping only |
 | overall | **`overall`** | one piece over `body`+`legs` (§2.1) |
-| shield | **`shield`** | silhouette-bearing off-hand, folded into the §8 armor budget |
+| shield | **`shield`**, in two classes | silhouette-bearing off-hand, folded into the §8 armor budget; `buckler` (all lines) + `tower` (`bulwark` only), §2.3 |
 | earrings | **`earring`** (owner directive) | the pair is one item, one worn position |
 | face accessory | **`face_accessory`** (owner directive) | — |
 | eye accessory | **`eye_accessory`** (owner directive) | — |
@@ -135,18 +139,162 @@ already get (`40_assets/CHARACTER_COMPOSITING.md` §2) — and live entirely in 
 and the stat sheet. Making them visible means enlarging the player frame, which is an ART_BIBLE
 amendment and the owner's call (Law 5), not a decision this doc may take.
 
-## 3. Weapon types (four)
+### 2.3 Shield classes — `buckler` (all lines) and `tower` (`bulwark` only)
 
-One weapon type per job line (`10_systems/JOBS.md` §0). A weapon of a given type is equippable
-only by its line; before the 1st advancement (Lv 8) a `novice` wields a **granted starter weapon**
-(`power` `W`≈4, `neutral`; not one of the 40 line weapons — see `10_systems/JOBS.md` §6).
+**Owner directive.** The `shield` slot carries **two classes**, declared per item as
+`shield_class`. This is the tree's only class-locked armor piece, and it exists so the frontline
+line has one worn position that is *its*:
 
-| Type | Line (`10_systems/JOBS.md`) | Governing primary | Feeds |
+| `shield_class` | Who may equip | Base lean | IDs (T1–T12) |
 |---|---|---|---|
-| `blade` | `bulwark` | `might` | `power` |
-| `bow` | `keeneye` | `finesse` | `power` |
-| `dirk` | `flicker` | `fortune` | `power` (the double-dip) |
-| `staff` | `weaver` | `focus` | `spellpower` |
+| `buckler` | **all lines** (`req_level` + a free off hand) | `warding`-leaning of the two | `item_equip_0177`–`0188` |
+| `tower` | **`bulwark` only** | `armor`-leaning of the two | `item_equip_0473`–`0484` |
+
+- **`buckler` is the existing ladder, unchanged.** `0177`–`0188` was authored class-agnostic and
+  stays exactly that: no ID moved, no permission was taken away from any line (Law 3). All this
+  directive does is *name* that family and add a second one beside it.
+- **`tower` is a sidegrade, not an upgrade.** Both classes share the same per-tier base total and
+  the **same affix budget** — they differ only in how the base splits between `armor` and `warding`,
+  and in who may hold one. A `bulwark` gains access to the `armor`-leaning half of a slot it
+  already had; it gains **no** extra budget, which is what keeps this inside §8's `Σ w[slot] = 1.0`
+  and off the "new gear, new power" path CLAUDE.md's equipment law forbids. `w[shield]` is untouched.
+- **Why `bulwark` and not the other `might` line.** `ironfist` shares the primary but not the hands:
+  it fights with both fists (§2.4), so it can hold no shield of either class. The lock is on the
+  line, the hands rule is on the weapon, and an Ironfist fails the second test regardless.
+- A `tower` needs a **`blade`**, not just a Bulwark: with a `spear` equipped (two-handed, §2.4) the
+  `shield` slot is closed to that character too. Both gates apply, always.
+
+### 2.4 Hands — which weapons leave the off hand free
+
+A shield needs somewhere to go. Independent of `shield_class`, the `shield` slot is equippable only
+while the worn `weapon` is **one-handed**:
+
+| Weapon type | Line | Hands | `shield` slot |
+|---|---|---|---|
+| `blade` | `bulwark` | one-handed | free — `buckler` **or** `tower` (the only line with both) |
+| `armbow` | `keeneye` | one-handed — forearm-braced, the hand stays open | free — `buckler` |
+| `wand` | `weaver` | one-handed — held and pointed | free — `buckler` |
+| `spear` | `bulwark` | **two-handed** — the shaft needs both | blocked |
+| `bow` | `keeneye` | **two-handed** — the draw needs both | blocked |
+| `crossbow` | `keeneye` | **two-handed** — braced against the body to crank | blocked |
+| `staff` | `weaver` | **two-handed** — planted and channeled | blocked |
+| `dirk` | `flicker` | **paired** — a dirk in each hand | blocked |
+| `claw` | `flicker` | **paired** — a claw on each hand | blocked |
+| `knuckle` | `ironfist` | **paired** — wraps on both fists | blocked |
+
+**Every line except `ironfist` owns both a one-handed and a two-handed type**, so "shield or reach"
+is a decision the *player* makes, not one the line makes for them: a Bulwark picks `blade`+shield or
+`spear`; a Keeneye picks `armbow`+shield or `bow`/`crossbow`; a Weaver picks `wand`+shield or `staff`.
+`ironfist` has neither option — its fists are paired and it has no second type — which is the same
+"no reach, no off hand" cost its whole design is built on (`10_systems/JOBS.md` §6).
+
+This is also what makes `bow`, `crossbow` and `armbow` three real types rather than reskins: all
+three route identically off `finesse` and share the `W_phys` ladder, but only the `armbow` leaves an
+off hand. `10_systems/JOBS.md` §3.4's Siegeshot and its Shieldbreaker capstone are written for the
+`crossbow`/`armbow` half of the line specifically.
+
+Consequences per line, stated once so no other doc re-derives them: `bulwark` may wear either shield
+class (with a `blade`); `keeneye` and `weaver` may wear a `buckler` (with an `armbow` / a `wand`);
+`flicker` and `ironfist` may wear none at all.
+
+Swapping a one-handed weapon for a two-handed one auto-unequips the worn `shield` to inventory under
+the **same** full-tab rule as the `overall` swap (§2.1) — the mechanism already exists and is
+`10_systems/INVENTORY.md`'s; it is not restated here.
+
+## 3. Weapon types (six over five lines)
+
+**One to three weapon types per job line** (`10_systems/JOBS.md` §0) — **ten** types over five lines.
+A weapon of a given type is equippable only by its line (§3.1); before the 1st advancement (Lv 8) a
+`novice` wields a **granted starter weapon** (`power` `W`≈4, `neutral`; not one of the 120 line
+weapons — see `10_systems/JOBS.md` §7).
+
+| Type | Line (`10_systems/JOBS.md`) | Hands (§2.4) | Governing primary | Feeds | Identity within its line |
+|---|---|---|---|---|---|
+| `blade` | `bulwark` | one-handed | `might` | `power` | the shield pairing — the line's default |
+| `spear` | `bulwark` | two-handed | `might` | `power` | reach: trades the off hand for range on a melee line |
+| `bow` | `keeneye` | two-handed | `finesse` | `power` | the longbow — the line's default |
+| `crossbow` | `keeneye` | two-handed | `finesse` | `power` | heavy and braced; Siegeshot's siege half |
+| `armbow` | `keeneye` | one-handed | `finesse` | `power` | forearm-braced — the archer that can hold a shield |
+| `staff` | `weaver` | two-handed | `focus` | `spellpower` | the channeling stave — the line's default |
+| `wand` | `weaver` | one-handed | `focus` | `spellpower` | the caster that can hold a shield |
+| `dirk` | `flicker` | paired (two-handed) | `fortune` | `power` (the double-dip) | the line's default |
+| `claw` | `flicker` | paired (two-handed) | `fortune` | `power` (the double-dip) | bladed knuckle-claws |
+| `knuckle` | `ironfist` | paired (two-handed) | `might` | `power` | hand-wraps; the unarmed line's only type |
+
+**Weapon types are line-wide, never spec-locked** (owner directive; `10_systems/JOBS.md` §1.2). The
+earlier "one type per line" rule is **repealed**: four of the five lines own more than one type, and
+every character may equip **any** type its line owns from the 1st advancement, regardless of which
+spec it holds. This is load-bearing rather than cosmetic — JOBS §1.2 prices the Lv-40 spec re-choice
+on the premise that gear carries over intact, which only holds while a line's weapon list is shared
+by all of its specs. Enforcement below is therefore keyed on **line**, never on specialization.
+
+**The pattern behind the roster.** Every line except `ironfist` owns a **one-handed** type and a
+**two-handed** type, so the shield-versus-reach decision (§2.4) exists inside every line rather than
+being decided for you by your line. `ironfist` is the deliberate exception at both ends: its fists
+are paired, so it can never hold a shield, and it has no second type to swap to. `staff` became
+two-handed under this directive (`wand` is now the weaver's one-handed option) — the earlier
+"a `weaver` staff pairing with a `shield`" example is therefore **repealed and replaced** by the
+`wand`, which is what that example was really describing.
+
+### 3.1 Line exclusivity — the whole rule, stated once
+
+Weapon types are **hard-locked to their line**, and this is the tree's strictest equip rule (armor is
+the opposite; §2). Two clauses, both enforced server-side (`10_systems/PERSISTENCE.md`):
+
+1. **A character may equip a weapon only of a type its own line owns.** Not "may prefer" — *may*.
+   A Keeneye may hold a `bow` or an `armbow` and nothing else; it can never hold a `blade`, `staff`,
+   `dirk` or `knuckle` no matter its `level`, its spec, or the weapon's `req_level`. The same holds
+   in every direction: a Bulwark cannot draw a `bow`, an Ironfist cannot pick up a `staff`.
+2. **Nothing unlocks a second line's type — ever.** No advancement, no quest, no capsule, no
+   `shards`. Cross-line weapon access is not a reward the game has. Should a future line ever want
+   a type another line already owns, it is a **new type token** with its own ladder, not a shared
+   one — which is exactly why `armbow` exists as its own token rather than as "a `bow` a Siegeshot
+   holds differently."
+
+The floor is the **1st advancement (Lv 8)**: below it there is no line, so no line weapon is
+equippable at all (§7) and the granted `novice` starter weapon is the only option. A character that
+somehow holds an off-line weapon (a migration, a granted item, a bug) has it treated as unequipped
+— the item stays in inventory, tradable and vendorable, but contributes no `W`.
+
+Two rules that are **not** this rule, kept separate because they are often confused with it:
+
+- **`shield_class`** (§2.3) locks one *armor* family to `bulwark`. That is a class lock on a
+  non-weapon slot, the tree's only one, and it is why "shields are warrior-only" is half-true: the
+  `tower` class is, the `buckler` class is not.
+- **Hands** (§2.4) gates the `shield` slot on the *weapon's* handedness, not on the line. A Keeneye
+  loses its shield by swapping `armbow`→`bow`, which is a hands consequence, not an exclusivity one.
+
+### 3.2 The usable-by row — every restricted piece says who can hold it
+
+**Owner directive.** Ten types locked to five lines means a looted weapon is *usually* unusable by
+the character who looted it. So every **class-restricted** piece states its owner line in its
+tooltip, and the state is carried by weight, not by wording:
+
+| Piece | Usable-by row | Rendering |
+|---|---|---|
+| any weapon (10 types) | the one line that owns the type — "Usable by: **Keeneye**" | **bold `emphasis`** if the viewer's line matches; flat `ash` if not |
+| `shield`, `tower` class | "Usable by: **Bulwark**" | same rule |
+| `shield`, `buckler` class | omitted | — |
+| armor, `overall`, accessories | omitted | — |
+
+- **Only restricted pieces carry the row.** Class-agnostic gear prints nothing rather than "all
+  lines" on every drop — a row that is always true teaches nothing and costs a line of tooltip on
+  the majority of items.
+- **Bold means "you".** The bold/flat split is the whole point of the directive: a wrong-line
+  weapon must read as unusable *before* the player parses the type name, because with ten types
+  nobody memorizes the roster. Copy stays identical in both states; only weight and color change
+  (`40_assets/UI_ART_SPEC.md`, amendment UA-006, owns the construction).
+- **Hands ride the type line**, not the usable-by row: "`armbow` · one-handed · Lv 22". Handedness
+  decides whether the `shield` slot stays available (§2.4), so it belongs next to the type — and it
+  is the only way to see, on the item, why swapping weapons would drop your shield.
+- **`req_level` unusability is separate** and already shown by the existing req line. A piece can be
+  flat-`ash` for the wrong line, for too low a `level`, or both; the two reasons render
+  independently so the player can tell "not yet" from "not ever."
+
+This section owns the **rule and the copy**; `40_assets/UI_ART_SPEC.md` owns the frame and type
+styles, `10_systems/UI_WINDOWS.md` §2–§3 own which windows raise tooltips, and
+`20_schemas/item.schema.md` carries the `weapon_type` / `shield_class` fields the row is derived
+from. The row is **derived, never authored** — no content file spells out a line name.
 
 How a weapon's `W` and its governing primary combine into `power`/`spellpower` — including the
 `dirk`/`fortune` double-dip — is owned by `10_systems/STATS.md` §2.1 (not restated here). The
@@ -156,40 +304,44 @@ type→line pairing is fixed by GLOSSARY/`10_systems/JOBS.md`; this doc owns its
 ## 4. Tier bands and level requirements
 
 Twelve gear tiers **T1–T12**, each keyed to a required level aligned to region entry
-(`docs/WORLD_PLAN.md`), following `req_level(tier) = 1 + 7·(tier − 1)`. The ladder spans the two
-authored arcs: **T1–T6** (arc 1, Lv 1–42) and **T7–T12** (arc 2, Lv 40–80). Weapons and armor
-share the tier grid; accessories use the same grid (the content pass may author accessories at fewer bands,
-§12). The **Lv 8 first advancement** (`10_systems/JOBS.md`) is the gate at which a character can
-first equip a line weapon (past T1's `req_level` 1 by then, at roughly T2). At the top of each arc
+(`docs/WORLD_PLAN.md`). Armor and accessories follow `req_level(tier) = 1 + 7·(tier − 1)`; **weapons
+run one rung higher in arc 1** and are identical from T7 up (§7's two-column table is the checksum).
+The ladder spans the two authored arcs: **T1–T6** (arc 1) and **T7–T12** (arc 2, Lv 40–80).
+Accessories use the armor grid (the content pass may author accessories at fewer bands, §12).
+**No line weapon exists below Lv 8** — the **1st advancement** (`10_systems/JOBS.md`) is a hard floor,
+not an approximate one, because a character has no line to gate on before it (§3.1); weapon T1 is
+therefore `req_level` **8**, not 1, and a `novice` carries only the granted starter weapon.
+At the top of each arc
 the power source is **the arc's top tier + enhancement (`10_systems/ENHANCEMENT.md`) + boss uniques
 (§11)**; there is no tier above T12 in the authored design — **Lv 80 is the between-arcs plateau**,
 and the game's Lv 300 cap is future-arc design (`00_vision/SCOPE.md`) that will extend this ladder
 rather than replace it.
 
-| Tier | `req_level` | Arc | Region context (`docs/WORLD_PLAN.md`) |
-|---|---|---|---|
-| T1 | 1 | 1 | Emberfoot Isle (starter) |
-| T2 | 8 | 1 | Harthmoor ring entry (ferry, 1st advancement) |
-| T3 | 15 | 1 | Harthmoor ring (mid) |
-| T4 | 22 | 1 | Harthmoor ring |
-| T5 | 29 | 1 | Harthmoor ring (upper) |
-| T6 | 36 | 1 | Harthmoor ring / Clockwork approach (arc-1 top) |
-| T7 | 43 | 2 | Frostpeak Isle (Lv 40–55) |
-| T8 | 50 | 2 | Frostpeak Isle |
-| T9 | 57 | 2 | Arcane Reach (Lv 53–68) |
-| T10 | 64 | 2 | Arcane Reach |
-| T11 | 71 | 2 | Voidshore (Lv 66–80) |
-| T12 | 78 | 2 | Voidshore (arc-2 top) |
+| Tier | Armor/accessory `req_level` | Weapon `req_level` | Arc | Region context (`docs/WORLD_PLAN.md`) |
+|---|---|---|---|---|
+| T1 | 1 | **8** | 1 | armor: Emberfoot Isle (starter) · weapon: Harthmoor ring entry (1st advancement) |
+| T2 | 8 | **15** | 1 | Harthmoor ring entry (ferry, 1st advancement) |
+| T3 | 15 | **22** | 1 | Harthmoor ring (mid) |
+| T4 | 22 | **29** | 1 | Harthmoor ring |
+| T5 | 29 | **36** | 1 | Harthmoor ring (upper) |
+| T6 | 36 | **42** | 1 | Harthmoor ring / Clockwork approach (arc-1 top; weapon T6 is the arc-1 capstone at the Lv-42 ceiling) |
+| T7 | 43 | 43 | 2 | Frostpeak Isle (Lv 40–55) |
+| T8 | 50 | 50 | 2 | Frostpeak Isle |
+| T9 | 57 | 57 | 2 | Arcane Reach (Lv 53–68) |
+| T10 | 64 | 64 | 2 | Arcane Reach |
+| T11 | 71 | 71 | 2 | Voidshore (Lv 66–80) |
+| T12 | 78 | 78 | 2 | Voidshore (arc-2 top) |
 
 Exact per-region level bands are owned by `docs/WORLD_PLAN.md`; the arc-2 island bands cited above
 are the owner revision of.
 
 **ID-block layout** within `item_equip` (`docs/ID_REGISTRY.md` owns the ranges; this is the
-intra-block convention). **Arc 1 (`0001`–`0180`):** weapons `0001`–`0040` = 4 lines × 6 tiers,
-contiguous by line as minted in `50_content/items/equip/weapons.yaml` (`blade 0001`–`0006`,
-`bow 0007`–`0012`, `staff 0013`–`0018`, `dirk 0019`–`0024`, each T1→T6; the block's reserve is
-the single unminted tail `0025`–`0040` — intra-line growth, nothing minted there per
-`docs/ID_REGISTRY.md`); armor `0041`–`0140` = 5 slots
+intra-block convention). **Arc 1 (`0001`–`0180`):** weapons `0001`–`0040` = **6 types** × 6 tiers,
+contiguous by type as minted in `50_content/items/equip/weapons.yaml` (`blade 0001`–`0006`,
+`bow 0007`–`0012`, `staff 0013`–`0018`, `dirk 0019`–`0024`, **`knuckle 0025`–`0030`,
+`armbow 0031`–`0036`**, each T1→T6; the block's reserve is now the tail `0037`–`0040` — the
+Ironfist expansion consumed `0025`–`0036` of the former `0025`–`0040` intra-line growth reserve,
+which had nothing minted in it per `docs/ID_REGISTRY.md`); armor `0041`–`0140` = 5 slots
 × 6 tiers (`head`, `body`, `legs`, `boots`, `gloves`, then reserved growth for intermediate/
 region-variant pieces); accessories `0141`–`0176` = `cape`/`ring`/`amulet` × tiers plus growth.
 **Both arcs, one block:** `shield` `0177`–`0188` and `overall` `0189`–`0200`, then `earring`
@@ -198,8 +350,12 @@ in one contiguous run rather than split by arc, because these five slots joined 
 both arcs were authored, so their ladders were minted whole (`docs/ID_REGISTRY.md`). **Arc 2
 (`0231`–`0300`, re-blocked from the old `0231`–`0300` growth reserve — no content was ever minted
 there, so re-blocking is legal; proposed to `docs/ID_REGISTRY.md`, see Open Questions):** weapons
-`0231`–`0254` (4 lines × T7–T12), armor `0255`–`0284` (5 slots × T7–T12), accessories `0285`–`0300`
-(16). Boss uniques `0201`–`0222` (§11).
+`0231`–`0254` (the original 4 types × T7–T12), armor `0255`–`0284` (5 slots × T7–T12), accessories
+`0285`–`0300` (16). Boss uniques `0201`–`0222` (§11). The two **new** types' arc-2 halves sit apart
+at **`knuckle 0303`–`0308`, `armbow 0309`–`0314`**, appended into the never-minted `0303`–`0340`
+growth reserve because `0231`–`0254` was exactly full and `0255`–`0300` is minted — so the weapon
+family is deliberately discontiguous in arc 2, the same shape the raid-exclusive family already has
+(`docs/ID_REGISTRY.md`, Law 3: extend, never renumber).
 
 ## 5. Rarity ladder
 
@@ -237,32 +393,56 @@ value of +1 primary), used only as the balance/validation checksum (§10, `docs/
 ## 7. Weapon `power` / staff `spellpower` by tier (base `W`)
 
 `W` is tier-driven and rarity-independent (P1 legibility: a `legendary` and a `common` T6 `blade`
-share `W`; the `legendary` differs by affixes). Physical types (`blade`/`bow`/`dirk`) feed
+share `W`; the `legendary` differs by affixes). Physical types
+(`blade`/`bow`/`armbow`/`dirk`/`knuckle`) feed
 `power`; `staff` feeds `spellpower`, set ~10% higher as a first-pass ranged-caster/`essence`-cost
-lever. These values, plus gear affix `power` and the primary contribution, are tuned so an
+lever. All five physical types read the **same** `W_phys` column — a T4 `knuckle` and a T4 `blade`
+have identical `W`. `knuckle` (higher hit count, `10_systems/JOBS.md` §6) and the two-handed types
+(no off hand) are **not** given compensating `W` or attack-speed columns: one ladder for all nine
+physical types is the ruling, and the differences stay where they are legible — hit count, handedness
+and kit. If the combo layer's per-instance multipliers show drift (JOBS' resolved note on the
+`might` share), this section owns the retune; a second column is the last resort, not the default. These values, plus gear affix `power` and the primary contribution, are tuned so an
 at-level geared character reaches the `power_ref` offense of `10_systems/COMBAT_FORMULA.md` §15
 (that doc's OQ owns retuning `mult m` if they drift; `W` is never retuned to break the band).
 
 `W` follows the closed-form curve `W_phys(L) = round(0.055·L² + 2.05·L + 6)` (with
 `L = req_level`) and `W_staff(L) = round(1.10·W_phys(L))` — the table is the per-tier checksum. The
-curve is calibrated to `level`, not to tier ordinal, so the arc re-scope (arc-1 tiers compressed
-onto Lv 1–36, arc-2 tiers Lv 43–78) preserves the at-level `power` a character carries at any given
-level (the `power_ref` relationship, §7 prose and Open Questions):
+curve is calibrated to `level`, not to tier ordinal, so the arc re-scope preserves the at-level
+`power` a character carries at any given level (the `power_ref` relationship, §7 prose and Open
+Questions).
 
-| Tier | `req_level` | `W` (`blade`/`bow`/`dirk` → `power`) | `W` (`staff` → `spellpower`) |
-|---|---|---|---|
-| T1 | 1 | 8 | 9 |
-| T2 | 8 | 26 | 29 |
-| T3 | 15 | 49 | 54 |
-| T4 | 22 | 78 | 86 |
-| T5 | 29 | 112 | 123 |
-| T6 | 36 | 151 | 166 |
-| T7 | 43 | 196 | 216 |
-| T8 | 50 | 246 | 271 |
-| T9 | 57 | 302 | 332 |
-| T10 | 64 | 362 | 398 |
-| T11 | 71 | 429 | 472 |
-| T12 | 78 | 501 | 551 |
+**Weapons start at Lv 8 (owner directive).** No line weapon is equippable below the **1st
+advancement**, because below it a character has no line to be gated on: a `novice` carries the
+granted starter weapon (§3, `W`≈4) and nothing else. Weapons therefore ride their **own**
+`req_level` ladder, one rung above the armor/accessory ladder in arc 1 — armor keeps
+`1/8/15/22/29/36`, weapons run `8/15/22/29/36/42`. Arc 2 is **identical** for both (`43`…`78`), so
+only arc-1 weapons moved:
+
+| Tier | Weapon `req_level` | Armor/accessory `req_level` | `W` (physical → `power`) | `W` (`staff` → `spellpower`) |
+|---|---|---|---|---|
+| T1 | **8** | 1 | 26 | 29 |
+| T2 | **15** | 8 | 49 | 54 |
+| T3 | **22** | 15 | 78 | 86 |
+| T4 | **29** | 22 | 112 | 123 |
+| T5 | **36** | 29 | 151 | 166 |
+| T6 | **42** | 36 | 189 | 208 |
+| T7 | 43 | 43 | 196 | 216 |
+| T8 | 50 | 50 | 246 | 271 |
+| T9 | 57 | 57 | 302 | 332 |
+| T10 | 64 | 64 | 362 | 398 |
+| T11 | 71 | 71 | 429 | 472 |
+| T12 | 78 | 78 | 501 | 551 |
+
+The `W` column is the curve evaluated at the **weapon** `req_level`, so the shift is arithmetically
+tiny: T1–T5 now carry the `W` values the old T2–T6 carried (26/49/78/112/151 — the Lv-1 rung's
+`W`=8 is simply gone, since nothing may equip it), and one new rung appears at **T6 = Lv 42**,
+`W_phys(42) = 189`, `W_staff(42) = 208`. **No ID moved** and no tier was added or removed — each
+type still mints 6 arc-1 + 6 arc-2 IDs (Law 3).
+
+T6 sits at **Lv 42**, the arc-1 ceiling (`00_vision/SCOPE.md`; Clockwork elites reach 40–42), and
+T7 at **Lv 43**, the arc-2 entry. That 1-level seam is the deliberate arc handoff, the same shape as
+the Prime→Sovereign tonic overlap at Lv 40–42 in §1.1: a T6 weapon is the arc-1 capstone reward, a
+T7 the first far-isle upgrade. Armor's own T6→T7 gap is unchanged at 36→43.
 
 ## 8. Armor / warding base by slot × tier
 

@@ -67,11 +67,16 @@ REGISTRY = {
     "slot": _s("weapon", "shield", "head", "body", "legs", "overall", "boots", "gloves",
                "cape", "ring", "amulet", "earring", "face_accessory", "eye_accessory"),
     # owner: 10_systems/ITEMS.md (GLOSSARY Weapon types)
-    "weapon_type": _s("blade", "bow", "staff", "dirk"),
+    "weapon_type": _s("blade", "spear", "bow", "crossbow", "armbow", "staff",
+                      "wand", "dirk", "claw", "knuckle"),
+    # owner: 10_systems/ITEMS.md §2.3 (GLOSSARY Shield classes)
+    "shield_class": _s("buckler", "tower"),
+    # owner: 10_systems/ITEMS.md §2.4 (GLOSSARY Hands)
+    "hands": _s("one_handed", "two_handed"),
     # owner: 10_systems/JOBS.md (GLOSSARY Job lines) — no novice weapon line
-    "weapon_line": _s("bulwark", "keeneye", "weaver", "flicker"),
+    "weapon_line": _s("bulwark", "keeneye", "weaver", "flicker", "ironfist"),
     # owner: 10_systems/JOBS.md (GLOSSARY Job lines) + novice
-    "skill_line": _s("bulwark", "keeneye", "weaver", "flicker", "novice"),
+    "skill_line": _s("bulwark", "keeneye", "weaver", "flicker", "ironfist", "novice"),
     # owner: 10_systems/JOBS.md job bands
     "skill_tier": _s("novice", "first", "second", "third"),
     # owner: docs/WORLD_PLAN.md (GLOSSARY Region slugs)
@@ -144,16 +149,18 @@ MOB_BLOCKS = [
 # Category overall numeric ranges (prefix -> (lo, hi, digit_width))
 ID_RANGES = {
     "map": (1, 333, 3), "mob": (1, 234, 3), "drop_mob": (1, 234, 3),
-    "npc": (1, 120, 3),
-    # quest caps at 134, not 120: ID_REGISTRY.md appends quest_121-132 (3rd-tier job,
-    # reserved) and quest_133-134 (raid_orrery intro/handler). The stale 120 ceiling was
+    "npc": (1, 121, 3),   # 121: npc_121 is the ironfist instructor, appended past the
+                          # former 120 cap (ID_REGISTRY.md) because every region block is minted.
+    # quest caps at 139, not 120: ID_REGISTRY.md appends quest_121-132 (3rd-tier job,
+    # reserved), quest_133-134 (raid_orrery intro/handler) and quest_135-139 (the ironfist
+    # line's 1st/2nd/3rd advancement family). The stale 120 ceiling was
     # rejecting registry-reserved IDs, i.e. blocking good content. Raise WITH the registry
     # — QUESTS.md's proposed 247 is a future expansion; do not pre-raise and lose the guard.
-    "quest": (1, 134, 3),
-    "item_equip": (1, 400, 4), "item_use": (1, 100, 4), "item_etc": (1, 200, 4),
+    "quest": (1, 139, 3),
+    "item_equip": (1, 500, 4), "item_use": (1, 100, 4), "item_etc": (1, 200, 4),
     "item_cosmetic": (1, 80, 4),
     "season": (1, 50, 3),
-    "skill": (1, 60, 3),  # per line; novice caps at 10 but 1-60 is the block
+    "skill": (1, 80, 3),  # per line; novice caps at 10 but 1-80 is the block
     "pool_equip": (1, 11, 2),
     # Appearance styles (ID_REGISTRY.md "Appearance styles — style_<category>_NN"): each
     # category carries its own block, so each is its own prefix here. base/skin/haircolor
@@ -169,7 +176,7 @@ REF_RE = re.compile(
     r"|item_(?:equip|use|etc|cosmetic)_\d{4}"
     r"|season_\d{3}"
     r"|style_(?:base|haircolor|hair|face|skin)_\d{2}"
-    r"|skill_(?:bulwark|keeneye|weaver|flicker|novice)_\d{3}"
+    r"|skill_(?:bulwark|keeneye|weaver|flicker|ironfist|novice)_\d{3}"
     r"|pool_equip_r\d{2}"
     # Raid bonus-room tables (10_systems/social/RAID.md §6.E). Non-numeric IDs, so they are
     # invisible to id_category()/check_id() below — listing them here is what makes a map's
@@ -264,7 +271,7 @@ RAID_FINALE_ARENAS = {42, 200, 244, 284, 324}
 ITEM_ROW_COMMON = {"id", "name", "category", "rarity", "req_level", "price", "flavor"}
 ALLOWED_ROW = {
     "equip": ITEM_ROW_COMMON | {"slot", "tier", "stats", "enhance_max", "line_hint",
-                                "weapon_type", "unique_of"},
+                                "weapon_type", "shield_class", "unique_of"},
     "use": ITEM_ROW_COMMON | {"effects", "use_cooldown", "stack"},
     "etc": ITEM_ROW_COMMON | {"source_hint", "stack"},
 }
@@ -798,6 +805,11 @@ def validate_item(rep, path, ln, data):
             enum_check(rep, path, ln, "items[%s].slot" % rid, row["slot"], "slot")
         if row.get("weapon_type") is not None:
             enum_check(rep, path, ln, "items[%s].weapon_type" % rid, row["weapon_type"], "weapon_type")
+        # 10_systems/ITEMS.md §2.3 — the `shield` slot's two classes. Only a shield may carry it.
+        if row.get("shield_class") is not None:
+            enum_check(rep, path, ln, "items[%s].shield_class" % rid, row["shield_class"], "shield_class")
+            if row.get("slot") != "shield":
+                rep.fail(3, path, ln, "items[%s].shield_class is only valid on slot 'shield'" % rid)
         if row.get("line_hint") is not None:
             if row["line_hint"] not in REGISTRY["weapon_line"]:
                 rep.fail(3, path, ln, "items[%s].line_hint '%s' not a job line" % (rid, row["line_hint"]))

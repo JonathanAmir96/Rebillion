@@ -1,0 +1,26 @@
+id: skill_keeneye_027
+schema: 20_schemas/skill.schema.md
+references: [SKILL_SYSTEM, SKILL_EFFECTS, SKILL_ANIMATION, STATUS_EFFECTS, ELEMENTS]
+name: Heavy Draw                  # exact JOBS.md §3.4 roster name (skill.schema rule 1)
+line: keeneye
+tier: second
+kind: passive
+targeting: self
+cost: { essence: 0 }
+cooldown: 0
+max_level: 10
+# The `armor` line is the spec's braced identity (JOBS §3.4) — no other keeneye passive grants it.
+level_data:                        # rows at 1/4/7/10; intervening ranks interpolate (SKILL_SYSTEM §4)
+  - level: 1
+    effects:
+      - { op: passive_stat_bonus, stats: { crit_power: 4, armor: 5 }, mode: flat }
+  - level: 4
+    effects:
+      - { op: passive_stat_bonus, stats: { crit_power: 7, armor: 9 }, mode: flat }
+  - level: 7
+    effects:
+      - { op: passive_stat_bonus, stats: { crit_power: 10, armor: 13 }, mode: flat }
+  - level: 10
+    effects:
+      - { op: passive_stat_bonus, stats: { crit_power: 13, armor: 17 }, mode: flat }
+flavor: "Heavier draw weight, heavier stance. The Siegeshot is the only archer built to be stood next to."

@@ -99,21 +99,23 @@ Exactly one per monster, number matching its `mob_NNN`. Region equip pools:
 `pool_equip_r01`–`pool_equip_r11` (semantics in 10_systems/DROPS.md; contents authored in
 `50_content/drop_tables/pools.yaml`).
 
-## Items — `item_equip_0001`–`0400`
+## Items — `item_equip_0001`–`0500`
 
 | Sub-block | Range | Authored |
 |---|---|---|
-| Weapons, arc 1 (4 lines × T1–T6: Lv 1/8/15/22/29/36) | `0001`–`0040` | 24 |
+| Weapons, arc 1 — the 4 original types × T1–T6 (weapon ladder Lv 8/15/22/29/36/42, ITEMS §7) | `0001`–`0040` | 24 |
 | Armor, arc 1 (head/body/legs/boots/gloves × T1–T6) | `0041`–`0140` | 30 |
 | Accessories, arc 1 (cape/ring/amulet) | `0141`–`0176` | 16 |
-| Shield (`shield` slot, **both arcs**: T1–T12 = Lv 1/8/15/22/29/36/43/50/57/64/71/78) | `0177`–`0188` | 12 |
+| Shield — `buckler` class, all lines (`shield` slot, **both arcs**: T1–T12 = Lv 1/8/15/22/29/36/43/50/57/64/71/78) | `0177`–`0188` | 12 |
+| Shield — `tower` class, `bulwark` only (same T1–T12 ladder; 10_systems/ITEMS.md §2.3) | `0473`–`0484` | 12 |
 | Overall (`overall` slot, **both arcs**: T1–T12, same level ladder) | `0189`–`0200` | 12 |
 | Boss uniques (2 per boss, boss order #1–#11) | `0201`–`0222` | 22 |
 | Raid-exclusive equipment, first four raids (2 per raid, token-bought; undervault 0223–24 · mainspring 0225–26 · deepfrost 0227–28 · voidtide 0229–30) | `0223`–`0230` | 8 |
-| Weapons, arc 2 (4 lines × T7–T12: Lv 43/50/57/64/71/78) | `0231`–`0254` | 24 |
+| Weapons, arc 2 — the 4 original types × T7–T12 (Lv 43/50/57/64/71/78) | `0231`–`0254` | 24 |
 | Armor, arc 2 (5 slots × T7–T12) | `0255`–`0284` | 30 |
 | Accessories, arc 2 | `0285`–`0300` | 16 |
 | Raid-exclusive equipment, fifth raid (`raid_orrery`, 2 token-bought) | `0301`–`0302` | 2 |
+| Weapons, the **6 new types** (`spear`/`crossbow`/`armbow`/`wand`/`claw`/`knuckle`) × **T1–T12**, contiguous per type | `0401`–`0472` | 72 |
 | Earring (`earring` slot, **both arcs**: T1–T12) | `0341`–`0352` | 12 |
 | Face accessory (`face_accessory` slot, **both arcs**: T1–T12) | `0353`–`0364` | 12 |
 | Eye accessory (`eye_accessory` slot, **both arcs**: T1–T12) | `0365`–`0376` | 12 |
@@ -122,15 +124,56 @@ Exactly one per monster, number matching its `mob_NNN`. Region equip pools:
 exactly full at 2 per raid × 4 raids, and `0231`–`0300` are **minted** arc-2 content, so
 `raid_orrery`'s pair was appended into the never-minted `0301`–`0340` growth reserve rather
 than renumbering anything (Law 3: extend, never renumber). The raid-exclusive family is
-therefore deliberately discontiguous — `0223`–`0230` + `0301`–`0302`. `0303`–`0340` stay
-reserved growth.
+therefore deliberately discontiguous — `0223`–`0230` + `0301`–`0302`. `0315`–`0340` stay
+reserved growth (`0303`–`0314` were taken by the two new weapon ladders, below).
+
+**Six new weapon types + the `tower` shield ladder — category extended `0400` → `0500`
+(owner directive, the Ironfist expansion).** The weapon roster went from 4 types to **10**
+(10_systems/ITEMS.md §3) and the `shield` slot split into two classes (ITEMS §2.3). The four
+original types keep their **minted, unmoved** IDs (arc-1 `0001`–`0024`, arc-2 `0231`–`0254`). The six
+new types are each authored across the whole T1–T12 ladder — 72 IDs — plus 12 for `tower`: **84 new
+IDs against 54 free across the scattered reserves**, so the category range was **extended**
+`0400` → `0500` (Law 3: extend, never renumber — the same move that took `0340` → `0400` for the
+accessory slots) and the whole batch blocked **contiguously**:
+
+| Family | Range | Count |
+|---|---|---|
+| `spear` (`bulwark`), T1–T12 | `0401`–`0412` | 12 |
+| `crossbow` (`keeneye`), T1–T12 | `0413`–`0424` | 12 |
+| `armbow` (`keeneye`), T1–T12 | `0425`–`0436` | 12 |
+| `wand` (`weaver`), T1–T12 | `0437`–`0448` | 12 |
+| `claw` (`flicker`), T1–T12 | `0449`–`0460` | 12 |
+| `knuckle` (`ironfist`), T1–T12 | `0461`–`0472` | 12 |
+| `shield`, `tower` class (`bulwark` only), T1–T12 | `0473`–`0484` | 12 |
+
+`0485`–`0500` is the new growth tail. **One contiguous run was chosen over filling the four small
+reserves** (`0037`–`0040`, `0303`–`0340`, `0377`–`0400`): scattering six ladders across them would
+have split most types across two or three non-adjacent ranges, and the arc-1/arc-2 split that the
+four original weapon types already carry is exactly the discontiguity that keeps needing explanatory
+prose. The pre-existing reserves are therefore left **untouched and still reserved** —
+`0037`–`0040`, `0303`–`0340` and `0377`–`0400` are unchanged by this directive.
+
+Each new type is one contiguous T1→T12 run, so unlike the original four it is **not** arc-split.
+`req_level` follows ITEMS §7's **weapon** column (`8/15/22/29/36/42` then `43`…`78` — weapons start
+at the Lv 8 1st advancement, not Lv 1) and `W` is the same uniform `W_phys`/`W_staff` table: the nine
+physical types share one column, `staff` and `wand` share the `spellpower` column. Weapon content is
+in `50_content/items/equip/weapons.yaml`; the `tower` ladder is in
+`50_content/items/equip/armor.yaml`, where `shield`/`overall` already live.
+
+**`tower` adds no power, only access.** It is a second family inside the **existing** `shield` slot —
+no slot token was added — sharing `w[shield]` and the same affix budget as `buckler`, differing only
+in who may equip it and in how its base splits `armor`/`warding` (CLAUDE.md's equipment law: folded
+into an existing budget, never added on top). `buckler`'s `0177`–`0188` ladder is unmoved and its
+all-lines access unchanged.
+
+`tools/validate.py`'s `ID_RANGES` carries the `item_equip` cap of `0500`.
 
 **Accessory-slot extension (owner directive).** `earring` / `face_accessory` /
 `eye_accessory` joined the roster (`10_systems/ITEMS.md` §2.2) and, like `shield`/`overall`, are
 authored across the **whole T1–T12 ladder** rather than one arc — 36 IDs. Rather than squeeze them
 into the scattered growth tails, the **category range was extended** `0340` → `0400` in this commit
 and the three slots blocked contiguously at `0341`–`0376` (Law 3: extend ranges, never renumber —
-this is the extension case, and nothing existing moved). `0377`–`0400` is the new growth tail;
+this is the extension case, and nothing existing moved). `0377`–`0400` stays reserved growth;
 `0303`–`0340` is untouched. `tools/validate.py`'s `ID_RANGES` carries the same cap.
 
 Boss unique mapping: boss #n (region order) owns `item_equip_{0199+2n}` and `{0200+2n}`
@@ -220,14 +263,29 @@ No cosmetic content is authored this run beyond these reservations; the 23 colle
 (`10_systems/COLLECTIONS.md` §7) are server grant flags, not IDs, and deliberately sit outside
 this block.
 
-## Skills — `skill_<line>_001`–`060` per job line (blocks for branched 2nd jobs)
+## Skills — `skill_<line>_001`–`080` per job line (blocks for branched 2nd jobs + per-spec 3rd tier)
 Line tokens (owner 10_systems/JOBS.md): `bulwark` (might), `keeneye` (finesse), `weaver`
-(focus), `flicker` (fortune). Per-line layout: `001`–`006` first-job (shared by the line's
+(focus), `flicker` (fortune), `ironfist` (might — shares the primary, see JOBS §6).
+Per-line layout: `001`–`006` first-job (shared by the line's
 specs) · `007`–`013` specialization #1 · `014`–`020` specialization #2 · `021`–`027`
-specialization #3 (`bulwark`/`weaver` only; reserved for `keeneye`/`flicker`) · `028`–`045`
-reserved 3rd tier · `046`–`060` reserved growth. **Authored budget:** `bulwark`/`weaver`
-27 each, `keeneye`/`flicker` 20 each (spec rosters in 10_systems/JOBS.md).
-`skill_novice_001`–`010` reserved for the novice kit (up to 4 authored).
+specialization #3 (`bulwark`/`keeneye`/`weaver`; reserved for `flicker`/`ironfist`) ·
+`028`–`034` specialization #4 (`weaver` only; reserved for the rest) · `035`–`062`
+reserved 3rd tier (**7 per spec slot × 4 slots**, per-spec capstones — JOBS §0) ·
+`063`–`080` reserved growth. **Authored budget:** `weaver` 34, `bulwark`/`keeneye` 27 each,
+`flicker`/`ironfist` 20 each = 128 line (spec rosters in 10_systems/JOBS.md).
+`skill_novice_001`–`010` reserved for the novice kit (**5** authored: `005` Bare Fist joined
+the kit by owner directive, JOBS §7). Tree total **133**.
+
+**Ironfist-expansion re-block + extension.** The per-line category was **extended** `060` → `080`
+and its reserved tail **re-blocked** to seat a 4th spec slot and per-spec 3rd tiers. This is legal
+on both counts (Law 3): `001`–`027` is **minted** content YAML
+(`50_content/skills/<line>/`) and was **not touched or renumbered**, while `028`–`060` had **zero**
+minted content at any point — the same never-minted condition under which `item_equip_0231`–`0300`
+was legally re-blocked for arc 2. `061`–`080` is a pure append past the former cap. The three new
+2nd-job rosters land inside the re-blocked space with no collision: `keeneye_021`–`027`
+(Siegeshot) took the slot already reserved for a keeneye spec #3, `weaver_028`–`034` (Gravecall)
+took the new spec-#4 slot, and `ironfist_001`–`020` is a fresh line block.
+`tools/validate.py`'s `ID_RANGES` and its `skill_<line>` regex carry the same cap and the new token.
 
 ## NPCs — `npc_001`–`npc_120`
 
@@ -241,6 +299,13 @@ reserved 3rd tier · `046`–`060` reserved growth. **Authored budget:** `bulwar
 | 11 Voidshore | 109–120 | 12 | | | |
 
 Total authored: 120.
+
+**Ironfist instructor — `npc_121` (range extension, unauthored).** The fifth job line needs a
+home-town instructor (WORLD_PLAN §Job instructors) and all eleven region blocks are **minted**, so
+the ID is **appended** past the former `npc_120` cap rather than squeezed into a region block
+(Law 3: extend, never renumber). It seats in **Rosen Harbor** (`map_017`), the one ring town with no
+instructor. Region 2's `011`–`032` block is unmoved. Authored in the content pass alongside
+`quest_135`/`136`; nothing in this run's content references it yet.
 
 ## Quests — `quest_001`–`quest_120`
 
@@ -265,12 +330,21 @@ the herald dialog), `134` = one-time first-clear handler, matching the `099`/`10
 `119`/`120` pattern. Authoring is a Phase-D follow-up (see 10_systems/social/RAID.md Open
 Questions); nothing in this run's content references them yet.
 
-**Job-advancement, 3rd tier — `quest_121`–`quest_132` (reserved, unauthored; future arc).**
-Range extension appended past the former `quest_120` cap in a new commit; `001`–`120` are
-unmoved. Three quests per line, line order: `bulwark` `121`–`123` · `keeneye` `124`–`126` ·
-`weaver` `127`–`129` · `flicker` `130`–`132` (quest-line anatomy: 10_systems/JOBS.md §1.1).
-Mint only with the future 3rd-tier arc, alongside `skill_<line>_028`–`045`; nothing in this
-run's content may reference these IDs.
+**Job-advancement, 3rd tier — `quest_121`–`quest_132` + `quest_137`–`quest_139` (reserved,
+unauthored; future arc).** Range extension appended past the former `quest_120` cap in a new commit;
+`001`–`120` are unmoved. Three quests **per line** (not per spec — the Naming rite reads the held
+spec and confers its capstone, JOBS §1.1), line order: `bulwark` `121`–`123` ·
+`keeneye` `124`–`126` · `weaver` `127`–`129` · `flicker` `130`–`132` · `ironfist` `137`–`139`
+(quest-line anatomy: 10_systems/JOBS.md §1.1). Mint only with the future 3rd-tier arc, alongside
+`skill_<line>_035`–`062`; nothing in this run's content may reference these IDs.
+
+**Job-advancement, `ironfist` 1st + 2nd — `quest_135`–`quest_136` (reserved, unauthored).** The
+fifth line's First Rite (`135`) and Second Rite (`136`), matching the four minted pairs
+(`quest_059`/`060` bulwark · `037`/`038` keeneye · `025`/`036` weaver · `011`/`012` flicker). All
+eleven region quest blocks are minted, so these are **appended** past the former `quest_134` cap
+rather than carved out of a region (Law 3). The ironfist 3rd-tier trio follows at `137`–`139`, which
+keeps the whole fifth-line advancement family contiguous at `135`–`139`. Category cap is therefore
+`quest_139`; `140`+ is unallocated.
 
 ## Raids — `raid_undervault` · `raid_mainspring` · `raid_deepfrost` · `raid_orrery` · `raid_voidtide`
 Owner: 10_systems/social/RAID.md. Future raids mint `raid_<name>` tokens here first (the

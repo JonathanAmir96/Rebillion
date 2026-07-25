@@ -1,0 +1,41 @@
+id: skill_weaver_031
+schema: 20_schemas/skill.schema.md
+references: [SKILL_SYSTEM, SKILL_EFFECTS, SKILL_ANIMATION, STATUS_EFFECTS, ELEMENTS]
+name: Soul Siphon                 # exact JOBS.md §4.5 roster name (skill.schema rule 1)
+line: weaver
+tier: second
+kind: active
+targeting: { shape: line, length: 9, width: 1.0, pierce: 3 }
+cost: { essence: 15 }
+cooldown: 10.0
+max_level: 10
+# The game's only active pairing `deal_damage` with `restore_essence` (JOBS §4.5/§8). Note it drains
+# `essence`, never `life` — `heal` stays Runeweaver's alone (§4.2) and no life-cost mechanic exists
+# in SKILL_EFFECTS' 14 ops, so none is invented here.
+level_data:                        # rows at 1/4/7/10; intervening ranks interpolate (SKILL_SYSTEM §4)
+  - level: 1
+    essence_cost: 15
+    cooldown: 10.0
+    effects:
+      - { op: deal_damage, element: shadow, mult: 1.3 }
+      - { op: restore_essence, pct: 0.05 }
+  - level: 4
+    essence_cost: 19
+    cooldown: 9.5
+    effects:
+      - { op: deal_damage, element: shadow, mult: 1.7 }
+      - { op: restore_essence, pct: 0.07 }
+  - level: 7
+    essence_cost: 23
+    cooldown: 9.0
+    effects:
+      - { op: deal_damage, element: shadow, mult: 2.1 }
+      - { op: restore_essence, pct: 0.09 }
+  - level: 10
+    essence_cost: 27
+    cooldown: 8.5
+    effects:
+      - { op: deal_damage, element: shadow, mult: 2.5 }
+      - { op: restore_essence, pct: 0.12 }
+animation: skill_weaver_031_cast
+flavor: "A thread of grey drawn back down the line it was cast along, and the Gravecall is a little less tired than before."

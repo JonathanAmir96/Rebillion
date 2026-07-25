@@ -19,9 +19,10 @@ does not cover.
 | Monsters | 234 | 178 normal + 45 elite + 11 boss |
 | Raids | 5 | `raid_undervault` (15–22), `raid_mainspring` (32–40), `raid_deepfrost` (45–55), `raid_orrery` (56–69), `raid_voidtide` (70–80); social/RAID.md. `raid_orrery` reuses existing R10 stage maps and its region boss — its bonus room `map_329` is its only minted ID, no mob IDs |
 | Drop tables | 234 + 5 + 11 pools | One per monster, 5 raid bonus-room tables (`10_systems/social/RAID.md` §6.E), plus one equip pool per region |
-| Job lines | 4 | One per primary stat; novice → 1st (Lv 8) → 2nd (Lv 40, **branching: choose 1 of 2–3 specializations**, 10 specs total); 3rd tier deferred to future arcs |
-| Skills | 98 | Per line: 6 first-job + 7 per specialization (bulwark/weaver ×3, keeneye/flicker ×2) + 4 novice |
-| Items — equip | 232 | 48 weapons · 60 armor · 12 `shield` + 12 `overall` · 32 accessories (`ring`/`amulet`/`cape`) + 12 `earring` + 12 `face_accessory` + 12 `eye_accessory` · 22 boss uniques · 10 raid exclusives. Every ladder slot is authored T1–T12 (Lv 1–78) — no slot is arc-2-only |
+| Job lines | 5 | Over **four** primaries — `ironfist` shares `might` with `bulwark`; novice → 1st (Lv 8) → 2nd (Lv 40, **branching: choose 1 of 2–4 specializations**, 14 specs total) → 3rd (per-spec capstone, 14 names reserved, rosters deferred to future arcs) |
+| Skills | 133 | Per line: 6 first-job + 7 per specialization (weaver ×4, bulwark/keeneye ×3, flicker/ironfist ×2) + 5 novice |
+| Weapon types | 10 | 1–3 per line, hard-locked to it (ITEMS.md §3.1); every line but `ironfist` owns a one-handed and a two-handed type, so the shield-or-reach choice sits inside each line (ITEMS.md §2.4). Line-wide, never spec-locked (JOBS.md §1.2). No line weapon below Lv 8 |
+| Items — equip | 316 | 120 weapons (10 types × T1–T12) · 60 armor · 24 `shield` (12 `buckler`, all lines + 12 `tower`, `bulwark` only — ITEMS.md §2.3) + 12 `overall` · 32 accessories (`ring`/`amulet`/`cape`) + 12 `earring` + 12 `face_accessory` + 12 `eye_accessory` · 22 boss uniques · 10 raid exclusives. Every ladder slot is authored T1–T12 (Lv 1–78) — no slot is arc-2-only |
 | Items — use | ~34 | Tonics (7 tiers), cleanses, scrolls, foods (batched table) |
 | Items — etc | ~185 | 16 materials per region (×11) + 5 raid tokens + emberstone tiers (batched tables) |
 | NPCs | 120 | Town-weighted; see ID_REGISTRY.md |
@@ -70,11 +71,30 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
   unauthored and nothing appearance-related is sold this run.
 
 ## Deliberate scope limits
-- One weapon type per job line (4 total). Armor is class-agnostic with stat leans.
-- The 2nd advancement (Lv 40) **branches**: each line chooses one of 2–3 permanent
-  specializations (rules and rosters in JOBS.md). **3rd-tier jobs are designed
-  in name only** — their skills, quests, and regions ship with future arcs on the road to
-  cap 300, and their skill IDs stay reserved in ID_REGISTRY.md.
+- **Ten weapon types over five lines** (1–3 each; the "one type per line" limit is repealed).
+  Types are **hard-locked** to their line — nothing in the game ever grants another line's type
+  (ITEMS.md §3.1) — but **line-wide**, never spec-locked (JOBS.md §1.2), and all of a line's types
+  share one stat routing. A weapon is one-handed or two-handed, and only a one-handed one leaves the
+  off hand free for a `shield` (ITEMS.md §2.4); every line except `ironfist` owns one of each.
+- **No line weapon exists below Lv 8**, the 1st advancement — weapons ride their own `req_level`
+  ladder one rung above armor's in arc 1 (ITEMS.md §7). Below Lv 8 a `novice` has only the granted
+  starter weapon.
+- Every restricted piece names its owning line in its **tooltip**, bold when the viewer can equip it
+  (ITEMS.md §3.2; construction UI_ART_SPEC.md UA-006).
+- Armor is class-agnostic with stat leans, **except the `shield` slot** (owner directive): it carries
+  two classes — `buckler` (all lines) and `tower` (`bulwark` only) — the tree's one class-locked
+  worn piece. Both share one slot weight and one affix budget, so it is a sidegrade, not extra power
+  (ITEMS.md §2.3).
+- **The one-line-per-primary invariant is repealed** (owner directive): `ironfist` shares `might`
+  with `bulwark`. Five lines, four primaries. The two are separated by kit, range profile and
+  recommended free-pool (JOBS.md §6), not by stat.
+- The 2nd advancement (Lv 40) **branches**: each line chooses one of 2–4 default-permanent
+  specializations, re-choosable under JOBS.md §1.2 (rules and rosters in JOBS.md).
+  **3rd-tier jobs are designed in name only** — one capstone **per specialization** (14 names,
+  JOBS.md §0), and their skills, quests, and regions ship with future arcs on the road to
+  cap 300, with skill IDs reserved in ID_REGISTRY.md.
+- `ironfist` authors **no ranged targeting at any tier** — a deliberate line-level cost, not an
+  omission to be patched later (JOBS.md §8.1 invariant 3).
 - The ART_BIBLE `rift` biome is reserved for future islands/expansions and unused in this
   run's content (frostpeak / arcane_reach / voidshore entered use with arc 2).
 - Palette-swap monster variants are permitted later but are **not** authored here and do not

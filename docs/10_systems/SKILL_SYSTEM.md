@@ -38,10 +38,12 @@ Level-up grants skill points; `10_systems/LEVELING.md` §5 delegates the **magni
 - **Rank 1 = "learn."** Spending the first point learns the skill (must meet its gates below).
 - **Tier gate.** A skill's tier (`10_systems/JOBS.md` §1): **first-job** `001`–`006` unlocks at the
   1st advancement (**Lv 8**); a **specialization** roster (`007`–`013` spec #1 · `014`–`020` spec #2 ·
-  `021`–`027` spec #3) unlocks at the 2nd advancement (**Lv 40**) — but only the **chosen** spec's
-  block (see line/spec gate); the **3rd tier** (`028`–`045`) is reserved for a future arc (default
-  gate Lv 80, `10_systems/JOBS.md` Open Questions). Novice skills (`skill_novice_*`) are learnable
-  from Lv 1.
+  `021`–`027` spec #3 · `028`–`034` spec #4) unlocks at the 2nd advancement (**Lv 40**) — but only
+  the **chosen** spec's
+  block (see line/spec gate); the **3rd tier** (`035`–`062`, 7 per spec slot) is reserved for a
+  future arc (default gate Lv 80). Novice skills (`skill_novice_*`) are learnable
+  from Lv 1. Which 3rd-tier sub-block a character can ever reach follows the spec it holds, since the
+  capstone is **per spec** (`10_systems/JOBS.md` §0).
 - **Line & spec gate.** You may only put points into (a) your own line's **first-job** skills
   (`001`–`006`, line chosen at the Lv 8 advancement), (b) your **chosen specialization**'s roster
   (spec chosen at the Lv 40 advancement — the sibling specs' rosters stay locked **while that spec

@@ -1,0 +1,45 @@
+id: skill_ironfist_014
+schema: 20_schemas/skill.schema.md
+references: [SKILL_SYSTEM, SKILL_EFFECTS, SKILL_ANIMATION, STATUS_EFFECTS, ELEMENTS]
+name: Overhead Throw              # exact JOBS.md §6.3 roster name (skill.schema rule 1)
+line: ironfist
+tier: second
+kind: active
+targeting: { shape: melee_arc, arc_degrees: 70, radius: 1.25 }
+cost: { essence: 16 }
+cooldown: 11.0
+max_level: 10
+# `root`: 'cannot move; may still act' (STATUS_EFFECTS), which is exactly a pin. A `neutral` skill
+# applying a `nature`-tagged status follows the Hamstring Shot precedent (§3.2: `neutral` element
+# applying frost-tagged `chill`) — ELEMENTS §5 keeps leanings loose.
+level_data:                        # rows at 1/4/7/10; intervening ranks interpolate (SKILL_SYSTEM §4)
+  - level: 1
+    essence_cost: 16
+    cooldown: 11.0
+    effects:
+      - { op: deal_damage, element: neutral, mult: 1.5 }
+      - { op: pull, distance: 2.0 }
+      - { op: apply_status, status: root, chance: 1.0, dur: 3 }
+  - level: 4
+    essence_cost: 20
+    cooldown: 10.5
+    effects:
+      - { op: deal_damage, element: neutral, mult: 1.9 }
+      - { op: pull, distance: 2.5 }
+      - { op: apply_status, status: root, chance: 1.0, dur: 3 }
+  - level: 7
+    essence_cost: 24
+    cooldown: 10.0
+    effects:
+      - { op: deal_damage, element: neutral, mult: 2.3 }
+      - { op: pull, distance: 3.0 }
+      - { op: apply_status, status: root, chance: 1.0, dur: 3 }
+  - level: 10
+    essence_cost: 28
+    cooldown: 9.0
+    effects:
+      - { op: deal_damage, element: neutral, mult: 2.7 }
+      - { op: pull, distance: 3.5 }
+      - { op: apply_status, status: root, chance: 1.0, dur: 3 }
+animation: skill_ironfist_014_cast
+flavor: "Picked up, turned over, and put down at the Anvilhold's feet — where it will be staying."
