@@ -37,8 +37,8 @@ table wrapper" — binding the names here is this schema's job, not a restatemen
 
 | Path | `id` | Row IDs (`docs/ID_REGISTRY.md`) | Authored |
 |---|---|---|---|
-| `equip/weapons.yaml` | `item_table_weapons` | `item_equip_0001`–`0040` (arc 1, T1–T6) + `0231`–`0254` (arc 2, T7–T12; ID_REGISTRY) | arc batches share the file |
-| `equip/armor.yaml` | `item_table_armor` | `item_equip_0041`–`0140` (arc 1) + `0255`–`0284` (arc 2) + `shield` `0177`–`0188` / `overall` `0189`–`0200` (both arcs, T1–T12 each) | arc batches share the file; `shield`/`overall` live here because they use the same ITEMS §8 base formula |
+| `equip/weapons.yaml` | `item_table_weapons` | `item_equip_0001`–`0040` (arc 1, T1–T6) + `0231`–`0254` (arc 2, T7–T12) + the **six new types'** block (T1–T12 each) — ranges per `docs/ID_REGISTRY.md`, **reserved and unauthored** | arc batches share the file; the six new types are a pending content batch (`weapons.yaml` header) |
+| `equip/armor.yaml` | `item_table_armor` | `item_equip_0041`–`0140` (arc 1) + `0255`–`0284` (arc 2) + `shield` `buckler` `0177`–`0188` / `overall` `0189`–`0200` (both arcs, T1–T12 each) + the `shield` `tower` ladder (`docs/ID_REGISTRY.md`, **reserved and unauthored**) | arc batches share the file; `shield`/`overall` live here because they use the same ITEMS §8 base formula |
 | `equip/accessories.yaml` | `item_table_accessories` | `item_equip_0141`–`0176` (arc 1, `0157`–`0176` reserved growth) + `0285`–`0300` (arc 2) + `earring` `0341`–`0352` / `face_accessory` `0353`–`0364` / `eye_accessory` `0365`–`0376` (both arcs, T1–T12 each) | arc batches share the file |
 | `equip/uniques.yaml` | `item_table_uniques` | `item_equip_0201`–`0222` (bosses #1–#11) + raid-exclusive gear `0223`–`0230` + `0301`–`0302` (ITEMS.md §13) | two batches share the file — `flourish` lines are legal only here, and raid gear carries one |
 | `use/consumables.yaml` | `item_table_consumables` | `item_use_0001`–`0060` | one batch (`0001`–`0016` well-known, `docs/ID_REGISTRY.md`) |
@@ -102,7 +102,7 @@ Front-matter obeys `docs/VALIDATION.md` check 3.
 | `items[].stats.affixes[].value` | number | ordinary lines: yes | `ITEMS` §10 affix menu | Per-line pe (`ITEMS` §6 weights) ≤ the §10 per-line cap; unique exception below. |
 | `items[].stats.affixes[].op` | enum | flourish lines only | `ITEMS` §11; `10_systems/SKILL_EFFECTS.md` §13 (`passive_stat_bonus`)/§16 (`on_hit_proc`) | A flourish may be a small effect instead of a stat line ("expressed only through existing ops," §11) — params per that op's own schema (`SKILL_EFFECTS`). |
 | `items[].stats.affixes[].flourish` | bool | flourish lines only | `ITEMS` §11 | `true` marks this line eligible for the §11 **×1.5 per-line pe-cap exception**; absent/false = ordinary §10 rules apply. Uniques only (Validation). |
-| `items[].enhance_max` | int | yes | `10_systems/ENHANCEMENT.md` §2 | The top of this item's `+` track. Every equip today uses the same uniform `0`–`9` track (`ENHANCEMENT` §2, "any single equip, all nine slots") — this field must equal `9` (Validation, hard). Authored explicitly for forward-compatibility/tooling rather than assumed; see Open Questions. `server`. |
+| `items[].enhance_max` | int | yes | `10_systems/ENHANCEMENT.md` §2 | The top of this item's `+` track. Every equip today uses the same uniform `0`–`9` track — `10_systems/ENHANCEMENT.md` §2 sets it for every equip slot, and this schema does not restate the ceiling's rationale. This field must equal `9` (Validation, hard). Authored explicitly for forward-compatibility/tooling rather than assumed; see Open Questions. `server`. |
 | `items[].unique_of` | string `mob_NNN` | `uniques.yaml` only | `docs/ID_REGISTRY.md` Monsters + Items (boss-unique mapping); `10_systems/ITEMS.md` §11 | The boss this unique belongs to. Must resolve to a `tier: boss` mob (`20_schemas/monster.schema.md`) whose region-order boss number `n` (region order = `docs/WORLD_PLAN.md` Region overview, `n` = 1–11 only — the five raids end at existing region bosses and add no unique slots, `10_systems/social/RAID.md` §2/§6) makes this row's own `id` one of `item_equip_{0199+2n}` / `{0200+2n}` (uniques `0201`–`0222`, `docs/ID_REGISTRY.md`). Forbidden outside `uniques.yaml` (Validation). `server`. |
 
 ### Row — `use` only
@@ -128,7 +128,7 @@ Every enum value comes from its owning registry; this schema points, never redef
 |---|---|
 | `items[].category` | **This schema** (`10_systems/ITEMS.md` §1 token set): `equip`·`use`·`etc`. |
 | `items[].rarity` | `10_systems/ITEMS.md` §5 (GLOSSARY Rarity): `common`·`uncommon`·`rare`·`epic`·`legendary`. |
-| `items[].slot` | `10_systems/ITEMS.md` §2 (GLOSSARY Equipment slots), 9 tokens. |
+| `items[].slot` | `10_systems/ITEMS.md` §2 (GLOSSARY Equipment slots), 14 tokens across 13 worn positions. |
 | `items[].weapon_type` | `10_systems/ITEMS.md` §3 (GLOSSARY Weapon types): `blade`·`spear`·`bow`·`crossbow`·`armbow`·`staff`·`wand`·`dirk`·`claw`·`knuckle`. |
 | `items[].shield_class` | `10_systems/ITEMS.md` §2.3 (GLOSSARY Shield classes): `buckler`·`tower`. |
 | `items[].line_hint` | `10_systems/JOBS.md` / GLOSSARY Job lines: `bulwark`·`keeneye`·`weaver`·`flicker`·`ironfist` (fixed to `weapon_type`, no `novice`). |
@@ -287,7 +287,7 @@ items:
     # flavor: "{<=2 sentences}"          # optional
 
     # --- equip only (forbidden on use/etc): ---
-    # slot: {weapon|head|body|legs|boots|gloves|cape|ring|amulet}
+    # slot: {weapon|shield|head|body|legs|overall|boots|gloves|cape|ring|amulet|earring|face_accessory|eye_accessory}
     # weapon_type: {blade|spear|bow|crossbow|armbow|staff|wand|dirk|claw|knuckle}  # weapon slot only
     # line_hint: {bulwark|keeneye|weaver|flicker|ironfist}   # weapon slot only; = fixed weapon_type mapping
     # shield_class: {buckler|tower}            # shield slot only (ITEMS §2.3)

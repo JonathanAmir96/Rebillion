@@ -8,8 +8,9 @@ References: 00_vision/GLOSSARY.md, 00_vision/PILLARS.md, 10_systems/JOBS.md,
 
 ## Purpose
 
-Defines the content shape of one **skill** (`skill_<line>_NNN`, plus `skill_novice_NNN`) — the 94
-line skills + 4 novice skills (98 total) in `00_vision/SCOPE.md` / `10_systems/JOBS.md`. A skill file is the
+Defines the content shape of one **skill** (`skill_<line>_NNN`, plus `skill_novice_NNN`) — the
+per-line and `novice` rosters in `10_systems/JOBS.md` §1–§7, which owns the counts (this schema
+does not restate them; a roster that grows is a JOBS edit, not a schema edit). A skill file is the
 data a content-pass author fills and the coding pass loads: an identity that must match a
 `10_systems/JOBS.md` roster row exactly, a targeting shape from `10_systems/SKILL_SYSTEM.md` §6, an
 `essence` cost and cooldown, and a `level_data` table of ordered effect ops drawn from the
@@ -22,15 +23,16 @@ math, the op parameter schemas, cost/cooldown bands, or status rules — it cite
 ## File conventions
 
 - **One entity per file.** `50_content/skills/<line>/skill_<line>_NNN.yaml`, where `<line>` ∈
-  {`bulwark`, `keeneye`, `weaver`, `flicker`, `novice`} and the folder name equals the line. Novice
-  skills live in `50_content/skills/novice/skill_novice_NNN.yaml`.
-- **ID ranges** (`docs/ID_REGISTRY.md` Skills; `10_systems/JOBS.md` §1): per line
-  `skill_<line>_001`–`060` reserved, in tier order — `001`–`006` first-job (shared by the
-  line's specs), `007`–`013` specialization #1, `014`–`020` specialization #2, `021`–`027`
-  specialization #3 (`bulwark`/`weaver` only), `028`–`045` reserved 3rd tier (unauthored),
-  `046`–`060` reserved growth. Authored: `bulwark`/`weaver` 27, `keeneye`/`flicker` 20.
-  Novice: `skill_novice_001`–`010` reserved, `001`–`004` authored. The file's `id` is its
-  filename stem; both immutable.
+  {`bulwark`, `keeneye`, `weaver`, `flicker`, `ironfist`, `novice`} and the folder name equals the
+  line. Novice skills live in `50_content/skills/novice/skill_novice_NNN.yaml`.
+- **ID ranges** (`docs/ID_REGISTRY.md` Skills; `10_systems/JOBS.md` §1's per-line skill budget,
+  which owns the layout): per line `skill_<line>_001`–`080` reserved, in tier order — `001`–`006`
+  first-job (shared by the line's specs), `007`–`013` specialization #1, `014`–`020` #2,
+  `021`–`027` #3, `028`–`034` #4, `035`–`062` reserved per-spec 3rd tier (unauthored),
+  `063`–`080` reserved growth. A line authors only as many spec blocks as it has specs (§0), so
+  the trailing spec blocks are reserved for the lines that lack them. Novice:
+  `skill_novice_001`–`010` reserved. Which IDs are actually authored is `10_systems/JOBS.md` §1's
+  count, never restated here. The file's `id` is its filename stem; both immutable.
 - **`line` field naming note.** The master-brief format anchor wrote this identity field as `job`;
   this schema names it **`line`** to match the task's explicit field list and the `00_vision/GLOSSARY.md`
   "Line token" vocabulary. See Open Questions — flagged, not silently chosen.
@@ -49,7 +51,7 @@ cost/cooldown/`level_data` resolution and targeting are **server-authoritative**
 | `schema` | string | yes | this file | Literal `20_schemas/skill.schema.md` (`docs/VALIDATION.md` §3). |
 | `references` | list[doc name] | yes | `docs/VALIDATION.md` §3 | Bare `SYSTEM_DOC_NAMES`. Baseline `[SKILL_SYSTEM, SKILL_EFFECTS, SKILL_ANIMATION, STATUS_EFFECTS, ELEMENTS]`; drop `STATUS_EFFECTS`/`ELEMENTS` only if the kit truly uses neither (rare). |
 | `name` | string | yes | `10_systems/JOBS.md` §2–§6 roster | Must match the roster row **exactly** (Validation). `client`. |
-| `line` | enum | yes | `10_systems/JOBS.md` / GLOSSARY Job lines | `bulwark`\|`keeneye`\|`weaver`\|`flicker`\|`novice`. `server`. |
+| `line` | enum | yes | `10_systems/JOBS.md` / GLOSSARY Job lines | `bulwark`\|`keeneye`\|`weaver`\|`flicker`\|`ironfist`\|`novice`. `server`. |
 | `tier` | enum | yes | `10_systems/JOBS.md` §1 | `novice`\|`first`\|`second`\|`third` — the job tier that unlocks the skill; must agree with the ID sub-block (Validation). `server`. |
 | `kind` | enum | yes | `10_systems/JOBS.md` roster (A/P) | `active`\|`passive`. Passives are never slotted and always-on (`10_systems/SKILL_SYSTEM.md` §7). `server`. |
 | `targeting` | token \| map | yes | `10_systems/SKILL_SYSTEM.md` §6 | One of the 6 GLOSSARY shapes as a bare token (uses §6 geometry defaults) **or** `{shape, <geometry per §6>}`. Passives use `self` (auras use `party`, see `kind`). `server`. |
@@ -80,7 +82,7 @@ Every enum value comes from its owning registry; this schema points, never redef
 
 | Field | Owning registry |
 |---|---|
-| `line` | `10_systems/JOBS.md` / `00_vision/GLOSSARY.md` Job lines (+`novice`): `bulwark`·`keeneye`·`weaver`·`flicker`·`novice`. |
+| `line` | `10_systems/JOBS.md` §0 / `00_vision/GLOSSARY.md` Job lines (+`novice`): `bulwark`·`keeneye`·`weaver`·`flicker`·`ironfist`·`novice`. |
 | `tier` | `10_systems/JOBS.md` §1 job bands: `novice`·`first`·`second`·`third`. |
 | `kind` | **This schema**, matched to the `10_systems/JOBS.md` roster A/P column: `active`·`passive`. |
 | `targeting` (shape) | `10_systems/SKILL_SYSTEM.md` §6 (GLOSSARY Skill targeting): `melee_arc`·`line`·`projectile`·`aoe_circle`·`self`·`party`. |

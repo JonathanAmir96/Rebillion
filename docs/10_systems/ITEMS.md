@@ -201,7 +201,7 @@ Swapping a one-handed weapon for a two-handed one auto-unequips the worn `shield
 the **same** full-tab rule as the `overall` swap (§2.1) — the mechanism already exists and is
 `10_systems/INVENTORY.md`'s; it is not restated here.
 
-## 3. Weapon types (six over five lines)
+## 3. Weapon types (ten over five lines)
 
 **One to three weapon types per job line** (`10_systems/JOBS.md` §0) — **ten** types over five lines.
 A weapon of a given type is equippable only by its line (§3.1); before the 1st advancement (Lv 8) a
