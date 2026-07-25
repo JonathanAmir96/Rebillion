@@ -1,0 +1,15 @@
+{
+  "extraKnownMarketplaces": {
+    "claude-community": {
+      "source": { "source": "github", "repo": "anthropics/claude-plugins-community" }
+    },
+    "ponytail": {
+      "source": { "source": "github", "repo": "DietrichGebert/ponytail" }
+    }
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "grill@claude-community": true,
+    "ponytail@ponytail": true
+  }
+}
