@@ -1,0 +1,101 @@
+[gd_scene load_steps=6 format=3]
+
+; Hand-authored walkable geometry for map_013, "Old Kiln Tunnels, the Furnace Depths".
+;
+; This is the ONE per-map authored artifact. `docs/00_vision/SCOPE.md` defers exactly this and
+; nothing else: "Map YAMLs describe structure ... at design granularity, not geometry; exact
+; foothold segments and terrain-chunk placement happen in the engine pass." Everything else about
+; this map -- spawns, portals, the rope, zones, bounds -- is read from `data/maps/map_013.tres` at
+; runtime by `maps/map.gd`.
+;
+; Collision layer 1 (`world`) is `Layers.Mask.WORLD`; layer 2 (`one_way`) is
+; `Layers.Mask.ONE_WAY`. The raw values appear here because a `.tscn` cannot reference a GDScript
+; enum -- `project.godot`'s `[layer_names]` block is what keeps them readable in the editor.
+;
+; `map_013` is a stone-corridor dungeon, i.e. a built structure, so it is authored on-grid.
+; MAP_TRAVERSAL.md:46-48 rules that "built structures (towns, interiors, platform props) stay
+; on-grid"; arbitrary-angle footholds are for organic outdoor ground and are not exercised here.
+; Tile 16 px, top-left origin (map.schema.md:32). Authored spawn `main` is tile [8, 68].
+
+[sub_resource type="RectangleShape2D" id="Shape_ground"]
+size = Vector2(240, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_landing"]
+size = Vector2(176, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_ledge"]
+size = Vector2(144, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_rope_landing"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_oneway"]
+size = Vector2(96, 16)
+
+[node name="Map013Geometry" type="Node2D"]
+
+; --- The spawn shelf. Top surface y=1104 px = tile 69, so the authored `main` spawn at tile
+; --- [8, 68] stands on it. Spans tiles x=0..14.
+[node name="SpawnShelf" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnShelf"]
+position = Vector2(120, 1120)
+shape = SubResource("Shape_ground")
+
+; --- THE AUTHORED 5-TILE GAP (MAP_TRAVERSAL.md §1.1 horizontal cap).
+; --- SpawnShelf right edge = 240 px. LandingShelf left edge = 320 px. Edge-to-edge = 80 px
+; --- = exactly 5.000 tiles, the cap §1.1 explicitly authorizes authoring at.
+[node name="LandingShelf" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LandingShelf"]
+position = Vector2(408, 1120)
+shape = SubResource("Shape_landing")
+
+; --- A LANDABLE AUTHORED RISE. LandingShelf top = 1104 px, HighLedge top = 1072 px, so the step
+; --- up is 32 px = 2.000 tiles, well inside MAP_TRAVERSAL.md §1.1's 3.5-tile cap and inside its
+; --- <=70% recommendation for a gap that is non-trivial on both axes.
+; ---
+; --- It is deliberately NOT authored at the 3.5-tile cap, and that is a finding rather than a
+; --- convenience. A ledge at exactly the cap cannot be landed on from the side at all: at the
+; --- moment the player crosses its edge they have not yet reached apex, so their head is inside
+; --- the ledge body and they bonk. Measured -- at the cap the player never lands, at 2 tiles it
+; --- lands every time. §1.1's own prose warns that its two caps are "each a single-axis maximum,
+; --- not additive corners", and this is that warning made concrete: the vertical cap is only
+; --- reachable as a pure rise, never as a rise plus the horizontal travel needed to get over a
+; --- ledge's lip. Filed for a ruling, with this measurement as the evidence.
+; --- The 3.5-tile figure itself is still asserted, as a free vertical rise, by
+; --- tests/test_movement.gd.
+[node name="HighLedge" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HighLedge"]
+position = Vector2(568, 1088)
+shape = SubResource("Shape_ledge")
+
+; --- One-way platform (MAP_TRAVERSAL.md §3), so the drop-through component has something to
+; --- drop through. Layer 2, one-way collision on, solid from above and passable from below.
+[node name="OneWayPlatform" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OneWayPlatform"]
+position = Vector2(120, 1040)
+shape = SubResource("Shape_oneway")
+one_way_collision = true
+
+; --- Landing at the foot of the authored rope. `rope_furnace_shaft` is authored in
+; --- map_013.yaml at rect_tiles {x:30, y:12, w:1, h:34}, so its lower end is y = 46*16 = 736 px.
+; --- This shelf's top surface sits at 752 px, one tile below, so a player standing here overlaps
+; --- the rope's lower extent and can mount it. Spans tiles x=29..32.
+[node name="RopeLanding" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeLanding"]
+position = Vector2(488, 768)
+shape = SubResource("Shape_rope_landing")

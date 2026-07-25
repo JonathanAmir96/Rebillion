@@ -75,13 +75,30 @@ static func gravity_px_s2() -> float:
 	return 2.0 * _jump_velocity_continuous_px_s() / air_time_s()
 
 
-## Launch velocity in px/s for a given physics tick rate.
+## Launch velocity in px/s that reaches `JUMP_APEX_TILES` at a given physics tick rate.
 ##
-## The `+ g*dt/2` term is the semi-implicit Euler half-step correction — see the class doc. Pass
-## the *actual* tick rate; `Engine.physics_ticks_per_second` is the honest source at runtime.
+## Solved for the engine's actual integration order, which is what makes this differ from the
+## doc's printed 358. On the launch tick the state machine sets `velocity.y` and `move_and_slide`
+## runs immediately; gravity is first applied on the tick *after*. So the body gets one full
+## `v0 * dt` step before any deceleration, and the discrete apex overshoots the continuous
+## solution by `v0 * dt / 2` rather than undershooting it:
+##
+##     apex = v0^2 / (2g)  +  v0 * dt / 2
+##
+## Solving that quadratic for `v0` gives the expression below. At 60 Hz it yields ~348.97 px/s,
+## and measures 3.5000 tiles in-engine.
+##
+## Getting the sign of this correction wrong is not academic and not visible on paper: the naive
+## `v0 + g*dt/2` (correct only if gravity is applied *before* the launch move) measured 3.8873
+## tiles here — an 11 % overshoot that silently makes every §1.1 gap budget wrong in the
+## permissive direction. The ordering is the thing being corrected for, so a change to
+## `Player._physics_process` or to when `jump_state` first applies gravity invalidates this and
+## `tests/test_movement.gd` is what will say so.
 static func jump_velocity_px_s(physics_ticks_per_second: float) -> float:
-	return _jump_velocity_continuous_px_s() \
-		+ gravity_px_s2() / (2.0 * physics_ticks_per_second)
+	var g := gravity_px_s2()
+	var dt := 1.0 / physics_ticks_per_second
+	var apex_px := JUMP_APEX_TILES * TILE_PX
+	return (-g * dt + sqrt(g * dt * g * dt + 8.0 * g * apex_px)) * 0.5
 
 
 ## The continuous-time solution, kept private because using it directly is the bug this class

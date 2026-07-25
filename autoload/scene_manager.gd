@@ -12,15 +12,23 @@ extends Node
 
 const TITLE_SCENE: String = "res://ui/title.tscn"
 
-var _pending_spawn: StringName = &""
+## The one map scene, for every map (`maps/map.gd`).
+##
+## M0 resolved `res://maps/<map_id>.tscn` per map. That convention never executed -- `maps/` did
+## not exist, so every call took the refuse path -- and it was redundant besides: all 333 authored
+## maps already carry `spawn_points[].tile`, `portals[].at`, `spawn_zones[].rect_tiles`,
+## `interactables[].at_tile` and `moving_platforms[].path` as data. Authoring a scene per map
+## would have put every portal position in both the `.tres` and the `.tscn`, where nothing in the
+## toolchain could see them diverge. Prime directive 1 is data-driven-always, so the map is built
+## from `MapData` and only its walkable geometry -- the one thing `00_vision/SCOPE.md` defers to
+## the engine pass -- is authored per map, as `maps/geometry/<map_id>.tscn`.
+const MAP_SCENE: PackedScene = preload("res://maps/map.tscn")
 
-
-## Where the arriving map scene should place the player. Cleared on read, so a later map that
-## never asks cannot inherit a stale spawn.
-func take_pending_spawn() -> StringName:
-	var spawn := _pending_spawn
-	_pending_spawn = &""
-	return spawn
+## The arriving spawn is **injected** into the map scene rather than parked here for it to
+## collect. M0's `_pending_spawn` + `take_pending_spawn()` pair returned the same `&""` for
+## "none requested", "already consumed" and "legitimately empty", so a second caller in the
+## arriving scene silently placed the player at the origin. Injection removes the shared slot,
+## and with it the ordering question -- there is nothing to collect and nothing to clear.
 
 
 ## Transition to `map_id`, arriving at `spawn_id`. Returns `true` when the change was accepted.
@@ -30,16 +38,22 @@ func take_pending_spawn() -> StringName:
 ## current scene (boot). Never a half-torn-down tree.
 func change_map(map_id: StringName, spawn_id: StringName = &"") -> bool:
 	var data := Database.get_map(map_id)
-	var scene_path := "res://maps/%s.tscn" % data.id
-	if not ResourceLoader.exists(scene_path):
-		push_error("SceneManager: no scene at %s for map '%s' — transition refused (ES-008)" % [scene_path, map_id])
-		if get_tree().current_scene == null:
-			get_tree().change_scene_to_file(TITLE_SCENE)
+	var arriving: GameMap = MAP_SCENE.instantiate() as GameMap
+	if arriving == null:
+		push_error("SceneManager: %s did not instantiate as a GameMap — refused (ES-008)" % MAP_SCENE.resource_path)
 		return false
-	_pending_spawn = spawn_id
-	var error := get_tree().change_scene_to_file(scene_path)
-	if error != OK:
-		_pending_spawn = &""
-		push_error("SceneManager: change_scene_to_file(%s) failed (%d) — staying put (ES-008)" % [scene_path, error])
-		return false
+
+	# Injected before the scene enters the tree, because `GameMap._ready` builds the map from it.
+	arriving.setup(data, spawn_id)
+
+	var tree := get_tree()
+	var outgoing := tree.current_scene
+	tree.root.add_child(arriving)
+	tree.current_scene = arriving
+	if outgoing != null:
+		# Freed deferred, so the outgoing scene is never torn down mid-frame while something
+		# still holds it -- ES-008's "Never a half-torn-down tree".
+		outgoing.queue_free()
+
+	EventBus.map_changed.emit(StringName(data.id), spawn_id)
 	return true
