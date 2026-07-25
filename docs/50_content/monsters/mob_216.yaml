@@ -21,13 +21,14 @@ ai_params:                       # override only profile-declared tunables (AI_B
   aggro_radius: 6
   detonate_range: 1
   rush_speed_mult: 1.9
-animation_states: [idle, walk, jump, fall, attack, hit, die]   # normal set; no telegraph/spawn (elite/boss only)
+animation_states: [idle, walk, jump, fall, attack, telegraph, hit, die]   # normal set + telegraph: the kamikaze_burster normal-tier exception (ANIMATION_STATES §5.2)
 animation_notes:               # per-state visual brief (monster.schema rule 11)
   idle: "Drifts and bobs in place, its surface rippling with contained pressure."
   walk: "Drifts forward in an accelerating, unsteady beeline toward warmth."
   jump: "Bucks upward in an erratic lurch, riding its own instability."
   fall: "Sinks and wobbles, correcting itself back onto its rushing line."
   attack: "Rushes the last stretch and detonates in a sudden inward-out rupture."
+  telegraph: "Stops and collapses inward on itself, edges fraying as the void-pressure builds."
   hit: "Shudders and swells, its surface straining visibly at the impact."
   die: "Deflates and winks out without ever completing its rupture."
 drop_table: drop_mob_216

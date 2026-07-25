@@ -14,11 +14,12 @@ layers_preset: standard
 spawn_points:
   - { id: main, tile: [12, 20] }
 portals:
-  - id: to_stage_3
+  - id: to_umbral_reach
     kind: door
     at: { tile: [10, 20] }
-    target_map: map_322
+    target_map: map_318
     target_spawn: main
+    dead_end: false      # ordinary open-entry pairing with map_318's to_tidesunder_maw door (MAPS_SYSTEM §8: arena's dedicated door entrance), matching the other four finale arenas. Previously wired to map_322 (a dedicated raid stage map), which left this arena with no open entrance and contradicted map.schema rule 4's one-way map_322->map_324 arrival.
   - id: to_voidtide_trove
     kind: door
     at: { tile: [60, 18] }

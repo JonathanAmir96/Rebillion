@@ -31,7 +31,7 @@ portals:
     at: { tile: [50, 30] }
     target_map: map_240
     target_spawn: main
-    dead_end: false  # raid_deepfrost stage entrance; the door only opens through raid herald npc_095's dialog (RAID.md §3) -- authored as an ordinary portal, no schema field models the herald gate
+    dead_end: true   # raid_deepfrost stage entrance: one-way into the party's instance (map_240 carries no return portal -- RAID.md §3, stage exits are objective-locked; Release is the way out, §5). Still needs an `open_condition` for the npc_095 herald gate -- flagged in MAP_INTERACTABLES Open Questions.
   - id: to_frostcrown_crevasse
     kind: door
     at: { tile: [55, 40] }
