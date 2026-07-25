@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+; The scene ES-008 falls back to when a `change_scene` fails at boot and there is no current
+; scene to stay on. Empty at M0 — it exists so that fallback is a real path rather than a
+; dangling one; the title screen itself is `10_systems/HUD.md`'s and lands with the UI pass.
+
+[node name="Title" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
