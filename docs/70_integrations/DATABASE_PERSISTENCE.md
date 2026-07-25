@@ -374,6 +374,40 @@ applied results, marked attempted.
 | **Level-up / quest turn-in** | `char`: `character_progress` (± `character_stats` free points, `quest_state`, `inventory_slot` for item rewards); `wallet`: reward `delta` + ledger | One txn per milestone; see §5 (immediate) |
 | **Guild create / roster / crest / MOTD op** | `wallet`: fee debit + ledger (`guild_fee`); `social`: `guild` / `guild_member` rows | One `wallet`+`social` txn where a fee applies (GUILD §1/§4/§5), else `social`-only |
 
+### 4.1 Concurrency discipline (binding)
+
+§4 fixes *what* commits atomically. Atomicity alone does not prevent a **duplication race**: two
+connections may each read the same `item_instance` as eligible, each validate successfully against
+that stale read, and each commit — one item, two outcomes. The slot-uniqueness PK and the
+append-only ledger catch the crudest cases and nothing catches the two-party swap and market-buy
+paths, which touch multiple rows across schemas. One discipline, binding on every transaction in
+§4:
+
+1. **Isolation is `READ COMMITTED`.** Not `SERIALIZABLE`: predictable blocking beats a
+   serialization-failure retry storm on the hot inventory paths, and the rules below remove the
+   anomalies `SERIALIZABLE` would have caught.
+2. **Lock before you validate.** Every row the transaction may write is taken with
+   `SELECT … FOR UPDATE` **before** any eligibility check runs. Validating a row that is not yet
+   locked is the bug — the check passes against a value another transaction is about to change.
+   This is what makes "is this item still the seller's, still untraded, still unbound" a true
+   statement at commit rather than at read.
+3. **Locks are acquired in one global order**, so two transactions can never hold each other's
+   next lock: `char.item_instance` by `id` ascending → `char.inventory_slot` by
+   `(character_id, tab, slot)` → `wallet.wallet` by `character_id` ascending → `social` rows by
+   PK. A transaction that discovers it needs an earlier-ordered row aborts and restarts rather
+   than reaching backwards. Deterministic order is the deadlock prevention; there is no deadlock
+   retry policy because there are no deadlock cycles.
+4. **A lock wait that exceeds `lock_timeout` refuses the operation** rather than queueing
+   unboundedly — a player sees "try again", never a hung client. `lock_timeout` is set per
+   session, not left at Postgres's unlimited default.
+5. **All SQL is parameterized or prepared.** No string concatenation into a statement, ever, for
+   any value from a client — including ids that "look like" integers. This was previously assumed
+   and unwritten.
+
+The bind flags PA-001/PA-003 depend on this ordering (`10_systems/GACHAPON.md` §1.5): a
+bind-on-dispense check that reads before locking is exactly the race that would let one capsule
+prize be traded and listed at the same instant.
+
 ## 5. Write cadence
 
 Two write classes, mapping `10_systems/PERSISTENCE.md` §6's solo autosave triggers onto server-side
@@ -486,49 +520,34 @@ table's stances (fail-loud in dev, fail-safe in prod; refuse rather than fabrica
 
 ## Open Questions
 
-- **Runtime PK formats.** This doc confirms `10_systems/social/GUILD.md`'s `guild_<NNNNNN>` and uses
-  server-minted surrogates for `item_instance`/`market_listing`/`mail`/`trade_log`. The
-  **character-identity** PK format is `70_integrations/ACCOUNTS_AUTH.md`'s to fix (that doc is revised
-  in parallel); this doc stores whatever it mints and keys `char.character` on it — no independent
-  scheme is invented here. None of these are `docs/ID_REGISTRY.md` authored-content IDs (§2).
-- **Hosting / managed-service / region / failover** for the Postgres cluster and audit-log store are
-  owner-priced and already filed in `70_integrations/BACKEND_ARCHITECTURE.md` Open Questions (§3/§10) —
-  cited, not reopened. Single-region, single-writer wallet primary is assumed at launch (BACKEND §1/§8).
-- **RNG audit-log retention window and storage tier** (§3.4) are owner-priced — pointer to
-  `70_integrations/BACKEND_ARCHITECTURE.md` §3 Open Questions, not decided here.
-- **Market-proceeds delivery** (wallet credit vs `10_systems/social/MAIL.md`) is unresolved in the
-  `10_systems/social/MARKET.md`/`MAIL.md` stubs; §4 supports either as a same-commit Postgres write and
-  does not force the choice.
-- **Solo→online import validation** (`10_systems/PERSISTENCE.md` §9) — the re-derive/range-check
-  pass is now designed in `70_integrations/ACCOUNTS_AUTH.md` §2.4 (this wave); §6 only fixes that
-  import runs the schema-version migration and refuses a forward-version save. Not re-decided here.
-- **Per-role connection-pool caps.** The schemas-in-one-database design (§2) preserves write
-  isolation, not resource isolation — WAL, checkpointer, autovacuum, and the connection budget are
-  shared. The mitigation is per-role connection-pool limits at the pooling layer (e.g. per-role
-  PgBouncer pools); which pooler and what caps is an ops/owner-priced item alongside the
-  `70_integrations/BACKEND_ARCHITECTURE.md` hosting decision.
-- **Concurrency-control discipline inside §4 transactions.** §4 fixes *what* commits atomically;
-  the *how* of concurrent access — explicit row locks (`SELECT … FOR UPDATE` on the touched
-  `inventory_slot`/`item_instance`/`wallet` rows before validate-then-write), a deterministic
-  cross-transaction lock order to prevent deadlock, and/or a serializable isolation level with
-  retry — is not yet fixed. The slot-uniqueness PK and the append-only ledger already make the
-  worst races fail closed, but the two-party swap and market-buy paths touch multiple rows across
-  schemas and need one declared discipline before implementation (owner's backend security
-  checklist, — anti-duplication requirement;
-  the backend security/performance checklist audit). Same home should state the
-  (assumed, currently unwritten) rule that all SQL is parameterized/prepared — never
-  string-concatenated. Owner: this doc at its next revision, with the coding pass.
-- **Account/credential store placement.** The password hash and account root
-  (`70_integrations/ACCOUNTS_AUTH.md` §8) are grouped under the character DB by
-  `70_integrations/BACKEND_ARCHITECTURE.md` §5; whether they sit in the `char` schema or a dedicated
-  `account` schema owned solely by the auth-service role is a hardening detail to settle jointly with
-  that doc's revision — default: a separate `account` schema, auth-service-write-only. This same
-  decision now carries §3.1's `account_time_gate` (it follows the root) and, under the separate-schema
-  outcome, whether that schema's write grant widens past auth-service-only to the purchase path.
-- ~~**Account-scoped time-gate row (§3.1).** Owner amendment PA-002 makes the capsule weekly
-  purchase-cap counter account-scoped (`10_systems/GACHAPON.md` §1.3/§7), and
-  `character_time_gate`'s PK is `(character_id, gate_key)` — it cannot hold it.~~ **Resolved
-  :** §3.1 adds `account_time_gate(account_id, gate_key, window_start_ts,
-  count_in_window)`, PK `(account_id, gate_key)` — the account analogue of `character_time_gate`,
-  resetting on `10_systems/PERSISTENCE.md` §2.1's week boundary. It settles no schema question of its
-  own: it follows the account root wherever the bullet above lands it.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — concurrency discipline is fixed in §4.1.** `READ COMMITTED`, lock-before-validate
+  with `SELECT … FOR UPDATE`, one global lock order, a `lock_timeout` refusal, and mandatory
+  parameterized SQL. This was the tree's one finding that could mint items and currency: §4's
+  slot-uniqueness PK never covered the two-party swap or market-buy paths, and "validate then
+  write" without a prior lock validates a value another transaction is about to change.
+- **Resolved — the character-identity PK is `70_integrations/ACCOUNTS_AUTH.md`'s and this doc
+  stores it.** `guild_<NNNNNN>` is confirmed for guilds; `item_instance` / `market_listing` /
+  `mail` / `trade_log` use server-minted surrogates. None are `docs/ID_REGISTRY.md` authored
+  content IDs (§2), and no independent scheme is invented here.
+- **Resolved — hosting, region and failover are procurement, filed at
+  `70_integrations/BACKEND_ARCHITECTURE.md`.** Single-region, single-writer wallet primary at
+  launch; recovery is restore-from-backup. Cited, not reopened.
+- **Resolved — RNG audit-log retention is 90 days on warm storage**
+  (`70_integrations/BACKEND_ARCHITECTURE.md`), matched to the telemetry raw window.
+- **Resolved — market proceeds deliver as wallet credit** (`10_systems/social/MARKET.md`).
+  §4's market-buy row commits the credit in the same transaction; the mail route is retired.
+- **Resolved — solo→online import validation is designed at
+  `70_integrations/ACCOUNTS_AUTH.md` §2.4.** §6 fixes only that import runs the schema-version
+  migration and refuses a forward-version save.
+- **Resolved — per-role PgBouncer transaction pools.** The schemas-in-one-database design
+  preserves write isolation, not resource isolation, so each service role gets its own pool with
+  its own cap; a runaway role starves itself rather than the wallet writer. Caps are sized at
+  the coding pass against measured concurrency — the discipline is fixed here, only the numbers
+  are measured.
+- **Resolved — credentials live in a dedicated `account` schema, auth-service-write-only.**
+  The password hash and account root sit outside `char` so a compromised world process cannot
+  reach them, and §3.1's `account_time_gate` follows the root into that schema. The purchase
+  path does **not** get a write grant there: it writes its own `wallet`/`social` rows and reads
+  the account root, which is all it needs.

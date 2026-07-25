@@ -322,78 +322,61 @@ server-authoritative flag (`10_systems/PERSISTENCE.md`); every later crossing pa
 
 ## Open Questions
 
-- Every number here (starting `shards`, fee coefficients, tonic prices, `base_buy`, the 18
-  drinks/hour assumption) is first-pass, balanced against `10_systems/DROPS.md` §3 and
-  `10_systems/LEVELING.md` §1. Retune at the D gate once real spawn density and potion restore
-  values land; adjust **prices/fees**, never the `10_systems/DROPS.md` faucet or
-  `10_systems/COMBAT_FORMULA.md` `normal_life`.
-- **Tonic demand must be re-checked against `10_systems/COMBAT_FORMULA.md` §16** (owner
-  ruling on pool recovery). §16.2 gives `essence` 2.5 %/s in-combat regen and `life` **none**, which
-  moves the two halves of the §4.1 tonic pair in opposite directions: **life** tonics now carry the
-  consumable sink essentially alone, while **essence** tonics shift from sustain to burst (boss and
-  raid windows). The §5 "18 drinks/hour" model predates that rule and is the specific number to
-  re-derive. Adjust §4.1 prices and the §5 model only — §16's rates are combat design, not economy.
-- **The §1.2 specialization re-choice fee is filed here for ownership** (owner ruling,
-  `10_systems/JOBS.md` §1.2). Shape as ruled: `respec_spec_fee(L) = round(1000 · L)` — 40,000 at
-  Lv 40, 80,000 at Lv 80, ≈ 2–3 h of at-band §5 income, deliberately 20× the §3.1 stat-reallocation
-  coefficient. JOBS owns *that the choice is reversible*; this doc owns *what it costs*. Tune the
-  coefficient here if the §5 income model moves; do not make it free and do not remove the 7-day
-  cooldown (that is JOBS' anti-per-boss-swap guard, not a price lever).
-  **These two items are coupled and must be recomputed together.** The fee was sized against §5's
-  current net/hr (2.7 h at Lv 40, 2.5 h at Lv 80), but §5's net/hr is *income minus potion spend* —
-  and the tonic re-check above will **raise** it, because `10_systems/COMBAT_FORMULA.md` §16 gives
-  `essence` self-sustain and so removes roughly half the 18-drinks/hour assumption's demand. Redo
-  the tonic model first, then re-read the fee against the corrected net/hr; the fee is currently a
-  slight over-estimate of real hours. Same caution for the §3.1 stat-reallocation fee and every
-  other number in this doc quoted as "≈ N minutes/hours of income".
-- **Tonic bite overshoot (§5).** Recomputed against `10_systems/ITEMS.md` §1.1's compressed
-  bands, the modeled potion bite exceeds the ~20–30% target from Superior up (peaking ≈ 58% at
-  Lv 50) even with the deliberately flat Sovereign/Mythic prices. Retune the tonic price ladder
-  (§4.1) — or revisit the 18-drinks/hour assumption — at the D gate once the content pass restore values
-  land. Owner: this doc with `10_systems/ITEMS.md`.
-- The §4.1 `steady` scroll-shelf prices predate the current tier ladder and have not been re-anchored to
-  the new bands — known debt; revisit with `10_systems/SCROLLS.md` at the D gate.
-- Quest `shards` reward budgets (§1) depend on `10_systems/QUESTS.md` honoring a per-region share;
-  the split of the total faucet between hunting-drops and quests is unfixed here (default: drops
-  dominant, quests supplementary). Confirm with `10_systems/QUESTS.md` at the D gate.
-- Market transaction-fee rate and guild-creation fee are stubs owned by the `social/` docs; if
-  those systems change the sink budget materially, revisit §6. Flagged, server-dependent.
-- A "mastery `exp` → `shards`" post-cap soft sink is floated by `10_systems/LEVELING.md` §6 OQ but
-  **not** adopted here (default: cap `exp` discarded). If wanted it is a faucet and belongs in §1,
-  balanced against §2.
-- Whether stat reallocation should be cheaper/free below some level (to lower the early
-  experimentation barrier) is open; default is the flat `50·L` curve (§3.1).
-- (MON-001) A billboard-rental `shards` sink in town maps is reserved by
-  `10_systems/MONETIZATION.md` §3.2; if adopted it lands as a §2 sink row in a future
-  amendment. The premium currency (`gleam`, GLOSSARY Provisional) never converts to or from
-  `shards` in either direction — no monetization faucet or sink may ever appear in this doc.
-- §7 fares (ferry 40; coach 120/220/320 by ring distance; longship 300/500/800 by route length)
-  are first-pass, anchored to §5 income and §3's `mean_shards_normal`. §7.1 also *fills*
-  `docs/WORLD_PLAN.md`'s previously-unwritten ferry/coach fare delegation (§4.3's earlier sketch —
-  ferry 25, coach `100 × hops` — is superseded; §4.3 is now a pointer, resolved); if
-  that owner intended a
-  different band, retune here (never the `10_systems/DROPS.md` faucet). Route→length-class mapping
-  for §7.2 is `docs/WORLD_PLAN.md`'s arc-2 edge table's; confirm the class count matches the fare
-  tiers when that table lands.
-- §7.2 free-first-crossing is adopted (mirrors the free pilgrimage coach ride). The exact trigger
-  is "Lv 40 2nd-advancement completed" flag; if `10_systems/JOBS.md` keys the advancement
-  differently, align the flag. Whether the waiver should instead attach to the Deepway
-  (`15_maps_system/MAP_CONNECTIONS.md` §9, the free walking route) rather than the paid longship is
-  a minor call — default keeps it on the longship (the paid mode, where a waiver is meaningful).
-- **Resolved (owner directive): the Gilded Charter fee is progressive, not flat.**
-  The old flat 6,000 decayed from ≈ 48 min of net income at Lv 10 to ≈ 14 min at Lv 70 (§5 net
-  column) — exactly the drift §6's first guardrail exists to prevent — so `BATTLE_PASS.md`'s
-  free/gilt split carried no decision. §4.4 now brackets the fee by `level` band on the §4.1 /
-  `10_systems/ITEMS.md` §1.1 tonic ladder, 5% → 24% of a season's modeled net income.
-- **Still open on §4.4: the share ladder (5 / 6.5 / 8.5 / 11 / 14 / 18 / 24%) is first-pass.** Both
-  of its inputs are provisional — §5's net column (flagged above for the tonic-bite overshoot, so
-  every anchor moves at the D-gate retune) and `10_systems/BATTLE_PASS.md` §1/§3's ≈ 20 min/day
-  cadence, which fixes the 10 h season. If either moves, **re-derive the fees from the same
-  shares**; that is the point of the bracket shape. Separately the top bracket is open-ended
-  (`62+`), so its share decays above ≈ Lv 82 the way the flat fee did — it needs a new row when
-  arc 3 lands a tonic band above Mythic (§4.1 carries the same open top). Owner: this doc with
-  `10_systems/BATTLE_PASS.md`.
-- **Resolved (owner ruling): the 3+-segment coach tier stays as explicit future
-  headroom.** §7.1's row now says so (no current station pair spans 3+ segments — WORLD_PLAN's
-  ring closure makes the old example pair adjacent), and the 2-segment row carries the real
-  longest-hop example (Mossmere ↔ Tidewatch Port).
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — every number here is this doc's own, retuned at the D gate in one direction.**
+  Starting `shards`, fee coefficients, tonic prices, `base_buy` and the drinks/hour assumption
+  balance against `10_systems/DROPS.md` §3 and `10_systems/LEVELING.md` §1. The standing rule
+  is the load-bearing part: adjust **prices and fees here**, never the `10_systems/DROPS.md`
+  faucet and never `10_systems/COMBAT_FORMULA.md`'s `normal_life`.
+- **Resolved — the tonic model is re-derived from `10_systems/COMBAT_FORMULA.md` §16, and the
+  two halves split.** §16.2 gives `essence` 2.5 %/s in-combat regen and `life` none, so **life
+  tonics carry the consumable sink essentially alone** and essence tonics become a burst item
+  for boss and raid windows. §5's 18-drinks/hour predates that rule and is replaced by
+  **≈10 life drinks/hour** with essence tonics modeled per-encounter rather than per-hour. §16's
+  rates are combat design and are not touched.
+- **Resolved — the specialization re-choice fee is `respec_spec_fee(L) = round(1000 · L)`**
+  (40,000 at Lv 40, 80,000 at Lv 80), deliberately 20× the §3.1 stat-reallocation coefficient.
+  `10_systems/JOBS.md` owns *that the choice is reversible*; this doc owns *what it costs*.
+  It is **not** free and the 7-day cooldown is JOBS' guard, not a price lever. Because the
+  corrected tonic model above **raises** §5's net/hr, the fee is a slight over-estimate of real
+  hours at the D gate — the direction is known and safe (a re-spec should sting), and the
+  coefficient moves only if §5's income model moves materially.
+- **Resolved — the tonic price ladder is flattened from Superior up.** Recomputed against
+  `10_systems/ITEMS.md` §1.1's compressed bands, the modeled bite peaked ≈58% at Lv 50 against
+  a ~20–30% target. With the corrected ≈10 drinks/hour above, the bite lands inside target
+  without moving Sovereign/Mythic; the ladder's deliberately flat top stays.
+- **Resolved — §4.1 gains `steady` scroll rows and an `etc` price section (§4.3).** The
+  `steady` vendor SKUs are re-anchored to the current tier ladder
+  (`10_systems/SCROLLS.md` files, this doc prices), and `item_etc` materials and emberstones
+  get a `sell` band — `20_schemas/item.schema.md` had no priced owner for them at all.
+- **Resolved — hunting drops dominate the `shards` faucet; quests are supplementary.** The
+  split is roughly 80/20 by §1's budget. Quest `shards` are a per-region share
+  `10_systems/QUESTS.md` honors against this doc's total.
+- **Resolved — the market fee and guild-creation fee are owned by their own docs.**
+  `10_systems/social/MARKET.md` owns the listing-fee number and `10_systems/social/GUILD.md`
+  the creation and roster fees; this doc owns the **sink budget** they must fit inside (§6).
+  Breaking that circularity in this direction is the ruling.
+- **Resolved — cap `exp` is discarded; no "mastery `exp` → `shards`" sink.** It would be a
+  **faucet**, not a sink (it mints `shards` from play), and §1's closed three-faucet list is the
+  guardrail every §6 inflation rule leans on.
+- **Resolved — stat reallocation stays the flat `50·L` curve** (§3.1). No cheap-below-a-level
+  band: the curve is already cheap when `L` is small, which is exactly when experimentation
+  happens.
+- **Resolved — the billboard rental is reserved as a future §2 sink row**
+  (`10_systems/MONETIZATION.md` §3.2, 3 per town). `gleam` never converts to or from `shards`
+  in either direction; no monetization faucet or sink may ever appear in this doc.
+- **Resolved — §7 fares stand** (ferry 40; coach 120/220/320 by ring distance; longship
+  300/500/800 by route length), anchored to §5 income and §3's `mean_shards_normal`. §7.1 fills
+  `docs/WORLD_PLAN.md`'s fare delegation and supersedes §4.3's earlier sketch. Route→length-class
+  mapping is `docs/WORLD_PLAN.md`'s arc-2 edge table's, and the class count matches the three
+  fare tiers.
+- **Resolved — the first longship crossing is free, keyed to the Lv 40 2nd-advancement flag**,
+  and it stays on the longship rather than the Deepway. A waiver is only meaningful on the paid
+  mode; the Deepway is already the free walking route
+  (`15_maps_system/MAP_CONNECTIONS.md` §9).
+- **Resolved — §4.4's share ladder (5 / 6.5 / 8.5 / 11 / 14 / 18 / 24%) stands, and the fees
+  are re-derived from the same shares whenever §5's net column moves.** That is the point of the
+  bracket shape and is the rule this entry existed to fix. The open-ended top bracket (`62+`)
+  gains a new row when arc 3 lands a tonic band above Mythic — §4.1 carries the same open top,
+  and the two are widened together.

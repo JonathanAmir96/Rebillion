@@ -31,4 +31,5 @@ flavor limits; hand out rewards above budget.
 **Escalation:** producer (lore conflicts), ROLE_SYSTEMS_ARCHITECT (budget gaps).
 
 ## Open Questions
-- None.
+
+- **None.** Role scope changes go through `docs/60_agents/roles/ORG.md`, not this file.

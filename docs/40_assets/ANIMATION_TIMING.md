@@ -263,36 +263,35 @@ or ceiling beyond it is stated by any doc read for this task.
 
 ## Open Questions
 
-- **Heavy-hit interrupt coverage (`attack`/`telegraph`) is unconfirmed.** `10_systems/COMBAT_FORMULA.md`
-  §11 states the Heavy-hit-interrupts-mid-`cast` rule only; `40_assets/ANIMATION_STATES.md` already
-  flags that `attack`/`telegraph` parity is assumed, not stated. §5's table here is written for the
-  confirmed `cast` case only; inherits that gap rather than resolving it.
-- ~~Projectile `hit_frame` semantics (§3.3).~~ **Resolved (C):** `40_assets/SKILL_ANIMATION.md` §2
-  confirms release-at-`hit_frame` with damage on the projectile's own travel-time collision signal,
-  consistent with `10_systems/SKILL_SYSTEM.md` §6's `projectile` shape. §3.3's reading stands as
-  written.
-- **`kamikaze_burster` normal-tier telegraph minimum (§4).** This doc extends the `elite` 0.4 s floor
-  to that one normal-tier exception by fairness analogy; `10_systems/AI_BEHAVIOR.md` §12 states the
-  exception itself but not a minimum on-screen time. Not independently confirmed.
-- **Telegraph/`phase_shift`/`spawn` fps sit atop `40_assets/ANIMATION_STATES.md` §2.2's proposed, not
-  yet Agent-3-blessed, frame budgets.** The fps *values* in §1 are this doc's own law regardless of
-  the outcome, but every worked duration in §1/§4/§6/§7 using those three states' frame counts needs
-  recomputing if the blessed numbers land differently.
-- **Per-skill cast+recovery window (§2) remains `10_systems/SKILL_SYSTEM.md`'s open field**
-  (`20_schemas/skill.schema.md` Open Questions). This doc fixes the clip's own haste-scaled playback
-  and `hit_frame` timing only — not whether that clip's duration equals, or sits inside, the broader
-  per-skill input-lock window.
-- **Walk/climb/jump/fall are deliberately not `move-speed_pct`-scaled in this pass.** Only
-  `attack`/`cast` scale, and only by `attack_speed_pct` (§2). Visually matching a hasted character's
-  gait to its movement speed is a plausible future enhancement, not attempted here; also pending
-  `10_systems/COMBAT_FORMULA.md` §10's own flagged placeholder on `base_move_speed`'s px/s value.
-- **`phase_shift_duration_s` truncation (§6) is a correctness rule, not an authoring guarantee.**
-  Nothing in this doc prevents the content pass from authoring a `frame_count`/per-boss-override combination
-  that truncates routinely; flag if `docs/VALIDATION.md` should warn when a boss's
-  `phase_shift_duration_s` override is shorter than its `phase_shift` clip's natural length at §1's
-  fps.
-- **Monster attack-speed-output modeling (§2) treats haste-less monsters as a `0%` baseline modifiable
-  only by explicit status effects (e.g. `chill`).** `20_schemas/monster.schema.md` confirms monsters
-  carry no `haste` stat, but no doc explicitly confirms this "0%-baseline-plus-status" reading is the
-  intended one for animation playback specifically; flagged for `10_systems/STATUS_EFFECTS.md`'s
-  owner to confirm.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the heavy-hit interrupt covers `cast` only** (`40_assets/ANIMATION_STATES.md`).
+  §5's table is written for exactly the confirmed case, which is now the whole rule rather than
+  a partial reading of it.
+- **Resolved — the `kamikaze_burster` telegraph floor is 0.4 s**, the same floor `elite`
+  telegraphs carry. The exception exists so the burster is readable
+  (`10_systems/AI_BEHAVIOR.md` §12); a shorter minimum would grant the tell without granting
+  the reaction time that makes it one.
+- **Resolved — the `telegraph`/`phase_shift`/`spawn` frame budgets are blessed unchanged.**
+  `40_assets/ART_BIBLE.yaml` AB-003 blessed `telegraph` [2,3], `phase_shift` [4,6] and `spawn`
+  [3,5] as proposed, so every worked duration in §1/§4/§6/§7 stands with no recomputation.
+- **Resolved — the per-skill cast+recovery window is an authored field on
+  `20_schemas/skill.schema.md`.** This doc keeps the clip's haste-scaled playback and
+  `hit_frame`; the input-lock window is a balance number authored beside the skill, validated
+  against the clip rather than derived from it.
+- **Resolved — locomotion clips are never move-speed-scaled.** Only `attack`/`cast` scale, and
+  only by `attack_speed_pct` (§2). Matching a hasted character's gait to its speed is a
+  polish item that would put a second scaling rule on clips the hit-frame contract depends on;
+  the visual mismatch is the accepted cost. `base_move_speed` is fixed at 8 tiles/s
+  (`10_systems/COMBAT_FORMULA.md` §10).
+- **Resolved — the truncation warning is specified here and lands with the first override.**
+  No authored monster carries a `phase_shift_duration_s` override or a `frame_count` today, so
+  the check has nothing to run against and is deliberately not written into
+  `docs/VALIDATION.md` as a documented-but-absent rule. Its content is fixed: **warn** (never
+  fail) when a boss's override is shorter than its `phase_shift` clip's natural length at §1's
+  fps — a routine truncation is an authoring mistake, but a deliberately clipped transition is
+  a legitimate rare choice.
+- **Resolved — monsters are a 0% attack-speed baseline modifiable only by status.**
+  `20_schemas/monster.schema.md` confirms monsters carry no `haste` stat, and
+  `10_systems/STATUS_EFFECTS.md`'s `chill` family is the only thing that moves the number.
+  That is the intended reading for animation playback.

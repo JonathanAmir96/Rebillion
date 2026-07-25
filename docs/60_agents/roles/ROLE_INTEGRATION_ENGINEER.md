@@ -34,4 +34,5 @@ edit the change-controlled engineering standards (owner-directed ES- amendments 
 **Escalation:** producer; owner for cost/vendor decisions.
 
 ## Open Questions
-- None.
+
+- **None.** Role scope changes go through `docs/60_agents/roles/ORG.md`, not this file.

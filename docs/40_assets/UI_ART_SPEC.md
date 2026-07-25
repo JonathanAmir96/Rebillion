@@ -68,9 +68,56 @@ UA-003 (owner-directed md audit): the `docs/mockups/*.html` wireframes (gameplay
 scene · entry/roster/creation · Millbrook hub · inventory+character windows · world map/travel ·
 raid boss HUD) are referenced from here as **non-binding visual aids** — this spec and
 ART_BIBLE.yaml remain the only binding UI/art law; where a mock-up and this spec differ, the
-spec wins.
+spec wins. · **UA-004** (owner-directed, grill roast): **accessibility floor**, below.
+
+## Accessibility floor (UA-004)
+
+Accessibility had no owner in this tree: three orphan mentions, one designed feature
+(`10_systems/CONTROLS.md`'s fully-rebindable keyboard), and no doc whose scope covered the rest.
+This spec claims it, because it owns the surfaces involved. Four rules, binding on the art and
+coding passes:
+
+1. **Colour is never the only channel.** `10_systems/ELEMENTS.md` §5 makes element identity a
+   palette ramp, and six elements is exactly where colourblind confusion starts; `10_systems/HUD.md`
+   distinguishes Miss / Immune / Heal by tint alone. Every element and every damage-event class
+   therefore carries a **glyph or shape** alongside its hue — on floating text, status icons, and
+   the `boss_bar`. This must land **before** the art pass generates 234 monsters and the ramps
+   lock: retrofitting it means re-deriving palettes and regenerating art.
+2. **Reduced motion.** A player setting that disables screen shake (`10_systems/CAMERA.md` §7),
+   the combo-counter flash (`10_systems/COMBO_SYSTEM.md` §7.1), and toast slide-in. The mock-ups
+   already honour `prefers-reduced-motion`, so the intent existed without a home.
+3. **Damage-number density.** A toggle for floating combat text (all / own only / off) — the
+   accessibility twin of `10_systems/HUD.md`'s open "reduce toast frequency" question.
+4. **Text size is fixed, and that is a stated consequence, not an oversight.**
+   `10_systems/DISPLAY.md` §2 locks integer-only scaling on a 640×360 base and deliberately
+   rejects a fractional escape hatch, so a UI text-scale slider cannot exist without breaking the
+   integer law. The mitigation is the **bitmap font's own legibility at 1×** (this spec's open
+   font choice) plus the largest-integer-factor window rule, not a scale control. If this proves
+   insufficient, it is an `ART_BIBLE.yaml` amendment on the render base — the same constraint
+   `10_systems/WRITING_STYLE.md` §7 flags for string expansion.
 
 ## Open Questions
 
-Original vs licensed pixel font (check shipping license); lock guild
-shape/symbol counts; window title-bar draggable vs fixed; which HUD elements always-on vs toggle.
+- **None.** This spec is change-controlled (CLAUDE.md Law 5); questions route through its
+  amendment channel and every landed change is logged as a `UA-` amendment above. Every entry
+  below is a landed ruling, kept for provenance.
+- **Resolved (UA-005) — the bitmap font is original, not licensed.** "GameSans-Pixel" is
+  authored for this project, which removes a shipping-license dependency entirely and is the
+  only option consistent with P7's original-identity pillar. A licensed font would also put a
+  redistribution clause between the project and every build
+  (`70_integrations/BUILD_DISTRIBUTION.md`).
+- **Resolved (UA-005) — guild crest counts are locked at 5 shapes × 24 symbols.** Exactly the
+  sets enumerated above; `00_vision/GLOSSARY.md` carries the shape enum and this spec owns the
+  symbol list. Locking them makes the crest a fixed-size composite the server can store as four
+  fields (`10_systems/social/GUILD.md` §5) rather than an open-ended asset space.
+- **Resolved (UA-005) — windows use fixed anchors, not dragging.** At a 640×360 render base
+  (`10_systems/DISPLAY.md` §2) there is no screen room for a player to arrange windows usefully,
+  and draggable windows need saved positions, an occlusion order and a reset affordance — real
+  cost for no gain at this resolution. `10_systems/UI_WINDOWS.md` already assumes fixed anchors.
+- **Resolved (UA-005) — the always-on HUD set is life/essence, the skill bar, the minimap and
+  the chat dock; everything else is contextual or toggled.** `10_systems/HUD.md` owns which
+  element sits where; this spec fixes only that the always-on set stays this small, because
+  every permanent element spends the same scarce 640×360 frame the game is played in.
+- **Resolved — accessibility floor (UA-004).** Colour is never the only channel, reduced
+  motion, damage-number density, and the stated consequence that text size is fixed — see the
+  section above.

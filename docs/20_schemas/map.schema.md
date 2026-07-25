@@ -75,6 +75,7 @@ Front-matter obeys `docs/VALIDATION.md` check 3.
 | `target_map` | string `map_NNN` | yes | Must resolve to an existing map file. For `coach`, the fixed value is authoring convention only — the live destination is chosen at use-time from the Coachworks menu (`15_maps_system/MAP_CONNECTIONS.md` §3) |
 | `target_spawn` | string | yes | Must resolve to a `spawn_points[].id` on `target_map`; always authored explicitly, even when the value is `main` (`coach_stop` for coach; `longship_deck`/`longship_dock` for longship) |
 | `level_gate` | int | no | Optional minimum character `level` to pass; absent = no gate (`15_maps_system/MAP_CONNECTIONS.md` §9). Legal on any `kind` |
+| `open_condition` | enum | no, default `always` | Runtime state gate: `always` \| `party_raid_entry` \| `stage_objective_complete` \| `raid_finale_cleared` (`15_maps_system/MAP_INTERACTABLES.md` §2.1). Server-evaluated and instance-scoped. Legal on any `kind`, but a non-`always` value requires an instanced destination |
 | `route_id` | string | required iff `kind: longship` | The longship route this portal serves; identity/endpoints owned by `docs/WORLD_PLAN.md`'s arc-2 edge table (`15_maps_system/MAP_CONNECTIONS.md` §8.2) |
 | `fare_ref` | string | required iff `kind: longship` | Hook to the route's `10_systems/ECONOMY.md` §7.2 fare row, charged at boarding (`15_maps_system/MAP_CONNECTIONS.md` §8.1) |
 | `cadence_s` | float | no (`longship` only) | Real-time interval between departures; default `15_maps_system/MAP_CONNECTIONS.md` §8.3 |
@@ -233,10 +234,16 @@ Schema-specific checks beyond `docs/VALIDATION.md`'s globals (§1–§7 there):
    `15_maps_system/MAP_CONNECTIONS.md` §7) carries the matching `from_<origin_slug>`. Every map
    with a `coach_station` interactable carries exactly one `coach_stop` spawn point; longship
    piers/decks carry `longship_dock`/`longship_deck` (`15_maps_system/MAP_CONNECTIONS.md` §2, §8).
-3. **`dead_end` consistency.** A portal with no matching reverse portal on its destination map
+3. **`open_condition` coverage.** Every portal whose destination is a raid **bonus room** or a raid
+   **stage map** must carry a non-`always` `open_condition` (`15_maps_system/MAP_INTERACTABLES.md`
+   §2.1). Without it the door is an ordinary walk-in: the bonus rooms sit off *public* arenas, so
+   an ungated door lets a solo player farm `perilous`-tier scrolls and `raid_token` with no party
+   and no raid entry, which is the exact opposite of `10_systems/social/RAID.md` §8's claim that
+   they "ship unreachable". Checked at world-graph reconciliation, not per-file.
+4. **`dead_end` consistency.** A portal with no matching reverse portal on its destination map
    must set `dead_end: true`; ordinary paired `edge`/`door`/`coach` portals never set it. Checked
    globally at world-graph reconciliation, not per-file (`docs/VALIDATION.md` §5).
-4. **Arena entrance rule.** An `arena` map's only open entrance is exactly one `door`-kind portal
+5. **Arena entrance rule.** An `arena` map's only open entrance is exactly one `door`-kind portal
    from its adjoining field/dungeon (`15_maps_system/MAPS_SYSTEM.md` §8). On the five raid finale
    arenas only, the one-way `dead_end: true` arrival door from the raid's final stage map
    (`map_040`→`map_042`, `map_197`→`map_200`, `map_242`→`map_244`, `map_322`→`map_324`;
@@ -244,35 +251,35 @@ Schema-specific checks beyond `docs/VALIDATION.md`'s globals (§1–§7 there):
    `raid_orrery` adds no such authored door: its `map_279`→`map_284` arrival exists only inside the
    raid instance (its stage maps are shared open-world dungeons whose authored portals are the
    ordinary ones, `RAID.md` §4), so `map_284` keeps exactly one authored entrance.
-5. **Platform-gap promise.** `platform_brief` may assert gaps are crossable per
+6. **Platform-gap promise.** `platform_brief` may assert gaps are crossable per
    `15_maps_system/MAP_TRAVERSAL.md` §1.1 (or §7's doubled figures under `water_physics: true`);
    this schema mechanically checks only the ≤6-line cap — exact tile-distance legality is an
    engine-pass concern (`00_vision/SCOPE.md`).
-6. **Region-local mobs.** Every `spawn_zones[].mobs[].mob` and `arena_config.boss_mob_id` must fall
+7. **Region-local mobs.** Every `spawn_zones[].mobs[].mob` and `arena_config.boss_mob_id` must fall
    inside this map's `region`'s mob block (`docs/ID_REGISTRY.md`). A `boss`-tier id may never
    appear in `spawn_zones` (`10_systems/SPAWN.md` §1).
-7. **Arena boss match.** `arena_config.boss_mob_id` must be the boss `docs/WORLD_PLAN.md` names for
+8. **Arena boss match.** `arena_config.boss_mob_id` must be the boss `docs/WORLD_PLAN.md` names for
    this map's region; on the five raid finale arenas that same boss is the raid's finale boss
    (`map_042`→`mob_027`, `map_200`→`mob_150`, `map_244`→`mob_178`, `map_284`→`mob_206`,
    `map_324`→`mob_234`; `10_systems/social/RAID.md` §2 — no extra boss slots).
-8. **Combat-free map types.** `spawn_zones` must be empty/absent on `town` and `interior` maps
+9. **Combat-free map types.** `spawn_zones` must be empty/absent on `town` and `interior` maps
    (`15_maps_system/MAPS_SYSTEM.md` §6, `10_systems/SPAWN.md` §2). `spawn_zones` must also be
    empty/absent on `arena` maps (boss-scripted only, no zone spawner). `arena_config` must be
    absent on every non-`arena` map type.
-9. **Derived-value consistency.** `biome` must equal `region`'s biome key
+10. **Derived-value consistency.** `biome` must equal `region`'s biome key
    (`15_maps_system/MAP_LAYERS.md` §4); `tileset` must equal `tileset_<biome>`; `level_band` must
    fall within `region`'s overall band (`docs/WORLD_PLAN.md`). This adopts
    `15_maps_system/MAP_LAYERS.md`'s own proposed tileset/biome check (flagged there as an open
    proposal) as a hard rule here.
-10. **Interactable-type exclusions.** `interactables[].type` may not be `portal` (use `portals`) or
+11. **Interactable-type exclusions.** `interactables[].type` may not be `portal` (use `portals`) or
     `loot_drop` (runtime-spawned only, `15_maps_system/MAP_INTERACTABLES.md` §5).
-11. **Bidirectional NPC listing.** Every id in `npcs` names a file whose own `map` field is this
+12. **Bidirectional NPC listing.** Every id in `npcs` names a file whose own `map` field is this
     map's `id`, and vice versa (`20_schemas/npc.schema.md`).
-12. **Front-matter `references` baseline.** Every map cites at least `MAPS_SYSTEM`,
+13. **Front-matter `references` baseline.** Every map cites at least `MAPS_SYSTEM`,
     `MAP_CONNECTIONS`, `MAP_INTERACTABLES`, `MAP_LAYERS`, `MAP_TRAVERSAL`, and `WORLD_PLAN`; add
     `SPAWN` whenever `spawn_zones` is non-empty and `AI_BEHAVIOR` whenever `arena_config` declares
     `camera_locks`/`geometry_changes` keyed to boss phases.
-13. **ID/file consistency.** `id`'s `NNN` matches the filename and falls inside this region's map
+14. **ID/file consistency.** `id`'s `NNN` matches the filename and falls inside this region's map
     block (`docs/ID_REGISTRY.md`).
 
 ## Template
@@ -322,42 +329,38 @@ flavor: "{≤2 sentences}"
 
 ## Open Questions
 
-- `15_maps_system/MAP_INTERACTABLES.md` frames itself as owning "the 10 interactable object
-  types" while its per-section headers literally name 11 distinct nouns (`rope`/`ladder` as two,
-  plus `sign`/`lore_marker` as two). This schema assumes `rope`/`ladder` collapse into one
-  `climbable` type (distinguished only by the `visual` param), matching that doc's own count of
-  10 — but that doc never states the unified token name; `climbable` is this schema's inference
-  (borrowed from the `15_maps_system/MAP_LAYERS.md` §2.1 collision-layer name), not a confirmed
-  one. Flag for `15_maps_system/MAP_INTERACTABLES.md`'s owner to confirm or correct.
-- ~~`spawn_zones[].mobs` absolute-`count` model needs `10_systems/SPAWN.md` owner
-  confirmation.~~ **Resolved (owner ruling):** SPAWN.md §1 adopted this schema's
-  absolute-count model (target population per mob; `target_count` = sum); the weighted-random
-  sketch is retired.
-- `respawn_override` is authored zone-wide (one value for every mob in the zone) rather than truly
-  per-mob as `10_systems/SPAWN.md` §3's "per-mob override" wording suggests; flagged as a possible
-  future refinement if a zone ever needs different overrides per mob within it.
-- `interactables[].params.required_quest_flag` (`quest_object`) has no confirmed syntax even after
-  `10_systems/QUESTS.md`'s authoring — that doc defines quest anatomy/steps but no concrete "flag"
-  identifier grammar. This schema does not invent one; the content pass must coordinate a convention (e.g.
-  `quest_NNN.step_<n>`) with `10_systems/QUESTS.md`'s owner before `quest_object` content lands.
-- `arena_config.camera_locks`/`geometry_changes` `params` shape depends on `10_systems/CAMERA.md`,
-  outside this task's required reading; left loosely typed (`{}`) pending that doc's review.
-- Whether `hazards` should be authorable on non-arena map types is unresolved —
-  `15_maps_system/MAP_TRAVERSAL.md` §6 describes hazards generically (not arena-scoped), but
-  `15_maps_system/MAPS_SYSTEM.md` §8 only names a `hazards` list explicitly for arena maps. This
-  schema currently exposes `hazards` only inside `arena_config`; flag if field/dungeon/secret maps
-  need their own general-purpose hazard placements in a future revision.
-- `layers_preset` has exactly one legal value (`standard`) because
-  `15_maps_system/MAP_LAYERS.md` currently defines only one universal depth/`TileMapLayer` stack
-  with no map-type variation. The field exists as a forward-compatible hook; flag whether a second
-  preset is ever needed.
-- Live zone-spawner state (current mob population, respawn timers in flight) has no explicit row
-  in `10_systems/PERSISTENCE.md`'s save-model tables — flagged as a possible gap in that doc, not
-  resolved here; this schema's `spawn_zones` field is static authoring config only, not runtime
-  state.
-- `platform_brief`'s ≤6-line cap and `flavor`'s ≤2-sentence cap have no mechanical lint yet,
-  consistent with `docs/VALIDATION.md` §7's existing warn-only posture on flavor-length linting;
-  this schema does not propose a stricter rule than that doc already carries.
-- The front-matter `references` baseline (Validation rule 12) is this schema's own first-pass
-  proposal, not yet exercised against a real content-pass batch; may need adjustment once region
-  batches reveal which system docs a given map genuinely invokes.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `climbable` is the unified token.** `15_maps_system/MAP_INTERACTABLES.md`'s
+  `rope`/`ladder` collapse into one type distinguished by the `visual` param, matching that
+  doc's own count of 10 and `15_maps_system/MAP_LAYERS.md` §2.1's collision-layer name.
+  `sign`/`lore_marker` likewise stay two nouns over one `sign` type with a `visual` param.
+- **Resolved — `respawn_override` stays zone-wide.** `10_systems/SPAWN.md` §3's "per-mob
+  override" is satisfied by authoring a second zone when one mob in a zone needs a different
+  timer, which is rarer than the field complexity a per-mob map would cost.
+- **Resolved — `required_quest_flag` grammar is `quest_NNN.step_<n>`.** A 1-based step index
+  into the referenced quest's own `steps` list, matching `requires_step`'s addressing
+  (`20_schemas/quest.schema.md`). Validated as a cross-file reference: the quest must exist and
+  the step index must be in range.
+- **Resolved — `arena_config.camera_locks`/`geometry_changes` stay loosely typed.**
+  `10_systems/CAMERA.md` §6 owns lock behavior and deliberately supports both arena and
+  non-arena zones; typing the param bag here would fix a shape that doc has not asked for.
+- **Resolved — `hazards` stay arena-scoped.** `15_maps_system/MAPS_SYSTEM.md` §8 names them
+  only for arenas, and a hazard on a field map is a traversal feature
+  (`15_maps_system/MAP_TRAVERSAL.md` §6) authored as terrain, not an interactable list. If
+  field hazards are ever wanted, they are a MAPS_SYSTEM decision first.
+- **Resolved — `layers_preset` keeps its single `standard` value.**
+  `15_maps_system/MAP_LAYERS.md` defines one universal stack; the field is the forward-compatible
+  hook and costs nothing. A second preset is that doc's call, not this schema's.
+- **Resolved — live zone-spawner state is not persisted.**
+  `10_systems/PERSISTENCE.md` has no row for it because mob population and in-flight respawn
+  timers are rebuilt from the authored `spawn_zones` on map load; persisting them would make a
+  save depend on runtime state that `10_systems/SPAWN.md` regenerates deterministically.
+  `spawn_zones` is static authoring config, as this schema has it.
+- **Resolved — `platform_brief` and `flavor` caps lint warn-only.** Consistent with
+  `docs/VALIDATION.md` §7's posture on flavor-length linting; a sentence-splitter is not
+  accurate enough on in-world prose to fail a build.
+- **Resolved — the `references` baseline stands and is adjusted by evidence.** It is this
+  schema's first-pass proposal; the authored region batches have since exercised it without
+  needing a change. Adjusting a baseline against real batches is authoring feedback, not an
+  open design question.

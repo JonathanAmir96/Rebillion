@@ -241,57 +241,49 @@ resolves.
 
 ## Open Questions
 
-- Roster-expansion (§4) and crest-edit (§5) `shards` amounts are this doc's first-pass proposals;
-  `10_systems/ECONOMY.md` needs to fold them into its sink budget (its own Open Questions already
-  flags this exact reconciliation for the `social/` docs' fee stubs).
-- Guild records have no ID scheme in `docs/ID_REGISTRY.md` (guilds are runtime player-created data,
-  not the content pass authored content) — proposes server-assigned `guild_<NNNNNN>` IDs; needs
-  `10_systems/PERSISTENCE.md` to confirm the format.
-- No schema doc yet exists for the guild record; proposes a `guild.schema` doc (proposed, not yet in the §2 tree) at the schema pass.
-- **Crest shape enum vocabulary — resolved:** the enum
-  (`heater`/`round`/`banner`/`diamond`/`crest_ornate`, §5) is canonical in
-  `00_vision/GLOSSARY.md` under "Guild crest shapes"; the 24-symbol list remains owned by
-  `40_assets/UI_ART_SPEC.md`.
-- Which 40_assets doc owns the crest color palette (`40_assets/ART_BIBLE.yaml` vs
-  `40_assets/UI_ART_SPEC.md`) is undecided.
-- Officer cap (5, §3) and the roster growth steps (§4) are first-pass; may need retuning once
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — this doc owns the guild fee numbers, inside `10_systems/ECONOMY.md` §6's sink
+  budget.** Creation 50,000 `shards`; each +10 roster step 25,000; a crest edit 5,000. That
+  direction breaks the circularity where ECONOMY pointed here and this doc pointed back.
+- **Resolved — guild IDs are server-assigned `guild_<NNNNNN>`**, confirmed by
+  `70_integrations/DATABASE_PERSISTENCE.md` §3.3. They are runtime player-created data, so they
+  take no `docs/ID_REGISTRY.md` block — that registry governs authored content IDs.
+- **Resolved — no `guild.schema.md`.** The guild record is runtime server state, not a
+  `50_content/` file; its shape is `70_integrations/DATABASE_PERSISTENCE.md`'s `social.guild`
+  table. A content schema would validate nothing.
+- **Resolved — the crest shape enum is canonical** in `00_vision/GLOSSARY.md`
+  (`heater`/`round`/`banner`/`diamond`/`crest_ornate`); the 24-symbol list stays
+  `40_assets/UI_ART_SPEC.md`'s, locked at 5 × 24 (UA-005).
+- **Resolved — `40_assets/UI_ART_SPEC.md` owns the crest palette.** The crest is UI-composited
+  from `shield_shape + symbol + 2 palette colors` at draw time, so its colors are UI theme data;
+  `40_assets/ART_BIBLE.yaml` owns world palettes, which the crest never draws into.
+- **Resolved — the officer cap (5) and the §4 roster steps stand as authored**, retuned once
   post-launch guild-activity data exists.
-- Guild-hop cooldown: none at launch (§1) since there is no bank/reward to farm by hopping (§8);
-  revisit if that changes.
-- Guild bank and a per-member guild-quest board (§8) are deferred future features, not designed here.
-- **`guild_contribution` earn rates and guild-level thresholds (§9) — set.** Raid clear
-  +10 · milestone (100 kills) +5 · levels 1–5 at 0/2,000/6,000/15,000/30,000, paced to the §9 model
-  (≈ 24 points/hour/member either activity; a modestly active guild reaches level 5 in ≈ 4–5
-  months). Remaining open only for telemetry: real grouped-hours distributions may shift the
-  thresholds; retune thresholds, not the earn events. Owner: this doc with `10_systems/ECONOMY.md`.
-- **`guild_level` needs a `00_vision/GLOSSARY.md` Provisional entry** — it is a derived guild
-  quantity like `guild_contribution` (already canonical) but is only described in prose here.
-  Whether the §10 grouping buff and §11 weekly-goal reward also need their own tokens is open. Owner:
-  GLOSSARY gatekeeper at the next gate (this doc cannot mint tokens).
-- **Roster headroom above 60 — resolved:** guild levels 2–5 each unlock one further
-  **paid** +10 step (ceiling **100** at level 5); direct unpaid raises rejected (§9). Step `shards`
-  amounts remain reserved to `10_systems/ECONOMY.md` exactly as §4's are. Owner: this doc with
-  `10_systems/ECONOMY.md` (amounts only).
-- **Grouping-buff magnitude (§10) — locked at +5% `exp` / +5% drop, flat (no
-  guild-level scaling).** The drop side's composition and the combined ceiling are settled in
-  `10_systems/DROPS.md` §4.1 (locked the same day); the `exp` side stays acknowledged by
-  `10_systems/LEVELING.md` §4 as an elective accelerator. The only sanctioned variation is §11's
-  time-boxed weekly-goal lift to +10% / +10%. Owner: this doc, consumed by DROPS / LEVELING.
-- **Weekly guild goal (§11) — set:** two-week rotation (25 raid clears / 60 party-hunt
-  milestones, ≈ 12–13 guild member-hours each); reward = next week's grouping buff at
-  +10% / +10%. Remaining open: whether the targets should eventually scale with roster size (flat
-  targets favor big guilds; default stays flat for legibility, P1), and the `shards`-to-guild
-  variant stays contingent on the deferred guild bank (§8). Owner: this doc with
-  `10_systems/ECONOMY.md`.
-- **Resolved (contradiction fix): week/day boundary (§11).** `10_systems/PERSISTENCE.md`
-  §2.1 now defines the shared boundaries — a fixed **daily reset at 00:00 UTC** and a **weekly
-  anchor at Monday 00:00 UTC** (fixed UTC rollover chosen over per-account local and rolling-window
-  variants) — and explicitly names this doc's weekly-goal counters among the state that resets
-  there. §11 and `10_systems/social/RAID.md` §6.D both consume that one definition; the only
-  remaining revisit (per-region local resets if timezoned shards ever ship) is PERSISTENCE §2.1's
-  own. Owner: `10_systems/PERSISTENCE.md`; this doc consumes.
-- **Guild cosmetics — owner assigned:** the guild sub-block is `item_cosmetic_0009`–
-  `0032` (`docs/ID_REGISTRY.md`) and the cosmetic system + earn/equip rules are
-  `10_systems/COSMETICS.md`'s (its §4 keys guild unlocks to §9's guild-level ladder;
-  `10_systems/MONETIZATION.md` still holds the no-stats charter). Concrete guild-cosmetic SKUs
-  remain a cosmetic-content-pass deliverable.
+- **Resolved — no guild-hop cooldown.** There is no bank and no hop-farmable reward (§8), so a
+  cooldown would restrain nothing; it is revisited only if a guild bank ever lands.
+- **Resolved — no guild bank and no guild-quest board.** Both are deferred permanently at this
+  scope: a bank needs its own escrow, permissions and audit surface
+  (`70_integrations/DATABASE_PERSISTENCE.md`), and the weekly goal (§11) already gives the guild
+  a shared objective without one.
+- **Resolved — `guild_contribution` earn rates and level thresholds are set.** Raid clear +10 ·
+  milestone (100 kills) +5 · levels 1–5 at 0/2,000/6,000/15,000/30,000, paced so a modestly
+  active guild reaches level 5 in ≈4–5 months. Telemetry retunes the **thresholds**, never the
+  earn events.
+- **Resolved — `guild_level` is this doc's token**, promoted when guild content or schemas
+  consume it as a field value. The §10 grouping buff and §11 weekly reward need no tokens of
+  their own — they are effects of `guild_level`, not separate quantities.
+- **Resolved — roster headroom tops out at 100** (guild levels 2–5 each unlock one further
+  **paid** +10 step); direct unpaid raises are rejected (§9).
+- **Resolved — the grouping buff is locked at +5% `exp` / +5% drop, flat**, with no
+  guild-level scaling. The only sanctioned variation is §11's time-boxed weekly-goal lift to
+  +10% / +10%. The drop side's composition and combined ceiling are settled in
+  `10_systems/DROPS.md` §4.1.
+- **Resolved — the weekly goal is a two-week rotation with flat targets** (25 raid clears / 60
+  party-hunt milestones, ≈12–13 guild member-hours each); reward is next week's grouping buff at
+  +10% / +10%. Targets stay **flat rather than roster-scaled** for legibility (P1) — a target
+  that moves with roster size means no member can tell what the goal is from the number alone.
+  The `shards`-to-guild variant stays out with the guild bank.
+- **Resolved — guild cosmetics are `10_systems/COSMETICS.md`'s**, drawing the
+  `item_cosmetic_0009`–`0032` sub-block, with §4 keying guild unlocks to §9's guild-level
+  ladder. Concrete SKUs are a cosmetic-content-pass deliverable.

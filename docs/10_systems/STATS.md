@@ -183,19 +183,21 @@ client/server boundary are owned by `10_systems/PERSISTENCE.md`.
 
 ## Open Questions
 
-- `haste` split into separate move-speed and attack-speed tokens: **resolved — kept combined**
-  (GLOSSARY default; no balance reason found). Reopen only if attack-speed animation breakpoints
-  later require independent control; owner STATS.md.
-- `dirk`/`fortune` double-dip (`power` + `crit_rate` + `crit_power` from one primary) may need a
-  lower `power` coefficient or lower weapon base `W`. Owner: `10_systems/COMBAT_FORMULA.md` +
-  `10_systems/ITEMS.md`; default keeps the uniform `2*G_phys` coefficient.
-- Free-pool size (+2/level) and the reallocation `shards` fee are first-pass; owners
-  `10_systems/LEVELING.md` / `ECONOMY.md` may tune.
-- **Resolved (owner ruling):** passive `life`/`essence` regeneration is owned by
-  `10_systems/COMBAT_FORMULA.md` §16 (combat state + percent-of-max recovery rates). This doc
-  keeps the pool *formulas*; that doc owns how they refill. Nothing to restate here.
-- Resolved: `armor`/`warding` → damage-reduction curve owned by `10_systems/COMBAT_FORMULA.md`
-  §5 (mitigation curve); `precision`-vs-`evasion` hit resolution owned by §3 (hit check).
-- Primary growth beyond Lv 100 (toward the 300 cap) is unspecified — future arcs decide whether
-  §4.2's +3/+1 continues, tapers, or hands off to gear-only; nothing in the authored Lv 1–82 arcs
-  depends on the answer. Owner: this doc with `10_systems/LEVELING.md`.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `haste` stays one combined token.** No move/attack split; no balance reason was
+  found for one. Reopen only if attack-speed animation breakpoints later require independent
+  control.
+- **Resolved — the `dirk`/`fortune` double-dip keeps the uniform `2·G_phys` coefficient**
+  (`10_systems/COMBAT_FORMULA.md`). Per-weapon coefficients would make one line's stat math
+  differ permanently from the other three's; `10_systems/ITEMS.md` §6's pe weights price the
+  variance instead.
+- **Resolved — the +2/level free pool and the `50·L` reallocation fee stand as authored**, with
+  `10_systems/LEVELING.md` / `10_systems/ECONOMY.md` as the tuning owners. No cheap-below-a-level
+  discount: a flat curve is legible, and early reallocation is already cheap because `L` is
+  small.
+- **Resolved — §4.2's +3/+1 primary growth continues unchanged to Lv 300.** Nothing in the
+  authored Lv 1–82 arcs depends on the answer, and a taper or a gear-only handoff would be a
+  second growth model to balance against a curve that is already frozen
+  (`10_systems/LEVELING.md` §1.2). Future arcs re-table their own content against this growth,
+  not the other way round.

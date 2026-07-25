@@ -72,7 +72,7 @@ Cleanse tags (promoted at B gate): `burn_type` · `poison_type` · `chill_type` 
 `kamikaze_burster` · `stationary_turret` · `boss_scripted`
 
 ## Skill effect ops (owner: 10_systems/SKILL_EFFECTS.md)
-`deal_damage` · `apply_status` · `cleanse_status` · `heal` · `restore_essence` ·
+`deal_damage` · `apply_status` · `cleanse_status` · `heal` · `restore_essence` · `recall` ·
 `grant_shield` · `knockback` · `pull` · `dash` · `leap` · `taunt` · `summon_entity` ·
 `passive_stat_bonus` · `on_hit_proc`
 
@@ -206,7 +206,19 @@ The earlier free-warp "waygate" mechanism is retired — that token is invalid i
   (the per-character guaranteed-cosmetic counter)
 
 ## Open Questions
-- None blocking. (The `haste` move/attack split was resolved at the B gate: kept combined;
-  conversion percentages owned by 10_systems/STATS.md §5. Reopen only if animation breakpoints
-  demand it. Charter and capsule families promote at the next gate — owner
-  confirmations.)
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `haste` stays one token.** The move/attack split was settled at the B gate:
+  kept combined, conversion percentages owned by `10_systems/STATS.md` §5. Reopen only if
+  animation breakpoints later demand independent control.
+- **Resolved — Provisional is a settled state, not a pending question.** Every entry in the
+  Provisional block names an owner and a concrete promotion trigger ("once content or schemas
+  consume it as a field value"). Nothing is undecided: promotion is mechanical when the
+  trigger fires, and the entries that will never fire are deliberate — `raid_herald` was ruled
+  *not* to become a field value (`10_systems/social/RAID.md`), and `req_line` is reserved
+  unused by design (`10_systems/ITEMS.md`). A token sitting in Provisional is usable in prose
+  by its owner doc today; only content field values wait on promotion.
+- **Resolved — engineering IDs stay out of the `## ID prefixes` list.** `op_NNNN` is a wire
+  identifier, not player content; `docs/ID_REGISTRY.md` owns it and this list tracks content
+  prefixes only.

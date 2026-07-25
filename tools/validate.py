@@ -53,7 +53,9 @@ REGISTRY = {
              "restore_essence", "grant_shield", "knockback", "pull", "dash",
              "leap", "taunt", "summon_entity", "passive_stat_bonus", "on_hit_proc"),
     # owner: item.schema.md restriction of the op registry (use rows only)
-    "use_op": _s("heal", "restore_essence", "cleanse_status", "apply_status"),
+    "use_op": _s("heal", "restore_essence", "cleanse_status", "apply_status",
+                 # SKILL_EFFECTS §7.5 — item-only; the return scroll's mechanic
+                 "recall"),
     # owner: 10_systems/SKILL_SYSTEM.md (GLOSSARY Skill targeting)
     "targeting": _s("melee_arc", "line", "projectile", "aoe_circle", "self", "party"),
     # owner: 40_assets/ANIMATION_STATES.md (GLOSSARY Animation states)
@@ -142,17 +144,31 @@ MOB_BLOCKS = [
 # Category overall numeric ranges (prefix -> (lo, hi, digit_width))
 ID_RANGES = {
     "map": (1, 333, 3), "mob": (1, 234, 3), "drop_mob": (1, 234, 3),
-    "npc": (1, 120, 3), "quest": (1, 120, 3),
+    "npc": (1, 120, 3),
+    # quest caps at 134, not 120: ID_REGISTRY.md appends quest_121-132 (3rd-tier job,
+    # reserved) and quest_133-134 (raid_orrery intro/handler). The stale 120 ceiling was
+    # rejecting registry-reserved IDs, i.e. blocking good content. Raise WITH the registry
+    # — QUESTS.md's proposed 247 is a future expansion; do not pre-raise and lose the guard.
+    "quest": (1, 134, 3),
     "item_equip": (1, 400, 4), "item_use": (1, 100, 4), "item_etc": (1, 200, 4),
+    "item_cosmetic": (1, 80, 4),
+    "season": (1, 50, 3),
     "skill": (1, 60, 3),  # per line; novice caps at 10 but 1-60 is the block
     "pool_equip": (1, 11, 2),
+    # Appearance styles (ID_REGISTRY.md "Appearance styles — style_<category>_NN"): each
+    # category carries its own block, so each is its own prefix here. base/skin/haircolor
+    # are 0-based; hair/face are 1-based.
+    "style_base": (0, 4, 2), "style_hair": (1, 40, 2), "style_face": (1, 20, 2),
+    "style_skin": (0, 9, 2), "style_haircolor": (0, 9, 2),
 }
 
 # Reference-scan regex: any content ID token that must resolve (§2).
 REF_RE = re.compile(
     r"\b("
     r"mob_\d{3}|map_\d{3}|npc_\d{3}|quest_\d{3}|drop_mob_\d{3}"
-    r"|item_(?:equip|use|etc)_\d{4}"
+    r"|item_(?:equip|use|etc|cosmetic)_\d{4}"
+    r"|season_\d{3}"
+    r"|style_(?:base|haircolor|hair|face|skin)_\d{2}"
     r"|skill_(?:bulwark|keeneye|weaver|flicker|novice)_\d{3}"
     r"|pool_equip_r\d{2}"
     # Raid bonus-room tables (10_systems/social/RAID.md §6.E). Non-numeric IDs, so they are
@@ -178,7 +194,16 @@ SCHEMA_BY_PATH = {
     "20_schemas/npc.schema.md": "npc",
     "20_schemas/quest.schema.md": "quest",
     "20_schemas/drop_table.schema.md": "drop_table",
+    # NOTE: 20_schemas/job.schema.md is deliberately absent — JobData is a derived Resource,
+    # not a 50_content file, and that schema exempts itself from check 3's front-matter trio.
+    # But an unregistered schema is a SILENT skip below, which is indistinguishable from
+    # success, so KNOWN_SCHEMA_FILES makes the skip loud instead of quiet.
 }
+# Every schema doc that exists in the tree. A content file naming one of these but not in
+# SCHEMA_BY_PATH is reported rather than skipped; a file naming something else entirely is a
+# typo and is also reported. Either way the validator never silently passes on a file it did
+# not actually check.
+KNOWN_SCHEMA_FILES = set(SCHEMA_BY_PATH) | {"20_schemas/job.schema.md"}
 
 # Required top-level fields per schema (front-matter + always-required content
 # fields). Conditional fields (tier-gated, type-gated) are handled in code.
@@ -203,6 +228,47 @@ REQUIRED = {
 }
 MONSTER_STATS_REQ = ["life", "power", "armor", "warding", "precision", "evasion", "exp"]
 
+# Allowed keys INSIDE an items[] row, per category (§3 "no unknown fields", §6 "no stored
+# `icon` field"). The top-level gate below only ever iterated top-level keys, so item rows
+# — where nearly every icon lives — accepted `icon:` and arbitrary typos silently. That made
+# VALIDATION.md §77's "the unknown-field gate now enforces the ruling" false. Note `icon` is
+# absent from every set on purpose: icons are derived, never stored (owner ruling).
+# §6 required animation-state floor per entity class. 40_assets/ANIMATION_STATES.md §5 calls
+# this "the set VALIDATION check 6 enforces" — it did not. Only the elite/boss `telegraph`
+# line existed, so a boss declaring [idle, telegraph] passed and its die/spawn/phase_shift
+# clips were never briefed to the art pass (the most expensive art in the tree).
+# Two rows of §5's matrix are conditional, so they are applied in code rather than listed:
+#   - the offensive clip is `attack` OR `cast`. §5.1's "plus `cast`" reads additive, but no
+#     authored caster carries both and 8 authored monsters use `cast` alone; content is right.
+#   - `walk` does not apply to an immobile profile — a `stationary_turret` has no
+#     patrol/chase/flee movement to animate (§5.3 covers aerial, but never immobile).
+MONSTER_STATE_FLOOR = {
+    "normal": {"idle", "hit", "die"},
+    "elite": {"idle", "hit", "die", "telegraph", "spawn"},
+    "boss": {"idle", "hit", "die", "telegraph", "spawn"},
+}
+IMMOBILE_PROFILES = {"stationary_turret"}
+
+# 15_maps_system/MAP_INTERACTABLES.md §2.1 — runtime state gates on a portal.
+OPEN_CONDITIONS = {"always", "party_raid_entry", "stage_objective_complete",
+                   "raid_finale_cleared"}
+# Maps that must never be entered through an ungated door (20_schemas/map.schema.md rule 3).
+# Bonus rooms hang off PUBLIC arenas, so an ungated door there is a solo farm of perilous-tier
+# scrolls and raid_token. raid_orrery's stages (map_277-279) are deliberately ABSENT: they are
+# shared open-world dungeons whose authored portals are the ordinary ones (RAID.md §4).
+RAID_BONUS_ROOMS = set(range(325, 330))
+RAID_STAGE_MAPS = set(range(38, 41)) | set(range(195, 198)) | set(range(240, 243)) \
+    | set(range(320, 323))
+RAID_FINALE_ARENAS = {42, 200, 244, 284, 324}
+
+ITEM_ROW_COMMON = {"id", "name", "category", "rarity", "req_level", "price", "flavor"}
+ALLOWED_ROW = {
+    "equip": ITEM_ROW_COMMON | {"slot", "tier", "stats", "enhance_max", "line_hint",
+                                "weapon_type", "unique_of"},
+    "use": ITEM_ROW_COMMON | {"effects", "use_cooldown", "stack"},
+    "etc": ITEM_ROW_COMMON | {"source_hint", "stack"},
+}
+
 # Allowed top-level keys per schema (unknown top-level key = §3 fail).
 ALLOWED = {
     "monster": set(REQUIRED["monster"]) | {
@@ -210,7 +276,11 @@ ALLOWED = {
         "respawn_override", "summon_owner", "animation_notes"},
     "map": set(REQUIRED["map"]) | {
         "water_physics", "ambience", "portals", "moving_platforms", "spawn_zones",
-        "interactables", "npcs", "arena_config"},
+        "interactables", "npcs", "arena_config",
+        # 10_systems/WORLD_MAP.md §2's curation override. It was absent here, so the field
+        # its owner doc documents was unconditionally rejected — good content blocked, and a
+        # designer following that doc would conclude their own file was wrong.
+        "world_map"},
     "item": set(REQUIRED["item"]),
     "skill": set(REQUIRED["skill"]) | {"max_level", "prerequisites", "animation"},
     "npc": set(REQUIRED["npc"]) | {"shop", "services", "portrait"},
@@ -467,7 +537,13 @@ class Report:
             1: "§1 Forbidden tokens", 2: "§2 Referential integrity",
             3: "§3 Schema conformance", 4: "§4 ID uniqueness & range",
             5: "§5 World-graph soundness", 6: "§6 Asset contract",
+            7: "§7 Prose length (warn-only)",
         }
+        # A check number with no title printed nothing while still counting toward the
+        # totals — a warning nobody could read. Say so rather than swallowing it.
+        untitled = sorted({i[0] for i in self.items} - set(titles))
+        for chk in untitled:
+            titles[chk] = "§%s (no title registered — add one to Report.render)" % chk
         fails = sum(1 for i in self.items if i[1] == "FAIL")
         warns = sum(1 for i in self.items if i[1] == "WARN")
         for chk in sorted(titles):
@@ -533,7 +609,11 @@ def enum_check(rep, path, line, field, value, key):
 # ---------------------------------------------------------------------------
 def scan_banned(rep, files):
     for path in files:
-        if rel(path) == "docs/VALIDATION.md":
+        # VALIDATION.md is the one doc allowed to name the banned tokens (it defines them);
+        # this file must spell all eight to build BANNED_RE, so it is exempt for the same
+        # reason. Nothing else is — `tools/` used to be outside the scan set entirely, which
+        # is how tools/wiki_gen.py came to emit `HP` into player-facing wiki output.
+        if rel(path) in ("docs/VALIDATION.md", "tools/validate.py"):
             continue
         try:
             with open(path, "r", encoding="utf-8") as fh:
@@ -605,6 +685,16 @@ def validate_monster(rep, path, ln, data):
             if t is not None and t not in REGISTRY["targeting"]:
                 rep.fail(3, path, ln, "abilities targeting '%s' not a shape token" % t)
             check_effects(rep, path, ln, a.get("effects"), "op")
+    # monster.schema.md rule 3 (marked **hard**): no element may appear in more than one of
+    # weak_to/resists/immune_to. Previously unimplemented — a monster simultaneously
+    # weak to, resistant to and immune to the same element passed, and COMBAT_FORMULA defines
+    # no resolution order for that, so it is a genuine runtime contradiction.
+    aff = {k: set(data.get(k) or []) for k in ("weak_to", "resists", "immune_to")}
+    for a, b in (("weak_to", "resists"), ("weak_to", "immune_to"), ("resists", "immune_to")):
+        both = sorted(aff[a] & aff[b])
+        if both:
+            rep.fail(3, path, ln, "element(s) %s appear in both %s and %s "
+                     "(monster.schema rule 3)" % (", ".join(both), a, b))
     # phases iff boss_scripted
     if data.get("phases") and data.get("ai_profile") != "boss_scripted":
         rep.fail(3, path, ln, "phases present but ai_profile is not boss_scripted")
@@ -622,8 +712,25 @@ def validate_monster(rep, path, ln, data):
         for st in states:
             if st not in REGISTRY["animation_state"]:
                 rep.fail(6, path, ln, "animation_states: '%s' not an ANIMATION_STATES token" % st)
-        if tier in ("elite", "boss") and "telegraph" not in states:
-            rep.fail(6, path, ln, "elite/boss must declare 'telegraph' animation state")
+        floor = set(MONSTER_STATE_FLOOR.get(tier) or ())
+        prof = data.get("ai_profile")
+        # AI_BEHAVIOR.md §12: kamikaze_burster is the one normal-tier profile that telegraphs.
+        if prof == "kamikaze_burster":
+            floor.add("telegraph")
+        if prof not in IMMOBILE_PROFILES:
+            floor.add("walk")
+        # Every `boss` needs `phase_shift` unconditionally: 40_assets/ANIMATION_STATES.md §5.4
+        # and 20_schemas/monster.schema.md rule 8 now agree. The clip is an asset requirement;
+        # gating it on the `enter_telegraph` behavior flag meant the art pass could not tell
+        # from the roster what to generate.
+        if tier == "boss":
+            floor.add("phase_shift")
+        missing = sorted(floor - set(states))
+        if missing:
+            rep.fail(6, path, ln, "tier %s missing required animation_states: %s"
+                     % (tier, ", ".join(missing)))
+        if tier is not None and not ({"attack", "cast"} & set(states)):
+            rep.fail(6, path, ln, "must declare an offensive clip: 'attack' or 'cast'")
     # §6 animation_notes keys ⊆ animation_states (monster.schema rule 11)
     notes = data.get("animation_notes")
     if notes is not None and not isinstance(notes, dict):
@@ -653,6 +760,10 @@ def validate_map(rep, path, ln, data):
     for p in data.get("portals") or []:
         if isinstance(p, dict) and p.get("kind") is not None:
             enum_check(rep, path, ln, "portals.kind", p["kind"], "portal_kind")
+        if isinstance(p, dict) and p.get("open_condition") is not None:
+            if p["open_condition"] not in OPEN_CONDITIONS:
+                rep.fail(3, path, ln, "portals.open_condition '%s' not one of %s"
+                         % (p["open_condition"], "/".join(sorted(OPEN_CONDITIONS))))
     for it in data.get("interactables") or []:
         if isinstance(it, dict) and it.get("type") is not None:
             if it["type"] not in REGISTRY["interactable_type"]:
@@ -711,6 +822,16 @@ def validate_item(rep, path, ln, data):
         for f in ("id", "name", "rarity", "req_level", "price"):
             if f not in row:
                 rep.fail(3, path, ln, "item row %s missing '%s'" % (rid, f))
+        # §3 unknown-field gate, at ROW level. Without this a typo'd key (`stacks` for
+        # `stack`) is a silent no-op at .tres conversion, and a stored `icon:` slips past
+        # the owner ruling the top-level gate was believed to enforce.
+        allowed = ALLOWED_ROW.get(cat)
+        if allowed:
+            for k in row:
+                if k not in allowed:
+                    rep.fail(3, path, ln, "item row %s: unknown field '%s'%s"
+                             % (rid, k, " (icons are derived, never stored)"
+                                if k == "icon" else ""))
         # §4 row id range/prefix
         check_id(rep, path, ln, row.get("id"))
 
@@ -726,8 +847,19 @@ def validate_skill(rep, path, ln, data):
     t = targeting_shape(data.get("targeting"))
     if t is not None and t not in REGISTRY["targeting"]:
         rep.fail(3, path, ln, "targeting '%s' not a shape token" % t)
-    if data.get("kind") == "active" and not data.get("animation"):
-        rep.fail(6, path, ln, "active skill requires an animation id")
+    # §6: SKILL_ANIMATION.md naming — `<skill_id>_cast`, actives only. Previously this
+    # was presence-only, so a misnamed clip (or one on a passive) passed and the art pass would
+    # generate an asset nobody loads, at real PixelLab cost. All 98 authored skills already
+    # comply, so this locks in existing practice rather than demanding new work.
+    anim, kind, sid = data.get("animation"), data.get("kind"), data.get("id")
+    if kind == "active":
+        if not anim:
+            rep.fail(6, path, ln, "active skill requires an animation id")
+        elif isinstance(sid, str) and anim != "%s_cast" % sid:
+            rep.fail(6, path, ln, "animation '%s' must be '%s_cast' (SKILL_ANIMATION.md naming)"
+                     % (anim, sid))
+    elif kind == "passive" and anim:
+        rep.fail(6, path, ln, "passive skill must not carry an animation id (actives only)")
     for row in data.get("level_data") or []:
         if isinstance(row, dict):
             check_effects(rep, path, ln, row.get("effects"), "op")
@@ -826,7 +958,11 @@ def parse_id_num(idv):
 def id_category(idv):
     if not isinstance(idv, str):
         return None
-    for pref in ("drop_mob", "item_equip", "item_use", "item_etc", "pool_equip",
+    # "style_haircolor" before "style_hair" so the longer prefix wins; likewise the
+    # item_* family is spelled out rather than matched on a bare "item".
+    for pref in ("drop_mob", "item_equip", "item_use", "item_etc", "item_cosmetic",
+                 "pool_equip", "style_base", "style_haircolor", "style_hair",
+                 "style_face", "style_skin", "season",
                  "map", "mob", "npc", "quest", "skill"):
         if idv.startswith(pref + "_") or (pref == "pool_equip" and idv.startswith("pool_equip_r")):
             return pref
@@ -893,6 +1029,72 @@ def check_world_graph(rep, maps, entry, scope, allow_missing=False):
                 if tm in spawns and ts not in spawns[tm]:
                     rep.fail(5, rel(path), ln, "portal '%s' targets missing spawn '%s' on %s"
                              % (p.get("id"), ts, tm))
+    # §5 dead_end reconciliation (20_schemas/map.schema.md rule 3): a portal whose destination
+    # carries no return portal MUST declare `dead_end: true`, and a paired portal must NOT.
+    # The schema calls this "checked globally at world-graph reconciliation" and
+    # tools/README.md claimed it was honored — neither was true, while `dead_end` appears in
+    # 265 authored maps. Whole-tree only: a --scope run sees just one half of a border pair.
+    if scope is None and not allow_missing:
+        edges = {(mid, p["target_map"])
+                 for mid, (_, data) in present.items()
+                 for p in (data.get("portals") or [])
+                 if isinstance(p, dict) and p.get("target_map")}
+        # A map whose every inbound edge originates inside the raid chain is itself inside the
+        # instance — a side-room, not an entrance. Returning from one needs no gate, because
+        # the character is already in the instance. map_323 (the Last Hoard, a `secret` off
+        # voidtide's stage 3) is the authored case. Derived rather than listed so a future
+        # side-room does not need a code change; settles in a few passes for nested rooms.
+        inbound = {}
+        for a, b in edges:
+            inbound.setdefault(b, set()).add(parse_id_num(a))
+        instance_internal = set(RAID_STAGE_MAPS)
+        for _ in range(4):
+            for mid2 in present:
+                srcs = inbound.get(mid2)
+                if srcs and srcs <= instance_internal:
+                    instance_internal.add(parse_id_num(mid2))
+        for mid, (path, data) in present.items():
+            ln = find_line(open(path, encoding="utf-8").read().split("\n"), "id")
+            for p in data.get("portals") or []:
+                if not isinstance(p, dict):
+                    continue
+                tm = p.get("target_map")
+                if not tm or tm not in present:
+                    continue
+                # map.schema rule 3: a door that crosses INTO raid-instance content must carry
+                # the right state gate. Until `open_condition` existed the rule lived only in a
+                # YAML comment, so RAID.md §8's "bonus rooms ship unreachable" was false in
+                # authored content and this very BFS certified the doors as correct.
+                sn, tn = parse_id_num(mid), parse_id_num(tm)
+                want = None
+                if tn in RAID_BONUS_ROOMS:
+                    want = "raid_finale_cleared"
+                elif sn in RAID_STAGE_MAPS and tn in RAID_STAGE_MAPS | RAID_FINALE_ARENAS:
+                    want = "stage_objective_complete"      # the locked stage exit
+                elif tn in RAID_STAGE_MAPS and sn not in instance_internal:
+                    want = "party_raid_entry"              # herald door, from outside
+                got = p.get("open_condition", "always")
+                if want and got != want:
+                    rep.fail(5, rel(path), ln,
+                             "portal '%s' -> %s needs open_condition: %s (has %s)"
+                             % (p.get("id"), tm, want, got))
+
+                paired, declared = (tm, mid) in edges, bool(p.get("dead_end"))
+                # `coach`/`longship`/`ferry` pairing is a property of the transport NETWORK,
+                # not of a portal object: the return leg is another station's menu entry, not
+                # a mirrored portal, and one deck services several routes (docs/WORLD_PLAN.md's
+                # open "shared vessel vs per-route instance" question, owner MAP_CONNECTIONS).
+                # So those warn; `door`/`edge` pairing is concrete and fails.
+                report = rep.warn if p.get("kind") in ("coach", "longship", "ferry") else rep.fail
+                if not paired and not declared:
+                    report(5, rel(path), ln,
+                           "portal '%s' -> %s has no return portal; must set dead_end: true"
+                           % (p.get("id"), tm))
+                elif paired and declared:
+                    report(5, rel(path), ln,
+                           "portal '%s' -> %s is paired but sets dead_end: true"
+                           % (p.get("id"), tm))
+
     # reachability from entry
     if entry not in present:
         rep.warn(5, "world-graph", 0, "entry %s not in checked map set; reachability skipped" % entry)
@@ -930,6 +1132,119 @@ def iter_files(paths, exts=None):
                         yield os.path.join(root, n)
 
 
+# Sentence enders, ignoring the abbreviations and initials that fool a naive splitter.
+_ABBREV = r"(?<!\bMr)(?<!\bMrs)(?<!\bMs)(?<!\bDr)(?<!\bSt)(?<!\bvs)(?<!\be\.g)(?<!\bi\.e)"
+_SENTENCE_END = re.compile(_ABBREV + r"[.!?](?:[\"')\]]*)(?:\s|$)")
+
+
+def count_sentences(s):
+    return len([m for m in _SENTENCE_END.finditer(s.strip())]) or (1 if s.strip() else 0)
+
+
+def check_flavor_length(rep, path, ln, data):
+    """WARN when a player-facing prose field runs past its 2-sentence house cap.
+
+    docs/VALIDATION.md §7 keeps this warn-only on purpose: a sentence splitter is not
+    accurate enough on in-world prose to fail a build. It is still worth saying out loud —
+    the cap was a documented rule with nothing reading it.
+    """
+    fields = [("flavor", 2)]
+    for key, cap in fields:
+        v = data.get(key)
+        if isinstance(v, str) and count_sentences(v) > cap:
+            rep.warn(7, path, ln, "%s runs %d sentences (house cap %d)"
+                     % (key, count_sentences(v), cap))
+    dialog = data.get("dialog")
+    if isinstance(dialog, dict):
+        for k in ("greeting", "idle", "farewell"):
+            v = dialog.get(k)
+            if isinstance(v, str) and count_sentences(v) > 2:
+                rep.warn(7, path, ln, "dialog.%s runs %d sentences (house cap 2)"
+                         % (k, count_sentences(v)))
+    for key in ("offer_text", "complete_text"):
+        v = data.get(key)
+        if isinstance(v, str) and count_sentences(v) > 2:
+            rep.warn(7, path, ln, "%s runs %d sentences (house cap 2)"
+                     % (key, count_sentences(v)))
+
+
+def check_region_island_table(rep):
+    """10_systems/WORLD_MAP.md §3's region->island table must cover every region slug.
+
+    That doc derives `island` from `region` rather than authoring it, so a slug missing from
+    the table leaves `island_of()` undefined for every map in that region.
+    """
+    path = os.path.join(REPO, "docs", "10_systems", "WORLD_MAP.md")
+    if not os.path.exists(path):
+        return
+    with open(path, "r", encoding="utf-8") as fh:
+        text = fh.read()
+    m = re.search(r"^\| Island \| Regions \(slugs\) \|\s*$(.*?)(?=^\s*$)", text, re.M | re.S)
+    if not m:
+        rep.fail(2, "docs/10_systems/WORLD_MAP.md", 1,
+                 "§3 region->island table not found; island_of() has no source")
+        return
+    covered = set(re.findall(r"`([a-z_]+)`", m.group(1)))
+    missing = sorted(REGISTRY["region"] - covered)
+    if missing:
+        rep.fail(2, "docs/10_systems/WORLD_MAP.md", 1,
+                 "§3 region->island table omits region slug(s): %s" % ", ".join(missing))
+    extra = sorted(covered - REGISTRY["region"])
+    if extra:
+        rep.fail(2, "docs/10_systems/WORLD_MAP.md", 1,
+                 "§3 region->island table names unknown region slug(s): %s" % ", ".join(extra))
+
+
+def _near_synonym(a, b):
+    """True for tag pairs that differ only cosmetically (amb_wind vs amb_windy).
+
+    Catches the drift 15_maps_system/MAPS_SYSTEM.md worried about — a second tag minted for
+    a sound that already has one — without needing a catalog file anyone has to maintain.
+    Prefix-with-short-suffix, or a one-character edit, on tags of the same family.
+    """
+    if a == b:
+        return False
+    lo, hi = (a, b) if len(a) <= len(b) else (b, a)
+    if hi.startswith(lo) and len(hi) - len(lo) <= 2:
+        return True
+    if len(a) != len(b):
+        return False
+    return sum(1 for x, y in zip(a, b) if x != y) == 1
+
+
+def check_map_art_tags(rep, maps):
+    """One tileset per biome, and no near-synonym bgm/ambience tags.
+
+    15_maps_system/MAP_LAYERS.md fixes one tileset per biome; MAPS_SYSTEM.md gives the tag
+    catalog to 40_assets/. Both were rules with nothing enforcing them.
+    """
+    by_biome = {}
+    for mid, (path, data) in sorted(maps.items()):
+        biome, tileset = data.get("biome"), data.get("tileset")
+        if not (isinstance(biome, str) and isinstance(tileset, str)):
+            continue
+        first = by_biome.setdefault(biome, (tileset, path))
+        if first[0] != tileset:
+            rep.fail(3, path, 1,
+                     "biome '%s' uses tileset '%s' here but '%s' in %s — "
+                     "MAP_LAYERS.md fixes one tileset per biome"
+                     % (biome, tileset, first[0], first[1]))
+    tags = {}
+    for mid, (path, data) in sorted(maps.items()):
+        for field in ("bgm", "ambience"):
+            v = data.get(field)
+            if isinstance(v, str):
+                tags.setdefault(field, {}).setdefault(v, path)
+    for field, seen in tags.items():
+        names = sorted(seen)
+        for i, a in enumerate(names):
+            for b in names[i + 1:]:
+                if _near_synonym(a, b):
+                    rep.fail(3, seen[b], 1,
+                             "%s tag '%s' is a near-synonym of '%s' (%s) — one tag per cue"
+                             % (field, b, a, seen[a]))
+
+
 def main(argv):
     scope = None
     entry = "map_001"
@@ -959,6 +1274,8 @@ def main(argv):
 
     if not paths:
         scan_paths = [os.path.join(REPO, "docs"),
+                      os.path.join(REPO, "tools"),   # generators emit player-facing text too
+                      os.path.join(REPO, "memory"),  # live-state memory every session reads
                       os.path.join(REPO, "CLAUDE.md"),
                       os.path.join(REPO, "README.md")]
     else:
@@ -982,6 +1299,14 @@ def main(argv):
             continue
         sch = data.get("schema")
         if sch not in SCHEMA_BY_PATH:
+            # A silent skip here is the worst failure mode available: the file passes with
+            # 0 failures while being wholly unvalidated, which is indistinguishable from
+            # success. Say something instead.
+            if sch is not None:
+                rep.warn(3, rel(f), find_line(text.split("\n"), "schema"),
+                         "schema '%s' has no validator; file NOT checked%s" % (
+                             sch, " (known schema, deliberately unregistered)"
+                             if sch in KNOWN_SCHEMA_FILES else " — typo?"))
             continue
         content.append((f, data, text.split("\n")))
 
@@ -1029,6 +1354,8 @@ def main(argv):
         for k in data:
             if k not in ALLOWED[kind]:
                 rep.fail(3, rp, rln, "unknown top-level field '%s'" % k)
+        # §7 flavor-length lint (warn-only by design)
+        check_flavor_length(rep, rp, rln, data)
         # §4 id format/range (row ids handled inside item validator)
         if kind != "item":
             check_id(rep, rp, rln, data.get("id"))
@@ -1057,6 +1384,10 @@ def main(argv):
     # §5 world-graph.
     if maps:
         check_world_graph(rep, maps, entry, scope, allow_missing)
+        check_map_art_tags(rep, maps)
+    if not paths:
+        # whole-tree only: a scoped batch run must not fail on a doc it did not touch
+        check_region_island_table(rep)
 
     rep.render()
     return 1 if rep.has_fail() else 0

@@ -83,5 +83,9 @@ Report back: files written, tokens/IDs consumed, open questions.
 ```
 
 ## Open Questions
-- Should future sessions add a ROLE_AUDIO_DESIGNER once AUDIO_DESIGN.md exists? Default:
-  fold under ROLE_ART_DIRECTOR until audio scope grows.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — no ROLE_AUDIO_DESIGNER.** Audio folds under ROLE_ART_DIRECTOR.
+  `10_systems/AUDIO_DESIGN.md` is one systems doc with a tag catalog, not a discipline with
+  its own blast radius; split it out only if a dedicated audio content pass is ever scoped.

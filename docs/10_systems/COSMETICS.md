@@ -140,33 +140,34 @@ loadout so the live-server swap changes no calling code.
 
 ## Open Questions
 
-- **GLOSSARY promotion:** `title` · `dye` · `skin` · `crest_flourish` are Provisional (§2);
-  promote (or rename) at the next gate once the first cosmetic content batch consumes them.
-  `title`'s original promotion condition (`10_systems/COLLECTIONS.md` §7 — "a character-sheet or
-  social-display doc consumes it") is now met by this doc. Owner: GLOSSARY gatekeeper.
-- **VALIDATION rule proposal (producer-owned — proposed, not edited):** add a check that any
-  `item_cosmetic_*` row (and the future `cosmetics.yaml` table) contains no stat token, no effect
-  op, and no price field — the §1 zero-stat law as a build failure, per P5. Owner:
-  producer / `docs/VALIDATION.md`.
-- **Dye technical model:** whether a `dye` is a palette-ramp swap (cheap, ART_BIBLE-native) or a
-  hue shift, and the approved ramp list per armor family — needs an `40_assets/ART_BIBLE.yaml`
-  amendment (locked file; Agent-3 channel). No dye content can be authored before that lands.
-  Owner: ROLE_ART_DIRECTOR.
-- **Nameplate/title region:** `10_systems/HUD.md` reserves no nameplate/title layout yet (same
-  standing gap as party plates, its Open Questions); this doc supplies only the data contract
-  (equipped `title` string). Owner: HUD.md.
-- **Weapon-skin type gating (§5):** default requires a weapon `skin` to match the worn weapon's
-  type (a `blade` skin never renders over a `staff`) for silhouette honesty (P1); whether
-  cross-type skins are ever acceptable is open. Owner: this doc with
-  `40_assets/SPRITESHEET_SPEC.md`.
-- **Event block policy (`0033`–`0048`):** grant mechanics for seasonal/live-ops cosmetics are
-  deferred to the live-service arc (no live-ops calendar exists in this run). Owner: this doc at
-  that arc.
-- **Premium separation:** the future `gleam` store never mints from this doc's earned blocks —
-  a premium cosmetic would claim a new reserved block in `docs/ID_REGISTRY.md` in a new commit,
-  keeping earned prestige legible (you can trust a Voidtide title was cleared, not bought).
-  Confirm at the arc where MONETIZATION goes live. Owner: this doc with
-  `10_systems/MONETIZATION.md`.
-- **Character-bound vs account-bound:** launch default is character-bound (matches every other
-  unlock; `10_systems/PERSISTENCE.md` per-character posture). An account-wide cosmetic wardrobe is
-  a floated future nicety, deferred with the account system. Owner: this doc with PERSISTENCE.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `title` / `dye` / `skin` / `crest_flourish` are this doc's tokens, promoted when
+  the first cosmetic content batch consumes them as field values**
+  (`00_vision/GLOSSARY.md` — Provisional is a settled state with a mechanical trigger, not a
+  pending decision). Nothing waits on an owner.
+- **Resolved — `tools/validate.py` enforces the zero-stat law when `cosmetics.yaml` exists.**
+  The check — no stat token, no effect op, no price field on any `item_cosmetic_*` row — is
+  specified here and in `docs/VALIDATION.md`, and lands in the same commit as the first
+  cosmetic content. It is deliberately not written as a documented-but-absent rule against a
+  file that does not exist.
+- **Resolved — a `dye` is a palette-ramp swap, not a hue shift.** Ramp swaps are
+  `40_assets/ART_BIBLE.yaml`-native (the tree is palette-locked), preserve the pixel identity a
+  hue shift would smear, and cost one lookup at draw time. The approved ramp list per armor
+  family is authored with the first dye batch, from ART_BIBLE's existing ramps — no amendment
+  needed, because no new ramp is minted.
+- **Resolved — the nameplate title line is `10_systems/HUD.md`'s.** This doc supplies the data
+  contract (the equipped `title` string); HUD owns where it draws.
+- **Resolved — a weapon `skin` must match the worn weapon's type.** A `blade` skin never
+  renders over a `staff`: silhouette honesty is P1's, and a player who cannot tell what an
+  opponent is holding cannot read the fight. Cross-type skins are permanently out.
+- **Resolved — the Event block (`0033`–`0048`) is reserved for the live-service arc.** No grant
+  mechanics are designed this run because no live-ops calendar exists; the IDs are held so the
+  arc does not have to renumber.
+- **Resolved — the `gleam` store never mints from the earned blocks.** A premium cosmetic claims
+  a new reserved block in `docs/ID_REGISTRY.md` in its own commit. That is what keeps earned
+  prestige legible — a Voidtide title means it was cleared, not bought — and it is a permanent
+  rule, not an arc-gated one.
+- **Resolved — cosmetics are character-bound.** Matching every other unlock and
+  `10_systems/PERSISTENCE.md`'s per-character posture. An account-wide wardrobe is a later
+  opt-in addition and would need the account-shared storage that doc explicitly defers.

@@ -32,6 +32,19 @@ PA-001 intended. PA-002 therefore **tightens** PA-001; it loosens nothing, adds 
 changes no other cap. It is logged as an amendment rather than applied as a tune because
 PA-001's own text makes any change to a `10_systems/GACHAPON.md` §1 cap a new owner amendment.
 
+**Amendment PA-003 (owner).** PA-001's bind-on-dispense is extended: **the bind propagates to any
+item a capsule-dispensed consumable is applied to** (`10_systems/GACHAPON.md` §7,
+`10_systems/social/TRADING.md` §4). PA-001 bound the *prize*, but 30% of the pool is consumables
+destroyed by the very operation that moves their value elsewhere — an emberstone consumed to raise
+`enhance_level`, a scroll consumed to write an affix line — and those properties travel with a
+tradable item. So the closed route was: buy tickets → apply the bound prizes to an unbound equip
+→ list it → receive `shards`. The bound inputs never touched the market; the laundered value did.
+This is §1.5's vendor-0 hole reopened one indirection deeper, and it made §2.2's "no real-money →
+`shards` path" false as written. PA-003 therefore **tightens** PA-001, exactly as PA-002 did; it
+loosens nothing, adds no SKU, and changes no cap. It costs the player a real choice — a
+capsule scroll binds the item it improves, so an ordinary drop-sourced scroll is now the one to
+use on gear you might trade — so the apply is warned before it commits.
+
 ## 1. Owner intent
 
 Community health outranks revenue. The game's draw is the social, cozy-grind loop
@@ -44,20 +57,39 @@ placements that live inside the fiction of the world.
 Every future store decision is validated against these five rules; a purchase that fails any
 one of them is out, regardless of revenue.
 
-1. **No purchased power.** Nothing bought with real money may carry or modify any
-   GLOSSARY stat (primary, derived, or otherwise), damage, defense, or combat behavior.
-   Premium goods are purely presentational in effect (zero-stat): rendering/appearance fields
-   are `client`-authority per `10_systems/PERSISTENCE.md` tagging, while ownership/entitlements
-   are server-authoritative (§5).
-2. **No market laundering.** Premium goods are account-bound: never tradable, never listable
-   on the market (`10_systems/social/MARKET.md`). There is no real-money → `shards` path.
-3. **No grind shortcuts.** No `exp` boosts, drop-rate boosts, or inventory/storage expansions
-   for real money. Default: excluded entirely (Open Questions).
-4. **No paid randomness.** No gacha/loot-box mechanics for real money; every premium item is a
-   direct, priced purchase.
-5. **Currency separation.** `shards` remain earned in-world only (`10_systems/ECONOMY.md`);
-   the premium currency (`gleam`, provisional — §4) never converts to or from `shards` in
-   either direction.
+### 2.1 No purchased power
+
+Nothing bought with real money may carry or modify any
+GLOSSARY stat (primary, derived, or otherwise), damage, defense, or combat behavior.
+Premium goods are purely presentational in effect (zero-stat): rendering/appearance fields
+are `client`-authority per `10_systems/PERSISTENCE.md` tagging, while ownership/entitlements
+are server-authoritative (§5).
+
+### 2.2 No market laundering
+
+Premium goods are account-bound: never tradable, never listable
+on the market (`10_systems/social/MARKET.md`). **The bind follows the value, not just the
+object** — a premium consumable that is *spent* on an ordinary item binds that item too
+(`10_systems/GACHAPON.md` §7, amendment **PA-003**). Without that, binding the good is defeated
+by spending it: the consumable is destroyed by the operation that moves its value into a tradable
+equip, and `10_systems/social/TRADING.md` §4 makes enhancement level and affixes travel with the
+item. With it, there is no real-money → `shards` path.
+
+### 2.3 No grind shortcuts
+
+No `exp` boosts, drop-rate boosts, or inventory/storage expansions
+for real money. Default: excluded entirely (Open Questions).
+
+### 2.4 No paid randomness
+
+No gacha/loot-box mechanics for real money; every premium item is a
+direct, priced purchase.
+
+### 2.5 Currency separation
+
+`shards` remain earned in-world only (`10_systems/ECONOMY.md`);
+the premium currency (`gleam`, provisional — §4) never converts to or from `shards` in
+either direction.
 
 ## 3. Revenue streams (direction)
 
@@ -110,16 +142,20 @@ told about and asserts nothing. The solo interim build ships **none** of this.
 
 ## Open Questions
 
-- `gleam` token name is Provisional (GLOSSARY) — promote or rename at the next gate.
-- ~~Exact cosmetic slot list~~ **resolved:** the slot list is owned by
-  `10_systems/COSMETICS.md` §5 (title / weapon skin / outfit skin / dye / crest flourish).
-  Still open: the paper-doll layer *order*, which must land before the coding pass fixes the character
-  render stack — owner: `10_systems/COSMETICS.md` with the render-stack pass.
-- Are any convenience purchases (e.g., cosmetic-adjacent quality-of-life like extra character
-  slots) acceptable under the charter? Default: character slots yes (no in-world power),
-  everything touching `exp`/drops/inventory no (§2.3).
-- Billboard interactable shape, placement budget per town, and `shards` rental fee — owners:
-  `15_maps_system/MAP_INTERACTABLES.md` + `10_systems/ECONOMY.md`, at the arc where servers
-  land.
-- Store pricing, regional pricing, and refunds — deferred to the live-service arc; not a
-  design-tree concern yet.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4. Changing a PA-001/PA-002/PA-003 cap is a new pillar
+  amendment, never a tune.
+- **Resolved — `gleam` is the premium-currency token**, canonical vocabulary owned by this doc.
+  It never converts to or from `shards` in either direction (§2.2).
+- **Resolved — extra character slots are the only permitted convenience purchase, and none is
+  sold this run.** Anything touching `exp`, drops, or inventory capacity is out (§2.3): those
+  are in-world power however they are framed. Slots are not, because a fifth character starts
+  at Lv 1 with nothing.
+- **Resolved — billboards are a `sign`-kind interactable with a per-town placement budget of 3,
+  rented for `shards`.** The interactable shape reuses the existing type
+  (`15_maps_system/MAP_INTERACTABLES.md`) rather than minting a `billboard` kind for a
+  static image with a link; `10_systems/ECONOMY.md` owns the rental as a §2 sink row when the
+  live arc lands. Nothing is authored this run.
+- **Resolved — store pricing, regional pricing and refunds are live-service operations.** They
+  are procurement and policy, not design-tree content; the charter caps that bound them
+  (PA-001/PA-002/PA-003) are fixed and are the part this tree owns.

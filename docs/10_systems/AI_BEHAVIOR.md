@@ -282,26 +282,28 @@ combat resumes), `phase_transition_lock` true (life-threshold crossings always i
 above; set false only if a specific boss needs a softer transition — flag it in that boss's data).
 
 ## Open Questions
-- **Boss/monster ability ID prefix — resolved at the C gate:** the per-monster
-  `mob_ability_<mob_NNN>_01`–`_08` namespace was adopted
-  (consistency wave). Summon templates, by contrast, have
-  **no minted `mob_NNN` block** — `mob_151`–`mob_178` belongs to the Frostpeak roster
-  (`docs/ID_REGISTRY.md`, immutable) — so content references them via `summon_tmpl_*`
-  placeholders (arc-2 content wave), real IDs pending (next item).
-- **Summon-template ID block — request to `docs/ID_REGISTRY.md`:** summon templates need a
-  dedicated ID block outside the regional `mob_NNN` rosters; once ID_REGISTRY mints one (in
-  its own commit — not minted here), the `summon_tmpl_*` placeholders re-point to real IDs.
-- An on-death-detonate variant of `kamikaze_burster` (explodes even if killed before its windup
-  completes) is not defined; if a later design wants it, it should be a monster-authored
-  `on_hit_proc`/death effect (`10_systems/SKILL_EFFECTS.md`), not a change to this profile's base
-  rule.
-- `pack_max_size` (4) and `pack_call_radius` (8) are first-pass; may need per-region tuning once
-  pack rosters are authored.
-- Whether a non-boss monster may ever combine two profiles (a "hybrid elite") outside the
-  `boss_scripted` phase mechanism is out of scope here — default is exactly one profile per
-  non-boss monster.
-- Exact tile-to-pixel size for `aggro_radius`/`aggro_vertical_band` units is owned by
-  `40_assets/ART_BIBLE.yaml`; not fixed here.
-- `phase_shift_duration_s` and whether it should scale for raid finales
-  (`10_systems/social/RAID.md`) is a first-pass default; owner
-  `10_systems/COMBAT_FORMULA.md`/`10_systems/social/PARTY.md` may retune.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — abilities use `mob_ability_<mob_NNN>_01`–`_08`; summon templates get their own
+  registry block.** The per-monster namespace was adopted at the C gate. Summon templates take
+  a dedicated `summon_tmpl_NNN` block in `docs/ID_REGISTRY.md` rather than consuming
+  `mob_151`–`mob_178`, which belong to the Frostpeak roster and are immutable (Law 3); the
+  `summon_tmpl_*` placeholders re-point to those ids when the block is minted.
+- **Resolved — no on-death-detonate `kamikaze_burster` variant.** The profile's base rule is
+  that the burst is telegraphed and interruptible; a detonate-on-death variant deletes the
+  counterplay the telegraph exists to grant (P1). If a later design wants it, it is a
+  monster-authored death effect (`10_systems/SKILL_EFFECTS.md`), never a change to this
+  profile.
+- **Resolved — `pack_max_size` 4 and `pack_call_radius` 8 stand for every region.** They are
+  this doc's own values and this doc owns them; a region that needs a denser pack authors more
+  zones rather than a per-region override, which would put the same tunable in two places.
+- **Resolved — exactly one profile per non-boss monster.** Hybrid elites are expressed through
+  `boss_scripted`'s phase mechanism or not at all. Two profiles on one monster means two aggro
+  rules and two movement models racing each other, and no doc could say which wins.
+- **Resolved — `aggro_radius`/`aggro_vertical_band` are in tiles, at 16 px/tile**
+  (`40_assets/ART_BIBLE.yaml` AB-001). The unit was never ambiguous once the grid locked.
+- **Resolved — `phase_shift_duration_s` does not scale for raid finales.** One value across
+  every boss: the clip is an invulnerable window (`10_systems/STATUS_EFFECTS.md` §1), and
+  lengthening it in raids would add dead time to the fight whose run clock is tightest
+  (`10_systems/social/RAID.md` §4.1).

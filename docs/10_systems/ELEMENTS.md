@@ -123,11 +123,18 @@ guideline to a **stated intent** is anti-stealth: `arcane` is the element that c
 
 ## Open Questions
 
-- Should any player-facing per-element resistance ever exist (e.g., a `legendary` gear affix or
-  a region-attunement consumable)? Default **no** — `warding` + status only. Flag for possible
-  `10_systems/ITEMS.md` affix consideration; would require a GLOSSARY note if it introduces
-  per-element tokens.
-- "True"/unmitigated damage that bypasses both `armor` and `warding` is **not** in scope; flag if
-  a future-arc raid tier ever needs it. Default: no such damage type.
-- The element→status pairing (§5) is a guideline; if content authoring needs it mechanically
-  enforced, promote it to a rule. Owner call: keep as guideline for now.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — no per-element player resistance, ever.** `warding` plus status is the whole
+  defensive vocabulary. Six per-element resist values would mean six affix families, six
+  tooltip lines and a gear-swapping-per-region metagame — and it would need per-element tokens
+  in `00_vision/GLOSSARY.md` to express damage the player cannot see being reduced.
+- **Resolved — no true/unmitigated damage type.** Damage always passes `armor` or `warding`.
+  A bypass type exists to solve "the boss must threaten a tanky build", which
+  `10_systems/COMBAT_FORMULA.md` §13's raid tier already solves through `raid_life` and
+  telegraphed mechanics the player can answer.
+- **Resolved — the element→status pairing (§5) stays a guideline, not a rule.** Mechanically
+  enforcing it would forbid a `frost` skill that burns for a deliberate design reason, and
+  content has produced no drift the guideline failed to prevent. `40_assets/UI_ART_SPEC.md`
+  UA-004 §1 is what makes elements readable — a glyph alongside the hue — which is the concern
+  a mechanical rule would have been protecting.

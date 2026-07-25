@@ -123,6 +123,25 @@ def main():
         comps.append(sorted(comp))
     comps.sort(key=len, reverse=True)
 
+    # Directed BFS from README.md — the property CLAUDE.md's connectivity law actually states
+    # ("every markdown doc must be reachable from README.md by following links"). The
+    # undirected components above cannot measure it: a doc that merely *mentions* README
+    # joins the component while being unreachable by following links FROM README, which is
+    # exactly the failure the law describes ("that is how the F/G/H reports and the role
+    # files first slipped in undiscoverable").
+    root = "README.md"
+    reachable = set()
+    if root in fileset:
+        q = deque([root])
+        reachable.add(root)
+        while q:
+            n = q.popleft()
+            for nb in sorted(directed[n]):
+                if nb not in reachable:
+                    reachable.add(nb)
+                    q.append(nb)
+    unreachable = sorted(f for f in files if f not in reachable)
+
     orphans = [f for f in files if not adj[f]]
     indeg = defaultdict(int)
     outdeg = {f: len(directed[f]) for f in files}
@@ -134,7 +153,14 @@ def main():
 
     print(f"# Markdown Connectivity Graph")
     print(f"Files: {len(files)}   Edges (undirected): {sum(len(v) for v in adj.values())//2}")
+    print(f"README-reachable (directed, the CLAUDE.md law): "
+          f"{len(reachable)}/{len(files)}")
+    for f in unreachable:
+        print(f"  UNREACHABLE from {root}: {f}")
     print(f"Connected components: {len(comps)}")
+    # Non-zero exit on a real violation, so CI can gate on the law instead of on a human
+    # reading the output. This is how the F/G/H reports and the role files first slipped in.
+    exit_code = 1 if unreachable else 0
     for i, c in enumerate(comps):
         head = c[0] if len(c) <= 3 else f"{c[0]} ... ({len(c)} files)"
         print(f"  [{i}] size={len(c)}: {head}")
@@ -178,5 +204,8 @@ def main():
             fh.write("}\n")
         print(f"Wrote {out}")
 
+    return exit_code
+
+
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

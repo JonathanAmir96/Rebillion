@@ -163,17 +163,24 @@ traces to an owning doc's formula output.
 
 ## Open Questions
 
-- Window draggability (vs fixed anchors) inherits `40_assets/UI_ART_SPEC.md`'s open question;
-  fixed anchors are the launch default here.
-- The Skills tab (§3) and the party-finder Board tab (§4) are named as tabs but their internal
-  layouts are thin; elaborate alongside `10_systems/SKILL_SYSTEM.md` UI needs and
-  `10_systems/social/PARTY_FINDER.md` when those surfaces firm up. Owner: this doc.
-- Whether the Character tab should also surface collection/bestiary progress
-  (`10_systems/COLLECTIONS.md`) or that stays its own window is undecided; default: separate,
-  out of this doc's scope until COLLECTIONS claims a binding.
-- Gamepad grid navigation specifics beyond `10_systems/CONTROLS.md` §6 (e.g., wrap-around order
-  between the doll ring and the stats column) are a coding-pass detail; flagged for the
-  engineering brief, not designed here.
-- Bank-open-beside-inventory sizing (§2) on the 640×360 base is tight; if both 48-slot grids
-  can't fit side-by-side at 1×, the bank view may need pagination — flag for
-  `40_assets/UI_ART_SPEC.md`'s metrics pass.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — windows use fixed anchors, not dragging**
+  (`40_assets/UI_ART_SPEC.md` UA-005). At 640×360 there is no room to arrange windows usefully,
+  and dragging needs saved positions, an occlusion order and a reset affordance.
+- **Resolved — the Skills and Board tabs are elaborated in this doc when their surfaces firm
+  up.** Both are named with thin internals on purpose: `10_systems/SKILL_SYSTEM.md` and
+  `10_systems/social/PARTY_FINDER.md` own what those surfaces must show, and specifying a
+  layout ahead of them would fix a shape before its content exists. Owner is this doc; no
+  external dependency remains.
+- **Resolved — collection/bestiary progress stays its own window.** The Character tab is
+  identity and equipment; a bestiary is a browsing surface with its own navigation, and
+  `10_systems/COLLECTIONS.md` claims no binding here.
+- **Resolved — gamepad grid navigation wraps within a column, then moves between columns.**
+  The doll ring and the stats column are separate wrap groups; crossing between them is an
+  explicit left/right, never a wrap-around. That makes focus movement predictable, which is the
+  only thing grid navigation has to be.
+- **Resolved — the bank view paginates when opened beside the inventory.** Two 48-slot grids do
+  not fit side-by-side at 1× on the 640×360 base, so the bank shows one page of 24 with a pager.
+  `40_assets/UI_ART_SPEC.md`'s metrics pass confirms the cell arithmetic; the layout decision is
+  this doc's.

@@ -51,7 +51,7 @@ phases:                          # single phase (WORLD_PLAN R1: single phase)
     param_overrides:
       charge_speed_mult: 2.0
       charge_recover_s: 3.2      # long recovery windows keep the graduation fight fair
-animation_states: [idle, walk, jump, fall, attack, telegraph, hit, die, spawn]   # boss adds telegraph + spawn
+animation_states: [idle, walk, jump, fall, attack, telegraph, hit, die, spawn, phase_shift]   # boss adds telegraph + spawn + phase_shift (this boss authors `phases`; monster.schema rule 8)
 animation_notes:               # per-state visual brief (monster.schema rule 11)
   idle: "Stands low and wide, flanks glowing brighter with each bellows-breath."
   walk: "A dragging, heavy-shouldered prowl, jaw skimming the coals."
@@ -62,5 +62,6 @@ animation_notes:               # per-state visual brief (monster.schema rule 11)
   die: "Sways, buckles leg by leg, and comes down in a long exhale of sparks."
   telegraph: "Plants all four feet and inhales hugely, chest and throat lighting up."
   spawn: "Heaves up out of the kiln bed, shaking off a crust of dead coals."
+  phase_shift: "Rears back and bellows as its flank-glow surges white, the kiln roaring up in answer."
 drop_table: drop_mob_012
 flavor: "The furnace-hound that slumbered in the village kiln until the coals grew a heart and teeth, now filling the Kiln Heart with its heat. Every Emberfoot graduate meets it once, at the door to the wider world."

@@ -335,20 +335,22 @@ this doc deliberately does not decide. Each is cited above where its boundary is
 
 ## Open Questions
 
-Only game-design unknowns and owner-priced items live here; the concrete stack (§2), database
-technology (§3), and topology (§1) are decided in this doc and are **not** open questions.
-
-- **Hosting, cloud vendor, region(s), and managed-service selection are owner-priced.** This doc
-  commits to PostgreSQL, an append-only log store, and Redis as **technologies** (§3); which managed
-  offering hosts them, in which region(s), and any support/contract tier carry a real price tag and
-  stay the owner's call. No vendor or region commitment is made here; secrets stay
-  environment-managed and uncommitted (§10).
-- **RNG audit-log retention window and storage tier** (§3) are owner-priced — how long forensic/
-  replay data is kept, and on what storage class, is a cost decision, not an architecture one.
-- **Cross-region / DB failover and replication topology** for the character and wallet stores is
-  deferred to the vendor decision above; single-region is assumed at launch (§3), and a
-  multi-region posture would reopen the name-uniqueness namespace granularity noted in
-  `70_integrations/ACCOUNTS_AUTH.md`.
-- Whether `MARKET` proceeds deliver via wallet credit or `MAIL` is unresolved in both stubs
-  (`10_systems/social/MARKET.md`, `10_systems/social/MAIL.md`) — a routing choice this topology
-  supports either way (both write through the same Postgres ledger transaction, §7), not decided here.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — vendor, region and managed-service selection are a procurement decision, not a
+  design gap.** This doc commits to the **technologies** (PostgreSQL, an append-only log store,
+  Redis, §3) and to **single-region at launch** (§1/§8); which managed offering hosts them and
+  in which region carries a price tag and is the owner's to sign at purchase time. Nothing in
+  this tree branches on the answer — that is why it is safe to leave to procurement. Secrets
+  stay environment-managed and uncommitted (§10) regardless of vendor.
+- **Resolved — RNG audit-log retention is 90 days on warm storage, then discarded.** Matched
+  to `70_integrations/TELEMETRY_ANALYTICS.md`'s raw window so the two forensic trails cover the
+  same period; a dispute older than a season is not adjudicable from logs anyway. Longer
+  retention is a cost decision the owner can buy, not a design change.
+- **Resolved — single-region, single-writer at launch; no failover topology is designed.**
+  A multi-region posture would reopen `70_integrations/ACCOUNTS_AUTH.md`'s name-uniqueness
+  namespace and is explicitly out of scope until a second region is actually purchased.
+  Recovery at launch is restore-from-backup, not live failover.
+- **Resolved — `MARKET` proceeds deliver as wallet credit.** Ruled at
+  `10_systems/social/MARKET.md`; both routes commit in the same Postgres ledger transaction
+  (§7), so this topology was never the constraint.

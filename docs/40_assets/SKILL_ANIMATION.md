@@ -103,21 +103,22 @@ naming), not entity atlases — `40_assets/SPRITESHEET_SPEC.md` does not apply t
 
 ## Open Questions
 
-- Whether `_impact` bursts should be shareable library clips (one generic per element, reused
-  across skills) instead of per-skill ids is an art-pass economy call; per-skill ids stay the
-  default — a shared library would be proposed here as a reserved `fx_<element>_impact` family
-  first.
-- Screen-space flourishes (the boss-slam shake, `10_systems/CAMERA.md` OQ) are presentation
-  metadata with no home field yet; if a skill-authored hook is wanted it belongs in
-  `20_schemas/skill.schema.md` as a new field, flagged there — not smuggled into a clip suffix.
-- Exact fx canvas sizes per clip family (vs the entity `size_class` cells,
-  `40_assets/SPRITESHEET_SPEC.md` §4) are an art-pass decision; nothing in this doc fixes pixel
-  dimensions.
-- **Player atlas linkage — largely resolved by the compositing wave.**
-  `40_assets/CHARACTER_COMPOSITING.md` §6 fixes the export half of the old gap: player frames
-  are named by **part** ids (`style_*` / `item_equip_NNNN`), each part its own
-  `40_assets/SPRITESHEET_SPEC.md` atlas — so fx clips (§2) overlay the composited stack and
-  never resolve to rows of a (nonexistent) monolithic player sheet. Still open there, and
-  therefore still open here: the player-schema half, and where fx-clip sheets themselves pack
-  (single-strip vs. state-row atlases) — an art-pass call alongside the canvas-size question
-  above.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `_impact` bursts stay per-skill ids.** A shared `fx_<element>_impact` library
+  would make every skill of an element read identically, flattening the one moment the player
+  is looking at. If the art-pass budget ever forces sharing, it is proposed here first as a
+  reserved family — not adopted silently by reusing a clip id.
+- **Resolved — screen-space flourishes are a `20_schemas/skill.schema.md` field.** The boss-slam
+  shake (`10_systems/CAMERA.md` §7) and its kin are authored as an explicit presentation field
+  on the skill, never encoded in a clip suffix. A clip name that secretly triggers a camera
+  effect is exactly the magic string `30_engineering/ENGINEERING_STANDARDS.md` prime directive
+  6 forbids.
+- **Resolved — fx canvas sizes follow the entity `size_class` cells**
+  (`40_assets/SPRITESHEET_SPEC.md` §4). An fx clip is authored against the cell of the entity it
+  plays on, so nothing new is fixed here and no per-clip dimension table is needed.
+- **Resolved — fx clips pack as single-strip atlases, one per clip family.** They have no state
+  rows to pack (an fx clip is one animation, not a state machine), so the state-row layout
+  `40_assets/SPRITESHEET_SPEC.md` §2.2 uses for entities buys nothing. The player-schema half is
+  settled at `40_assets/CHARACTER_COMPOSITING.md` §6: parts carry ids, the player as a whole
+  needs none.

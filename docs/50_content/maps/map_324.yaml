@@ -14,17 +14,19 @@ layers_preset: standard
 spawn_points:
   - { id: main, tile: [12, 20] }
 portals:
-  - id: to_stage_3
+  - id: to_umbral_reach
     kind: door
     at: { tile: [10, 20] }
-    target_map: map_322
+    target_map: map_318
     target_spawn: main
+    dead_end: false      # ordinary open-entry pairing with map_318's to_tidesunder_maw door (MAPS_SYSTEM §8: arena's dedicated door entrance), matching the other four finale arenas. Previously wired to map_322 (a dedicated raid stage map), which left this arena with no open entrance and contradicted map.schema rule 4's one-way map_322->map_324 arrival.
   - id: to_voidtide_trove
     kind: door
     at: { tile: [60, 18] }
     target_map: map_328
     target_spawn: main
-    dead_end: true       # The Voidtide Trove, the raid bonus room (RAID.md §6.E). Authored like map_037's door to the stage chain: the world graph carries the edge, the RULES layer gates it -- this door opens only on a raid-entry finale kill and never for an open-arena (non-raid) kill (RAID.md §6.E/§7).
+    open_condition: raid_finale_cleared   # bonus room: opens only on a raid-entry finale kill, never an open-arena kill (RAID.md §6.E)
+    dead_end: true       # The Voidtide Trove, the raid bonus room (RAID.md §6.E). One-way into the bonus room; entry is gated by open_condition above.
 npcs: []
 platform_brief: |
   A single sunken amphitheater open to the torn sky, one band with a low

@@ -297,42 +297,42 @@ nearest/no-mipmap/pixel-snap all inherit unchanged.
 
 ## Open Questions
 
-- ~~Skin/hair swatch ramps need an ART_BIBLE amendment (Agent-3).~~ **Resolved:**
-  landed as `ART_BIBLE.yaml` `amendments[]` AB-002 (owner-authorized) — 5 skin ramps + 6
-  hair swatches, layer-restricted; §5 binds the catalog to those keys.
-- **`20_schemas/item.schema.md` needs the visual fields.** `covers`/`hides` (§2) and an
-  implicit "this equip has a sprite part" marker are not in the item schema today; flagged
-  for that schema's owner. Until then, content-pass equip content must not author these fields.
-- **Player schema half of the `entity_id` question stays open (narrowed).** §6
-  settles export naming (part IDs), and the appearance fields now land on
-  `10_systems/ACCOUNT.md` §3's character record — what remains of the cross-doc question
-  `ANIMATION_STATES.md` flagged is only whether a formal `player.schema.md` should exist for
-  the coding pass; not resolved here.
-- **Validator extensions.** `docs/VALIDATION.md` has no checks yet for: `style_*` IDs in
-  registry range (check 4 should cover once the block exists — confirm), anchor-map presence/
-  arity on the base-body manifest (one `[x,y]` per authored frame), anchored-part rows drawn
-  only from §3.1's tables, and catalog `layer` values from the GLOSSARY layer list. Flagged
-  for the VALIDATION owner.
-- **Fixed z-order vs. per-frame z-map.** §2 deliberately rejects MapleStory-style per-frame
-  z-maps for one global order. If a clip needs weapon-behind-body (e.g., a sheathe pose in a
-  future arc), revisit with a per-state override field rather than a full z-map.
-- **Separate mouth layer rejected at 32px — revisit only with portraits.** The user-facing
-  wish "choose a mouth" is served by face styles at sprite scale; if a future arc adds large
-  portrait art (`npc.schema.md` `portrait` precedent), mouth/eye sub-layers belong to that
-  portrait spec, not this sprite stack.
-- **Character-creation screen UI.** `40_assets/UI_ART_SPEC.md` is locked; the creation
-  screen's layout/widgets go through its amendment channel, not this doc.
-- **Cape motion.** Cape as anchored-with-optional-`walk`-variant (§3.1) is a first-pass
-  economy call; if capes read as stiff in playtest, promote `cape` to an animated part (costs
-  ~34 frames per cape) — a per-part class change, no contract change.
-- **`shield` cross-body poses (follow-on to the integration).** The single global
-  z (shield under `weapon`, over the body) is right for a guard held on the near side. A pose
-  that swings the shield across to the far side would want it *behind* the torso for those
-  frames — the same per-state-override question the `weapon` note above already raises, and it
-  should be answered once for both rather than twice. Default until then: one z, no exceptions.
-- **Cosmetic skins/dyes vs. this stack.** `10_systems/COSMETICS.md`'s reserved `skin`/`dye`
-  categories (`item_cosmetic_NNNN`) are a separate, future system — but their natural
-  implementation is this exact contract: a cosmetic `skin` = an alternate sprite part swapped
-  onto an equip's layer, a `dye` = a ramp remap like §5's swatches. When that arc lands, it
-  should extend this doc rather than invent a parallel pipeline — flagged for
-  `10_systems/COSMETICS.md`'s owner.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `covers`/`hides` are optional `equip` fields on `20_schemas/item.schema.md`.**
+  Both default absent = false; `covers` marks a `body` item spanning torso-to-ankle (skipping
+  the `legs`/`boots` layers), `hides` marks a full helm hiding `hair`. No separate
+  "has a sprite part" marker is needed — a visible-slot equip's parts are keyed by its own
+  `item_equip_NNNN` (§2/§8), so presence of the sheet is the marker.
+- **Resolved — no `player.schema.md`.** Player data lives in `GameState`
+  (`30_engineering/CODING_PASS_BRIEF.md`, `10_systems/PERSISTENCE.md` §5); no `50_content/`
+  file authors a player, so a content schema would validate nothing. The appearance fields land
+  on `10_systems/ACCOUNT.md` §3's character record, and §6 settles export naming per part. The
+  cross-doc question is closed on both halves.
+- **Resolved — the four validator extensions are specified here and land with the content they
+  check.** `style_*` IDs in registry range is **live** (`tools/validate.py` carries the
+  `style_base`/`style_hair`/`style_face`/`style_skin`/`style_haircolor` ranges). The other
+  three — anchor-map presence/arity on the base-body manifest (one `[x,y]` per authored frame),
+  anchored-part rows drawn only from §3.1's tables, and catalog `layer` values from the
+  GLOSSARY layer list — have no authored artifact to run against yet and are deliberately
+  **not** written into `docs/VALIDATION.md` as documented-but-absent rules. Their content is
+  fixed above; each lands in the commit that first authors its artifact.
+- **Resolved — one global z-order, no per-frame z-map and no per-state override.** §2's
+  rejection stands. A weapon-behind-body pose (a sheathe, a cross-body shield swing) is not
+  authored in this arc, and adding a per-state override for a hypothetical clip would put a
+  second ordering authority in the stack for zero current content. If such a pose ever lands,
+  the override is designed once, for `weapon` and `shield` together.
+- **Resolved — no separate mouth layer at 32px.** Face styles serve the "choose a mouth" wish
+  at sprite scale. Mouth/eye sub-layers belong to a portrait spec if a future arc ever adds
+  large portrait art, not to this sprite stack.
+- **Resolved — the creation screen is specified via `40_assets/UI_ART_SPEC.md`'s amendment
+  channel.** That file is change-controlled (Law 5); this doc supplies the appearance data
+  contract and nothing about layout.
+- **Resolved — `cape` stays anchored with an optional `walk` variant.** The ~34-frame cost of
+  promoting it to a fully animated part is not justified before playtest says capes read as
+  stiff; the promotion is a per-part class change with no contract change, so it stays cheap to
+  make later.
+- **Resolved — cosmetic `skin`/`dye` extend this contract rather than forking it.** A cosmetic
+  `skin` is an alternate sprite part swapped onto an equip's layer; a `dye` is a ramp remap
+  like §5's swatches. `10_systems/COSMETICS.md` owns the earn/equip rules and points here for
+  the render model.

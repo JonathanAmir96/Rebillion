@@ -246,24 +246,30 @@ line count, same budget.
 
 ## Open Questions
 
-- **Soft-pity for `perilous` fails.** No pity exists on scrolls at launch (§2) — justified because a
-  failed attempt never harms the item, so the worst case is bounded currency/time, not a lost item.
-  Whether a soft-pity (e.g. accumulating success chance on repeated `perilous` failures at the same
-  scroll) is wanted later is deferred; if added it would be a chance-only counter (never an item
-  guarantee) tagged `server` (§6). Owner: this doc with `10_systems/ECONOMY.md`.
-- **`10_systems/ECONOMY.md` §4.1 scroll price rows.** `10_systems/ECONOMY.md` §2's sink table already
-  names scrolls under consumables (§4.2 hook), but §4.1 has no concrete `buy`/`sell` rows for the
-  `steady` vendor SKUs. Those rows are needed at the D gate. Owner: `10_systems/ECONOMY.md` (this doc
-  files, does not price).
-- **Duplicate-line rerolls.** May an `aspect` reroll produce a line whose `stat` already occupies
-  another slot on the item (two `might` lines)? Default: **yes** — stacking is self-limited by the
-  §10 per-line cap and the rarity budget, so a duplicate is never free power; forbidding it would add
-  a special case. Flag if content wants distinct-line guarantees on high-rarity gear.
-- **`temper` target selection.** `temper` picks its raised line **uniformly at random** among eligible
-  lines (§1.2). Whether a future "directed temper" SKU (player chooses the line, at a steeper price /
-  lower success) is wanted is deferred; it would be a new `scroll_kind` and a new ID sub-block within
-  the §5 reserved `0079`–`0090`, not a change to these SKUs. Owner: this doc.
-- **Drop/quest scroll placement.** Exact `10_systems/DROPS.md` §5 rows (which mobs/bosses carry which
-  SKU and tier) and `10_systems/QUESTS.md` region banding (§4.1/§4.3) are content against
-  those docs' shapes; this doc fixes only the buckets (`rare`/`uncommon`, boss `bold`/`perilous`) and
-  the vendor `steady`-only rule (§4.2). Flagged for the D content batch.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — no soft-pity on scrolls, permanently.** A failed attempt never harms the item
+  (§2), so the worst case is bounded currency and time rather than a lost item — which is
+  exactly the condition under which pity is unnecessary. Adding one would also make the
+  `perilous` chase item a scheduled reward rather than a chase.
+- **Resolved — `10_systems/ECONOMY.md` §4.1 gains the `steady` vendor price rows**, re-anchored
+  to the current tier ladder. This doc files; that doc prices.
+- **Resolved — an `aspect` reroll may produce a duplicate `stat` line.** Stacking is
+  self-limited by the §10 per-line cap and the rarity budget, so a duplicate is never free
+  power; forbidding it would add a special case to the roll for a cosmetic preference.
+- **Resolved — `temper` picks its raised line uniformly at random, and no directed-temper SKU
+  is added.** A player-chosen line at a steeper price converts the system from "improve this
+  item" into "buy this stat", which is the shape §4.4's sink-dominant requirement exists to
+  avoid.
+- **Resolved — drop and quest scroll placement is content against `10_systems/DROPS.md` §5 and
+  `10_systems/QUESTS.md` §4.** This doc fixes the buckets (`rare`/`uncommon`, boss
+  `bold`/`perilous`) and the vendor `steady`-only rule (§4.2); which mob carries which SKU is
+  authored, not designed here.
+- **Resolved — the repeatable-`perilous` faucet check is complete, and the bonus room pays one
+  roll per party, not per member.** `15_maps_system/MAP_INTERACTABLES.md` fixes harvest credit
+  as per-harvester on a single roll, so a 6-member party does **not** multiply the raid
+  bonus-room table by six. At one roll per node, six nodes per clear pay ≈0.05 `perilous`
+  scrolls — well inside §4.2's drop-/quest-only chase intent. The two repeatable sources are
+  checked together as required: this table plus `10_systems/GACHAPON.md`'s 10% scroll pulls
+  (`steady` 60 / `bold` 30 / `perilous` 10, capped at 10 tickets/account/week) stay
+  sink-dominant against §4.4.

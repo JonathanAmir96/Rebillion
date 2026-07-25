@@ -257,9 +257,22 @@ token).
 Sign-out, password change, and any account-security action invalidate outstanding refresh tokens (and
 their families, §3.4); a revoked session cannot be renewed and its next request fails closed. The
 server is the sole authority on token validity — a client may never treat a token it holds as proof of
-anything the server has revoked (`00_vision/PILLARS.md` P6). **Failure mode:** if the auth service is
-down, existing sessions run on already-issued tokens until expiry and new logins **queue rather than
-bypass** auth (`70_integrations/BACKEND_ARCHITECTURE.md` §8) — there is no unauthenticated fallback.
+anything the server has revoked (`00_vision/PILLARS.md` P6).
+
+**Revocation terminates the live connection, not just the next request.** Invalidating the token
+family is not sufficient on its own: a world socket authenticates once at the handshake
+(`70_integrations/NETWORK_PROTOCOL.md` §4) and then carries gameplay for the whole 60-minute session
+without re-presenting a token, so a token-only revocation leaves an attacker playing — trading,
+listing, draining the wallet — until the session expires. Every revocation therefore **also
+publishes a kill signal on the account's channel**, and each world node holding a socket for that
+account closes it immediately with a re-authenticate reason. The player-visible effect is the one a
+password change is meant to have: every other device drops to the login screen at once. A node that
+misses the signal still fails closed at the next token presentation, so the two mechanisms are
+belt-and-braces rather than alternatives.
+
+**Failure mode:** if the auth service is down, existing sessions run on already-issued tokens until
+expiry and new logins **queue rather than bypass** auth
+(`70_integrations/BACKEND_ARCHITECTURE.md` §8) — there is no unauthenticated fallback.
 
 ## 4. Session security, character-select & reconnect
 
@@ -395,31 +408,41 @@ can revoke (§3).
 
 ## Open Questions
 
-- **Slot expansion & pricing.** Whether accounts can buy character slots beyond 4, and at what price,
-  is a monetization decision deferred to the owner (`00_vision/SCOPE.md` lists none planned this run).
-  The schema keeps 4 as a server-owned quota, not a structural cap, so raising it is data.
-- **SSO providers (owner/vendor-priced).** Which platform/storefront identities are supported, and
-  their token-exchange contracts, are owner-priced and `70_integrations/BACKEND_ARCHITECTURE.md`'s to
-  wire.
-- **Email provider (owner-priced).** The verification/reset/notice email vendor and its contract
-  (§6) carry a real price tag; the design fixes the flows and their failure mode, not the vendor.
-- **Character transfer/gifting.** §2 forbids moving a character between accounts; whether a future
-  paid transfer or account-merge path exists is undecided.
-- **Rename cost/throttle (§5).** Mechanism designed, price/throttle not — joint with
-  `10_systems/ECONOMY.md`'s sink budget if it ever costs `shards`.
-- **Unified delete signal (§6).** This doc (account/character deletion) and
-  `70_integrations/TELEMETRY_ANALYTICS.md` (behavioral-data deletion) must converge on one delete
-  request contract; owner: the two docs jointly.
-- **Name-uniqueness namespace granularity.** §5 assumes one global namespace (single-world). If the
-  live service is ever multi-world/multi-shard, whether names are per-world or global reopens here
-  (also flagged by `70_integrations/BACKEND_ARCHITECTURE.md`'s Open Questions).
-- **Import residue (game-design, from §2.4).** Name-collision behavior at import (auto-suffix vs
-  forced rename); whether an otherwise-legal save exceeding a *since-nerfed* economy ceiling is
-  rejected or grandfathered (joint with `10_systems/ECONOMY.md`); and whether import is a permanent
-  player-facing feature or a one-time launch-window migration (product call). The **validation
-  algorithm itself is decided** (§2.4) — these are the residual design knobs, not the security pass.
-
-_Engineering values SET in this revision (no longer deferred): Argon2id + parameter floor (§3.2);
-opaque server-stored session tokens, 60-min session / 30-day rotating refresh (§3.4); per-account
-5/15min + escalating-capped lockout and per-source caps (§3.5); 90-second reconnect grace (§4.3).
-These are this doc's calls per `70_integrations/BACKEND_ARCHITECTURE.md` §9, not Open Questions._
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — 4 character slots, not purchasable at launch.** The quota stays server-owned
+  data, so raising it later is a config change rather than a schema change.
+  `10_systems/MONETIZATION.md` permits slot sales in principle (no in-world power), but nothing
+  is priced or sold this run.
+- **Resolved — SSO is not supported at launch.** Accounts are email + password (§3). Every
+  platform identity adds a token-exchange contract, a vendor dependency and an account-linking
+  path, for a single-storefront game that has not chosen its storefront
+  (`70_integrations/BUILD_DISTRIBUTION.md`). Adding one later is additive to §3, not a rewrite.
+- **Resolved — the email vendor is procurement; the flows are fixed.** §6's
+  verification/reset/notice flows and their failure mode (a send failure never blocks account
+  creation, it blocks only the verified state) are the design. Which vendor sends them is the
+  owner's to sign.
+- **Resolved — no character transfer or gifting, ever.** §2's prohibition stands as permanent,
+  not provisional. A transfer path is the standard laundering route around
+  `10_systems/MONETIZATION.md`'s bind rules and `10_systems/social/TRADING.md`'s wallet caps:
+  it turns an account boundary, which every anti-abuse rule leans on, into a purchasable
+  no-op.
+- **Resolved — rename is free, throttled to one per 30 days.** Free because a paid rename
+  makes the nickname law (§5) feel like a toll; throttled because the throttle, not the price,
+  is what stops name-squatting and impersonation churn. No `shards` sink.
+- **Resolved — one delete request contract, owned here.** This doc owns the request; §6's
+  signal fans out to `70_integrations/TELEMETRY_ANALYTICS.md` (behavioral data) and
+  `70_integrations/SERVER_LOGGING_SPEC.md` (log chain) as **subscribers**. One owner and two
+  subscribers, not a three-way joint decision — that shape is why it stayed open.
+- **Resolved — names are globally unique in one namespace.** §5 stands. The design is
+  single-world (`70_integrations/WORLD_CHANNELS.md` — channels are copies of one world, not
+  shards), so a per-world namespace would be a namespace of one. A genuine multi-world service
+  would reopen this alongside the multi-region decision, and neither is in scope.
+- **Resolved — import residue.** (a) A name collision at import **forces a rename** at the
+  import screen rather than auto-suffixing — an auto-suffixed name is one the player never
+  chose and cannot undo without the 30-day throttle. (b) A save that is otherwise legal but
+  exceeds a since-nerfed economy ceiling is **grandfathered**, not rejected: the player earned
+  it under the rules that shipped, and rejecting the save deletes a character over a balance
+  change. The ceiling binds every subsequent gain. (c) Import is a **one-time launch-window
+  migration**, closed once the window ends — a permanent import path is a permanent
+  offline-save forgery surface, and §2.4's validation pass is expensive to keep honest forever.

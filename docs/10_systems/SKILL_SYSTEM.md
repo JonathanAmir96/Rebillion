@@ -179,21 +179,19 @@ content file recomputes interpolation or cost — it declares rows and constants
 
 ## Open Questions
 
-- **Resolved (md audit): skill-bar slot count.** `10_systems/HUD.md` §3 fixes the bar
-  at 8 `frame_slot` cells (+ the separate Dodge slot), settling the count this doc's §7 consumes;
-  input layout stays `10_systems/CONTROLS.md`'s.
-- **Skill-point total** (+1/level, 299 at cap 300) is first-pass; the Lv 40 **branch**
-  (`10_systems/JOBS.md` §1) means a character accesses 13 line skills (6 first-job + one spec's 7) +
-  4 novice, so the point-vs-rank ratio shifted from the earlier 21-skill assumption. If playtesting shows
-  characters feel starved or over-flush against the branched 13-skill kit, `10_systems/LEVELING.md`
-  (owner of the trigger) and this doc jointly retune (e.g., a small advancement lump or a per-arc
-  point cap). Default holds at flat +1/level.
-- **Resolved: tile → pixel scale for §6 ranges.** The `40_assets/ART_BIBLE.yaml` grid
-  is locked at 16 px (`10_systems/COMBAT_FORMULA.md` §10), so all §6 tile ranges convert exactly
-  (1 tile = 16 px); reticle/aim feel tuning is unblocked and moves to playtesting.
-- **Free skill respec with no `shards` cost** (§3) is the generous default; if `10_systems/ECONOMY.md`
-  needs a nominal sink, a small fee may be added there without changing this doc's mechanics.
-- **Cast/recovery windows** per skill interact with `haste` attack-speed (`10_systems/STATS.md` §5);
-  whether `haste` also shortens skill cast/recovery (vs only basic attacks and `cooldown`) is a
-  `10_systems/COMBAT_FORMULA.md` cadence call. Default: `haste` speeds basic attacks and movement,
-  not skill cast times; flagged.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — flat +1 skill point per level, 299 at cap 300.** The Lv 40 branch
+  (`10_systems/JOBS.md` §1) gives a character 13 line skills + 4 novice, and the flat curve is
+  kept because a per-arc cap or an advancement lump would make the point economy a second
+  progression system to tune. If playtest shows starvation or surplus, this doc and
+  `10_systems/LEVELING.md` retune jointly — the shape stays flat.
+- **Resolved — skill respec stays free.** §3's generous default is the ruling.
+  `10_systems/ECONOMY.md` has sinks enough (§2) without taxing experimentation, and a fee on
+  respec makes trap builds punishing — which P2 explicitly forbids.
+- **Resolved — `haste` speeds basic attacks and movement, not skill cast times.** Skill cast
+  and recovery windows are authored per skill (`20_schemas/skill.schema.md`) and scale only by
+  `attack_speed_pct` on the clip (`40_assets/ANIMATION_TIMING.md` §2). Letting `haste` shorten
+  cast windows would make the hit-frame contract a function of gear.
+- **Resolved — rank interpolation rounds half-up** (§4), the same convention as
+  `10_systems/COMBAT_FORMULA.md` §2's damage pipeline.

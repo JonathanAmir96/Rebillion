@@ -31,7 +31,8 @@ portals:
     at: { tile: [50, 30] }
     target_map: map_195
     target_spawn: main
-    dead_end: false  # raid_mainspring stage entrance; door only opens through raid herald npc_084's dialog (RAID.md §3) -- authored as an ordinary portal, no schema field models the herald gate
+    open_condition: party_raid_entry   # herald door: opens only for a party holding a live raid claim (RAID.md §3)
+    dead_end: true   # raid_mainspring stage entrance: one-way into the party's instance (map_195 carries no return portal -- RAID.md §3, stage exits are objective-locked; Release is the way out, §5).
   - id: to_the_mainspring
     kind: door
     at: { tile: [55, 40] }

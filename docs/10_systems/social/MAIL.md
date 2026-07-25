@@ -49,9 +49,19 @@ Mail is an asynchronous mailbox held server-side by definition (`authority: serv
 exist but has no valid recipient, since no other character exists to receive it.
 
 ## Open Questions
-- Send fee, mailbox capacity, and expiry window are unset — owner `10_systems/ECONOMY.md` jointly
-  with this doc.
-- Whether an attachment may ever hold more than one item/stack is undecided; default is one.
-- Whether `10_systems/social/MARKET.md` proceeds deliver via mail is flagged in both stubs, not
-  resolved.
-- No HUD frame or keybind is reserved yet for a mailbox panel.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — mail is free to send, holds 50 messages, and expires after 30 days.** No send
+  fee: a fee on mail taxes the social act this system exists to enable, and
+  `10_systems/ECONOMY.md` §6's sink budget is met by the market and coach fees. Expired mail
+  returns its attachment and `shards` to the sender (nothing is destroyed, P2).
+- **Resolved — one item or stack per attachment.** A multi-attachment mail needs a per-slot
+  escrow UI and multiplies the claim transaction's row count for a convenience the player can
+  meet by sending two mails.
+- **Resolved — `10_systems/social/MARKET.md` proceeds deliver as wallet credit, not mail.**
+  Ruled at MARKET; mail carries no market traffic, which keeps the mailbox for player-to-player
+  messages.
+- **Resolved — the mailbox opens from the town-menu panel with no reserved keybind**, using
+  `frame_window` (`10_systems/HUD.md` §8). It is a low-frequency surface and the keyboard's
+  scarce keys go to combat and the panels `10_systems/CONTROLS.md` §1 already assigns.

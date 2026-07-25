@@ -186,27 +186,29 @@ such a change as a content error rather than a silent hole.
 
 ## Open Questions
 
-- **Is the World Map tier the same screen as the existing "world map/travel" mock-up?** This doc
-  assumes one overlay with an Island⇄World zoom, merging the travel-network view
-  (`docs/mockups/world_travel_mockup.html`, UA-003) with the you-are-here island view. Confirm with
-  `40_assets/UI_ART_SPEC.md`'s owner; that mock-up may also be independently refreshed (owner note,
-  ) — this doc references its *role*, not its current pixels.
-- **`island` as a first-class token/field?** Islands are derived from `region` (§3). If content or
-  the runtime ever needs island as an authored value, it belongs in `00_vision/GLOSSARY.md` /
-  `docs/WORLD_PLAN.md`, not invented here (Law 1/2). Flagged, not resolved. Related: a
-  `docs/VALIDATION.md` check should assert §3's region→island table covers every
-  `00_vision/GLOSSARY.md` region slug, so no region can leave `island_of()` undefined.
-- **Node layout algorithm** — auto-layout from the `portals[]` graph vs. hand-authored coordinates
-  in the art/engine pass (§5). Deferred to the coding pass; if coordinates are chosen, they are art
-  data (`40_assets/UI_ART_SPEC.md`), not a `map.schema.md` field.
-- **`arena` as its own node** — *resolved:* each of the eleven arenas shows as a boss-landmark node,
-  attached to the overworld via the §5 hidden-contracted chain (this is what makes the 10 dungeon-
-  gated arenas placeable at all). Revisit only if the landmarks read as clutter.
-- **Override reach** — `world_map: show` surfacing a `secret`/`interior` is permitted but discouraged
-  (spoiler/clutter); a validator could warn. The opposite, `world_map: hide` on a travel/instructor
-  hub, is a **hard validator reject**, not a warning (§2).
-- **Art contract** — island backdrop, region halos, node/edge/"you are here" styling, and the
-  not-yet-reached-island treatment (§5–§7) are `40_assets/UI_ART_SPEC.md`'s (change-controlled);
-  raised here for that doc's owner, authored nowhere in this pass.
-- **Hotkey binding** for the overlay is a controls concern (`10_systems/DISPLAY.md` / input map),
-  not fixed here.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — one overlay with an Island⇄World zoom.** The travel-network view and the
+  you-are-here island view are the same screen at two zoom levels; two separate screens would
+  make "where am I" and "where can I go" different questions, which they are not. The
+  `docs/mockups/world_travel_mockup.html` wireframe is a non-binding visual aid
+  (`40_assets/UI_ART_SPEC.md` UA-003) — this doc references its role, not its pixels.
+- **Resolved — `island` is derived from `region`, never an authored field.** §3's region→island
+  table is the only mapping, and `tools/validate.py` asserts it covers every
+  `00_vision/GLOSSARY.md` region slug so `island_of()` can never be undefined. Authoring
+  `island` on a map would put the same fact in 333 files (Law 2).
+- **Resolved — node coordinates are hand-authored art data** (`40_assets/UI_ART_SPEC.md`), not
+  auto-laid-out from the `portals[]` graph and not a `map.schema.md` field. Auto-layout produces
+  a topologically-correct map that looks nothing like the world; P3 asks for a world map
+  drawable from memory, which is a hand-composed image.
+- **Resolved — each of the eleven arenas shows as a boss-landmark node**, attached to the
+  overworld via §5's hidden-contracted chain. That is what makes the 10 dungeon-gated arenas
+  placeable at all.
+- **Resolved — `world_map: show` on a `secret`/`interior` warns; `world_map: hide` on a
+  travel/instructor hub fails.** The asymmetry is deliberate: revealing a secret is a taste
+  call, hiding a hub is a player-facing dead end.
+- **Resolved — the art contract is `40_assets/UI_ART_SPEC.md`'s** (change-controlled): island
+  backdrop, region halos, node/edge/you-are-here styling and the not-yet-reached-island
+  treatment. Raised there, authored nowhere this pass.
+- **Resolved — the overlay opens on `M` (keyboard) and `LT` (gamepad)**
+  (`10_systems/CONTROLS.md` §1).

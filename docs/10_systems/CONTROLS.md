@@ -129,23 +129,30 @@ convenience that does not hold once the client runs against a live, server-autho
 
 ## Open Questions
 
-- `LT`/`RT` and `Back`/`View` are reserved, unassigned gamepad inputs; candidates raised but not
-  decided: a future targeting-cycle, a block/parry mechanic, or a quick-map toggle. Flag for a
-  playtesting pass.
-- Gamepad chat entry (on-screen keyboard, quick-phrase wheel, or none at launch) is undecided;
-  owner `10_systems/social/CHAT.md` once authored.
-- Dodge-slot skill eligibility (which skills may be assigned there) and whether re-slotting it
-  costs anything are `10_systems/SKILL_SYSTEM.md`'s open call (§3 above); this doc assumes free
-  re-slotting matching that doc's §7 general skill-bar policy.
-- Exact jump-buffer/coyote-time values (§4) are first-pass, chosen at the high end of typical
-  platformer feel; retune after playtesting against `10_systems/COMBAT_FORMULA.md` §10's cadence
-  once real frame timing is measured.
-- Whether keyboard-only players (no mouse) get a fixed-facing-range aim fallback beyond "last
-  move direction" is not specified; flag if playtesting shows aiming `aoe_circle`/`projectile`
-  skills without a mouse feels imprecise.
-- Mouse-and-keyboard vs. gamepad simultaneous hot-swap mid-session (common in PC action games) is
-  assumed supported (last-used device drives on-screen prompts) but not detailed here.
-- Whether a skill input pressed during another skill's recovery should queue into a short combo
-  buffer (like §4's jump buffer, so a tight chain never drops to a swallowed press) is deferred
-  to playtesting with `10_systems/COMBO_SYSTEM.md`'s window; launch behavior is no buffer —
-  presses during the cast/recovery lock are ignored.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `LT` opens the world map, `RT` opens the party finder, `Back`/`View` opens the
+  menu.** The three reserved inputs are assigned to the three panels that had no gamepad route
+  (`10_systems/WORLD_MAP.md`, `10_systems/social/PARTY_FINDER.md`). No targeting-cycle and no
+  block/parry: neither mechanic exists, and reserving a button for a hypothetical is how inputs
+  stay unassigned forever.
+- **Resolved — gamepad chat entry is an on-screen keyboard.** A quick-phrase wheel is a second
+  vocabulary to design, translate and moderate; the on-screen keyboard is slow but complete,
+  and a gamepad player who wants to talk a lot can reach for the keyboard the PC build
+  guarantees is present.
+- **Resolved — dodge-slot re-slotting is free**, matching §7's general skill-bar policy
+  (`10_systems/SKILL_SYSTEM.md` §3's free respec stance). Eligibility is any `self`-targeted
+  active; that is the set for which a dodge slot means anything.
+- **Resolved — the §4 jump-buffer and coyote-time values stand as authored**, chosen at the
+  high end of platformer feel. They are this doc's own and retune against real frame timing at
+  the coding pass.
+- **Resolved — keyboard-only aiming uses the last move direction, with no fixed-range
+  fallback.** Adding a second aiming model for one input configuration means two sets of
+  combat distances to balance. A keyboard-only player aims by facing, which the movement keys
+  already control precisely.
+- **Resolved — device hot-swap is supported; last-used device drives on-screen prompts.**
+  One rule, no mode to enter or exit.
+- **Resolved — no skill input buffer during cast/recovery.** Presses inside the lock are
+  ignored. A buffer would let a mashed input land a skill the player did not choose to fire at
+  that moment, and the §4 jump buffer exists because a missed jump is unrecoverable while a
+  missed skill press is not.

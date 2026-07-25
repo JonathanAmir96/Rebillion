@@ -29,4 +29,5 @@ the registry); describe tile-exact geometry.
 **Escalation:** producer (graph conflicts), ROLE_SYSTEMS_ARCHITECT (metric gaps).
 
 ## Open Questions
-- None.
+
+- **None.** Role scope changes go through `docs/60_agents/roles/ORG.md`, not this file.

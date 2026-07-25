@@ -21,13 +21,14 @@ ai_params:
   aggro_radius: 6
   detonate_range: 1
   rush_speed_mult: 1.9
-animation_states: [idle, walk, jump, fall, attack, cast, hit, die]   # normal set; +cast (caster); no telegraph/spawn (elite/boss only)
+animation_states: [idle, walk, jump, fall, attack, cast, telegraph, hit, die]   # normal set + cast (caster) + telegraph: the kamikaze_burster normal-tier exception (ANIMATION_STATES §5.2)
 animation_notes:               # per-state visual brief (monster.schema rule 11)
   idle: "Hovers and bobs gently in place, a small mote of light pulsing."
   walk: "Drifts forward in an unsteady, weightless glide, trailing faint sparks."
   jump: "Bumps upward in a sudden weightless flicker."
   fall: "Sinks in a slow drifting spiral, its light guttering."
   attack: "Rushes the last stretch and bursts in a single flashing overload."
+  telegraph: "Stops dead, arcing sparks whipping inward until the whole shell crackles."
   cast: "Gathers a bright coiling charge at its core before it lurches forward."
   hit: "Flinches into a jagged flicker, light stuttering before it settles."
   die: "Dims and drops from the air, its charge fizzling out unspent."

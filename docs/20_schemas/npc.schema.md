@@ -164,32 +164,33 @@ flavor: "{≤2 sentences}"
 
 ## Open Questions
 
-- `blacksmith` vs. `enchanter` role boundary: `10_systems/ENHANCEMENT.md` §5 ties the `enhance`
-  service's fee to "a town smith interior," but `docs/WORLD_PLAN.md`'s per-town interior lists name
-  an explicit "smithy" only at Millbrook and an explicit "enchanter" only at Highrune Sanctum —
-  Emberfoot's and Tidewatch's interior lists name neither. Whether every bind town needs an
-  enhance-service NPC, and which role carries it where no smithy/enchanter interior is named, is
-  unresolved; flagged for `docs/WORLD_PLAN.md`/`10_systems/ENHANCEMENT.md`'s owners.
-- Millbrook's guild hall/tavern/mayor's-house and Arcane Reach's interiors — the Spirehaven inn
-  (`map_246`), the *Runewake* deck (`map_247`), and the Highrune sanctum hall (`map_267`)
-  (`docs/WORLD_PLAN.md` R10) — don't map cleanly onto one obvious `role` from the enum above. the content pass may
-  reuse `quest_giver`/`flavor`/`guide` for these, or a future revision may add 1–2 roles within the
-  ≤12 cap. Not resolved here.
-- `quest_giver`'s "should appear on ≥1 quest file" expectation is a soft, cross-file-only check —
-  this schema cannot enforce it from a single NPC file, and the single-source rule forbids the NPC
-  file itself from carrying a quest reference. A real check needs a later reconciliation pass,
-  parallel to `docs/VALIDATION.md` §5's world-graph reconciliation for maps; flagged for that doc's
-  owner.
-- `portrait`'s token convention (`portrait_<npc_id>`, proposed here) has no owner in `40_assets/`
-  yet; flag for a future `40_assets/` doc or an `40_assets/ART_BIBLE.yaml` amendment.
-- `banker` and `coach_clerk` are treated as optional — a bind town's bank and a ring town's coach
-  station function per `15_maps_system/MAP_INTERACTABLES.md` as self-service objects with no NPC
-  present (though `coach_clerk` is the only place the free novice pilgrimage ride is granted, so a
-  town on the pilgrimage route effectively needs one). `pier_officer`, by contrast, *is* the
-  longship boarding gate (`15_maps_system/MAP_CONNECTIONS.md` §8.1) — whether that boarding could
-  instead be a self-service pier object (mirroring `coach_station`) is an arc-2 design call, not
-  settled here.
-- The `coach_clerk`/`pier_officer` roles and the `coach`/`longship` services are proposed for
-  `docs/00_vision/GLOSSARY.md` promotion at the C gate with the rest of this enum (see the `role`
-  note above); `coach`/`coach_stop` are already GLOSSARY Transport tokens, and the longship spawn
-  tokens are flagged in `15_maps_system/MAP_CONNECTIONS.md` §2.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `blacksmith` carries the `enhance` service everywhere.**
+  `10_systems/ENHANCEMENT.md` §5's fee applies at a `blacksmith`-role NPC regardless of which
+  interior hosts them, and every bind town gets one; `enchanter` is Highrune Sanctum's flavor
+  name for the same role and mints no second service. A town whose interior list names neither
+  posts the `blacksmith` in its general-goods interior.
+- **Resolved — the ambiguous interiors reuse existing roles.** Millbrook's guild
+  hall/tavern/mayor's-house and Arcane Reach's Spirehaven inn (`map_246`), *Runewake* deck
+  (`map_247`) and Highrune sanctum hall (`map_267`) use `quest_giver` / `flavor` / `guide` as
+  the content pass sees fit. No role is added: the enum's ≤12 cap exists so roles mean
+  something mechanically, and none of these interiors needs a mechanic the enum lacks.
+- **Resolved — the `quest_giver` ↔ quest-file check runs at reconciliation.** It is
+  cross-file by nature and the single-source rule forbids the NPC file from carrying a quest
+  reference, so it belongs with `docs/VALIDATION.md` §5's world-graph pass, not in a
+  single-file schema check.
+- **Resolved — `portrait_<npc_id>` is the convention, owned by
+  `40_assets/SPRITESHEET_SPEC.md`.** It derives 1:1 from the entity id like every other asset
+  reference (`docs/VALIDATION.md` §6's derived-implicit rule), so no `40_assets/ART_BIBLE.yaml`
+  amendment is needed — the naming is already the tree's general rule, not a new one.
+- **Resolved — `banker` and `coach_clerk` stay optional; `pier_officer` stays required for a
+  longship port.** Banks and coach stations are self-service objects
+  (`15_maps_system/MAP_INTERACTABLES.md`), except that the free novice pilgrimage ride is
+  granted by a `coach_clerk`, so a town on the pilgrimage route posts one. Longship boarding
+  keeps its NPC gate rather than becoming a self-service pier: it is a paid, *scheduled*
+  crossing (`15_maps_system/MAP_CONNECTIONS.md` §8.1), and the schedule needs someone to tell
+  the player about it.
+- **Resolved — the role and service tokens are promoted with the rest of the enum.**
+  `coach_clerk` / `pier_officer` and the `coach` / `longship` services are canonical
+  (`00_vision/GLOSSARY.md`); `coach`/`coach_stop` already were.

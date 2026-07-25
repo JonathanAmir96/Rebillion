@@ -366,27 +366,25 @@ chronological order; season content files land under `50_content/seasons/` (sche
 season file. (Block added, before any season IDs were minted.)
 
 ## Open Questions
-- Reserved-growth blocks assume no category outgrows its range before the coding pass; if
-  one does, extend the range here in a new commit — never renumber existing IDs.
-- The `op_NNNN` opcode family is an **engineering-side** ID (wire protocol), deliberately registry-owned
-  but not enumerated in `docs/00_vision/GLOSSARY.md`'s `## ID prefixes` list, which tracks player-content
-  prefixes only. Confirm at reconciliation whether GLOSSARY should note the opcode family for completeness,
-  or whether engineering IDs stay out of the content-token glossary by design (this file remains their owner
-  either way).
-- The Event/charter cosmetic sub-block (`item_cosmetic_0033`–`0048`, 16 IDs) covers ≈ 2.5
-  seasons at the charter's up-to-6-per-season budget. The block cap moved `0064` → `0080`
-  with the `raid_orrery` append, so `0067`–`0080` are the growth the charter
-  extension can draw on; carve the Event/charter widening there in a new commit before
-  `season_003` content is authored. Owner: 10_systems/BATTLE_PASS.md with this file.
-- `raid_orrery`'s intro/handler quests (`quest_133`–`134`) and its `item_cosmetic_0065`–`0066`
-  SKUs are **reserved but unauthored** — Phase-D follow-up tracked in
-  10_systems/social/RAID.md's Open Questions. Its `item_equip_0301`–`0302` pair **is** authored
-   with the rest of the raid-exclusive gear.
-- `item_etc_0198` is proposed as Emberstone VI for the arc-2 enhancement bands; the band
-  mapping decision belongs to 10_systems/ENHANCEMENT.md (see ITEMS.md Open Questions). Mint
-  only once that doc lands the mapping.
-- **Resolved:** the `shield`/`overall` slots are integrated — ITEMS.md §2/§2.1/§8/§10
-  carry the eleven-token roster, GLOSSARY promoted both, the schema and validator accept them, and
-  content is minted at `0177`–`0200` (T1–T12 each). Still open from that wave: **scroll content**
-  (`item_use_0061`–`0078`) is registered but unauthored, and the scroll vocabulary stays
-  GLOSSARY-Provisional until it lands. Owner: 10_systems/SCROLLS.md + a content-pass batch.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — a category that outgrows its range gets an extension range in a new commit,
+  never a renumber** (CLAUDE.md Law 3). The map blocks already demonstrate the pattern twice:
+  the raid bonus rooms (`325`–`329`) and the junction fields (`330`–`333`) are appended
+  extension ranges rather than reflowed region blocks.
+- **Resolved — `op_NNNN` stays out of `00_vision/GLOSSARY.md`'s `## ID prefixes` list.** That
+  list tracks player-content prefixes; opcodes are a wire identifier. This file remains their
+  owner.
+- **Resolved — the Event/charter cosmetic sub-block widens into `0067`–`0080`** in a new commit
+  before `season_003` content is authored. `item_cosmetic_0033`–`0048` covers ≈2.5 seasons at
+  the charter's up-to-6-per-season budget, and the block cap moved `0064` → `0080` with the
+  `raid_orrery` append, so the growth is already reserved. Owner:
+  `10_systems/BATTLE_PASS.md` with this file.
+- **Resolved — `raid_orrery`'s reserved-but-unauthored IDs are content-pass work.**
+  `quest_133`–`134` and `item_cosmetic_0065`–`0066` are held; `item_equip_0301`–`0302` is
+  authored with the rest of the raid-exclusive gear. Tracked in
+  `10_systems/social/RAID.md`.
+- **Resolved — `item_etc_0198` is minted as Emberstone VI.** `10_systems/ENHANCEMENT.md` landed
+  the band mapping (one stone per two tiers, VI → T11–T12, Lv 71–80), which was the stated
+  condition for minting.

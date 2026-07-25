@@ -202,10 +202,12 @@ items:
     price:
       buy: 100                       # ECONOMY §4.1 exact
       sell: 25                       # ECONOMY §4.1 exact
-    # no representable mechanic among the four permitted use-ops (item.schema Open Questions:
-    # "Scrolls (utility/return) have no representable mechanic" -- teleport/return is unowned by
-    # any system doc); effects left empty rather than inventing a fifth op.
-    effects: []
+    # SKILL_EFFECTS §7.5 `recall` -- the item-only op authored for exactly this scroll, which
+    # PILLARS locks as the way home ("no free warps") while no doc had ever defined a teleport.
+    effects:
+      - op: recall
+        destination: bind_point
+        cast_time_s: 3.0
     use_cooldown: 60.0                # first-pass; a return scroll gets a longer cooldown than a
                                        # tonic so it isn't a free repeated shortcut (no owning doc)
     stack: 100

@@ -79,7 +79,37 @@ status, element, resource, currency) — no synonyms, no legacy-genre terms
 describing an effect in-world ("it'll slow you to a crawl") over naming the token in prose;
 when a token must appear verbatim (e.g. a tooltip), spell it exactly as GLOSSARY.md does.
 
-## 7. Proposing new lore
+## 7. Localization — the authored English string **is** the key
+
+Localization existed nowhere in this tree and no doc's scope covered it: this doc owns tone,
+`40_assets/UI_ART_SPEC.md` owns fonts, the schemas own field shapes, and it fell between them.
+Meanwhile every authored content file carries literal inline English. Left unruled, that is either
+free or catastrophic depending on a decision nobody had made.
+
+**Ruling (owner directive): content keeps literal English, and that literal string is its own
+translation key** — the gettext `msgid` convention, which Godot's `TranslationServer` consumes
+directly from CSV/PO. Consequences, all cheap:
+
+- **No content changes and no schema changes.** `name`, `flavor`, `dialog`, `offer_text`,
+  `complete_text` and every other player-facing string stay exactly as authored. There is no
+  `name_key` field and none is wanted.
+- **A string is an identifier.** Editing English text after translation begins orphans its
+  translations, so treat a shipped string as append-mostly: fixing a typo is fine before the first
+  translation pass and a re-translation cost after it.
+- **Identical strings collapse.** Two NPCs whose `flavor` reads the same get one translation. If
+  two occurrences must differ per context, differentiate the English rather than adding a key
+  field.
+- **Extraction is a coding-pass tool**, not a content-pass duty: it walks `50_content/` for the
+  player-facing fields above and emits the PO template.
+- **The one thing this does not solve** is layout. `10_systems/DISPLAY.md` §2 locks integer-only
+  scaling on a 640×360 base and deliberately rejects a fractional escape hatch, so a language that
+  runs 30–40% longer than English (German, Russian) has no room to grow into and no way to shrink
+  the font. Any actual localization pass must budget for shorter source strings or an
+  `ART_BIBLE.yaml` amendment on the render base — flagged, not solved here.
+
+English-only remains a legitimate *product* outcome; this ruling only makes it a reversible one.
+
+## 8. Proposing new lore
 A writer may not invent a world fact — origin, history, causal "why" — inside dialog or
 quest text. If a line needs a fact `10_systems/WORLD_LORE.md`/`docs/WORLD_PLAN.md` doesn't
 cover, flag it in that doc's own `## Open Questions` and write around the gap (an in-world
@@ -87,10 +117,16 @@ shrug: "no one rightly knows") until an owner resolves it
 (`docs/60_agents/roles/ROLE_NARRATIVE_WRITER.md` — "Never: invent world facts").
 
 ## Open Questions
-- Item flavor has no schema-fixed length cap yet (no `item.schema.md` was in this doc's
-  reading list); §5 assumes the same ≤2-sentence norm by house style until an item schema
-  owner confirms or overrides it.
-- Whether portrait-less NPCs (`npc.schema.md`'s own Open Question on the `portrait` token's
-  ownership) need a written physical-description convention for artless flavor text is
-  unresolved; default for now is no explicit physical description in `flavor` unless
-  plot-relevant.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — item `flavor` caps at ≤2 sentences**, the same house norm as every other
+  player-facing field. `20_schemas/item.schema.md` carries the cap and
+  `docs/VALIDATION.md` §7 lints it warn-only, matching the other five fields in §5's table.
+- **Resolved — no written physical-description convention for portrait-less NPCs.** `flavor`
+  carries no explicit physical description unless it is plot-relevant. A description written to
+  substitute for missing art competes with the art when it arrives, and §1's voice is about how
+  someone speaks and lives, not how they look.
+- **Resolved — localization: the authored English string is its own translation key** (§7), the
+  gettext `msgid` convention Godot's `TranslationServer` consumes directly. No content changes,
+  no schema changes, no `name_key` field.

@@ -249,29 +249,26 @@ pools:
 
 ## Open Questions
 
-- **`chance` — task text vs. DROPS.md.** The task's validation instruction reads "chance values
-  only from the DROPS tier set," but `10_systems/DROPS.md` §1/§2 explicitly also permits "a raw
-  float." This schema follows DROPS.md (the owning doc) and allows both, flagging the apparent
-  stricter reading in the task text rather than silently narrowing what DROPS.md defines.
-- **`first_clear_guaranteed` is this schema's invention.** `10_systems/DROPS.md` §5.3 describes the
-  first-clear bad-luck-protection guarantee in prose but names no field; a static per-row
-  probability table has no other way to flag which of the two uniques is the guaranteed one. The
-  actual "has this character cleared before" state is server-tracked
-  (`10_systems/PERSISTENCE.md`, parallel to `10_systems/DROPS.md` §8's one-time first-clear `exp`
-  grants) — this field only marks *which row*, not *whether granted*. Confirm the field name/shape
-  with the orchestrator before the content pass authors all 11 region-boss tables.
-- **Raid `shards` (rule 8, raid case).** `10_systems/DROPS.md` §5.4 gives raid `shards` only as "use
-  `boss` ×15 as the floor, tuned per raid," not an exact formula like normal/elite/boss — this
-  schema can only validate a floor for raid tables, not an exact value. Owner: `10_systems/DROPS.md`
-  §9 OQ (raid-token exchange loop, same area).
-- **Boss-order table isn't tabulated anywhere.** Same gap `20_schemas/item.schema.md` flags: rule 6
-  requires computing "boss #n" from `docs/WORLD_PLAN.md`'s region order; correct today but brittle.
-  Flag for `docs/ID_REGISTRY.md` to consider tabulating the 11 boss-order→`mob_NNN`/table pairs.
-- **Per-slot pool weighting.** `10_systems/DROPS.md` §6's own Open Question (uniform-across-slots
-  vs. weighting toward a player's line weapon) is unresolved; `entries[].weight` supports either
-  resolution without a schema change, so this schema takes no position.
-- **Raid loot distribution.** Which party member receives a raid table's rolled rows is
-  `10_systems/social/PARTY.md`'s (not yet authored); this schema fixes only the table shape
-  (`10_systems/DROPS.md` §5.4), not who gets what.
-- **Ownership-timer values (60 s/120 s) and per-zone shortening** are `10_systems/DROPS.md` §7's own
-  Open Questions and are runtime behavior, not table-file fields — not modeled here.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `chance` accepts both the named tiers and a raw float.**
+  `10_systems/DROPS.md` §1/§2 is the owning doc and permits both; this schema follows it. The
+  stricter reading in the task text was a paraphrase, not a rule.
+- **Resolved — `first_clear_guaranteed` is confirmed as the field name and shape.** It marks
+  *which row* is the guaranteed one on an 11-region boss table; whether a given character has
+  cleared before is server state (`10_systems/PERSISTENCE.md`), never a table field. A static
+  probability table has no other way to express `10_systems/DROPS.md` §5.3's guarantee.
+- **Resolved — raid `shards` validate as a floor only.** `10_systems/DROPS.md` §5.4 gives
+  `boss` ×15 as a floor tuned per raid, deliberately not a closed formula, because the five
+  raids span Lv 15–80 and one formula across that range would be wrong at both ends. The
+  schema checks `>= floor`, which is exactly what the owning doc defines.
+- **Resolved — the boss-order table is tabulated in `docs/ID_REGISTRY.md`.** Rule 6 reads the
+  11 boss-order→`mob_NNN`/table pairs directly instead of recomputing them from
+  `docs/WORLD_PLAN.md`'s region order.
+- **Resolved — per-slot pool weighting is uniform** (`10_systems/DROPS.md` §6).
+  `entries[].weight` expresses it without a schema change either way, so this schema still
+  takes no position; the *content* is uniform.
+- **Resolved — raid loot distribution is `10_systems/social/PARTY.md` §5's.** This schema fixes
+  the table shape only. Who receives a rolled row is a runtime party rule, not a table field.
+- **Resolved — ownership timers are runtime behavior, not table fields**
+  (`10_systems/DROPS.md` §7). Correctly not modeled here.

@@ -106,5 +106,10 @@ residue · wiki_gen.py generates no job pages yet (WIKI_EXPORT lists 7 page type
 
 ## Open Questions
 
-- Should `memory/` be added to the validator's default scan scope (token/link checks
-  currently cover `docs/` + root docs only)? Default: yes, at the next tools revision.
+- **None.** The tree carries no open questions — every one was ruled and closed in its owner
+  doc (owner directive), and `tools/oq_check.py` fails the build if a new unresolved bullet
+  appears in any doc, `CLAUDE.md`, `README.md`, or here.
+- **Resolved — `memory/` is in the validator's default scan scope.** `tools/oq_check.py` and
+  `tools/validate.py`'s §1 token scan both cover it: this directory is the tree's live-state
+  memory and is read by every future session, so a banned token or an unresolved question here
+  costs exactly what it would in `docs/`.

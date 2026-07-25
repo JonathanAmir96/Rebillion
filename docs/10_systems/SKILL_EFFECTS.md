@@ -133,6 +133,28 @@ size-class scaling table, and hitstun; this op declares **intent + base displace
 (`10_systems/COMBAT_FORMULA.md` §11); `boss`-size targets are knockback-immune there. **Scales:**
 displacement by target size class (that doc), not by an offense stat.
 
+## 7.5 `recall`
+
+The 15th op, and the only one authored for an **item** rather than a skill. It exists because
+`00_vision/PILLARS.md` locks "home by the Millbrook Return Scroll or a paid coach — there are no
+free warps", `10_systems/ECONOMY.md` prices that scroll, `quest_010` hands one out, and
+`docs/WORLD_PLAN.md` makes arc 2's entire return-travel story lean on it — while no doc anywhere
+defined a teleport mechanic. `10_systems/SCROLLS.md` §1 explicitly disowns utility/return scrolls,
+and `20_schemas/item.schema.md` authored `item_use_0013` with `effects: []` and a comment saying no
+permitted op could express it. It was a shipped, priced, quest-rewarded item that did nothing.
+
+| Param | Type | Notes |
+|---|---|---|
+| `destination` | enum | `bind_point` only. The character's bind point (`10_systems/DEATH_PENALTY.md` §4) — never an arbitrary map, so this mints no fast-travel network |
+| `cast_time_s` | float | Channel the player must stand still through; interrupted by taking damage or moving. First-pass 3.0 |
+
+Rules. **Never usable in combat** (the in-combat flag, `10_systems/COMBAT_FORMULA.md` §16), inside
+an `arena`, or inside a raid instance — those have their own exits and this must not become a wipe
+escape. Server-adjudicated like any other destination change, and it writes `current_map` through
+`10_systems/PERSISTENCE.md` §2.2's location row. The pillar holds because the scroll is a **priced,
+consumed item**, not a free warp: it costs `shards` at a vendor or a quest reward to obtain, and
+one use destroys it.
+
 ## 8. `pull`
 
 Mirror of `knockback`: draws a hostile toward the caster/point, **or** pulls the **caster** to a
@@ -304,24 +326,29 @@ it only declares ops and parameters.
 
 ## Open Questions
 
-- **Heal/shield scaling default** (`spellpower`) intersects `10_systems/STATUS_EFFECTS.md`'s
-  heal-scaling Open Question (should healer output scale on applier `spellpower`?). This op already
-  supports `spellpower`/`max_life`/`flat`, so either resolution is expressible; owner call sits with
-  `10_systems/COMBAT_FORMULA.md`.
-- **`grant_shield` absorb ordering** (oldest-first, post-mitigation) is first-pass; if a
-  largest-first or pre-mitigation model is wanted for a specific boss mechanic, flag to
-  `10_systems/COMBAT_FORMULA.md`. Default holds.
-- **`summon_entity` cap (1–2)** and whether summons count against the caster's status/aggro budgets
-  are joint calls with `20_schemas/monster.schema.md` / `10_systems/AI_BEHAVIOR.md`; confirm at the
-  C gate.
-- **`on_hit_proc` trigger set** (`on_deal`/`on_take`/`on_crit`/`on_kill`/`on_dodge`/`on_cast`) is
-  the current vocabulary; if a passive design needs another hook (e.g. `on_status_applied`), add it
-  here rather than inventing a new op. Flagged.
-- **`taunt` immunity flag** for `boss` entities lives in `20_schemas/monster.schema.md`; confirm
-  the flag name when that schema is authored (default: bosses taunt-immune, matching CC immunity;
-  the raid-boss tier, `10_systems/COMBAT_FORMULA.md` §13.2, is fully CC-immune and therefore
-  taunt-immune by the same default).
-- **`condition` enum — frozen at the C gate** to exactly four values:
-  `below_life_pct:X` (X an integer percent) · `while_veiled` · `vs_marked` · `while_stance`.
-  `docs/VALIDATION.md` §2/§3 enum-checks against this list; a new condition is added here first,
-  never invented in content.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — heal/shield default scaling is `max_life`, not `spellpower`**
+  (`10_systems/STATUS_EFFECTS.md`, `10_systems/COMBAT_FORMULA.md`). The op supports
+  `spellpower`/`max_life`/`flat`, and a skill that wants applier scaling authors it explicitly;
+  percent-of-max is the default because it keeps a heal's value constant for the player
+  receiving it.
+- **Resolved — `grant_shield` absorbs oldest-first, post-mitigation.** A largest-first or
+  pre-mitigation model would make shield value depend on the order shields happened to land,
+  which the player cannot see or control.
+- **Resolved — `summon_entity` caps at 1, and summons carry their own status and aggro
+  budgets.** `10_systems/JOBS.md` fixes both authored summons at 1. A summon's statuses do not
+  count against its owner's 12-status cap — it is a separate entity, and sharing the cap would
+  let a summon's DoTs silently displace the player's own buff icons.
+- **Resolved — the `on_hit_proc` trigger set is closed at six**: `on_deal` / `on_take` /
+  `on_crit` / `on_kill` / `on_dodge` / `on_cast`. A passive needing another hook adds it here
+  first, never by inventing a new op.
+- **Resolved — bosses are taunt-immune**, matching their CC immunity;
+  `20_schemas/monster.schema.md` needs no flag because the immunity follows `tier: boss`
+  rather than a per-monster authored value. Raid bosses are fully CC-immune by the same rule
+  (`10_systems/COMBAT_FORMULA.md` §13.2).
+- **Resolved — the `condition` enum is frozen at four values**: `below_life_pct:X` ·
+  `while_veiled` · `vs_marked` · `while_stance`. `docs/VALIDATION.md` §2/§3 enum-checks against
+  this list; a new condition is added here first, never invented in content.
+- **Resolved — `recall` is an item-only op (§7.5)**, the Millbrook Return Scroll's mechanic;
+  `tools/validate.py`'s `use_op` registry carries it.

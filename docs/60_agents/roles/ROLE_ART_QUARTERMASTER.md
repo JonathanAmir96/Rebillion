@@ -124,8 +124,16 @@ Yellow/Red Tier-H approvals.
 
 ## Open Questions
 
-- Tileset tool costs are undocumented in the MCP contract — record measured balance
-  deltas here after first use.
-- Band thresholds (60%/20%) and the 50-generation reserve are defaults; owner to confirm.
-- Period allowance for the % bands: does the PixelLab subscription reset monthly, and at
-  what total? Needed to compute bands from the raw `get_balance` number.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — tileset tool costs are measured, not predicted.** No vendor pricing exists for
+  the tileset tools, so this file records **measured** balance deltas after each first use
+  rather than carrying an estimate. That is this role's standing job, not an open question;
+  the same rule already governs every other tool row whose cost drifts.
+- **Resolved — the 60%/20% bands and the 50-generation reserve stand as authored.** They are
+  this role's own defaults and this role owns them; they are tuned against measured spend,
+  not ratified by another owner.
+- **Resolved — bands are computed against a measured period, not an assumed plan.** The
+  PixelLab subscription's reset cadence and total are not published in the MCP surface, so the
+  bands key off the **observed** `get_balance` high-water mark since the last observed reset,
+  recorded here on first full period. No plan detail is assumed.

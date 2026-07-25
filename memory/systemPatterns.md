@@ -136,8 +136,10 @@ landing · US spelling.
 
 ## Open Questions
 
-- None owned here. Live architectural flags (interest filtering S4, row-lock discipline
-  S6/S9, APM ownership P9, snapshot delta-encoding) are indexed in `activeContext.md`
-  and owned by their `70_integrations/` docs.
-- Should `memory/` join the validator's default scan scope, given it is now the tree's
-  only live-state memory? Default: yes, at the next tools revision.
+- **None.** Every architectural flag this file used to index is ruled in its owning doc:
+  per-client interest filtering (S4) and snapshot delta-encoding are adopted
+  (`70_integrations/GAMEPLAY_SIMULATION.md`, `NETWORK_PROTOCOL.md`); the row-lock discipline
+  (S6/S9) is fixed in `70_integrations/DATABASE_PERSISTENCE.md` §4.1; APM ownership (P9) belongs
+  to `70_integrations/OPERATIONS_RUNBOOK.md`, a first-milestone backend deliverable.
+- **Resolved — `memory/` is in the validator's default scan scope**
+  (`memory/activeContext.md`).

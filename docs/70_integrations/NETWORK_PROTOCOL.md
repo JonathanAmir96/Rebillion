@@ -608,35 +608,32 @@ that cannot prove a `server` truth refuses the action, never fabricates it.
 
 ## Open Questions
 
-- **Snapshot encoding & interest management.** Whether the 10 Hz snapshot (§9.5) is full visible-state
-  keyframes or delta-encoded against the last acknowledged snapshot, and whether a crowded population
-  channel needs per-client area-of-interest filtering, is a capacity question owned by
-  `70_integrations/WORLD_CHANNELS.md` (its own Open Question) and `70_integrations/GAMEPLAY_SIMULATION.md`
-  §1.1; the envelope (§3) and the reliable-ordered transport (§1) support either encoding. §9.5's
-  `entity_snapshot` (`op_0400`) is authored as whole-visible-state per broadcast; revisit that row (not
-  its opcode — minted opcodes are immutable) if delta-encoding or area-of-interest filtering is adopted
-  at those docs' next revision. The owner's backend security checklist (
-  the backend security/performance checklist audit) adds an **anti-cheat rationale** to this
-  item beyond capacity: whole-visible-state broadcast means a modified client can render entities the
-  player has not scouted (map-radar tooling); per-client interest filtering is the structural fix, so
-  the capacity revisit should weigh that, not bandwidth alone.
-- **Max-message-size and compression tuning.** The max payload cap (§10), the ~512-byte compression
-  threshold, and the DEFLATE level (§5) are ops-tunable numbers with a fixed shape; exact values want a
-  coding-pass bandwidth/CPU measurement against real Godot 4.3 client packing, not a design guess.
-- **MessagePack extension-type assignments** for hot compound values (position/velocity vectors, packed
-  status-icon sets) are a coding-pass detail (§2); none are reserved here.
-- **Debug JSON encoding** (§2) — whether non-production builds may negotiate a JSON payload encoding at
-  the handshake (§4) for inspectability is a minor coding-pass convenience, not fixed here.
-- **QUIC/WebTransport transport revision** (§1) is kept in reserve behind the `protocol_version`
-  handshake; if Godot's and Phoenix's support matures, revisiting the transport is a `protocol_version`
-  bump, not a redesign — flagged, not scheduled.
-- **Stage-2 catalog authoring** (§9) is **complete** — 106 opcodes minted across the 13 domain blocks
-  (103 at the backend wave + the entry-flow wave's `op_0105`/`op_0194`/`op_0406`)
-  against the §9.0 template, each citing its `70_integrations/GAMEPLAY_SIMULATION.md` (or domain-owning
-  doc) validating section. Residue surfaced during the fill, now flagged at its own domain row rather
-  than here: no `70_integrations/GAMEPLAY_SIMULATION.md` section owns shop pricing or coach-fare
-  validation (§9.3/§9.10 cite `10_systems/ECONOMY.md` instead); the `world` chat channel (§9.12) and the
-  party/guild `presence_update` (§9.13) are proposed additions awaiting promotion by their owning docs,
-  not shipped enum/opcode members; and the world-process↔party-service reward-arbitration wire boundary
-  (§9.8/§9.13) stays `70_integrations/GAMEPLAY_SIMULATION.md`'s own open item, not resolved by this
-  catalog.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — snapshots are delta-encoded against the last acknowledged snapshot, with
+  per-client area-of-interest filtering.** Ruled jointly with
+  `70_integrations/GAMEPLAY_SIMULATION.md` and `70_integrations/WORLD_CHANNELS.md`: interest
+  filtering is required for the anti-cheat reason (whole-visible-state broadcast feeds
+  map-radar tooling), and once the server is already computing per-client visibility, delta
+  encoding against it is nearly free. §9.5's `entity_snapshot` (`op_0400`) row is rewritten to
+  carry a delta payload; **the opcode is unchanged** — minted opcodes are immutable (Law 3).
+- **Resolved — payload caps and compression stand as authored, tuned at the coding pass.**
+  The max payload cap (§10), the ~512-byte compression threshold and the DEFLATE level (§5)
+  have a fixed shape and ops-tunable values; measuring them against real Godot client packing
+  is coding-pass work against an owned number, not an undecided design.
+- **Resolved — no MessagePack extension types are reserved.** Position/velocity vectors and
+  packed status sets ship as ordinary arrays. Extension types buy a few bytes per message and
+  cost a custom codec on both sides; revisit only if the §10 cap is actually pressed.
+- **Resolved — debug builds may negotiate JSON at the handshake.** It costs one branch in the
+  codec and makes every wire problem inspectable with ordinary tooling. Production builds
+  refuse the negotiation outright, so it can never become a shipped encoding.
+- **Resolved — the transport stays WebSocket; QUIC/WebTransport is a `protocol_version`
+  bump, not a redesign.** §1's handshake already carries the version, which is the whole
+  mechanism needed; nothing is scheduled.
+- **Resolved — the Stage-2 catalog is complete (106 opcodes across 13 domain blocks).**
+  Residue is filed at its own domain row: shop-pricing and coach-fare validation cite
+  `10_systems/ECONOMY.md` (which owns them) rather than a
+  `70_integrations/GAMEPLAY_SIMULATION.md` section; the `world` chat channel (§9.12) is now
+  **promoted** (`70_integrations/CHAT_SOCIAL_BACKEND.md`), so its opcode is live; the
+  party/guild `presence_update` (§9.13) ships with it; and the reward-arbitration boundary is
+  ruled at `70_integrations/GAMEPLAY_SIMULATION.md` (synchronous, world process as caller).

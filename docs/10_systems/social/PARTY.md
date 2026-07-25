@@ -186,45 +186,40 @@ character to reach, so no party ever forms, and raids stay unreachable
 
 ## Open Questions
 
-- The 70/30 contribution/presence split is first-pass balance; retune once real damage-share
-  telemetry exists. Owner: this doc with `10_systems/ECONOMY.md`.
-- **`range_mult` bands (§4) — confirmed at the balance pass.** The widened band
-  (0–15 = 1.00 / 16–20 = 0.66 / 21–25 = 0.33 / 26+ = 0) does not enable power-leveling, because
-  the pool is keyed to `exp_diff_mult(anchor_level − mob.level)` (`10_systems/COMBAT_FORMULA.md`
-  §9): a Lv-40 anchor farming Lv-25 mobs to feed a Lv-25 friend craters the pool to ×0.05 (the
-  ≥+15 anti-boost row). The remaining vector — a max-gap passenger idling beside the anchor on the
-  **anchor's** at-level mobs — pays only the presence share: a Lv-25 passenger with a Lv-40 anchor
-  on Lv-40 mobs draws 0.15 × 484 × 1.10 ≈ 80 `exp`/kill ≈ 38.4 K/h at ≈ 480 kills/h — ≈ 47% of a
-  Lv-25 level per hour, versus ≈ 108%/h hunting at level solo (336 effective kills vs
-  `kills_per_level(25)` = 310). Passive leeching is strictly worse than playing at every gap
-  (×0.66 → ≈ 31%/h), so the wide band is a social carrot, not a boost path. Only telemetry-level
-  retunes remain. Owner: this doc with `10_systems/LEVELING.md`.
-- The **party exp bonus** table (§4, climbing to `×2.00` — a doubled pool — at `N` = 6) is
-  first-pass: steep enough to make a full party genuinely inspiring (MapleStory-style) while the
-  same-map presence gate and the range_mult falloff keep it from becoming a power-level faucet. It
-  accelerates grouped pacing past `10_systems/LEVELING.md` §1's solo `/played` estimates — reconcile
-  grouped pace against the solo curve at the next gate. Owner: this doc with `10_systems/LEVELING.md`
-  / `10_systems/ECONOMY.md`.
-- The **party drop bonus** (§4) is the loot twin of the party exp bonus and is first-pass like it:
-  the `party_drop_bonus` curve and its interaction/cap with `fortune` are `10_systems/DROPS.md`'s to
-  own and tune — this doc supplies only the same-map eligibility that keys it. Reconcile the combined
-  grouping+`fortune` drop ceiling against the faucet at the next gate. Owner: `10_systems/DROPS.md`
-  with `10_systems/ECONOMY.md`; this doc consumes.
-- This doc's §4 contribution-weighted split is the arbiter of `10_systems/LEVELING.md` §3's
-  raid-boss **150× total** (`10_systems/social/RAID.md` §6 routes the finale-boss `exp` pool here);
-  LEVELING §3's per-member figures assume the even-split degenerate case (`N` = 5), which this split
-  only approximates for a balanced-damage party across the legal `3–6` range. Reconcile the exact
-  per-member share at the next gate. Owner: this doc with `10_systems/LEVELING.md` /
-  `10_systems/social/RAID.md`.
-- Whether "same-map" (§4/§5) should tighten to a same-screen/zone radius on very large field maps
-  is flagged, not resolved; default keeps the literal same-map gate.
-- Whether material/use-item/`shards` rows duplicate per eligible member or are split (§5) is
-  `10_systems/DROPS.md`/`10_systems/ECONOMY.md`'s faucet-balance call; this doc assumes
-  duplication.
-- Need/greed as a third loot mode (floated by `10_systems/DROPS.md`'s own wording) is not designed
-  in this pass; only `free_for_all`/`round_robin` exist.
-- Exact invite-decline timeout (30 s) is first-pass UX, not load-bearing.
-- **Resolved (md audit):** `10_systems/HUD.md` §4.1 now reserves the party-frame
-  region (up to 5 member plates beneath the player plate, drawing this doc's §3 data contract),
-  and its §11 fixes the frames as contextual-automatic (shown while in a party) — no panel-toggle
-  keybind exists by design.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the 70/30 contribution/presence split stands as authored**, retuned against real
+  damage-share telemetry. This doc owns it with `10_systems/ECONOMY.md`.
+- **Resolved — the widened `range_mult` bands are confirmed** (0–15 = 1.00 / 16–20 = 0.66 /
+  21–25 = 0.33 / 26+ = 0). They do not enable power-levelling: the pool is keyed to
+  `exp_diff_mult(anchor_level − mob.level)`, so a high-level anchor farming low mobs craters
+  the pool to ×0.05, and a max-gap passenger idling on the anchor's at-level mobs earns
+  ≈47%/h of a level against ≈108%/h hunting at level solo. Passive leeching is strictly worse
+  than playing at every gap. The wide band is a social carrot, not a boost path.
+- **Resolved — the party `exp` bonus table stands, climbing to ×2.00 at `N` = 6.** Steep enough
+  to make a full party genuinely worth forming, held in check by the same-map presence gate and
+  the `range_mult` falloff. It accelerates grouped pacing past `10_systems/LEVELING.md` §1's
+  solo estimates **by design** — §1 is the solo anchor and grouping is an elective accelerator,
+  not a second curve to reconcile.
+- **Resolved — the party drop bonus is `10_systems/DROPS.md` §4.1's and is locked** there
+  (1.00/1.05/1.10/1.16/1.22/1.30 under the ≤ 0.95 clamp). This doc supplies only the same-map
+  eligibility that keys it.
+- **Resolved — this doc's §4 split is the arbiter of `10_systems/LEVELING.md` §3's raid
+  total.** LEVELING's per-member figures are explicitly the even-split degenerate case at
+  `N` = 5 and are labelled as such; the contribution-weighted split is what actually pays out
+  across the legal `3–6` range.
+- **Resolved — "same-map" stays the literal same-map gate**, on every map size. A same-screen
+  radius would make the bonus flicker as members move around a wide junction field
+  (`map_330`–`map_333`), and an intermittent bonus is worse than a generous one.
+- **Resolved — material/use-item/`shards` rows duplicate per eligible member**; only a discrete
+  `equip` drop is arbitrated to one member (§5). Splitting a stack of 3 herbs across 5 players
+  has no legible answer, and `10_systems/DROPS.md` §4.1's locked party table already prices the
+  duplication into the faucet.
+- **Resolved — no need/greed mode.** `free_for_all` and `round_robin` are the whole set. A third
+  mode means a per-drop prompt, a timeout, and a rule for what happens when nobody answers —
+  real UI and real friction for a loot table where `10_systems/DROPS.md` §5's ownership window
+  already prevents snatching.
+- **Resolved — the 30 s invite-decline timeout stands**; it is UX, not load-bearing.
+- **Resolved — a fallen member stays loot-eligible** for the ownership window
+  (`10_systems/DEATH_PENALTY.md`): dying to the pull that killed the mob should not cost the
+  drop.

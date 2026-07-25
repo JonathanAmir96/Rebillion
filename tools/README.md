@@ -60,15 +60,22 @@ else (prose docs, `ART_BIBLE.yaml`, etc.) is scanned only for §1.
 
 | Check | VALIDATION.md | Code |
 |---|---|---|
-| **§1** Forbidden tokens | Banned legacy terms may appear only in `docs/VALIDATION.md`; case-sensitive whole words | `scan_banned()` + `BANNED` / `BANNED_RE`. Runs over every text file in the scan set; exempts exactly `docs/VALIDATION.md`. |
+| **§1** Forbidden tokens | Banned legacy terms may appear only in `docs/VALIDATION.md`; case-sensitive whole words | `scan_banned()` + `BANNED` / `BANNED_RE`. Runs over every text file in the scan set; exempts exactly `docs/VALIDATION.md` and `tools/validate.py` (both must spell the tokens to define them). The scan set includes `tools/` — generators emit player-facing text too. |
 | **§2** Referential integrity | Every `mob/map/item/npc/quest/skill/drop_mob/pool` id mentioned in a field must resolve | `REF_RE` + the `defined{}` id universe + the reference walk in `main()`. `--allow-missing` downgrades to warnings. The doc-name `references:` list and `schema:` value are excluded from the scan; the literal `shards` is not an id. |
-| **§3** Schema conformance | Front-matter `id`/`schema`/`references`; `schema` resolves; required fields present; no unknown fields; enums from their owner registry | `REQUIRED{}` (per-schema required-field lists — **the one place to edit** when a schema changes), `ALLOWED{}` (unknown-field gate), `REGISTRY{}` (every enum token list, each commented with its owner doc), and the per-schema `validate_*()` functions. |
+| **§3** Schema conformance | Front-matter `id`/`schema`/`references`; `schema` resolves; required fields present; no unknown fields; enums from their owner registry; one `tileset` per `biome`; no near-synonym `bgm`/`ambience` tags | `REQUIRED{}` (per-schema required-field lists — **the one place to edit** when a schema changes), `ALLOWED{}` (unknown-field gate), `REGISTRY{}` (every enum token list, each commented with its owner doc), the per-schema `validate_*()` functions, and `check_map_art_tags()` (whole-corpus, so a `--scope` run skips it). |
 | **§4** ID uniqueness + range | Globally unique, correct prefix format, in reserved block; mob tier layout (a boss slot may not hold a normal) | `check_id()` + `ID_RANGES`, duplicate detection in the `defined{}` build, and the tier↔slot check in `validate_monster()` via `MOB_BLOCKS` / `mob_tier()`. |
-| **§5** World-graph soundness | Portals target an existing map + spawn; every map reachable from the entry; `dead_end` honored | `check_world_graph()` + `--scope` / `--entry`. Runs only over the maps present in the batch. |
-| **§6** Asset contract | Animated entities declare `animation_states` from ANIMATION_STATES tokens; elites/bosses include `telegraph` | `validate_monster()` (`REGISTRY["animation_state"]`, telegraph requirement) and the active-skill `animation` check in `validate_skill()`. |
+| **§5** World-graph soundness | Portals target an existing map + spawn; every map reachable from the entry; `dead_end` reconciled across the whole graph (fails on `door`/`edge`, warns on transport kinds); `open_condition` required and value-checked on portals into raid content | `check_world_graph()` + `--scope` / `--entry`. Runs only over the maps present in the batch. |
+| **§6** Asset contract | Animated entities declare `animation_states` from ANIMATION_STATES tokens; the per-class required-state floor (`MONSTER_STATE_FLOOR`, offensive-clip and immobile-profile cases in code; `phase_shift` on every `boss` unconditionally); element affinity sets disjoint; skill `animation` named `<id>_cast`, actives only | `validate_monster()` (`REGISTRY["animation_state"]`, `MONSTER_STATE_FLOOR`) and the naming/kind checks in `validate_skill()`. |
+| **§7** Prose length | `flavor`, `npc.dialog.*`, `quest.offer_text`/`complete_text` ≤2 sentences (WRITING_STYLE §5) | `check_flavor_length()` + `count_sentences()`. **Warn-only by design** — a splitter is not accurate enough on in-world prose to block a build. |
 
-Check §7 (Open-Questions rollup) is a phase-gate documentation task, not a
-mechanical file check, and is not implemented here.
+Two whole-tree checks run only on a full (unscoped) invocation, because a scoped batch
+would see one half of a pair: `check_map_art_tags()` and `check_region_island_table()`
+(10_systems/WORLD_MAP.md §3's table must cover every region slug, or `island_of()` is
+undefined for those maps).
+
+The Open-Questions backlog is empty and enforced separately by `tools/oq_check.py`,
+which fails if any doc's `## Open Questions` section grows a bullet that is not a
+landed ruling.
 
 ## Extending
 

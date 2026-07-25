@@ -19,6 +19,7 @@ portals:
     at: { tile: [54, 12] }
     target_map: map_197
     target_spawn: main
+    open_condition: stage_objective_complete   # locked stage exit: opens when this stage's objective completes (RAID.md §4)
     dead_end: true  # one-way stage exit (RAID.md §4)
 spawn_zones:
   - id: flywheel_vault_zone

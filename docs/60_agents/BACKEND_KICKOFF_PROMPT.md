@@ -146,9 +146,14 @@ role's: a coding-pass engineer could estimate the work from the doc alone.
 
 ## Open Questions
 
-- Should `NETWORK_PROTOCOL.md`'s opcode block live in `docs/ID_REGISTRY.md` (assumed
-  here, keeping one registry) or in a separate engineering-side registry? Default:
-  ID_REGISTRY.md until the owner says otherwise.
-- Does the backend suite need a seventh doc for live-ops (deploys, hotfix, rollback,
-  GM tooling), or does that fold into BACKEND_ARCHITECTURE.md's failure-mode sections
-  for now? Deferred to the backend session's orchestrator to propose.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — opcodes stay in `docs/ID_REGISTRY.md`.** One registry, no second ID authority
+  (CLAUDE.md Law 2/3). Engineering-side IDs are marked as such inside it rather than split into
+  a parallel file.
+- **Resolved — live-ops gets its own doc, not a seventh kickoff deliverable.** Deploys,
+  hotfix, rollback and GM tooling land in `70_integrations/OPERATIONS_RUNBOOK.md` at the
+  backend coding pass, alongside the APM ownership ruled in
+  `70_integrations/TELEMETRY_ANALYTICS.md` — the same doc, not a new one. Until it is
+  authored, `70_integrations/BACKEND_ARCHITECTURE.md`'s failure-mode sections hold the
+  failure-handling half.

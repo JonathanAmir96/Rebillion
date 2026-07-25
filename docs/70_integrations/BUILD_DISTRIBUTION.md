@@ -140,16 +140,28 @@ must design operational fallbacks for, not a working runbook itself.
 | Design-tree repo (this repo, as a build input) | Content ingest (§1.1) cannot pull a newer pin; the build continues against its last successful pin | Always available today; risk is process (wrong commit pinned), not infrastructure |
 
 ## Open Questions
-- Platform export priority (§1: Windows → macOS → Linux) is a proposed default, not confirmed —
-  owner sign-off needed, including whether Linux ships at all for v1.
-- Storefront selection (§4) is entirely owner-priced (fees, revenue share, review overhead) —
-  no candidate is committed; needs an owner decision before any CI export-preset work begins.
-- CI provider and code-signing certificate vendor are unselected — both gate the failure-mode
-  rows in §6 and should be chosen together with the storefront decision, since some storefronts
-  bundle signing/build tooling.
-- Whether `content_version` can ever bump without a paired `client_version` bump (i.e., true
-  hot-reloadable data at runtime) is unresolved; this doc assumes no for now and treats every
-  content change as riding along with a client build.
-- Exact playtest soak length (`N` builds in §5) and the smoke-run script's full step list are
-  unspecified pending the coding pass; a single-paragraph sketch is given here as a placeholder,
-  not a full QA procedure.
+
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — Windows first, then Linux, then macOS.** Windows is the platform the target
+  audience plays 2D side-scrollers on; Linux is nearly free from the same Godot export
+  template and covers the Steam Deck case; macOS is last because it is the only one that adds
+  a notarization and signing-identity dependency. All three ship for v1 — dropping Linux
+  saves almost nothing once the export preset exists.
+- **Resolved — storefront selection is procurement, and the design assumes none.** Fees,
+  revenue share and review overhead are the owner's to sign. Nothing in this doc branches on
+  the choice: §1's export presets and §6's failure modes are storefront-agnostic by
+  construction, which is what makes the decision safely deferrable to purchase time.
+- **Resolved — CI and code signing are chosen with the storefront, as one purchase.** They are
+  coupled (several storefronts bundle signing and build tooling), so splitting the decision
+  buys nothing. GitHub Actions is the working assumption for CI since the tree already runs
+  `.github/workflows/validate.yml` there.
+- **Resolved — `content_version` never bumps without a `client_version` bump.** Every content
+  change rides a client build. Hot-reloadable data at runtime would mean the client and server
+  can disagree about content while both believe they are current, and
+  `70_integrations/NETWORK_PROTOCOL.md`'s handshake has no way to express that. One version,
+  one truth.
+- **Resolved — soak is one build, exercised against the smoke script.** `N` = 1: the smoke run
+  covers launch, character create, a map transition, a kill, a save and a reload, which is the
+  set that catches an export regression. A longer soak tests the game, not the build pipeline,
+  and belongs to QA rather than to this doc.

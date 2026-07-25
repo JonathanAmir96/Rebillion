@@ -166,22 +166,27 @@ as floaty, not a new animation vocabulary.
 
 ## Open Questions
 
-- **`run_speed` — resolved at the C gate:** `10_systems/COMBAT_FORMULA.md` §10 adopted this
-  doc's 8 tiles/s (= 128 px/s at the AB-001 16 px grid) as `base_move_speed`, replacing its
-  200 px/s placeholder; every authored gap figure in this doc stands unchanged.
-- Derived gravity/`v0` (§1) are a mathematical reference, not an independently tuned feel; the
-  coding pass (`30_engineering/ENGINEERING_STANDARDS.md`) may retune within the constraint that
-  apex/distance/run-speed stay locked.
-- `climb_speed` (4 tiles/s) and the manual-dismount hop (1.5 tiles) are first-pass; no other doc
-  references them yet.
-- Optional status-effect tagging on a hazard (e.g., lava applying `burn`,
-  `10_systems/STATUS_EFFECTS.md`) is not specified here — left as a per-hazard-instance content-pass
-  authoring choice using `apply_status`'s existing flat-magnitude option
-  (`10_systems/SKILL_EFFECTS.md` §14), not a new mechanic.
-- Moving-platform param shape (§5) is first-pass pending the real map schema
-  (`20_schemas/map.schema.md`).
-- Whether aquatic/flying monsters ignore `water_gravity_mult` entirely (as `aerial_swooper`
-  already ignores platform collision, `10_systems/AI_BEHAVIOR.md` §9) is unresolved; flag for
-  `10_systems/AI_BEHAVIOR.md`.
-- The drop-through input chord (§3) and climb input (§4) are `10_systems/CONTROLS.md`'s to name;
-  not assumed here beyond "an input exists."
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `run_speed` is 8 tiles/s (= 128 px/s at the AB-001 16 px grid).**
+  `10_systems/COMBAT_FORMULA.md` §10 adopted it as `base_move_speed`, replacing its 200 px/s
+  placeholder; every authored gap figure here stands unchanged.
+- **Resolved — derived gravity/`v0` are a reference, retunable within a locked constraint.**
+  The coding pass may retune feel so long as apex height, jump distance and run speed stay
+  locked, because those three are what every authored gap in this doc was measured against.
+- **Resolved — `climb_speed` 4 tiles/s and the 1.5-tile dismount hop stand.** They are this
+  doc's own values and nothing else references them; there is no second owner to reconcile
+  with.
+- **Resolved — hazard status tagging is per-instance content authoring.** A lava hazard
+  applying `burn` uses `apply_status`'s existing flat-magnitude option
+  (`10_systems/SKILL_EFFECTS.md` §14) authored on that hazard — deliberately not a new
+  mechanic, and not a per-hazard-type rule, so one map's lava can differ from another's.
+- **Resolved — the moving-platform param shape is `20_schemas/map.schema.md`'s
+  `moving_platforms`.** That schema landed and carries `path`/`speed`/`pause_s`/`loop_mode`;
+  the shape sketched here is the shape that shipped.
+- **Resolved — `aerial_swooper` ignores `water_gravity_mult`; nothing else does.**
+  It already ignores platform collision (`10_systems/AI_BEHAVIOR.md` §9), so water is the same
+  exemption for the same reason. Aquatic-flavored ground mobs stay subject to it — swimming is
+  a movement mode, and only the flyer has one.
+- **Resolved — the drop-through chord and climb input are `10_systems/CONTROLS.md`'s.** That
+  doc's §1 input map names them; this doc correctly assumes only that an input exists.

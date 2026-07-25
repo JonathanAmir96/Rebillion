@@ -120,19 +120,21 @@ This does **not** weaken Exemption 2. Raid maps remain true instances, never cha
 themselves, and an active raid instance still counts against no map's channel occupancy. The claim
 rations *entry* only; nothing past the door changes.
 
-**Interaction with the headroom target below.** The claim puts a hard ceiling on concurrent
-instances of any one raid at that node's channel count. Where the 40-per-token figure below is a
-soft planning number, the claim is a real constraint, and it is the binding one unless a node runs
-40+ channels — which makes the figure conservative rather than wrong. Flagged in Open Questions.
+**The claim is what bounds concurrency.** It puts a hard ceiling on concurrent instances of any
+one raid at that node's channel count for the raid's staging map. A soft per-token instance target
+was written here independently of the claim and is retired below; the claim is the real
+constraint.
 
-A raid instance is bounded for free by the party cap (≤6, `10_systems/social/PARTY.md` §1) — no
-occupancy math is needed for it, only headroom planning: this doc sets a soft per-world-node target
-of **40 concurrently active raid instances of each token** (200 total across the five tokens)
-before a world node needs a
-scaling look — sized at roughly 5% of the §7 per-node population target
-(2,000 × 0.05 ÷ 3-member floor ≈ 33, rounded up for headroom) engaging raid content at once, which is
-a generous estimate for hundreds-to-low-thousands concurrent play. This number is explicitly
-first-pass (Open Questions).
+A raid instance is bounded for free by the party cap (≤6, `10_systems/social/PARTY.md` §1), so no
+occupancy math is needed for it. **The binding constraint is the entry claim, not a headroom
+number:** §2.1's claim admits one party per raid token per channel, so a world node's concurrent
+raid instances of a given token equal its channel count for that token's staging map — and channel
+supply is demand-driven (§3 spins up the next channel at the occupancy cap). An earlier revision of
+this section set a soft target of 40 concurrent instances per token, sized off ~5% of the 2,000-player
+node target; that figure is **retired**. It was written independently of the claim and would have
+required ~2,400 players standing on one staging map to reach, so it described a situation the claim
+makes unreachable (`10_systems/social/RAID.md`). Capacity planning for raids therefore watches
+channel count on staging maps, which §7 already targets.
 
 ## 3. Channel selection on arrival
 
@@ -288,7 +290,6 @@ hundreds-to-low-thousands concurrent (`70_integrations/BACKEND_ARCHITECTURE.md` 
 | Extra-channel teardown grace | **5 min** empty before a channel (2+) is torn down | Long enough that ordinary population drift (a quiet minute on a busy map) doesn't thrash spin-up/teardown cycles; short enough that a launch-week spike's extra channels reclaim their world-node budget promptly once the crowd moves on |
 | Target concurrent players per world node | **2,000** | A conservative per-node figure for BEAM's proven social-traffic sweet spot (`70_integrations/BACKEND_ARCHITECTURE.md` §2) given this game's light, hit-event-triggered combat and shared position/velocity sync rather than a heavy fixed-rate numeric sim — leaves headroom under typical soft-realtime BEAM node practice for this workload shape |
 | World-wide concurrent target | **~10,000**, across ≈5 world nodes | Sits at the top of "hundreds-to-low-thousands concurrent" (`70_integrations/BACKEND_ARCHITECTURE.md` §2) while keeping the per-node figure above conservative; world nodes scale horizontally with no practical ceiling (`70_integrations/BACKEND_ARCHITECTURE.md` §1's scaling-unit table), so this is a launch-sizing target, not an architectural cap |
-| raid instance-worker headroom target (per world node) | **40** concurrently active instances per raid token (200 total across five tokens) | Sized at ~5% of the 2,000-player node target engaging raid content at once, divided by the 3-member floor (`10_systems/social/RAID.md` §2/§3) and rounded up for headroom — generous for hundreds-to-low-thousands concurrent play (§2) |
 
 ## 8. Failure modes
 
@@ -297,7 +298,7 @@ hundreds-to-low-thousands concurrent (`70_integrations/BACKEND_ARCHITECTURE.md` 
 | Channel router (part of world routing, `70_integrations/BACKEND_ARCHITECTURE.md` §1) | Unreachable → cannot decide/assign a channel | New arrivals to that map hold at the source map/portal (§3 point 4's hold-not-drop stance); already-resident players on live channels are unaffected |
 | Destination channel process | Crash mid-spin-up or mid-handoff | Transition aborts, character stays on the source map (§6); the channel process restarts under its world node's ordinary OTP supervision (`70_integrations/BACKEND_ARCHITECTURE.md` §1) and rejoins the channel pool once live |
 | Party/chat channel-index metadata feed (§5) | World-routing → social-services propagation lags or drops | Exp/loot eligibility and `normal`-chat delivery fail closed (a member briefly reads as ineligible/unreachable) rather than fail open (never award exp or deliver a bubble across a channel boundary on stale data) — consistent with `70_integrations/BACKEND_ARCHITECTURE.md` §8's "never fabricate a `server` truth" stance |
-| raid instance-worker pool nearing the §7 headroom target | Sustained demand above 40 concurrent instances of one token on a node | Self-scaling by design (`70_integrations/BACKEND_ARCHITECTURE.md` §1 — one instance worker per party, torn down on exit); the target is a capacity-planning trigger for adding world-node headroom, not a hard cap that blocks entry |
+| raid instance-worker pool growing with channel count | Channel count rising on a raid's staging map (§2.1's claim is what bounds concurrent instances per token) | Self-scaling by design (`70_integrations/BACKEND_ARCHITECTURE.md` §1 — one instance worker per party, torn down on exit); rising channel count on a staging map is the capacity-planning trigger, not a per-token instance cap |
 
 ## 9. Interim solo build & implemented when
 
@@ -314,27 +315,31 @@ blocks nothing in the solo build.
 
 ## Open Questions
 
-Only game-design/balance calls and owner-priced or first-pass-tunable items live here; §7's
-capacity numbers and §1's channel-eligibility mechanism are decided in this doc.
-
-- **§7's numeric targets (occupancy caps, max channels, teardown grace, cooldown/combat-lock
-  windows in §4, raid headroom target) are first-pass**, sized from best-practice reasoning rather than
-  live telemetry (and originally sized against the pre-Arc-2 two-island world — still valid as
-  launch targets since world nodes scale horizontally, per
-  the backend wave) — retune once real concurrency data exists, matching the precedent
-  `10_systems/SPAWN.md` §2/§4 sets for its own first-pass density defaults.
-- **Whether channel-hop kill/quest-target farming (§4) should ever be throttled beyond the 30 s
-  switch cooldown** is a balance call, not an engineering one — this doc's default is "accepted,
-  genre-standard," but the owner/economy pass may want a stricter stance once real farming behavior
-  is observed.
-- `10_systems/social/PARTY.md` §4 and `10_systems/social/CHAT.md`'s data sketch predate the channel
-  model; §5's channel-index refinements are additive and contradict neither, but those files are
-  owned elsewhere — flagged for their owners to cite this doc at the next revision, not authored
-  there by this doc.
-- Whether a manual channel switch should ever preserve an in-progress `collect`/`reach`-type quest
-  step interaction on the source channel (e.g., mid-interactable) versus simply severing it like any
-  other live engagement (§4) is unresolved; default severs it, consistent with a mob-engagement
-  severance.
-- Cross-region hosting, world-node count/region placement, and any autoscaling-vendor tooling to hit
-  §7's targets are owner-priced, per `70_integrations/BACKEND_ARCHITECTURE.md`'s own Open Questions
-  — not reopened here.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — §7's numeric targets stand as launch values.** Occupancy caps, max channels,
+  teardown grace and the §4 cooldown/combat-lock windows are this
+  doc's own, sized from best-practice reasoning; world nodes scale horizontally, so a target
+  that proves wrong costs a config change rather than a redesign. Retuning against real
+  concurrency is operations, matching `10_systems/SPAWN.md` §2/§4's precedent for its density
+  defaults.
+- **Resolved — channel-hop farming is accepted, unthrottled beyond the 30 s switch cooldown.**
+  Genre-standard, and every stricter rule punishes the ordinary case (a full channel) to
+  discipline the rare one. The economy pass may revisit against observed behavior; the default
+  is deliberate, not undecided.
+- **Resolved — the channel-index refinements are additive and stand.**
+  `10_systems/social/PARTY.md` §4 and `10_systems/social/CHAT.md`'s data sketches predate the
+  channel model and contradict nothing in §5. Their owners cite this doc when they next
+  revise; no edit is owed from here (Law 2).
+- **Resolved — a manual channel switch severs an in-progress `collect`/`reach` interaction.**
+  Consistent with mob-engagement severance: the switch is a hard boundary, and preserving one
+  interaction class across it would need cross-channel state for a convenience nobody asked
+  for. The 30 s cooldown and combat lock already make an accidental switch mid-interaction
+  rare.
+- **Resolved — per-client area-of-interest filtering is adopted** (jointly with
+  `70_integrations/GAMEPLAY_SIMULATION.md` §1.1 and `70_integrations/NETWORK_PROTOCOL.md`).
+  It is required for the anti-cheat reason before it is a capacity question: whole-map
+  broadcast feeds map-radar tooling. This doc owns its capacity sizing, which lands with the
+  §7 retune.
+- **Resolved — cross-region hosting and autoscaling vendor tooling are procurement**
+  (`70_integrations/BACKEND_ARCHITECTURE.md`). Single-region at launch; not reopened here.

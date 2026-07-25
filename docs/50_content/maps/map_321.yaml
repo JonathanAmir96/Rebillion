@@ -19,6 +19,7 @@ portals:
     at: { tile: [58, 12] }
     target_map: map_322
     target_spawn: main
+    open_condition: stage_objective_complete   # locked stage exit: opens when this stage's objective completes (RAID.md §4)
     dead_end: true
 spawn_zones:
   - id: voidtide_stage_2

@@ -38,7 +38,8 @@ readability:
 animation:
   principle: "snappy, readable, few frames done well"
   frame_budgets: { idle:[2,4], walk:[6,8], jump:[1,2], fall:[1,2], climb:[2,4],
-                   attack:[4,6], cast:[4,6], hit:[2,3], die:[4,6] }
+                   attack:[4,6], cast:[4,6], hit:[2,3], die:[4,6],
+                   telegraph:[2,3], phase_shift:[4,6], spawn:[3,5] }   # AB-003
   telegraphs: "boss/elite attacks need a distinct wind-up pose frame"
 environment:
   tile_grid_px: 16
@@ -127,4 +128,28 @@ amendments:
     followup: "CHARACTER_COMPOSITING.md §5/§8 swatch TBDs now bind to the ramp keys above;
          style_skin_NN / style_haircolor_NN catalog entries map 1:1 to skin_NN / hair_*;
          validator should eventually enforce layer-restricted use of these ramps."
+  - id: AB-003
+    date: 2026-07-25
+    authorized_by: "owner (chat directive: bless the three extension frame budgets)"
+    summary: "telegraph / phase_shift / spawn frame budgets landed as canon"
+    changes:
+      - "animation.frame_budgets gains the three states 40_assets/ANIMATION_STATES.md §2.2
+         proposed and this file predated: telegraph [2,3], phase_shift [4,6], spawn [3,5].
+         The proposed numbers are adopted unchanged — the rationale in §2.2 stands and no
+         authored content contradicts them."
+      - "animation.telegraphs ('boss/elite attacks need a distinct wind-up pose frame') is
+         unchanged and now has a frame budget backing it."
+    rationale: "The tree held a closed deadlock: docs/VALIDATION.md §6 (tools/validate.py)
+         HARD-REQUIRES elites and bosses to declare `telegraph`, while
+         70_integrations/ART_GENERATION_RUNBOOK.md §5 forbids batch-generating that state
+         until these budgets are blessed. 56 minted entities (45 elite + 11 boss) sat on both
+         sides of it, so the elite/boss art pass could not start. Separately
+         40_assets/ANIMATION_TIMING.md §1 had already published player-facing durations
+         derived from the unproposed range — including phase_shift's 0.667-1.0 s window,
+         which gates an invulnerable phase and is therefore a combat-fairness number that
+         was live but unratified."
+    followup: "40_assets/ANIMATION_STATES.md §2.2 restates these as blessed, not proposed;
+         40_assets/ANIMATION_TIMING.md §1/§4/§6/§7 and 40_assets/SPRITESHEET_SPEC.md §2.3's
+         worked examples need no recompute (the blessed numbers equal the proposed ones);
+         ART_GENERATION_RUNBOOK.md §5's hold on those three states is lifted."
 open_questions: ["confirm bitmap font choice+license","confirm boss size policy when >96px"]

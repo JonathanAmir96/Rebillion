@@ -208,10 +208,12 @@ contract).
 8. **Animation required-set (hard).** `animation_states` uses only `40_assets/ANIMATION_STATES.md`
    tokens and includes the set that doc requires for the entity class. Known-required today:
    `elite`/`boss` must include `telegraph` (`docs/VALIDATION.md` §6) and `spawn` (the entrance
-   flourish, `10_systems/SPAWN.md` §6); `boss_scripted` must additionally include `phase_shift`
-   (`10_systems/AI_BEHAVIOR.md` §14–§15) when any phase sets `enter_telegraph: true`; every animated
-   monster includes `idle` and `die`. `40_assets/ANIMATION_STATES.md` is the authority on the full
-   per-class set (§5 Required-set matrix).
+   flourish, `10_systems/SPAWN.md` §6); every `tier: boss` must additionally include
+   `phase_shift` (`10_systems/AI_BEHAVIOR.md` §14–§15) **unconditionally** — not gated on any
+   phase setting `enter_telegraph: true`, because the clip is an asset requirement and the flag is
+   a behavior choice, and the art pass cannot know what to generate from a behavior flag; every
+   animated monster includes `idle` and `die`. `40_assets/ANIMATION_STATES.md` is the authority on
+   the full per-class set (§5 Required-set matrix), which this rule now matches exactly.
 9. **Drop-table pairing (hard).** `drop_table` equals `drop_mob_<this mob's NNN>` and resolves to a
    file/entry under `50_content/drop_tables/` (`10_systems/DROPS.md` §1, `docs/VALIDATION.md` §2).
 10. **Size ↔ knockback (advisory).** `size_class: boss` implies knockback/CC immunity
@@ -283,29 +285,27 @@ flavor: "{<=2 sentences}"
 
 ## Open Questions
 
-- **Monster/boss-ability ID prefix.** `abilities[].id` and `summon_owner`/summon-template entity IDs
-  have no reserved block in `docs/ID_REGISTRY.md` today (only `skill_<line>_NNN` for player skills);
-  `10_systems/AI_BEHAVIOR.md` §15 flags the same gap and proposes `mob_ability_<mob_NNN>_NN`. This
-  schema uses a **file-local** `abilities[].id` key pending that ID_REGISTRY decision; confirm before
-  the content pass authors boss kits and whether summon templates consume `mob_NNN` slots or a new block.
-- **`references` list vs `exp`/animation deps.** The master-brief anchor's normal-mob `references`
-  omits `LEVELING` even though `stats.exp` is sourced from `10_systems/LEVELING.md` §3, and omits the
-  asset doc `ANIMATION_STATES`. This schema keeps the anchor's 5-doc baseline valid and only
-  *recommends* adding `LEVELING`/`SKILL_*`/`SPAWN` when directly referenced; confirm whether the
-  validator should require `LEVELING` whenever `exp` is present.
-- **Monster crit/haste/essence.** The §13 budget names no `crit_rate`/`crit_power`/`haste`/`essence`
-  for monsters, so this schema authors none (system defaults; monster abilities are cooldown-gated,
-  not `essence`-gated). Flag if a specific boss needs authored crit or haste.
-- **`animation_states` required-set — resolved by `40_assets/ANIMATION_STATES.md` §5.** The
-  Required-set matrix (§5) is now authored and owns the per-class required set: normal mob =
-  `idle`/`walk`/`attack`/`hit`/`die` (+`cast` per §5.1, +`telegraph` for `kamikaze_burster` per
-  §5.2); elite = normal mob's set + `telegraph` + `spawn`; boss = elite's set + `phase_shift`;
-  summon = normal mob's set + `spawn`. Validation rule 8 above now defers to that matrix as the
-  authority; note its prior abbreviated "known-required" list omitted `walk`/`attack`/`hit` for
-  normal mobs, which §5 requires. **Still open:** §5 requires `phase_shift` on every `boss`
-  unconditionally, while this schema's rule 8 only requires it when a phase sets
-  `enter_telegraph: true` — that gating conflict is not resolved here
-  (`40_assets/ANIMATION_STATES.md` §5.4 itself flags the same conflict as open).
-- **`size_class` default.** This schema requires `size_class` (it drives knockback §11 and art); it
-  is intentionally not defaulted so a physics-relevant value is never silently assumed. Confirm no
-  batch process wants a `medium` default.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — `abilities[].id` is `mob_ability_<mob_NNN>_NN`, and summon templates get their
+  own registry block.** The per-monster ability namespace was adopted at the C gate
+  (`10_systems/AI_BEHAVIOR.md` §15); summon templates take a dedicated `summon_tmpl_NNN` block
+  in `docs/ID_REGISTRY.md` rather than consuming `mob_NNN` slots, which belong to the regional
+  rosters and are immutable (Law 3).
+- **Resolved — `references` requires `LEVELING` whenever `stats.exp` is present.** The value is
+  sourced from `10_systems/LEVELING.md` §3, and a reference list that omits the doc a field
+  comes from is exactly the drift the front-matter exists to catch. `ANIMATION_STATES` is
+  likewise required whenever `animation_states` is authored.
+- **Resolved — monsters carry no `crit_rate`/`crit_power`/`haste`/`essence`.** The §13 budget
+  names none, monster abilities are cooldown-gated rather than resource-gated, and adding a
+  crit roll to monsters would put an invisible variance band on every incoming hit — against
+  P1's "a player who dies should know why". A boss that wants a burst authors it as an ability,
+  not as a stat.
+- **Resolved — `phase_shift` is required on every `boss`, unconditionally.**
+  `40_assets/ANIMATION_STATES.md` §5.4 is the authority on per-class required sets and rule 8
+  now defers to it without the `enter_telegraph` gating. A boss with phases that never
+  telegraphs one is still a boss whose art set must be complete; gating an *asset* requirement
+  on a *behavior* flag meant the art pass could not know what to generate.
+- **Resolved — `size_class` stays required with no default.** It drives knockback (§11) and the
+  art cell; a silent `medium` default would let a physics-relevant value be assumed rather than
+  authored, which is the class of bug that only shows up in playtest.

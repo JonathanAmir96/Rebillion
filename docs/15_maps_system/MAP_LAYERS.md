@@ -101,12 +101,19 @@ light source (stays inside the anti-goal).
 
 ## Open Questions
 
-- Whether one tileset per biome is visually sufficient for a region's more different sub-areas
-  (e.g., Sunken Depths' ruin-halls vs. open trenches) is `40_assets/ART_BIBLE.yaml`'s call, not
-  resolved here.
-- `ambient_tint` values themselves (which color/strength per map) are content, not
-  specified in this systems doc.
-- Parallax factor ranges (§1) are first-pass guidance; exact per-map values are an authoring
-  choice within the stated bands, not individually validated here.
-- Whether `docs/VALIDATION.md` should mechanically check that every map's `tileset_id` matches its
-  region's biome key (§4) is a proposal for that doc's owner, not decided here.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — one tileset per biome, with sub-area variation carried by `ambient_tint` and
+  props.** A second tileset per sub-area multiplies the art budget across 11 regions to
+  distinguish spaces the palette ramp and prop set already distinguish
+  (`40_assets/ART_BIBLE.yaml`'s one-ramp-one-motif rule per region). Sunken Depths' ruin-halls
+  and open trenches share a tileset and differ by tint and props.
+- **Resolved — `ambient_tint` values are content, authored per map** within the region's ramp.
+  Correctly not specified in this systems doc.
+- **Resolved — parallax factors are authored within §1's bands, not individually validated.**
+  The bands are the rule; a per-map number inside them is an authoring choice, and validating
+  each one would mean this doc owning a value it deliberately delegated.
+- **Resolved — `tools/validate.py` checks `tileset_id` against the map's region biome key.**
+  It is a cheap referential check of exactly the kind `docs/VALIDATION.md` §2 already runs, and
+  a mismatched tileset is a visible, whole-map art bug — the class most worth catching at build
+  time rather than in playtest.

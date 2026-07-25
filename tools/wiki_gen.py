@@ -355,7 +355,7 @@ def monster_page(w, ix, mob, out):
     s = m.get("stats") or {}
     rows = [("Level", m.get("level")), ("Tier", m.get("tier")),
             ("Element", m.get("element")), ("Size", m.get("size_class")),
-            ("HP (life)", s.get("life")), ("EXP", s.get("exp")),
+            ("Life", s.get("life")), ("Exp", s.get("exp")),
             ("Power", s.get("power")), ("Spellpower", s.get("spellpower")),
             ("Armor", s.get("armor")), ("Warding", s.get("warding")),
             ("Precision", s.get("precision")),
@@ -600,7 +600,7 @@ def monsters_index(w, ix, out):
     for region, ids in by_region(sorted(w["monsters"]),
                                  lambda m: ix["mob_region"].get(m)):
         body.append("<h2>%s</h2><div class='wrap'><table><tr><th>ID</th><th>Name</th>"
-                    "<th>Lv</th><th>Tier</th><th>Element</th><th>HP</th>"
+                    "<th>Lv</th><th>Tier</th><th>Element</th><th>Life</th>"
                     "<th>EXP</th><th>Dodge %%</th></tr>" % esc(region))
         for mob in sorted(ids, key=lambda x: w["monsters"][x].get("level", 0)):
             m = w["monsters"][mob]

@@ -104,5 +104,5 @@ triggers, `docs/60_agents/AUTONOMOUS_MAINTENANCE.md`).
 
 ## Open Questions
 
-- None owned here — open technical decisions are consolidated in `activeContext.md`;
-  each resolves in its owning `70_integrations/` doc.
+- **None owned here.** Every technical decision this file tracked is ruled in its owning
+  `70_integrations/` doc; `tools/oq_check.py` keeps the tree at zero open questions.

@@ -66,6 +66,7 @@ both sides to their normal inventory state untouched.
 | A one-off `item_etc` minted solely for a quest's `collect` step (`10_systems/QUESTS.md` §3.1, first bullet) | **No** — hardcoded, never offerable, regardless of any other flag. |
 | An ordinary shared regional material a quest also targets (`10_systems/QUESTS.md` §3.1, first bullet) | Tradeable — it is an ordinary `etc` item with independent vendor/trade value; a quest wanting some of it does not revoke that (`10_systems/QUESTS.md` §3.1 already confirms non-questers loot/use the same material normally). |
 | Any item dispensed by the Cogwork Capsule, and capsule tickets (`10_systems/GACHAPON.md` §3/§7) | **No** — bound on dispense by owner amendment PA-001 (`10_systems/MONETIZATION.md`). The same SKU obtained from an ordinary drop stays tradeable, so this is a per-instance mark, not an item-definition rule (Open Questions). |
+| Any item a capsule-dispensed **consumable was applied to** — an equip enhanced with a capsule emberstone, or carrying an affix line written by a capsule scroll (`10_systems/GACHAPON.md` §7) | **No** — the bind **propagates to the target**. Without this, binding the prize is defeated by spending it: the consumable is destroyed by the very operation that moves its value into a tradable item, and the row above makes enhancement level and affixes travel with that item. Per-instance, irreversible, and warned before the apply. |
 | Other ordinary `equip`/`use`/`etc` items | Tradeable by default. |
 | `shards` | Always tradeable, subject to the receiving wallet cap (§3). |
 
@@ -99,23 +100,34 @@ there is no second character ever present to trade with, so no session ever open
 
 ## Open Questions
 
-- Level floor (Lv 8), proximity (4 tiles), offer slot count (8), and every timeout/rate-limit
-  number in §3/§5 are first-pass; retune once live-server telemetry exists. Owner: this doc with
-  `10_systems/ECONOMY.md`.
-- The `tradeable`/`untradeable` field's exact name/type has no schema home yet (§4); proposed for
-  `20_schemas/item.schema.md` at the schema pass.
-- Capsule prizes (`10_systems/GACHAPON.md` §7) are a named consumer of this field: PA-001
-  requires them untradeable/unlistable at dispense, so the field must support a per-instance
-  (not per-item-definition) value.
-- the content pass needs a concrete way to mark a one-off quest-minted `etc` item as untradeable (§4) — no
-  ID sub-range distinguishes it from an ordinary regional material (`docs/ID_REGISTRY.md`,
-  `10_systems/QUESTS.md` §3.1); it must be a per-item authoring flag, not an ID-range rule.
-- Whether enhancement level and soft-pity counters (`10_systems/ENHANCEMENT.md`) travel with a
-  traded item is assumed **yes** (persisted item state) but not explicitly confirmed by that doc.
-- Whether a per-trade `shards` ceiling beyond the receiving wallet cap is needed as an extra
-  anti-laundering guard is open; default relies on the wallet cap alone.
-- Trade log retention length and any further player-facing exposure beyond a short recent-history
-  list is a live-ops / `10_systems/PERSISTENCE.md` policy call, not fixed here.
-- Neither `10_systems/HUD.md`'s frame-variant table nor `10_systems/CONTROLS.md`'s input map yet
-  assigns a frame type or an open-trade trigger/keybind — flagged for those docs, not designed
-  here.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the Lv 8 floor, 4-tile proximity, 8 offer slots and every §3/§5 timeout stand as
+  authored.** This doc owns them with `10_systems/ECONOMY.md`; they retune against live
+  telemetry, which is operations rather than an open design question.
+- **Resolved — `tradeable` is an optional boolean on `20_schemas/item.schema.md`, evaluated
+  **per item instance**.** Absent = tradable. Per-instance is required, not preferred: PA-001
+  binds a capsule-dispensed prize while the same SKU from ordinary play stays tradable, and a
+  per-definition flag cannot express that.
+- **Resolved — capsule prizes set `tradeable: false` at dispense**
+  (`10_systems/GACHAPON.md` §7), and PA-003 propagates the bind to the target of a
+  capsule-dispensed consumable — applying a bound emberstone or scroll binds the item it is
+  applied to, closing the route where the bind was spent into a tradable equip and the
+  `enhance_level` sold on.
+- **Resolved — a quest-minted `etc` item is marked untradeable by the same per-item
+  `tradeable: false` flag**, authored on the row. Not an ID-range rule: `docs/ID_REGISTRY.md`'s
+  `item_etc` blocks are regional, and carving a "quest-minted" sub-range would make the ID
+  encode a property that can change.
+- **Resolved — `enhance_level` and soft-pity counters travel with a traded item.** They are
+  persisted per-instance state (`70_integrations/DATABASE_PERSISTENCE.md`'s `item_instance`),
+  and resetting them on trade would destroy value the market prices —
+  `10_systems/ENHANCEMENT.md` confirms the counters are item state, not character state.
+- **Resolved — no per-trade `shards` ceiling beyond the receiving wallet cap.** One guard, in
+  one place. A second ceiling would need its own tuning against the first and would block
+  legitimate high-value trades that the wallet cap already bounds.
+- **Resolved — trade logs retain 1 year** (`70_integrations/SERVER_LOGGING_SPEC.md`'s economy
+  channel), with a short recent-history list exposed to the player. Economy disputes surface
+  late, which is why that channel is the longest-retained.
+- **Resolved — the trade window uses `frame_window` and opens from the target's context
+  menu**, with no reserved keybind (`10_systems/HUD.md` §8, `10_systems/CONTROLS.md` §1). A
+  trade always starts by picking a person, so a keybind has nothing to act on.

@@ -40,12 +40,14 @@ target (`10_systems/HUD.md` chrome included), so nothing ever draws at a mixed p
 
 ## Open Questions
 
-- **Sub-1080p / odd monitors:** below 720p the largest integer factor is 1x (640x360 in a
-  large letterbox). Accepted for this run; a fractional-scale escape hatch is deliberately
-  not designed (it would break integer-only law) — revisit only if hardware telemetry ever
-  demands it.
-- **Windowed default size** (largest-fit-with-margin, §1) is a coding-pass heuristic, not a
-  design number — flag for the coding pass rather than inventing a constant here.
-- **Ultrawide:** pillarboxed at integer scale by §2; whether a wider render base ever becomes
-  an option is an `ART_BIBLE.yaml` amendment-channel question (resolution policy is locked),
-  not this doc's.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — below 720p the game runs at 1× in a large letterbox.** Accepted permanently. A
+  fractional-scale escape hatch would break the integer-only law that every pixel-art guarantee
+  in `40_assets/ART_BIBLE.yaml` rests on, to serve a monitor class that is effectively extinct.
+- **Resolved — the windowed default is the largest integer factor that fits with margin.**
+  §1's heuristic is the rule; the margin constant is a coding-pass value, not a design number,
+  and inventing one here would fix it in the wrong doc.
+- **Resolved — ultrawide is pillarboxed at integer scale (§2).** A wider render base would be an
+  `40_assets/ART_BIBLE.yaml` amendment against a locked resolution policy, and it would change
+  how much of the world a player sees — a combat-legibility change (P1), not a display option.

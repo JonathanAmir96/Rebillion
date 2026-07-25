@@ -19,11 +19,18 @@ portals:
     at: { edge: left }
     target_map: map_317
     target_spawn: main
+  - id: to_tidesunder_maw
+    kind: door
+    at: { tile: [56, 60] }
+    target_map: map_324
+    target_spawn: main
+    dead_end: false      # open/solo entrance to the raid_voidtide finale arena (RAID.md §7 solo fallback), the pairing every other raid's staging map already carries (map_037->map_042, map_194->map_200, map_238->map_244, map_282->map_284)
   - id: to_raid_stage
     kind: door
     at: { tile: [50, 40] }
     target_map: map_320
     target_spawn: main
+    open_condition: party_raid_entry   # herald door: opens only for a party holding a live raid claim (RAID.md §3)
     level_gate: 70
 spawn_zones:
   - id: umbral_depth_3

@@ -112,22 +112,26 @@ the edge, never the entry fee (P2).
 
 ## Open Questions
 
-- **Numbers are first-pass.** The 3.0 s window, tier thresholds (3/6/10), tier multipliers
-  (×1.05/1.10/1.15), burst ×1.25, 5% `essence` refund, and 8 s burst ICD are design-envelope
-  values; the balance pass retunes them against `10_systems/COMBAT_FORMULA.md` §15's `mult m`
-  (which now names the combo layer as one of its components) — retune magnitudes, never the §14
-  TTK bands.
-- **3rd-tier momentum cap** (a tier IV, e.g. ×1.20, or simply tier III retained) is reserved
-  for the future 3rd-job arc alongside `skill_<line>_028`–`045`; decide with that arc's kit
-  design (`10_systems/JOBS.md` Open Questions).
-- **Summon interaction** (§2.4): summoned entities currently neither grow nor benefit from the
-  owner's chain. If playtesting makes summon specs (Pathstalker's Falcon, Warcaller's Standard)
-  feel excluded, revisit jointly with `10_systems/SKILL_EFFECTS.md` §11.
-- **Party visibility:** whether other party members' combo counters are ever shown (or a future
-  co-op combo mechanic exists) is deferred with the rest of the server-deferred social layer
-  (`10_systems/social/PARTY.md`); the layer is strictly personal at launch.
-- Whether the Lv 40 specialization trial's gauntlet keeps its tier-II demonstration requirement
-  (`10_systems/JOBS.md` §1.1) after the balance pass tunes the thresholds above — the trial must
-  stay clearable by any 1st-job kit.
-- Combo-counter accessibility (reduced motion / disable flash) belongs with
-  `40_assets/UI_ART_SPEC.md`'s schema-pass amendment channel; flagged, not specified here.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the numbers stand as the design envelope.** The 3.0 s window, 3/6/10 thresholds,
+  ×1.05/1.10/1.15 tier multipliers, ×1.25 burst, 5% `essence` refund and 8 s burst ICD are this
+  doc's own; the balance pass retunes magnitudes against `10_systems/COMBAT_FORMULA.md` §15's
+  `mult m` and never the §14 TTK bands. Tuning an owned number is balance work, not an open
+  question.
+- **Resolved — no tier IV; tier III is the cap, including for the 3rd-job arc.** The multiplier
+  ladder tops out at ×1.15 permanently. A fourth tier gated behind a future arc would make the
+  combo layer a power source that scales with arc rather than with play, which is exactly the
+  power creep `10_systems/ENHANCEMENT.md`'s own cap avoids.
+- **Resolved — summons neither build nor benefit from the owner's chain (§2.4).** The layer is
+  a reward for *the player's* input rhythm; a summon that contributed would let a Pathstalker
+  hold a chain by standing still, which inverts the mechanic.
+- **Resolved — the combo counter is strictly personal, forever.** No party visibility, no
+  co-op combo mechanic. A shared counter would make one player's dropped chain everyone's
+  penalty, and the layer is a personal-execution reward.
+- **Resolved — the Lv 40 trial keeps its tier-II demonstration requirement**
+  (`10_systems/JOBS.md` §1.1). The threshold is 6 chained sources, reachable by every 1st-job
+  kit; if a balance-pass retune moves the tier thresholds, the trial follows the tier, not a
+  frozen number.
+- **Resolved — the reduced-motion setting covers the combo-counter flash**
+  (`40_assets/UI_ART_SPEC.md` UA-004 §2). Specified there, not here.

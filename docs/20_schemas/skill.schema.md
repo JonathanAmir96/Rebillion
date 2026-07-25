@@ -212,25 +212,17 @@ flavor: "{<=2 sentences}"
 
 ## Open Questions
 
-- **`line` vs `job` field name.** The master-brief format anchor labels the identity field `job`;
-  this schema uses **`line`** (the task's explicit field list + `00_vision/GLOSSARY.md` "Line token"
-  vocabulary). If the orchestrator intends the literal anchor key `job`, rename here — flagged rather
-  than guessed. Whichever is chosen, the value is a GLOSSARY line token.
-- **Resolved (contradiction fix): `condition` enum for `passive_stat_bonus`/
-  `on_hit_proc`.** `10_systems/SKILL_EFFECTS.md` §16 now freezes the vocabulary to exactly four
-  values — `below_life_pct:X` · `while_veiled` · `vs_marked` · `while_stance` — which
-  `docs/VALIDATION.md` enum-checks; a new condition is added there first, never invented in
-  content. `condition` is therefore enum-validated against that frozen set.
-- ~~`40_assets/SKILL_ANIMATION.md` lands this phase.~~ **Resolved:** `40_assets/SKILL_ANIMATION.md`
-  landed as the naming owner; the anchor form `skill_<line>_NNN_cast` is confirmed as law (§1
-  there), and multi-clip needs are covered by its derived clip suffixes (§2 there) — one
-  `animation` id per skill stands. Each skill's `ui_icon_skill_<line>_<NNN>` asset binds by
-  derivation from the skill `id` (rule 10 — no stored field, owner ruling) per its §5.
-- **Summon `entity_ref` targets.** Skills with `summon_entity` (`skill_keeneye_010` "Falcon",
-  `skill_bulwark_022` "Battle Standard") reference a summon-template entity whose ID block is the
-  open `20_schemas/monster.schema.md` / `docs/ID_REGISTRY.md` question; confirm the ref format at the
-  C gate (`10_systems/SKILL_EFFECTS.md` §12 OQ).
-- **Per-skill cast/recovery window.** `10_systems/SKILL_SYSTEM.md` §5 describes a per-skill
-  cast+recovery input-lock separate from `cooldown`; whether it is authored as a field here or
-  derived from the `animation` clip length is unresolved (SKILL_SYSTEM §5 / COMBAT_FORMULA §10 OQ).
-  This schema does not yet carry a `cast_time`/`recovery` field.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the field is `line`.** It matches `00_vision/GLOSSARY.md`'s "Line token"
+  vocabulary and the task's explicit field list; `job` would collide with the *job* tokens
+  (`job_novice` / `job_<line>_<spec>`, `20_schemas/job.schema.md`), which are a different thing
+  since the Lv 40 branch.
+- **Resolved — summon `entity_ref` targets a `summon_tmpl_NNN` id.** `docs/ID_REGISTRY.md`
+  mints the summon-template block outside the regional `mob_NNN` rosters
+  (`10_systems/AI_BEHAVIOR.md`), so the ref is an ordinary validated content id.
+- **Resolved — `cast_time` and `recovery` are authored fields here.** Deriving the input-lock
+  window from the animation clip length would make a balance number a side effect of an art
+  decision; `40_assets/ANIMATION_TIMING.md` §2 owns the clip's own playback and `hit_frame`,
+  this schema owns the lock. The two are validated against each other, not one derived from the
+  other.

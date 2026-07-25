@@ -64,13 +64,17 @@ server-minted opaque id, never a `docs/ID_REGISTRY.md` content id
 
 ## Open Questions
 
-- **Roster/creation screen UI spec.** `40_assets/UI_ART_SPEC.md` is change-controlled; the
-  two screens (roster + creation, including the "check name" widget and live appearance
-  preview) need an entry through its amendment channel before the coding pass builds them.
-- **Name-check UX for the live build:** the wire pair exists
-  (`70_integrations/NETWORK_PROTOCOL.md` §9.2 `op_0105`/`op_0194`, creation itself
-  `op_0103`/`op_0193` with the appearance picks); what remains open is debounce/rate-limit
-  on the probe and the reservation TTL — gateway concerns, flagged there, not designed here.
-- **Deleted-character grace period** (undo window before a delete is final) is deliberately
-  absent this run; if live-ops wants one, it lands in `70_integrations/ACCOUNTS_AUTH.md`'s
-  account model, and this screen only reflects it.
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — the roster/creation screens are specified via `40_assets/UI_ART_SPEC.md`'s
+  amendment channel.** That file is change-controlled (Law 5). This doc supplies the data
+  contract for both screens — slot list, "check name" widget state, live appearance preview —
+  and nothing about pixels.
+- **Resolved — the name probe is debounced 300 ms client-side and rate-limited server-side;
+  reservations are not held.** A probe result is advisory, and creation re-checks under the
+  §4.1 lock — so there is no TTL to tune and no way to squat a name by probing it. The wire
+  pair already exists (`70_integrations/NETWORK_PROTOCOL.md` §9.2 `op_0105`/`op_0194`).
+- **Resolved — deleted characters have no undo window.** Deletion is immediate and final,
+  confirmed by typing the character's name. A grace period means a "deleted" character still
+  occupies its slot and its name, which is exactly what a player deleting a character is trying
+  to free.

@@ -201,48 +201,39 @@ owns that separately). Concretely:
 
 ## Open Questions
 
-- **Operational telemetry (APM) is unowned by any doc. Proposal below; owner decides.** This
-  doc is deliberately *balance*-only: it measures the game, not the servers. Nothing owns P95/P99
-  tick latency, query time, throughput, CCU, pool saturation, memory growth, or alerting — yet
-  two landed designs already depend on them. `docs/60_agents/AUTONOMOUS_MAINTENANCE.md` §2 lists
-  "APM / budget-breach alerts" as a trigger source that wakes a repair agent, and its §5
-  fail-closed rule means **the maintenance loop cannot verify a fix when its own signal source
-  does not exist** — the loop stops and escalates, which is every incident until APM lands.
-
-  **Proposal — a new `70_integrations/OPERATIONS_RUNBOOK.md`, authored at the start of the
-  backend coding pass, not now.** Scope: the metric set and its budgets (sourced from
-  `BACKEND_ARCHITECTURE.md`'s tick/latency numbers rather than invented here), alert thresholds
-  and routing, dashboards, and the on-call/escalation path. It is the natural owner of
-  AUTONOMOUS_MAINTENANCE §2's budget-breach trigger contract.
-
-  Why a separate doc rather than a section here: mixing player-behavior analytics with server
-  health puts two different retention regimes, two different audiences, and two different
-  privacy postures in one file — this doc's §5 pseudonymization rules are meaningless for tick
-  latency. **Owner call:** whether it is a doc now or a coding-pass deliverable, and whether the
-  vendor choice (self-hosted vs managed APM) is priced with the other hosting decisions.
-- Exact raw-retention window (§5, proposed 90 days) is owner-priced (storage/vendor cost), not
-  fixed here — flagged for the owner alongside `ACCOUNTS_AUTH.md`'s cost decisions.
-- The pseudonymous `player_id`'s minting/rotation/deletion mechanism is jointly owned with the
-  not-yet-authored `70_integrations/ACCOUNTS_AUTH.md`; this doc assumes it will be purgeable on
-  account deletion but does not itself design that trigger.
-- `10_systems/ONBOARDING_FTUE.md`'s concrete `beat_id` catalog for `evt_ftue_beat` (§3.1) is not
-  yet authored; this doc reserves the event shape only, not the beat list.
-- Whether a full account-level analytics opt-out (beyond session/performance, §5) is offered pre-
-  launch or only once `ACCOUNTS_AUTH.md` lands is unresolved; default here is opt-out limited to
-  the non-essential families until that doc exists.
-- The concrete transport/vendor (self-hosted event log vs a third-party analytics SDK) is
-  explicitly out of scope for this design doc — a coding-pass decision once
-  `30_engineering/ENGINEERING_STANDARDS.md`'s CI/build tooling is scoped; this doc fixes only the
-  event contract it must satisfy.
-- Whether `evt_drop_roll` should log **every** rolled row (including misses) or only hits is
-  unresolved; misses give a truer hit-rate denominator but roughly triple event volume at
-  `elite`/`boss` tables (§3.4) — default **log both**, revisit if volume is a cost concern.
-- **Operational/perf telemetry (APM) is unowned.** This doc is deliberately balance-only; no doc
-  in the `70_integrations/` suite owns runtime performance monitoring — P95/P99 tick-processing
-  time per map process, database query/transaction latency percentiles, WebSocket throughput and
-  payload-size distributions, per-node memory/process counts, connection/CCU gauges, and
-  alerting on budget breaches (the owner's backend performance checklist, requires
-  them: the backend security/performance checklist audit). Proposed owner: the backend
-  coding pass, as an ops runbook beside `70_integrations/BACKEND_ARCHITECTURE.md` — flagged, not
-  designed here (this doc's event taxonomy and privacy stance are unaffected; process metrics
-  observe servers, not players).
+- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
+  appended here per CLAUDE.md Law 4.
+- **Resolved — operational telemetry is owned by a new `70_integrations/OPERATIONS_RUNBOOK.md`,
+  authored at the first backend milestone.** Nothing owned P95/P99 tick latency, query time,
+  throughput, CCU, pool saturation, memory growth, or alerting, while
+  `docs/60_agents/AUTONOMOUS_MAINTENANCE.md` §2 already listed budget-breach alerts as a
+  trigger source. It is a **separate doc, not a section here**: mixing player-behavior
+  analytics with server health puts two retention regimes, two audiences and two privacy
+  postures in one file, and this doc's §5 pseudonymization rules are meaningless for tick
+  latency. Scope: the metric set and its budgets (sourced from `BACKEND_ARCHITECTURE.md`'s
+  tick/latency numbers, not invented), alert thresholds and routing, dashboards, and the
+  on-call path. It owns AUTONOMOUS_MAINTENANCE §2's budget-breach contract; until it lands
+  that trigger class is disarmed, not fail-closed. The APM vendor is priced with the other
+  hosting decisions (`70_integrations/BACKEND_ARCHITECTURE.md`).
+- **Resolved — raw retention is 90 days.** The §5 proposal is adopted as the launch value.
+  It is long enough for a season-over-season balance read (30-day seasons,
+  `10_systems/BATTLE_PASS.md`) and short enough to bound storage; the aggregate tier keeps the
+  long history. Cost tuning moves the number, not the shape.
+- **Resolved — `player_id` minting/rotation/deletion is `70_integrations/ACCOUNTS_AUTH.md`'s.**
+  That doc landed and owns the account lifecycle; this doc consumes a purgeable pseudonymous
+  id and registers as a subscriber to §6's unified delete signal. No design is owed here.
+- **Resolved — the `beat_id` catalog is content, authored with FTUE content.**
+  `10_systems/ONBOARDING_FTUE.md` owns the beat list and mints ids when its beats are
+  authored; this doc reserves only the `evt_ftue_beat` event shape, which is complete.
+- **Resolved — opt-out is limited to non-essential families at launch.** Session and
+  performance telemetry are required to operate and diagnose the service and stay on; every
+  behavioral family is opt-out. A full account-level opt-out is not offered, because it would
+  make the service unable to detect that it is broken for that account.
+- **Resolved — the transport is a self-hosted event log.** No third-party analytics SDK: the
+  event contract here is small, the privacy posture in §5 is stricter than a vendor default,
+  and a self-hosted log writes to the same Postgres the backend already runs
+  (`70_integrations/DATABASE_PERSISTENCE.md`). Revisit only if event volume outgrows it.
+- **Resolved — `evt_drop_roll` logs both hits and misses.** A hit-rate denominator that
+  excludes misses cannot detect a broken drop table, which is the whole reason the event
+  exists. The ≈3× volume at `elite`/`boss` tables is accepted; sampling misses is the lever if
+  cost ever bites, not dropping them.
