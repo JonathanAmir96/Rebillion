@@ -1288,6 +1288,52 @@ def check_region_island_table(rep):
                  "§3 region->island table names unknown region slug(s): %s" % ", ".join(extra))
 
 
+# A registry table row that declares a numeric ID range and an authored count, e.g.
+#   | Accessories, arc 1 (cape/ring/amulet) | `0141`–`0176` | 16 |
+# The two trailing cells are the machine-readable part; the leading prose is not.
+_REG_ROW = re.compile(r"^\|.*\|\s*`0*(\d+)`\s*[–-]\s*`0*(\d+)`\s*\|\s*(\d+)\s*\|\s*$")
+# The section heading that names the ID family those rows belong to, e.g.
+#   ## Items — `item_equip_0001`–`0500`
+_REG_HEAD = re.compile(r"^#+\s.*?`([a-z_]+)_\d+`")
+
+
+def check_registry_counts(rep, defined):
+    """docs/ID_REGISTRY.md's `Authored` column vs. the IDs actually on disk.
+
+    §4 checked that an authored ID falls INSIDE its declared range. Nothing checked the
+    other direction — that a range marked `Authored: 72` contains 72 files. So the registry
+    could claim 84 equip IDs (`0401`-`0484`) that do not exist, under a column headed
+    Authored, and every gate in the repo stayed green. This is the one machine-readable
+    count in the tree and the one that decides whether content exists; prose counts
+    elsewhere are a doc fix, not a check.
+    """
+    path = os.path.join(REPO, "docs", "ID_REGISTRY.md")
+    if not os.path.exists(path):
+        return
+    with open(path, "r", encoding="utf-8") as fh:
+        lines = fh.read().split("\n")
+    prefix = None
+    for n, line in enumerate(lines, 1):
+        head = _REG_HEAD.match(line)
+        if head:
+            prefix = head.group(1)
+        row = _REG_ROW.match(line)
+        if not (row and prefix):
+            continue
+        lo, hi, claimed = int(row.group(1)), int(row.group(2)), int(row.group(3))
+        found = 0
+        for idv in defined:
+            if not idv.startswith(prefix + "_"):
+                continue
+            num = parse_id_num(idv)
+            if num is not None and lo <= num <= hi:
+                found += 1
+        if found != claimed:
+            rep.fail(4, "docs/ID_REGISTRY.md", n,
+                     "%s %d-%d: registry claims %d authored, found %d on disk"
+                     % (prefix, lo, hi, claimed, found))
+
+
 def _near_synonym(a, b):
     """True for tag pairs that differ only cosmetically (amb_wind vs amb_windy).
 
@@ -1486,6 +1532,10 @@ def main(argv):
     if not paths:
         # whole-tree only: a scoped batch run must not fail on a doc it did not touch
         check_region_island_table(rep)
+        if scope is None:
+            # ...and a --scope run's `defined` is a partial universe, so every range
+            # outside the batch would read as 0 authored.
+            check_registry_counts(rep, defined)
 
     rep.render()
     return 1 if rep.has_fail() else 0

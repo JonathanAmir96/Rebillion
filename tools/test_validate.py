@@ -288,6 +288,29 @@ def test_nested_row_unknown_field():
                  "abilities: unknown field 'telegraph'")
 
 
+# --- §4 ID_REGISTRY.md's Authored column vs. what is on disk ----------------------
+def test_registry_count_pass():
+    """§4 checked that an authored ID falls inside its range, never that a range marked
+    `Authored: 72` contains 72 files. The tree ships 84 equip IDs that do not exist."""
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, "docs"))
+        with open(os.path.join(tmp, "docs", "ID_REGISTRY.md"), "w") as fh:
+            fh.write("## Items - `item_equip_0001`-`0500`\n\n"
+                     "| Sub-block | Range | Authored |\n|---|---|---|\n"
+                     "| Real | `0001`-`0002` | 2 |\n"
+                     "| Phantom | `0401`-`0484` | 84 |\n")
+        old, V.REPO = V.REPO, tmp
+        try:
+            rep = V.Report()
+            V.check_registry_counts(rep, {"item_equip_0001": "a", "item_equip_0002": "b"})
+            msgs = [i[4] for i in rep.items if i[1] == "FAIL"]
+        finally:
+            V.REPO = old
+    assert len(msgs) == 1, ("a matching range must stay silent", msgs)
+    # the direction has to be in the message: "claims N, found M", not just "mismatch"
+    assert fires(msgs, "registry claims 84 authored, found 0 on disk"), msgs
+
+
 def test_map_art_tags():
     """One tileset per biome, and no near-synonym bgm/ambience tags.
 
