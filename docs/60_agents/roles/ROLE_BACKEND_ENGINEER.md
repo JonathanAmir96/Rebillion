@@ -17,10 +17,11 @@ Also the primary fix-executor for backend incidents in the AUTONOMOUS_MAINTENANC
 concurrency/transaction code, and any incident fix touching the `shards` wallet/ledger path →
 **Opus**; routine feature implementation inside an already-fixed design → **Sonnet**.
 
-**Owns:** the future server codebase (outside this docs tree), its CI configuration, and the
-operational runbooks authored during the coding pass. Within this docs tree it owns **nothing
-yet** — future ops docs land wherever ROLE_PRODUCER assigns them. It owns **no**
-70_integrations design doc.
+**Owns:** the Elixir/OTP server codebase, which lives in **this repo** alongside the Godot client
+(`CLAUDE.md`, owner directive), its CI configuration, and the operational runbooks authored during
+the coding pass (`70_integrations/OPERATIONS_RUNBOOK.md`, unwritten). It owns **no** existing
+`70_integrations` design doc — those are ROLE_INTEGRATION_ENGINEER's, cited from the code side and
+never rewritten there.
 
 **Reads first:** BACKEND_ARCHITECTURE.md (§2 stack, §3 DB technology, §5 authority mapping,
 §8 failure modes — the build target); GAMEPLAY_SIMULATION.md (§1 tick model, §3 the shared

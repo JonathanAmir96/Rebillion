@@ -1,8 +1,13 @@
 # SCOPE.md — What This Design Tree Delivers
 
-This run produces the **design-documentation tree only**: prose system docs, schema docs, and
-machine-loadable YAML content. No game code, no generated art, no backend. A later coding pass
-(briefed in `60_agents/`) implements against these docs in Godot 4.3+.
+What this doc scopes is the **design-documentation tree**: prose system docs, schema docs, and
+machine-loadable YAML content. That tree is complete. Code, art, and backend were out of scope
+while it was generated, and are **in scope for this repo now** — per owner directive the Godot
+project, the server, and the generated assets land here rather than in a separate game repo
+(`CLAUDE.md`), and the coding pass implements against these docs in Godot 4.3+
+(`docs/30_engineering/CODING_PASS_BRIEF.md`). The in/out lists below describe the generation run
+that produced the tree, and are kept because they record what the design deliberately does and
+does not cover.
 
 ## Content totals (summary — owner: `docs/WORLD_PLAN.md`)
 

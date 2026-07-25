@@ -19,16 +19,18 @@ sequences the work and gates it, per this role's runbook remit
 
 ## 1. Scope and trigger
 
-This pass **does not run during this design-doc generation run**. It is a future operational
-stage, triggered only once the content pass (`50_content/*` YAML — maps, monsters, NPCs, items, skills)
-has landed and passed `docs/VALIDATION.md` checks 1–6 for the region(s) in scope. Inputs are
-strictly: the validated `50_content/*` YAML for those regions (source of entity IDs, `tier`,
-`element`, `size_class`-implying stats, `animation_states`) and the locked `40_assets/*` specs
-(the generation brief, §4). Outputs are generated sprite, tile, and UI assets that land in the
-**future game project repo** (`docs/70_integrations/BUILD_DISTRIBUTION.md` §1, which fixes the
-exact `assets/` mount point once that repo exists) — they are never committed to this design tree.
-This pass exports to a staging directory and never writes into a repo it does not own; this design
-repo's role ends at the brief, and asset binaries have no home here.
+This pass is triggered once the content pass (`50_content/*` YAML — maps, monsters, NPCs, items,
+skills) has landed and passed `docs/VALIDATION.md` checks 1–6 for the region(s) in scope; it did
+not run during the design-doc generation that produced that content. Inputs are strictly: the
+validated `50_content/*` YAML for those regions (source of entity IDs, `tier`, `element`,
+`size_class`-implying stats, `animation_states`) and the locked `40_assets/*` specs (the generation
+brief, §4). Outputs are generated sprite, tile, and UI assets **committed to this repo** under the
+Godot project's `assets/` tree (`30_engineering/ENGINEERING_STANDARDS.md` project structure,
+`docs/70_integrations/BUILD_DISTRIBUTION.md` §1) — per owner directive there is no separate game
+repo (`CLAUDE.md`), so this pass writes into the tree it lives in and asset binaries have a home
+here. The staging discipline survives that change and is the reason it does: generate to a staging
+directory, run §5's QA gate, and commit only what passes. A rejected asset never reaches the
+`assets/` tree.
 
 **The pass is attended-only.** §2's connector authorizes interactively against the owner's login
 and there is no token fallback, so an unattended run (cron, CI, a background agent) has no
