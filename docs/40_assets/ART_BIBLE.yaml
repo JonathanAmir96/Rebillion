@@ -10,16 +10,16 @@ pixel:
   art_style: "clean pixel art with selective outlines"
   pixel_density: "1 art pixel = 1 game pixel (no mixed resolutions)"
   base_unit_px: 16
-  resolution_policy: { render_base: [640,360], scaling: "integer only (any factor >= 1x); nearest filter" }   # AB-004
+  resolution_policy: { render_base: [1920,1080], scaling: "integer only (any factor >= 1x); nearest filter" }   # AB-004, AB-006
   no_sub_pixel: true
 sizing:
   pivot: "feet-center"   # HARD RULE — prevents float/sink between maps
-  # AB-005 — sized to the classic side-scrolling MMO reference the owner set (~40-90 px wide,
-  # ~60-100 px tall per action frame). `small` is the only non-square class: it is the player's,
-  # and one cell must hold the widest action frame, not just the standing pose. Every value is a
-  # multiple of environment.tile_grid_px so map/jump metrics stay authored in whole tiles.
-  size_classes: { tiny:[64,64], small:[96,112], medium:[144,144], large:[192,192], boss:[256,256] }
-  player_frame: small
+  # AB-005 sized these to the classic side-scrolling MMO reference the owner set; AB-006 gives the
+  # PLAYER its own class and returns `small` to the 43 monsters that share it. A cell must hold the
+  # widest ACTION frame, not the standing pose, which is why `player` is the one non-square entry.
+  size_classes: { tiny:[64,64], small:[128,128], medium:[144,144], large:[192,192], boss:[256,256],
+                  player:[128,160] }
+  player_frame: player
 palette:
   outline: { mode: selective, color: "#241726", internal_lines: "darker shade of local color" }
   neutrals: { ink: "#241726", shadow: "#3a2b40", stone: "#6b6270", ash: "#9a92a0", bone: "#e8e2d8", white: "#fbf7ef" }
@@ -51,8 +51,8 @@ animation:
                    telegraph:[2,3], phase_shift:[4,6], spawn:[3,5] }   # AB-003
   telegraphs: "boss/elite attacks need a distinct wind-up pose frame"
 environment:
-  tile_grid_px: 16
-  seamless: "terrain tiles tile seamlessly on 16px grid"
+  tile_grid_px: 64   # AB-006 (was 16)
+  seamless: "terrain tiles tile seamlessly on the tile_grid_px grid"
   biome_identity:
     emberfoot:      { ramp: ember,   motif: "cinders, cracked basalt, warm haze" }
     verdant_hollow: { ramp: verdant, motif: "mossy stone, roots, dappled light" }
@@ -268,3 +268,49 @@ amendments:
          space (content-local cw = 32), and its §2 ruling on the three no-layer accessory slots,
          which is now reversible. Generation cost also rises: animate_character v3 bills by
          canvas, so a boss moves from ~1 to ~8 generations per direction per state."
+  - id: AB-006
+    authorized_by: "owner (chat directives: the 128 px slimmer base body approved by sight; 'yes
+         need 1920x1080'; 'theres also tileset of 64x64 it is should be enough no ?')"
+    summary: "player gets its own size class; render_base and tile_grid_px raised to match it"
+    changes:
+      - "sizing.size_classes gains a PLAYER class [128,160] and sizing.player_frame now names it.
+         `small` returns to square [128,128]. AB-005 made `small` non-square on the stated ground
+         that it 'is the player's' — it is not: 43 authored monsters declare `small`
+         (docs/50_content/monsters), and a tall narrow player-shaped cell is wrong for a leveret or
+         a moth. player_frame existed as an indirection precisely so the player's frame could move
+         without dragging a monster class with it; AB-005 failed to use it. The player class is
+         sized from the approved sprite, measured across all 8 rotations: widest standing 50 x 121,
+         and the owner's own reference ratios put an action frame near 75 x 145, so [128,160] holds
+         a weapon swing and a cape with margin."
+      - "pixel.resolution_policy.render_base rises [640,360] -> [1920,1080]. At the old base the
+         player was 44% of screen height and a 2x-player monster filled 89% of it. At 1080 the
+         player is ~15%, which is the genre-reference framing. This does NOT change
+         10_systems/DISPLAY.md's largest-integer-factor rule, which remains the only place a
+         scaling factor is chosen."
+      - "environment.tile_grid_px rises 16 -> 64. Every authored map and every
+         15_maps_system/MAP_TRAVERSAL.md §1.1 jump metric is written in TILES, so raising the tile
+         restores their proportions without editing a single map file. Measured against the
+         original feel: a crossable 5-tile gap was 2.5 player-heights at 16 px/32 px-player; at
+         64 px it is 2.0, against 1.5 for a 48 px tile. 64 was chosen over 48 because jump distance
+         is gameplay while map framing is pacing — 48 would have reproduced the original
+         screens-per-map exactly (40 x 22.5 tiles visible, as before) and made every gap 40%
+         shorter relative to the character. environment.seamless now cites the key rather than
+         restating 16."
+      - "RETRACTED from AB-005: the claim that every size_classes value must be a multiple of
+         environment.tile_grid_px 'so MAP_TRAVERSAL can keep authoring distances in whole tiles'.
+         It is a non-sequitur — map distances are authored in tiles regardless of how big a sprite
+         cell is, and the two numbers are unrelated. The classes are sized by what the art needs;
+         `medium` [144,144] is deliberately not a multiple of 64 and nothing downstream cares."
+    rationale: "The wardrobe spike generated the base body at each successive frame size and the
+         owner judged the results by eye. The 32 px original was rejected as too simple; ~85 px was
+         better but still chibi; the approved sprite is 121 px tall with a head at 1/6 of its
+         height. Once the player is that tall, a 360 px render base and a 16 px tile are both
+         measured mismatches rather than matters of taste, and both were raised on owner direction."
+    followup: "The MONSTER ladder above `medium` is NOT settled here. The owner directed `large` at
+         2x the player and bosses at 2x and 3x `large`, which reaches 320/640/960 px — beyond
+         create_character's 256 px v3 ceiling and, for both boss tiers, beyond create_map_object's
+         400 px too. That needs a multi-piece assembly pipeline, which
+         40_assets/PIXELLAB_PROMPT_LIBRARY.md does not have a recipe for and
+         40_assets/SPRITESHEET_SPEC.md's one-cell-per-entity atlas contract does not model. It is
+         the next amendment, not this one. Also outstanding: docs/ID_REGISTRY.md's Appearance-styles
+         block still reads 'Authored 1 (style_base_00)' and needs 2 now that style_base_01 exists."
