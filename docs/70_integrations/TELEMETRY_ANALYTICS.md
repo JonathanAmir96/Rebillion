@@ -241,7 +241,7 @@ owns that separately). Concretely:
   in the `70_integrations/` suite owns runtime performance monitoring — P95/P99 tick-processing
   time per map process, database query/transaction latency percentiles, WebSocket throughput and
   payload-size distributions, per-node memory/process counts, connection/CCU gauges, and
-  alerting on budget breaches (the owner's backend performance checklist, 2026-07-24, requires
+  alerting on budget breaches (the owner's backend performance checklist, requires
   them: the backend security/performance checklist audit). Proposed owner: the backend
   coding pass, as an ops runbook beside `70_integrations/BACKEND_ARCHITECTURE.md` — flagged, not
   designed here (this doc's event taxonomy and privacy stance are unaffected; process metrics

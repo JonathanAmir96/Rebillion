@@ -10,7 +10,7 @@ docs/60_agents/roles/ROLE_GAMEPLAY_DEVELOPER.md, docs/60_agents/roles/ROLE_INTEG
 
 Owner doc for the **autonomous maintenance loop**: how, once the game is live, production
 incidents trigger agent sessions that diagnose, fix, gate, and land repairs in this repository
-with minimal owner involvement. Set by owner direction (2026-07-24, recorded in
+with minimal owner involvement. Set by owner direction (recorded in
 the backend security/performance checklist audit): reliability is prioritized over
 build speed, the Elixir/OTP stack decision stands, and **the end-state of this git tree is an
 autonomous, agent-maintained system**. Design only — the trigger transport and CI wiring are

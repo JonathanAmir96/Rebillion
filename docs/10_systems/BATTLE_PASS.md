@@ -113,7 +113,7 @@ lane can offer the band-appropriate tonic without scaling items (P4).
 | Capsule tickets (`item_use_0021`, `10_systems/GACHAPON.md` §3) | 4 / season | +8 / season |
 | **Charter cosmetics** (`item_cosmetic_0033`–`0048`, the Event/charter sub-block) | level-30 capstone | **featured**: pieces across the lane + gilt capstone |
 
-**Cosmetics are the gilt lane's headline offer** (owner decision 2026-07-24). Each season mints
+**Cosmetics are the gilt lane's headline offer** (owner decision). Each season mints
 **up to 6 `item_cosmetic` IDs** from the Event/charter sub-block (`docs/ID_REGISTRY.md`): 1
 free-lane level-30 capstone and up to 5 gilt-lane pieces spaced through the lane (suggested
 levels 5 / 12 / 20 / 26, gilt capstone at 30) — so a gilt character sees a cosmetic on the
@@ -149,7 +149,7 @@ earned is ever forfeited (P2).
 - Purchased any time during a season from the **Charterhouse clerk** in Millbrook (an ordinary
   town NPC; ID minted in the content pass from the Millbrook or reserved `npc` block) for a `shards` fee
   **bracketed by the character's `level` band** — the bracket table, its derivation, and the
-  charge rule are `10_systems/ECONOMY.md` §4.4's (owner directive 2026-07-24; never restated here).
+  charge rule are `10_systems/ECONOMY.md` §4.4's (owner directive; never restated here).
   The clerk quotes the character's current bracket; the fee is charged once, at purchase, and is
   never re-assessed if the character levels into a higher bracket later in the season.
 - Purchase is retroactive: all gilt-lane rewards up to the character's current charter level
@@ -181,11 +181,11 @@ launch.
 
 - ~~**Owner check — "paid" interpretation.** The owner requested a free + paid pass; per the
   anti-pillars and `00_vision/SCOPE.md` (no monetization) this doc reads "paid" as
-  `shards`-purchased.~~ **Resolved 2026-07-24 (owner):** feature approved as designed —
+  `shards`-purchased.~~ **Resolved (owner):** feature approved as designed —
   `shards`-purchased gilt lane, with **cosmetics as the premium offer** (§5.1). No pillar
   amendment needed.
 - ~~Vanity pieces occupy real equipment slots, so wearing one forgoes a stat-bearing
-  `cape`/`head`.~~ **Resolved (2026-07-24):** the appearance layer landed
+  `cape`/`head`.~~ **Resolved:** the appearance layer landed
   (`10_systems/COSMETICS.md` §5); charter cosmetics are unlock entries displayed there,
   occupying no equipment slot and visible during combat.
 - The "at-level window" used by task scoping (§4) is not formally defined in
@@ -196,7 +196,7 @@ launch.
 - ~~The gilt fee (`10_systems/ECONOMY.md` §4.4) is not merely first-pass but structurally
   load-bearing: at a flat price it is ≈ 1.3% of a month's net income by Lv 50, which makes §5's
   free/gilt split a formality while still costing a `charter_gilt` token, retroactive-purchase
-  rules, §5.2's parity clause, per-character season state, and claim UI.~~ **Resolved 2026-07-24
+  rules, §5.2's parity clause, per-character season state, and claim UI.~~ **Resolved
   (owner directive, "fee like maple story … when amount increase the tax increased"):** the fee is
   now **progressive by `level` band** — a rising share of a season's modeled income, so the split
   is a real monthly decision at every band and the sink obeys ECONOMY §6's "sinks scale with level"

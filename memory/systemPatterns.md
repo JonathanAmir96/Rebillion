@@ -50,7 +50,7 @@ append-only off-Postgres RNG audit log, written *before* the applying transactio
 Redis/ETS are cache tiers, **never truth**. Explicit row-lock/isolation discipline for
 multi-row swap paths is a filed Open Question (checklist S6) — resolve before writing
 trade/market code. Note: the owner checklist named Supabase/Colyseus as references;
-**owner-confirmed 2026-07-24 that the Elixir/OTP + Phoenix + PostgreSQL decision
+**owner-confirmed that the Elixir/OTP + Phoenix + PostgreSQL decision
 stands** — those names were illustrative only.
 
 ## Non-negotiable laws

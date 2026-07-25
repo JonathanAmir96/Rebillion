@@ -136,7 +136,7 @@ exact number (P1). **Phase pips**: small markers along the bar at each `life_thr
 (`10_systems/AI_BEHAVIOR.md` §15), dividing it into that boss's phase count; the pip nearest the
 current threshold briefly flashes on a `phase_shift` transition.
 
-## 6.1 Monster `life` bars — non-boss, beneath the sprite (owner decision 2026-07-24)
+## 6.1 Monster `life` bars — non-boss, beneath the sprite (owner decision)
 
 Every `normal`- and `elite`-tier monster shows a small `life` bar drawn **beneath its sprite**
 (anchored under the feet-center pivot, below the animation so it never overlaps the name tag

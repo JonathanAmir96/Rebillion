@@ -23,7 +23,7 @@
 Rejected (do not relitigate without owner amendment): headless-Godot server, Go,
 Node/Colyseus-style room layer, separate databases + 2PC, Mongo/Dynamo, CockroachDB,
 raw TCP/UDP, QUIC (reserved), Protobuf/CBOR, JWTs. Supabase/Colyseus in the owner
-checklist were illustrative; **the Elixir decision is owner-confirmed (2026-07-24)** —
+checklist were illustrative; **the Elixir decision is owner-confirmed** —
 rationale includes the autonomous-maintenance end-state (OTP crash reports as agent
 triggers, `docs/60_agents/AUTONOMOUS_MAINTENANCE.md`).
 
@@ -84,7 +84,7 @@ triggers, `docs/60_agents/AUTONOMOUS_MAINTENANCE.md`).
   `CombatMath`/drop/enhancement fixture vectors (GAMEPLAY_SIMULATION §3).
 - Art pass: PixelLab MCP tools, reached through the **claude.ai PixelLab connector**
   (owner authorizes interactively via `/mcp`; no API token exists to store, in repo or
-  env — verified 2026-07-24). Call recipes: `40_assets/PIXELLAB_PROMPT_LIBRARY.md`; every
+  env — verified). Call recipes: `40_assets/PIXELLAB_PROMPT_LIBRARY.md`; every
   generation batch pairs with `get_balance` via ART_QUARTERMASTER.
 
 ## Runtime constraints (load-bearing numbers)
@@ -96,7 +96,7 @@ triggers, `docs/60_agents/AUTONOMOUS_MAINTENANCE.md`).
 - Capacity (launch targets, sized pre-v3 — re-check at balance pass): channel caps 5
   per map, 150 town / 60 field occupancy, ~2,000 players/node.
 - Daily reset 00:00 UTC, weekly Monday 00:00 UTC. Character slots: 4 (raised 3→4 by owner
-  directive 2026-07-24; owner `ACCOUNTS_AUTH.md` §2.2).
+  directive; owner `ACCOUNTS_AUTH.md` §2.2).
 - Authored-content ceiling: import/validation caps re-derived level at **Lv 82
   authored / 300 game** (`ACCOUNTS_AUTH.md` §2.4).
 - Telemetry: pseudonymous player_id, no PII, fire-and-forget, 90-day proposed

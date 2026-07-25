@@ -7,7 +7,7 @@ docs/VALIDATION.md
 
 Owner doc for the **player-facing entry flow**: the roster screen a user lands on, the
 character-creation steps (nickname check → appearance → confirm), and the identity fields
-creation mints. Authorized by owner directive 2026-07-24. The backend truths this flow sits
+creation mints. Authorized by owner directive. The backend truths this flow sits
 on are owned elsewhere and only cited here: account/credential model, the **4-slot quota**,
 and one-way import (`70_integrations/ACCOUNTS_AUTH.md` §2, quota raised 3→4 by the same
 directive); the **character name law** (`70_integrations/ACCOUNTS_AUTH.md` §5 — format,

@@ -188,7 +188,7 @@ character to reach, so no party ever forms, and raids stay unreachable
 
 - The 70/30 contribution/presence split is first-pass balance; retune once real damage-share
   telemetry exists. Owner: this doc with `10_systems/ECONOMY.md`.
-- **`range_mult` bands (§4) — confirmed at the 2026-07-24 balance pass.** The widened band
+- **`range_mult` bands (§4) — confirmed at the balance pass.** The widened band
   (0–15 = 1.00 / 16–20 = 0.66 / 21–25 = 0.33 / 26+ = 0) does not enable power-leveling, because
   the pool is keyed to `exp_diff_mult(anchor_level − mob.level)` (`10_systems/COMBAT_FORMULA.md`
   §9): a Lv-40 anchor farming Lv-25 mobs to feed a Lv-25 friend craters the pool to ×0.05 (the
@@ -224,7 +224,7 @@ character to reach, so no party ever forms, and raids stay unreachable
 - Need/greed as a third loot mode (floated by `10_systems/DROPS.md`'s own wording) is not designed
   in this pass; only `free_for_all`/`round_robin` exist.
 - Exact invite-decline timeout (30 s) is first-pass UX, not load-bearing.
-- **Resolved (2026-07-24 md audit):** `10_systems/HUD.md` §4.1 now reserves the party-frame
+- **Resolved (md audit):** `10_systems/HUD.md` §4.1 now reserves the party-frame
   region (up to 5 member plates beneath the player plate, drawing this doc's §3 data contract),
   and its §11 fixes the frames as contextual-automatic (shown while in a party) — no panel-toggle
   keybind exists by design.

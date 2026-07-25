@@ -21,7 +21,7 @@ The wiki asserts nothing of its own (CLAUDE.md law 2): every number is read from
 the content files, so a wrong wiki value means a wrong YAML value — fix it there.
 
 `regen_quest_exp.py` mechanically regenerates the 120 quest files' `exp` rewards
-against `docs/10_systems/LEVELING.md` §1's ratified curve (the 2026-07-24 pacing
+against `docs/10_systems/LEVELING.md` §1's ratified curve (the pacing
 retune handoff): it parses each quest's authored `pct` from the `exp:` line's
 inline comment, round-trip-verifies it against the old curve, recomputes
 `round(pct * exp_to_next(L))`, refreshes the comment's numbers, flags (never

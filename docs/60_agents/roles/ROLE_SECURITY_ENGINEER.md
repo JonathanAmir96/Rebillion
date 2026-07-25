@@ -58,6 +58,6 @@ needs a design-doc rule change); owner for any tier-C integrity/economy decision
   Open Question and is not decided here.
 - ~~ROLE_BACKEND_ENGINEER (feature-code sibling) is being authored in parallel; if its final
   scope names a different security-review handoff, reconcile the boundary through the
-  producer.~~ **Reconciled at the 2026-07-24 producer gate:** both charters route through
+  producer.~~ **Reconciled at the producer gate:** both charters route through
   AUTONOMOUS_MAINTENANCE.md §4 identically (backend executes fixes branch+PR under the ladder;
   this role reviews tier-C and money/item/auth paths) — no boundary conflict.

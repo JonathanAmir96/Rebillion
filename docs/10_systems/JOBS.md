@@ -15,7 +15,7 @@ acquisition/targeting/level_data are `10_systems/SKILL_SYSTEM.md`, effect-op par
 `10_systems/SKILL_EFFECTS.md`, stat growth is `10_systems/STATS.md`, elements are
 `10_systems/ELEMENTS.md`, statuses are `10_systems/STATUS_EFFECTS.md`.
 
-**Owner revision (2026-07-23):** the 2nd advancement (Lv 40) now **branches** into per-line
+**Owner revision:** the 2nd advancement (Lv 40) now **branches** into per-line
 specializations — a character picks **one** and keeps it for life. This repeals the earlier
 "linear, no branching" model (repealed in `00_vision/SCOPE.md` at that revision). Level cap is
 **300** (`00_vision/SCOPE.md`); this run authors two arcs to Lv 80 (Voidshore elites overshoot
@@ -55,7 +55,7 @@ names, spec #2/#3 are **new** and proposed for promotion):
   permanent) → **3rd** tier reserved for a **future arc** (default gate Lv 80, Open Questions).
   Level cap **300** (`00_vision/SCOPE.md`); this run authors two arcs to Lv 80 (Voidshore
   elites overshoot to 82).
-- **One permanent choice, one weighty-but-reversible choice** (owner ruling 2026-07-25, resolving
+- **One permanent choice, one weighty-but-reversible choice** (owner ruling, resolving
   the gameplay-loop review). The **line** is chosen at the 1st
   advancement (Lv 8) and is **permanent**. The **specialization** is chosen at the 2nd advancement
   (Lv 40) and is **default-permanent but re-choosable** at the line's own instructor under §1.2's
@@ -140,7 +140,7 @@ shape. Trainer geography stays `docs/WORLD_PLAN.md` §Job instructors'.
   the reserved 3rd-tier name (Aegis / Skypiercer / Highweaver / Nightdancer, §0). Geography is
   reserved in `docs/WORLD_PLAN.md`; nothing in this run's content references these IDs.
 
-## 1.2 Specialization re-choice (owner ruling 2026-07-25)
+## 1.2 Specialization re-choice (owner ruling)
 
 The Lv-40 branch is the only kit decision in the game with no cheap remedy, and the tree is
 otherwise built on reversibility: skill points respec free and unlimited
@@ -540,12 +540,12 @@ per line when authored.
 
 ## Open Questions
 
-- **Resolved (2026-07-24 md audit): the skill-block re-block and spec-token promotion both
+- **Resolved (md audit): the skill-block re-block and spec-token promotion both
   landed.** `docs/ID_REGISTRY.md` carries the `skill_<line>_001`–`060` layout exactly as §1
   specifies, and all six specialization tokens are canonical in `00_vision/GLOSSARY.md`'s
   Job-lines table.
-- **`00_vision/SCOPE.md` linear-advancement / 56-skills lines — resolved:** SCOPE's 2026-07-23 revision
-  (2026-07-23) now states branching at Lv 40 (10 specs) and 98 authored skills, matching this doc.
+- **`00_vision/SCOPE.md` linear-advancement / 56-skills lines — resolved:** SCOPE's revision
+   now states branching at Lv 40 (10 specs) and 98 authored skills, matching this doc.
 - **3rd-tier mapping.** The four reserved 3rd-job names (Aegis/Skypiercer/Highweaver/Nightdancer)
   stay named-and-reserved. Whether each maps as **one capstone per line** (all of a line's specs
   converge on the single reserved name) or as **per-spec capstones** (each spec earns its own,

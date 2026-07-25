@@ -12,7 +12,7 @@ machine-loadable YAML content. No game code, no generated art, no backend. A lat
 | Regions | 11 | Level-banded Lv 1 → 82 (authored arcs 1–2); see WORLD_PLAN.md |
 | Maps | 329 | 12 towns, 30 interiors (incl. ferry + 3 longship decks), 153 fields, 95 dungeons (incl. 12 **dedicated** raid stage maps + 3 shared with `raid_orrery` + 3 Deepway), 28 secrets (incl. 5 raid bonus rooms, `10_systems/social/RAID.md` §6.E), 11 boss arenas |
 | Monsters | 234 | 178 normal + 45 elite + 11 boss |
-| Raids | 5 | `raid_undervault` (15–22), `raid_mainspring` (32–40), `raid_deepfrost` (45–55), `raid_orrery` (56–69), `raid_voidtide` (70–80); social/RAID.md. `raid_orrery` (2026-07-24) reuses existing R10 stage maps and its region boss — its bonus room `map_329` is its only minted ID, no mob IDs |
+| Raids | 5 | `raid_undervault` (15–22), `raid_mainspring` (32–40), `raid_deepfrost` (45–55), `raid_orrery` (56–69), `raid_voidtide` (70–80); social/RAID.md. `raid_orrery` reuses existing R10 stage maps and its region boss — its bonus room `map_329` is its only minted ID, no mob IDs |
 | Drop tables | 234 + 5 + 11 pools | One per monster, 5 raid bonus-room tables (`10_systems/social/RAID.md` §6.E), plus one equip pool per region |
 | Job lines | 4 | One per primary stat; novice → 1st (Lv 8) → 2nd (Lv 40, **branching: choose 1 of 2–3 specializations**, 10 specs total); 3rd tier deferred to future arcs |
 | Skills | 98 | Per line: 6 first-job + 7 per specialization (bulwark/weaver ×3, keeneye/flicker ×2) + 4 novice |
@@ -42,10 +42,10 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
   honest stubs, all flagged server-dependent; **no implementation**.
 - The Wayfarer's Charter seasonal system (30-day battle pass, free + `shards`-purchased gilt
   lanes; 10_systems/BATTLE_PASS.md): design doc now, `season.schema.md` at the schema pass,
-  `season_001` content at the content pass. Owner addition 2026-07-24.
+  `season_001` content at the content pass. Owner addition.
 - The Cogwork Capsule gachapon (bounded real-money tickets per pillar amendment PA-001;
   10_systems/GACHAPON.md): design doc now, `capsule_pool.schema.md` at the schema pass, prize-pool
-  content at the content pass. Owner addition 2026-07-24.
+  content at the content pass. Owner addition.
 - `VALIDATION.md` pass/fail rules, run against every content batch during generation.
 - Coding-pass phase briefs in `60_agents/`.
 
@@ -57,7 +57,7 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
   bounded Cogwork Capsule gacha SKU, 10_systems/GACHAPON.md; no store content authored this
   run; the Gilded Charter remains `shards`-purchased, 10_systems/BATTLE_PASS.md §1);
   character cosmetics beyond equipment, the character-creation appearance set
-  (base/hair/face/skin — owner directive 2026-07-24, design in
+  (base/hair/face/skin — owner directive, design in
   40_assets/CHARACTER_COMPOSITING.md), and the zero-stat cosmetic layer
   (10_systems/COSMETICS.md — the appearance layer MONETIZATION.md §3.1 reserved, now anchored
   for the earned side; charter and capsule cosmetics mint `item_cosmetic` IDs there, never

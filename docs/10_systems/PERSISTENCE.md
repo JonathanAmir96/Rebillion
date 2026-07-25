@@ -122,7 +122,7 @@ territory.
 ## 6. Save slots & autosave cadence (solo build)
 
 - **4 character save slots** per install (quota owned by `70_integrations/ACCOUNTS_AUTH.md`
-  §2.2, raised 3→4 by owner directive 2026-07-24 — this doc only mirrors the count; the
+  §2.2, raised 3→4 by owner directive — this doc only mirrors the count; the
   player-facing roster flow is `10_systems/ACCOUNT.md`), each an independent character
   (own `server`-tagged state, §2). Keybinds and UI prefs (§3) live in one shared
   **account-level** client config file, independent of the slots, so rebinding a key is not
@@ -203,7 +203,7 @@ is assumed safe by default.
   restrict import to a subset (e.g., cosmetic/account state only, character re-leveled live)?
   Not decided — owner: this doc, jointly with whatever future server-onboarding doc exists.
 - ~~Position/velocity reconciliation algorithm (§4) is explicitly deferred — out of this run's
-  scope per `00_vision/SCOPE.md`; do not design it prematurely here.~~ **Resolved 2026-07-24:**
+  scope per `00_vision/SCOPE.md`; do not design it prematurely here.~~ **Resolved:**
   owned by `70_integrations/GAMEPLAY_SIMULATION.md` §2 (accept-if-plausible tolerance envelope,
   error-blend vs hard-snap correction, speed-cap displacement margin — backend wave).
 - Whether the `shards` wallet and bank are per-character (assumed, matching

@@ -59,12 +59,12 @@ asset); UI atlas by category (frames/icons/crest_parts/cursor); Nearest/mipmaps 
 `ui_crest_shape_{id}` / `ui_crest_symbol_{id}`, `ui_font_{style}`. PixelLab UI briefs inherit
 ART_BIBLE defaults and inject only variant/motif, ramp accent, size, patch margins (if frame).
 
-**Amendments:** UA-001 (2026-07-24, owner-directed contradiction fix C-17): icon grids narrowed
+**Amendments:** UA-001 (owner-directed contradiction fix C-17): icon grids narrowed
 16/24/32 → 16/24 to match ART_BIBLE's locked `iconography` ("16x16 or 24x24 icons"); no authored
-asset or doc used a 32px icon grid. · UA-002 (2026-07-24, owner-directed md audit): converted the trailing
+asset or doc used a 32px icon grid. · UA-002 (owner-directed md audit): converted the trailing
 Open-Questions paragraph to the `## Open Questions` heading every doc must end with
 (CLAUDE.md Law 4 / `docs/VALIDATION.md` §7) — structural conformance only, no spec changed. ·
-UA-003 (2026-07-24, owner-directed md audit): the `docs/mockups/*.html` wireframes (gameplay
+UA-003 (owner-directed md audit): the `docs/mockups/*.html` wireframes (gameplay
 scene · entry/roster/creation · Millbrook hub · inventory+character windows · world map/travel ·
 raid boss HUD) are referenced from here as **non-binding visual aids** — this spec and
 ART_BIBLE.yaml remain the only binding UI/art law; where a mock-up and this spec differ, the

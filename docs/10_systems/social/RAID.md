@@ -50,7 +50,7 @@ double as the regions' open boss arenas, `docs/WORLD_PLAN.md` R2/R8). The three 
 their bosses live on the new second-arc islands; their names, region sections, and boss
 identities are `docs/WORLD_PLAN.md`'s (cite the mob IDs above, nothing more).
 
-**Band coverage (owner decision 2026-07-24 — the arc-2 bands now tile).** `raid_orrery` was
+**Band coverage (owner decision — the arc-2 bands now tile).** `raid_orrery` was
 added to close the Lv 56–69 hole between `raid_deepfrost`'s ceiling and `raid_voidtide`'s floor
 — ≈ 53.7 `/played` hours (`10_systems/LEVELING.md` §1: cum 118.2 h @ Lv 70 − 64.5 h @ Lv 55)
 with no raid enterable under §3's hard both-ends gate, the longest such window in the game and
@@ -82,7 +82,7 @@ an existing boss arena" rule.
   one-time-per-character launch policy — **repeat clears are not a quest**: every reward for a
   repeat clear (stage/completion `exp` grants, the first-clear-of-the-day bonus, `raid_token`
   income, loot) flows through this doc's own clear mechanics (§5–§6) and
-  `10_systems/LEVELING.md` §3.1, with no re-acceptable quest wrapper. (Resolved 2026-07-24 —
+  `10_systems/LEVELING.md` §3.1, with no re-acceptable quest wrapper. (Resolved —
   this bullet previously called the handler "repeatable," contradicting QUESTS §7.) Arc-1 slots
   are `quest_087`–`090` (`docs/ID_REGISTRY.md`); arc-2 raids mint theirs in the registry the
   same way.
@@ -476,11 +476,11 @@ never across a save.
 - **Resolved — the legacy "Rift raid" collision reconciled.** `10_systems/social/PARTY.md` §6 now
   describes exactly this doc's roster — party-instanced runs across the five finale arenas
   (`map_042`/`map_200`/`map_244`/`map_284`/`map_324`; `map_284` added with `raid_orrery`,
-  2026-07-24) at the binding **3–6** party size, fixing
+  ) at the binding **3–6** party size, fixing
   `10_systems/COMBAT_FORMULA.md` §13.3's assumed `N` range at 3–6 — and the stale Rift-era
   references (party 4–6, `map_197`–`map_200`, "R12") are gone from PARTY/SPAWN/COMBAT_FORMULA.
   The remaining DROPS-side question is tracked in its own entry below.
-- **Lockout tuning — 15-minute cooldown confirmed at the 2026-07-24 balance pass.** With the
+- **Lockout tuning — 15-minute cooldown confirmed at the balance pass.** With the
   retuned `10_systems/LEVELING.md` §3.1 grants, even back-to-back clear-chaining pays less `exp`/hour
   than at-level field hunting (arithmetic in that doc's Open Questions), and the token faucet is
   bounded at 1/clear regardless of pace — so the short cooldown holds its one target (chaining must
@@ -489,7 +489,7 @@ never across a save.
   telemetry: if live runs clear much faster than the modeled ≈ 25 minutes, revisit the cooldown and
   the LEVELING §3.1 amounts together (alternatives — a longer cooldown, a daily clear count, no
   cooldown at all — stay available). Owner: this doc with `10_systems/ECONOMY.md`.
-- **Resolved (2026-07-24 contradiction fix): day-boundary definition for the
+- **Resolved (contradiction fix): day-boundary definition for the
   first-clear-of-the-day bonus (§6.D).** `10_systems/PERSISTENCE.md` §2.1 now defines the shared
   time boundaries — a fixed **daily reset at 00:00 UTC** (fixed UTC rollover chosen over
   per-account local and rolling-24h variants), plus the weekly Monday 00:00 UTC anchor — and
@@ -513,7 +513,7 @@ never across a save.
   (`mob_027`/`mob_150`) included; an open-arena solo kill of the same boss (§7) drops **no** token
   and takes the plain region-boss table (§5.3). The entry-context distinction (§6) is the whole of
   the difference. DROPS §5.4's enumeration was extended with `mob_206` + `item_etc_0181`
-  (2026-07-24 consistency sweep); nothing remains open here.
+  (consistency sweep); nothing remains open here.
 - **Entry fee.** Whether raid entry charges a `shards` fee (a sink lever) is deliberately left
   open; default none (§3). Owner: `10_systems/ECONOMY.md` with this doc.
 - **Per-stage / completion `exp` values (§6).** The `raid_stage_exp` / `raid_clear_exp` amounts are
@@ -529,7 +529,7 @@ never across a save.
   Provisional NPC archetype with exactly the promotion condition this entry asked for ("promote if
   content-pass NPC content uses it as a field value"). No content file uses it as a field value yet, so
   the entry correctly stays Provisional — but the request itself is satisfied. Nothing open here.
-  **Flagged, not acted on (2026-07-24, `raid_orrery` herald pass):** the promotion condition cannot
+  **Flagged, not acted on (`raid_orrery` herald pass):** the promotion condition cannot
   be met by NPC content as the schemas stand. `20_schemas/npc.schema.md`'s `role` enum has no
   `raid_herald` token — its `handler` row explicitly covers "raid handlers," and all five heralds
   (`npc_029`/`npc_084`/`npc_095`/`npc_106`/`npc_120`) are authored `role: handler`. So `raid_herald`
@@ -622,7 +622,7 @@ never across a save.
   up (`map_329` is `{68, 68}`, inside `raid_orrery`'s 56–69, by following R10's ceiling). The band
   follows the *region* because `docs/ID_REGISTRY.md` requires it (millbrook is 8–14, so `{15, 22}`
   would put the map outside its own region's band) — the same mismatch the pre-existing stage maps
-  `map_038`–`map_042` already carry. **Correction (2026-07-24):** this entry previously said
+  `map_038`–`map_042` already carry. **Correction:** this entry previously said
   `tools/validate.py` *enforces* `level_band` ⊆ the region's band. It does not — the validator only
   checks that `level_band` is present, so nothing mechanical is holding the region reading; it is a
   convention the content follows. Fixing it means deciding whether raid-instanced maps follow the raid band or the region
@@ -682,7 +682,7 @@ never across a save.
   STATUS_EFFECTS / AI_BEHAVIOR take scoped additions through their own Open-Questions channels.
   This is a real blocker on authoring the signatures, not a detail.
   **The fifth signature is the exception, and it is the shape the scope-down would take.** The
-  **orbit** (`raid_orrery`, added 2026-07-24) is expressible today with **no** doc addition: it is
+  **orbit** (`raid_orrery`, added) is expressible today with **no** doc addition: it is
   `moving_platforms` (`20_schemas/map.schema.md`; owner `15_maps_system/MAP_TRAVERSAL.md` §5), an
   existing *map* field — not an interactable — whose `path`/`speed`/`pause_s`/`loop_mode` already
   give a fixed, learnable, per-node cycle identical every run, and whose effect is purely
@@ -713,7 +713,7 @@ never across a save.
   pity/floor rule (e.g. one guaranteed `steady` scroll per clear) is the obvious lever and is
   deliberately **not** taken at this revision: adding a floor later is a one-line change, removing
   one after players have it is not. Owner: this doc, post-telemetry.
-- **Resolved (owner decision 2026-07-24): the Lv 56–69 raid drought is closed by a fifth raid.**
+- **Resolved (owner decision): the Lv 56–69 raid drought is closed by a fifth raid.**
   The former §2 bands (15–22, 32–40, 45–55, 70–80) plus §3's hard both-ends gate left three
   windows with no raid enterable: Lv 23–31 (≈ 9.6 h), Lv 41–44 (≈ 9.7 h) and **Lv 56–69
   (≈ 53.7 `/played` h** — `10_systems/LEVELING.md` §1 cum 118.2 h @ Lv 70 − 64.5 h @ Lv 55),
@@ -727,9 +727,9 @@ never across a save.
   hole. The two arc-1 windows stay open by design (both under 10 h, both inside dense Arc-1
   content); revisit only if telemetry says otherwise.
 - **`raid_orrery` authoring debt (content-pass follow-up).** The rules, IDs and placement landed
-  2026-07-24, then the herald, the §4 signature/stage assignments, the bonus room `map_329` and its
+  , then the herald, the §4 signature/stage assignments, the bonus room `map_329` and its
   `drop_raid_bonus_orrery` table followed the same day. Still owed, none of it blocking:
-  (a) ~~**Herald NPC.**~~ **Resolved 2026-07-24 (owner).** The owner chose *extend the incumbent*
+  (a) ~~**Herald NPC.**~~ **Resolved (owner).** The owner chose *extend the incumbent*
   over minting a new NPC, so the `npc_001`–`120` block is untouched: `npc_106` **Vault Warden
   Iskrel** (`role: handler`, Highrune Sanctum `map_266` — the only R10 `handler`) now carries the
   raid-entry dialog and `references: [WORLD_PLAN, MAP_INTERACTABLES, QUESTS, RAID, PERSISTENCE]`,
@@ -747,9 +747,9 @@ never across a save.
   set must be banded to the raid, not inherited from the open map.
   (d) **SKUs.** `item_equip_0301`–`0302` and `item_cosmetic_0065`–`0066` are reserved and still
   **unauthored**; `10_systems/ITEMS.md` §13 and `10_systems/COSMETICS.md` §4 now carry the ID
-  ranges (2026-07-24 consistency sweep), and §13's per-raid price rows already cover the fifth
+  ranges (consistency sweep), and §13's per-raid price rows already cover the fifth
   raid unchanged — only the concrete SKU rows are owed at the content pass.
-  (e) ~~**Sibling docs that enumerate four raids** and need the fifth.~~ **Done 2026-07-24
+  (e) ~~**Sibling docs that enumerate four raids** and need the fifth.~~ **Done
   (consistency sweep).** PARTY §6, SPAWN §7, COMBAT_FORMULA §13.3, DROPS §5.4, ITEMS §13,
   COSMETICS §4, AUDIO_DESIGN, ENHANCEMENT, ONBOARDING_FTUE, DEATH_PENALTY §5.3, BATTLE_PASS,
   MAPS_SYSTEM §8, the four schemas (`map`/`quest`/`item`/`drop_table`), WORLD_CHANNELS §1–§2/§7,

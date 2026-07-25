@@ -42,7 +42,7 @@ The wiki does not include deleted or deprecated content from prior patches — i
 
 ## 4. Pipeline sketch
 
-**Landed tool (2026-07-24):** `tools/wiki_gen.py` (stdlib-only; usage in `tools/README.md`)
+**Landed tool:** `tools/wiki_gen.py` (stdlib-only; usage in `tools/README.md`)
 already implements the generator core of this sketch — 805 cross-linked static pages built from
 `docs/50_content/` into the gitignored `wiki/` output. The hosting/versioning design below (CDN,
 version banner, manifest/checksums, release gating) remains future coding-pass scope on top of it.

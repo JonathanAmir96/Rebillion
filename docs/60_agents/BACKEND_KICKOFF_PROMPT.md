@@ -1,6 +1,6 @@
 # BACKEND_KICKOFF_PROMPT.md — Kickoff Prompt for the Backend Design Session
 
-**STATUS: EXECUTED 2026-07-23 — backend wave complete; results in
+**STATUS: EXECUTED — backend wave complete; results in
 the landed `docs/70_integrations/` suite.
 Kept verbatim as the historical prompt; do not re-run.**
 

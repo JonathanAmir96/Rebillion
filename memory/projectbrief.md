@@ -11,7 +11,7 @@
 **Rebillion** is a 2D side-scrolling MMORPG platformer (MapleStory-inspired
 "hunt-and-hangout", deliberately *not* a clone — original vocabulary, look, and world).
 Target engine: **Godot 4.3+** client, **server-authoritative** backend
-(Elixir/OTP + Phoenix, owner-confirmed 2026-07-24). This repository is the
+(Elixir/OTP + Phoenix, owner-confirmed). This repository is the
 **design-documentation tree**: prose rules, entity schemas, and machine-loadable YAML
 content that a later coding pass implements. The end-state is an **autonomously
 maintained live game** — production incidents trigger agent repair sessions

@@ -117,7 +117,7 @@ this run authors two arcs to Lv 80 (Voidshore elites overshoot to 82); the game 
 ## Guild crest shapes (owner: 40_assets/UI_ART_SPEC.md; data rules in social/GUILD.md)
 `heater` · `round` · `banner` · `diamond` · `crest_ornate`
 
-## Player sprite layers (owner: 40_assets/CHARACTER_COMPOSITING.md; owner directive 2026-07-24)
+## Player sprite layers (owner: 40_assets/CHARACTER_COMPOSITING.md; owner directive)
 `base` · `face` · `hair`, plus the eight visible equipment-slot tokens (`weapon` · `shield` ·
 `head` · `body` · `legs` · `boots` · `gloves` · `cape`) reused verbatim as layer names;
 `ring`/`amulet`/`earring`/`face_accessory`/`eye_accessory` render no layer (too small to read at
@@ -139,7 +139,7 @@ reserved for future expansions — invalid in this run's content.
 
 ## Raids (owner: 10_systems/social/RAID.md; replaces the retired "party quest"/`pq_*` family)
 `raid_undervault` · `raid_mainspring` · `raid_deepfrost` · `raid_orrery` · `raid_voidtide`
-(listed in band order; `raid_orrery` added 2026-07-24 to close the Lv 56–69 raid gap)
+(listed in band order; `raid_orrery` added to close the Lv 56–69 raid gap)
 
 ## Party-finder activity (owner: 10_systems/social/PARTY_FINDER.md)
 `field_hunt` · `raid` · `quest` · `boss` · `social` — the listing categories on the
@@ -189,18 +189,18 @@ The earlier free-warp "waygate" mechanism is retired — that token is invalid i
   `bold` · `perilous`), `slot_family` (`weapon_family` · `armor_family` ·
   `accessory_family`); owner 10_systems/SCROLLS.md. Promote when content-pass scroll content
   lands.
-- Raid-stage family (owner: 10_systems/social/RAID.md; added 2026-07-24, promote at the next
+- Raid-stage family (owner: 10_systems/social/RAID.md; added, promote at the next
   gate): `raid_run_timer` (the 30-min whole-run clock, RAID §4.1) · `raid_bonus_timer` (the
   90-s bonus-room clock, §6.E) · `raid_channel_claim` (the one-party-per-channel entry claim,
   §3 / 70_integrations/WORLD_CHANNELS.md §2.1) · `raid_signature` (a raid's single
   identity mechanic — `haul` · `beat` · `thaw` · `tide`, §4). Prose-only at this revision;
   promote before any of them appears in a content file's field.
-- Charter family (owner: 10_systems/BATTLE_PASS.md; added 2026-07-24, promote at the next
+- Charter family (owner: 10_systems/BATTLE_PASS.md; added, promote at the next
   gate): `charter` (the 30-day seasonal reward ledger — in-world the Wayfarer's Charter) ·
   `charter_free` / `charter_gilt` (track enum: free lane / `shards`-purchased gilt lane) ·
   `charter_mark` (charter progression point) · `season` (one 30-day charter cycle; IDs
   `season_NNN`, block in docs/ID_REGISTRY.md)
-- Capsule family (owner: 10_systems/GACHAPON.md; added 2026-07-24 under pillar amendment
+- Capsule family (owner: 10_systems/GACHAPON.md; added under pillar amendment
   PA-001, the bounded exception to MON-001): `capsule` (the Cogwork Capsule gacha machine /
   interactable kind) · `capsule_ticket` (one pull; item `item_use_0021`) · `capsule_pity`
   (the per-character guaranteed-cosmetic counter)
@@ -209,4 +209,4 @@ The earlier free-warp "waygate" mechanism is retired — that token is invalid i
 - None blocking. (The `haste` move/attack split was resolved at the B gate: kept combined;
   conversion percentages owned by 10_systems/STATS.md §5. Reopen only if animation breakpoints
   demand it. Charter and capsule families promote at the next gate — owner
-  confirmations 2026-07-24.)
+  confirmations.)

@@ -36,7 +36,7 @@ cumulative_total(L)  = Σ exp_to_next(i), i = 1..L-1
 exp_to_next(L)`); it is the field `10_systems/DEATH_PENALTY.md` and `10_systems/PERSISTENCE.md`
 operate on.
 
-**Ratified pacing anchors (owner, 2026-07-24):** **Lv 40 ≈ 30 h · Lv 80 ≈ 166 h · Lv 100 ≈ 300 h**
+**Ratified pacing anchors (owner):** **Lv 40 ≈ 30 h · Lv 80 ≈ 166 h · Lv 100 ≈ 300 h**
 of `/played`. The two coupled formulas keep their shape and coupling; only `kills_per_level` sets the
 pace, and it is **frozen through Lv 100** (the Lv-100 anchor is owner-ratified; §1.2).
 
@@ -214,7 +214,7 @@ member** — a genuinely great grouped session, deliberately more rewarding than
 spent hunting solo, so raids are something a group *wants* to run (`00_vision/PILLARS.md` P3), while
 solo leveling stays fully viable (P2, encourage-not-mandate). Each stage grants its
 `raid_stage_exp` the moment that stage's objective (`10_systems/social/RAID.md` §4) completes.
-Values remain flat authored numbers, not a formula — but they were **sized at the 2026-07-24
+Values remain flat authored numbers, not a formula — but they were **sized at the
 balance pass** against the §1 curve to hit the 10–15% target. Each raid follows one structure
 (`raid_clear_exp = 5 · raid_stage_exp`; full clear = 3 stages + finale = `8 · raid_stage_exp`),
 anchored to ≈ 11% of `exp_to_next` at the band midpoint. The full-clear grant total against
@@ -231,7 +231,7 @@ anchored to ≈ 11% of `exp_to_next` at the band midpoint. The full-clear grant 
 (The prior first-pass values missed the target badly at the extremes — an Undervault full clear
 paid 29,000 ≈ **83%** of a mid-band level, while a Voidtide clear paid ≈ 8% — hence this retune.)
 
-**`raid_orrery` (added 2026-07-24, band 56–69).** Derived from the structure above, not chosen:
+**`raid_orrery` (added, band 56–69).** Derived from the structure above, not chosen:
 band midpoint `floor((56 + 69) / 2) = 62`; `exp_to_next(62) = round(4 · 62^1.3) ·
 round(20 + 6.6 · 62 + 0.2 · 62²) = 855 · 1,198 = 1,024,290`; the ≈ 11% anchor wants a full clear
 of `0.11 · 1,024,290 ≈ 112,672`, and `full clear = 8 · raid_stage_exp` gives `≈ 14,084` →
@@ -276,7 +276,7 @@ part of the 70/25/5 budget: the §1 curve and its `/played` estimates assume a p
 the grouped pool and speed the climb, but none is in the 70/25/5 budget and none touches the §1
 curve.
 
-### 4.1 Rested `exp` — the solo recurring beat (owner ruling 2026-07-25)
+### 4.1 Rested `exp` — the solo recurring beat (owner ruling)
 
 Resolves the gameplay-loop review's recurring-`exp` finding. P2 promises a rewarding
 20-minute session, but arc-2 levels cost 1.8–5.4 h each (§1.1), quests are strictly one-time
@@ -372,18 +372,18 @@ Voidshore maps and the three arc-2 raids until arc 3 authors Lv 80+ regions (onl
   that must **not** drift is that rested multiplies **kill `exp` only** — extending it to quests or
   the §3.1 raid grants would skew the §4 70/25/5 budget and make hoarding credit for one-time grants
   correct play. Owner: this doc, with `10_systems/QUESTS.md` for the budget check.
-- **Resolved (2026-07-25 owner ruling): the solo recurring beat is rested `exp`, §4.1.** Chosen over
+- **Resolved (owner ruling): the solo recurring beat is rested `exp`, §4.1.** Chosen over
   a first-kill-of-day bonus (needs per-species daily flags across 234 monsters) and rotating hunt
   bounties (needs authored bounty content plus rotation infrastructure) purely on cost — all three
   close the P2 gap, rested is one integer on the character record. The §1 `/played` anchors remain
   the **unrested** baseline and did not move.
-- **Resolved (2026-07-24 md audit): the quest-`exp` regen landed.** All 120
+- **Resolved (md audit): the quest-`exp` regen landed.** All 120
   `docs/50_content/quests/*.yaml` `exp` integers were mechanically regenerated against this §1
   curve by `tools/regen_quest_exp.py` (authored `pct`s preserved and round-trip-verified; inline
   comments refreshed; two Phase-D authoring slips healed; 0 out-of-band pcts). Before/after table
   and the FTUE budget verification landed with the md-audit wave. Monster
   `stats.exp` (per-kill `exp_per_kill_normal`, §3) was never stale and is untouched.
-- **Resolved (2026-07-24 contradiction fix): the FTUE Lv 1→8 reconciliation.**
+- **Resolved (contradiction fix): the FTUE Lv 1→8 reconciliation.**
   `10_systems/ONBOARDING_FTUE.md` §2 now fixes the lever: the Emberfoot intro front-loads scripted
   first-clear/guided-quest `exp` — top-of-band quest `pct`s plus one-time grants budgeted from this
   doc's §4 "other" (≈5%) slice — so Lv 8 lands inside the 60-minute FTUE budget despite the
@@ -407,10 +407,10 @@ Voidshore maps and the three arc-2 raids until arc 3 authors Lv 80+ regions (onl
   contribution-weighted base + presence-bonus mechanics in `10_systems/social/PARTY.md` §4; the
   ≈ 21,960 / ≈ 35,730 per-member figures here assume the even-split degenerate case at `N` = 5.
   Reconcile the exact per-member share with PARTY §4 at the next gate.
-- **Raid stage/completion `exp` values (§3.1) — balanced 2026-07-24; telemetry retune remains.**
+- **Raid stage/completion `exp` values (§3.1) — balanced; telemetry retune remains.**
   The flat per-raid amounts are now sized against the ratified §1 curve (clear = 5 × stage; full
   clear ≈ 11% of the band-midpoint `exp_to_next`, ≈ 7–18% across the bands' floors and ceilings
-  — arithmetic in §3.1, extended for `raid_orrery` 2026-07-24).
+  — arithmetic in §3.1, extended for `raid_orrery`).
   Chaining check for the `10_systems/social/RAID.md` §5 15-minute cooldown: even at back-to-back
   ≈ 25-minute clears, grant `exp`/hour (e.g. `raid_deepfrost` ≈ 64,000 × 2.4 ≈ 154 K/h) stays
   below at-level solo hunting (≈ 336 × 647 ≈ 217 K/h effective at Lv 50), so raiding never beats

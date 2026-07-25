@@ -372,7 +372,7 @@ intended tutorial pacing (P2) and stays inside the "snappy" spirit of the band.
 
 ## 16. Combat state & pool recovery (owner)
 
-Owner ruling 2026-07-25 (owner-directed, closing the `10_systems/STATS.md` regen flag and the
+Owner ruling (owner-directed, closing the `10_systems/STATS.md` regen flag and the
 `essence`-sustain gap raised by the gameplay-loop review).
 `10_systems/STATS.md` owns the pool *formulas*; this section owns how pools **refill**, because
 "in combat" is a combat-state concept this doc already tracks for i-frames (§12) and cadence (§10).
@@ -423,7 +423,7 @@ tax. That is the P2 line the anti-pillars draw: consumables matter, consumables 
 
 ## Open Questions
 
-- **Resolved (2026-07-24 contradiction fix):** `base_move_speed` = 8 tiles/s (128 px/s), synced to
+- **Resolved (contradiction fix):** `base_move_speed` = 8 tiles/s (128 px/s), synced to
   `15_maps_system/MAP_TRAVERSAL.md` §1 at the locked 16 px grid — §10's stale 200 px/s placeholder
   is retired. `base_attack_interval` (0.90 s) is time-based/scale-free and stands as first-pass;
   retune only from playtesting.
@@ -447,7 +447,7 @@ tax. That is the P2 line the anti-pillars draw: consumables matter, consumables 
   rotation is denser or cheaper than that, 2.5 % is the number to move — not the percent-of-max
   form, and not `10_systems/SKILL_SYSTEM.md` §5's cost bands. The `life` rates (0 %/s in combat,
   6 %/s out) are a design stance rather than a derivation and are tunable on feel alone.
-- **Resolved (2026-07-25 owner ruling):** out-of-combat `life`/`essence` regen is **owned by this
+- **Resolved (owner ruling):** out-of-combat `life`/`essence` regen is **owned by this
   doc, §16** — no dedicated rest doc was needed. §16 also closes the `essence`-sustain gap
   (gameplay-loop review) with the 16.3 worked check;
   `10_systems/SKILL_SYSTEM.md` §5 cost bands stand unchanged. Remaining downstream item is

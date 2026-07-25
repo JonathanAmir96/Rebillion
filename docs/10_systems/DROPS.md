@@ -118,7 +118,7 @@ after a met weekly guild goal — the time-boxed lift is `10_systems/social/GUIL
 clamp** as §4, so no combination of grouping and `fortune` ever makes a drop certain. A solo-in-party
 member (everyone else off-map) draws `1.00` — no bonus without company.
 
-**Table locked at the 2026-07-24 balance pass** — the combined grouping-plus-`fortune` ceiling
+**Table locked at the balance pass** — the combined grouping-plus-`fortune` ceiling
 checks out against the faucet:
 
 - **Combined factor.** `m · party_drop_bonus · guild_drop_buff` ≤ 2.00 × 1.30 × 1.05 = **×2.73**
@@ -269,12 +269,12 @@ client may re-roll a table or self-assign a rarity.
 - The `fortune` cap (+100%, §4) and whether it should also nudge `shards` slightly are open;
   default keeps `shards` `fortune`-free for steady income. Owner: this doc with
   `10_systems/ECONOMY.md`.
-- **`party_drop_bonus` (§4.1) — locked 2026-07-24.** The table (1.00/1.05/1.10/1.16/1.22/1.30) and
+- **`party_drop_bonus` (§4.1) — locked.** The table (1.00/1.05/1.10/1.16/1.22/1.30) and
   its multiplication with `m` and `guild_drop_buff` under the ≤ 0.95 clamp are final (ceiling
   arithmetic in §4.1). Remaining open only for telemetry: whether per-member duplication plus the
   +30% party lift over-supplies any *specific* material once real hunting data exists — if so, tune
   that material's row `chance`, never this table. Owner: this doc with `10_systems/ECONOMY.md`.
-- **Resolved (2026-07-24 contradiction fix): concrete raid-token IDs.** The five tokens are
+- **Resolved (contradiction fix): concrete raid-token IDs.** The five tokens are
   committed in §5.4 (`item_etc_0177` Undervault Seal · `0178` Mainspring Cog · `0179` Deepfrost
   Shard · `0181` Orrery Bearing · `0180` Voidtide Pearl) and minted in `docs/ID_REGISTRY.md`; the
   rest of the reserved raid-token block (`item_etc_0182`–`0192`) stays open for future raids. The token → raid-gear

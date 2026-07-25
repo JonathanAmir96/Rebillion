@@ -133,7 +133,7 @@ deaths have no revive option at all (respawn is the only path).
 ## Open Questions
 - Exact `pct` values (§2) are first-pass balance; owner for retuning is this doc, informed by
   `10_systems/LEVELING.md`'s eventual exp curve.
-- **Partially resolved (2026-07-24 md audit):** the party-frame half is settled —
+- **Partially resolved (md audit):** the party-frame half is settled —
   `10_systems/HUD.md` §4.1 renders fallen members (desaturated plate + fallen glyph, resolving
   this doc's flag on the HUD side). Loot eligibility while fallen remains
   `10_systems/social/PARTY.md` §6's call — still flagged there.

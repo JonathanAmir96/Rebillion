@@ -148,7 +148,7 @@ designed-now / stubbed-now shape, not a missing feature.
 
 ## Open Questions
 
-- **Resolved (2026-07-24 md audit): `activity` enum tokenization.** All five §2.1 values
+- **Resolved (md audit): `activity` enum tokenization.** All five §2.1 values
   (`field_hunt` · `raid` · `quest` · `boss` · `social`) are canonical GLOSSARY tokens — see
   `00_vision/GLOSSARY.md` "Party-finder activity" (owner: this doc). No Provisional entries needed.
 - **Party-finder keybind.** `10_systems/CONTROLS.md` §1 reserves no key or gamepad button for the

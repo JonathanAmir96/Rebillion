@@ -21,9 +21,15 @@ current generation state.
    (owner Agent-3 / master brief). Agents do not edit them on their own initiative —
    proposals go through the Open-Questions channels. Edits land only on **explicit owner
    direction** and every such edit is recorded in the file's `amendments` log
-   (`AB-`/`UA-`/`ES-` ids) with date + directive.
+   (`AB-`/`UA-`/`ES-` ids) with the directive that authorized it. **No date** — `git log`
+   is the timestamp authority (see Law 7).
 6. **Validate before landing:** `python3 tools/validate.py` (rules in `docs/VALIDATION.md`)
    runs on every content batch. US spelling everywhere.
+7. **No dates in prose.** Do not stamp docs with the date a decision landed — not in
+   headings, amendment ledgers, or provenance asides. They add no ordering information the
+   commit history does not already carry, and they rot. The one exception is a date that is
+   *data*: example timestamps and log-partition paths in
+   `docs/70_integrations/SERVER_LOGGING_SPEC.md`.
 
 ## World shape
 

@@ -514,7 +514,7 @@ table's stances (fail-loud in dev, fail-safe in prod; refuse rather than fabrica
   retry — is not yet fixed. The slot-uniqueness PK and the append-only ledger already make the
   worst races fail closed, but the two-party swap and market-buy paths touch multiple rows across
   schemas and need one declared discipline before implementation (owner's backend security
-  checklist, 2026-07-24 — anti-duplication requirement;
+  checklist, — anti-duplication requirement;
   the backend security/performance checklist audit). Same home should state the
   (assumed, currently unwritten) rule that all SQL is parameterized/prepared — never
   string-concatenated. Owner: this doc at its next revision, with the coding pass.
@@ -528,7 +528,7 @@ table's stances (fail-loud in dev, fail-safe in prod; refuse rather than fabrica
 - ~~**Account-scoped time-gate row (§3.1).** Owner amendment PA-002 makes the capsule weekly
   purchase-cap counter account-scoped (`10_systems/GACHAPON.md` §1.3/§7), and
   `character_time_gate`'s PK is `(character_id, gate_key)` — it cannot hold it.~~ **Resolved
-  2026-07-24:** §3.1 adds `account_time_gate(account_id, gate_key, window_start_ts,
+  :** §3.1 adds `account_time_gate(account_id, gate_key, window_start_ts,
   count_in_window)`, PK `(account_id, gate_key)` — the account analogue of `character_time_gate`,
   resetting on `10_systems/PERSISTENCE.md` §2.1's week boundary. It settles no schema question of its
   own: it follows the account root wherever the bullet above lands it.

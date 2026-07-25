@@ -6,7 +6,7 @@ References: 00_vision/GLOSSARY.md, 40_assets/ART_BIBLE.yaml, 10_systems/CAMERA.m
 
 Owner doc for the game window: display mode, how `40_assets/ART_BIBLE.yaml`'s locked
 resolution policy meets a real monitor, and where the setting lives. Authorized by owner
-directive 2026-07-24. This is the doc `10_systems/CAMERA.md` §"once a target resolution is
+directive. This is the doc `10_systems/CAMERA.md` §"once a target resolution is
 fixed" and `10_systems/HUD.md`'s matching flag were waiting on — the target resolution *is*
 fixed (`ART_BIBLE.yaml` `pixel.resolution_policy`: render base 640x360, integer-only scaling,
 nearest filter; locked, cited, never restated). This doc owns only the window-mode law around

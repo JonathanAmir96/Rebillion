@@ -36,7 +36,7 @@ Start here:
   all eleven. The original six are referenced from `docs/40_assets/UI_ART_SPEC.md` (UA-003):
   `gameplay_scene_mockup.html`, `entry_roster_creation_mockup.html`,
   `town_hub_millbrook_mockup.html`, `inventory_character_windows_mockup.html`,
-  `world_travel_mockup.html`, `raid_boss_hud_mockup.html`. Added 2026-07-25 (animated, honoring
+  `world_travel_mockup.html`, `raid_boss_hud_mockup.html`. Added (animated, honoring
   `prefers-reduced-motion`): `combat_combo_mockup.html` (combo layer + damage pipeline),
   `monster_ai_bestiary_mockup.html` (tier readouts, AI state machine, aggro/leash, telegraph
   floors, all 12 profiles), `core_mechanics_mockup.html` (traversal, elements, status row,
@@ -52,8 +52,8 @@ Start here:
   distilled current-state context for future sessions and the coding pass. Generation
   *history* is not kept as a doc at all — it lives in `git log`
 
-Rules of the tree: `CLAUDE.md` Laws 1–6 (glossary tokens · single source of truth · immutable
-IDs · flag-don't-guess · change-controlled files · validate before landing).
+Rules of the tree: `CLAUDE.md` Laws 1–7 (glossary tokens · single source of truth · immutable
+IDs · flag-don't-guess · change-controlled files · validate before landing · no dates in prose).
 
 **There is only one canon.** The design tree has no versioned editions — every doc under `docs/`
 is current as written. There are no version tags anywhere in the tree; owner directives are

@@ -56,7 +56,7 @@ quests.
 | `kill` | One or a short explicit list of `mob_NNN`, × count | Credit follows `10_systems/DROPS.md` §7 tag-eligibility (deal/take damage before death); no separate quest-kill-credit rule |
 | `collect` | `item_etc_NNNN` (or `item_use_NNNN`), × count | Sourced per §3.1 below |
 | `talk` | One `npc_NNN` | May be the giver, the turn-in NPC, or a third party |
-| `reach` | `map_NNN` + a named trigger zone/waypoint | Zone declaration is `15_maps_system/MAPS_SYSTEM.md` §1's `trigger_zones` (named SPAWN-style rect; confirmed by owner ruling 2026-07-24), not defined here |
+| `reach` | `map_NNN` + a named trigger zone/waypoint | Zone declaration is `15_maps_system/MAPS_SYSTEM.md` §1's `trigger_zones` (named SPAWN-style rect; confirmed by owner ruling), not defined here |
 
 A step may optionally declare `requires_step` (another step in the same quest, same
 prereq-linking pattern as §2) to force sequencing; default is **parallel** — all of a quest's
@@ -119,7 +119,7 @@ and there is **no post-cap zero-`exp` band** in scope (the `level` cap is 300,
 (`10_systems/LEVELING.md` §3, `10_systems/social/RAID.md` §6), separate from these quests —
 handler quests are **one-time** like every quest (§7); repeat-clear rewards route through the
 raid's own clear mechanics, never a re-acceptable quest (`10_systems/social/RAID.md` §3, resolved
-2026-07-24).
+).
 
 ## 5. Reward budget — `shards`
 
@@ -200,7 +200,7 @@ without its accept gates (§2, §6) and step-completion criteria (§3) actually 
   tag), while a `collect`-step does **not** share — credit requires the item in hand. Raids inherit
   this same model for stage objectives (`10_systems/social/RAID.md` §4). This doc's §3 `kill` step
   defers there; no separate quest-side rule.
-- **Resolved (2026-07-24 contradiction fix): raid handler-quest repeatability.** The handler quest
+- **Resolved (contradiction fix): raid handler-quest repeatability.** The handler quest
   is **one-time per character** — an ordinary §7 quest closing the raid's intro arc; all
   repeat-clear rewards flow through `10_systems/social/RAID.md`'s own clear/cooldown mechanics
   (its §5–§6 and `10_systems/LEVELING.md` §3.1), never a re-acceptable quest. §7 keeps zero
@@ -208,7 +208,7 @@ without its accept gates (§2, §6) and step-completion criteria (§3) actually 
 - Exact per-quest `pct` within the §4 bands, and the regional ≈25% reconciliation, is content-pass
   authoring work per `10_systems/LEVELING.md` §4's own Open Question; not resolved to the exact
   quest here.
-- **Resolved (2026-07-24 md audit): the quest-`exp` regen landed.** All 120
+- **Resolved (md audit): the quest-`exp` regen landed.** All 120
   `docs/50_content/quests/*.yaml` `exp` integers were regenerated mechanically by
   `tools/regen_quest_exp.py` against the ratified `exp_to_next`
   (`10_systems/LEVELING.md` §1): authored `pct`s preserved (round-trip-verified against the old
@@ -217,15 +217,15 @@ without its accept gates (§2, §6) and step-completion criteria (§3) actually 
 - `quest_object` full mechanics (respawn timer, whether non-questers can see/interact with it) are
   owned by `15_maps_system/MAP_INTERACTABLES.md`, not yet authored; this doc only fixes the
   grant-on-interact contract (§3.1).
-- **Resolved (2026-07-24, owner ruling): the `reach`-step trigger-zone declaration landed** —
+- **Resolved (owner ruling): the `reach`-step trigger-zone declaration landed** —
   `15_maps_system/MAPS_SYSTEM.md` §1 `trigger_zones`, exactly the SPAWN-style named rect this
   doc assumed. Validator wiring + map backfill are coding-pass items tracked there.
 - ~~Daily/weekly/repeatable quests are explicitly **not** a launch feature (§7); if added later it
-  is a new system referencing this doc's anatomy, not a change to it.~~ **Resolved 2026-07-24:**
+  is a new system referencing this doc's anatomy, not a change to it.~~ **Resolved:**
   the Wayfarer's Charter (`10_systems/BATTLE_PASS.md`) is that system — its daily/weekly tasks
   reuse this doc's §3 step grammar and credit rules unchanged; quests themselves remain one-time
   (§7) and charter tasks never appear in the quest log (§8).
-- **Owner-directed arc-2 quest expansion (2026-07-24) — planned, not yet authored.** Grow the
+- **Owner-directed arc-2 quest expansion — planned, not yet authored.** Grow the
   authored set 120 → **~235** (+115 all-`side` quests), concentrated in arc 2 (Lv 40–82).
   Post-expansion arc 2 ≈ **145 quests ≈ 1.6× arc-1's per-level density and ≈ 0.4× its per-hour
   density** — deliberately between per-level and per-hour parity (arc 2 is ≈ 82% of the `/played` to

@@ -179,7 +179,7 @@ content file recomputes interpolation or cost — it declares rows and constants
 
 ## Open Questions
 
-- **Resolved (2026-07-24 md audit): skill-bar slot count.** `10_systems/HUD.md` §3 fixes the bar
+- **Resolved (md audit): skill-bar slot count.** `10_systems/HUD.md` §3 fixes the bar
   at 8 `frame_slot` cells (+ the separate Dodge slot), settling the count this doc's §7 consumes;
   input layout stays `10_systems/CONTROLS.md`'s.
 - **Skill-point total** (+1/level, 299 at cap 300) is first-pass; the Lv 40 **branch**
@@ -188,7 +188,7 @@ content file recomputes interpolation or cost — it declares rows and constants
   characters feel starved or over-flush against the branched 13-skill kit, `10_systems/LEVELING.md`
   (owner of the trigger) and this doc jointly retune (e.g., a small advancement lump or a per-arc
   point cap). Default holds at flat +1/level.
-- **Resolved (2026-07-24): tile → pixel scale for §6 ranges.** The `40_assets/ART_BIBLE.yaml` grid
+- **Resolved: tile → pixel scale for §6 ranges.** The `40_assets/ART_BIBLE.yaml` grid
   is locked at 16 px (`10_systems/COMBAT_FORMULA.md` §10), so all §6 tile ranges convert exactly
   (1 tile = 16 px); reticle/aim feel tuning is unblocked and moves to playtesting.
 - **Free skill respec with no `shards` cost** (§3) is the generous default; if `10_systems/ECONOMY.md`

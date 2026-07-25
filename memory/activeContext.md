@@ -73,7 +73,7 @@ providers · character-slot expansion pricing · platform priority sign-off
 - Account/credential store placement: `char` schema vs dedicated `account` schema
   (default: separate).
 - ~~Out-of-combat life/essence rest-regen: unowned rule (STATS/COMBAT shared OQ).~~
-  **Resolved 2026-07-25** — `COMBAT_FORMULA.md` §16 owns it (combat state + percent-of-max
+  **Resolved** — `COMBAT_FORMULA.md` §16 owns it (combat state + percent-of-max
   rates); the same section closes the `essence`-sustain gap. Downstream: ECONOMY tonic
   re-pricing, filed there.
 - `round(raw)` rounding convention: pinned round-half-up in fixtures; COMBAT_FORMULA
@@ -91,7 +91,7 @@ providers · character-slot expansion pricing · platform priority sign-off
 
 **Known design debts (non-blocking, tracked in owning docs):** scroll content
 (`item_use_0061`–`0078` reserved, vocabulary still GLOSSARY-Provisional; the validator
-`item_use` ceiling was already raised to 0100 by the 2026-07-25 equipment wave, so minting
+`item_use` ceiling was already raised to 0100 by the equipment wave, so minting
 is unblocked) · `req_line` Provisional and unused · COLLECTIONS/AUDIO deep hooks · `map_109` `from_clockwork` chute
 residue · wiki_gen.py generates no job pages yet (WIKI_EXPORT lists 7 page types).
 

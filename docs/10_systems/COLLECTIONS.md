@@ -189,7 +189,7 @@ row treatment for §4) goes through `UI_ART_SPEC.md`'s amendment channel, not th
   the reallocation-fee treatment) before the content pass wires it. Until then, ship titles only for set
   completion; the per-species first-kill `exp` grant is unaffected (it is already budgeted inside
   LEVELING §4's existing Other-5% bucket, not a new faucet).
-- **"Title" as shared vocabulary — consumer landed (2026-07-24).** `title` sits in GLOSSARY
+- **"Title" as shared vocabulary — consumer landed.** `title` sits in GLOSSARY
   Provisional (cosmetic categories, owner `10_systems/COSMETICS.md`), and that doc is the
   character-display consumer this entry waited on: this doc keeps owning **which milestones grant**
   the 23 titles (§7, as server grant flags), COSMETICS owns the equipped-title slot and display.

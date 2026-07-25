@@ -63,7 +63,7 @@ cost/cooldown/`level_data` resolution and targeting are **server-authoritative**
 | `level_data[].essence_cost` | int | no | `SKILL_SYSTEM` §4/§5 | Present only to **scale** cost by rank; overrides `cost.essence` at authored ranks and interpolates between. Non-decreasing with rank (warn). `server`. |
 | `level_data[].cooldown` | float s | no | `SKILL_SYSTEM` §4/§5 | Present only to scale cooldown by rank; overrides top-level `cooldown`. Non-increasing with rank (warn). `server`. |
 | `animation` | string (anim id) | actives yes / passives no | `40_assets/SKILL_ANIMATION.md` §1 | Animation id following `40_assets/SKILL_ANIMATION.md` naming — exactly `<this id>_cast` (the anchor). Omitted for passives (an optional `_proc` fx clip is suffix-derived there, §2 — no field). `client`. |
-| *(no `icon` field — derived)* | — | — | `40_assets/SKILL_ANIMATION.md` §5; `40_assets/UI_ART_SPEC.md` icon naming | **Owner ruling 2026-07-24:** the icon asset id is derived 1:1 from the skill `id` (`ui_icon_skill_<line>_<NNN>`, all skills, passives included) and is **never stored** in content; a stored `icon:` is redundant and fails §3's unknown-field gate (rule 10). `client`. |
+| *(no `icon` field — derived)* | — | — | `40_assets/SKILL_ANIMATION.md` §5; `40_assets/UI_ART_SPEC.md` icon naming | **Owner ruling:** the icon asset id is derived 1:1 from the skill `id` (`ui_icon_skill_<line>_<NNN>`, all skills, passives included) and is **never stored** in content; a stored `icon:` is redundant and fails §3's unknown-field gate (rule 10). `client`. |
 | `flavor` | string | yes | `00_vision/PILLARS.md` P1 | ≤ 2 sentences, US spelling. `client`. |
 
 **Cost / cooldown placement (the one cross-cutting rule).** `10_systems/SKILL_SYSTEM.md` §4 lists
@@ -176,7 +176,7 @@ Schema-specific checks, beyond `docs/VALIDATION.md` globals (§1–§4, §6).
    Warn-only — leanings are loose by design.
 9. **Animation (hard for actives).** `active` skills carry an `animation` id that equals exactly
    `<id>_cast` per `40_assets/SKILL_ANIMATION.md` §1 (`docs/VALIDATION.md` §6); passives omit it.
-10. **Icon (owner ruling 2026-07-24 — derived, never stored).** The icon **asset** id equals
+10. **Icon (owner ruling — derived, never stored).** The icon **asset** id equals
     exactly `ui_icon_skill_<line>_<NNN>` for this `id`, derived by UI/tooling at load; skill
     files carry **no** `icon` field (a stored value would be pure redundancy and fails §3's
     unknown-field gate). The asset-naming law itself
@@ -216,7 +216,7 @@ flavor: "{<=2 sentences}"
   this schema uses **`line`** (the task's explicit field list + `00_vision/GLOSSARY.md` "Line token"
   vocabulary). If the orchestrator intends the literal anchor key `job`, rename here — flagged rather
   than guessed. Whichever is chosen, the value is a GLOSSARY line token.
-- **Resolved (2026-07-24 contradiction fix): `condition` enum for `passive_stat_bonus`/
+- **Resolved (contradiction fix): `condition` enum for `passive_stat_bonus`/
   `on_hit_proc`.** `10_systems/SKILL_EFFECTS.md` §16 now freezes the vocabulary to exactly four
   values — `below_life_pct:X` · `while_veiled` · `vs_marked` · `while_stance` — which
   `docs/VALIDATION.md` enum-checks; a new condition is added there first, never invented in
@@ -225,7 +225,7 @@ flavor: "{<=2 sentences}"
   landed as the naming owner; the anchor form `skill_<line>_NNN_cast` is confirmed as law (§1
   there), and multi-clip needs are covered by its derived clip suffixes (§2 there) — one
   `animation` id per skill stands. Each skill's `ui_icon_skill_<line>_<NNN>` asset binds by
-  derivation from the skill `id` (rule 10 — no stored field, owner ruling 2026-07-24) per its §5.
+  derivation from the skill `id` (rule 10 — no stored field, owner ruling) per its §5.
 - **Summon `entity_ref` targets.** Skills with `summon_entity` (`skill_keeneye_010` "Falcon",
   `skill_bulwark_022` "Battle Standard") reference a summon-template entity whose ID block is the
   open `20_schemas/monster.schema.md` / `docs/ID_REGISTRY.md` question; confirm the ref format at the
