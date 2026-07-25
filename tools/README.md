@@ -1,4 +1,4 @@
-# tools/ — content validator, doc graph, wiki generator, quest-exp regen
+# tools/ — content validator, doc graph, wiki generator, quest-exp regen, issue sync
 
 `validate.py` implements the `docs/VALIDATION.md` pass/fail contract (§1–§6) for
 content batches. **Python 3 standard library only** — it uses PyYAML if it
@@ -31,6 +31,20 @@ QUESTS §4 tables before touching anything; stdlib only.
 
 ```
 python3 tools/regen_quest_exp.py [--apply] [--table-out PATH]   # default: dry run
+```
+
+`gen_issues.py` syncs the build program to GitHub labels, milestones, and issues from
+`docs/30_engineering/program/*.yaml` (rules in `docs/30_engineering/PROGRAM_PLAN.md`).
+GitHub issues are a **derived artifact**, the same way `.tres` is: the manifests are the
+source of truth and this script reproduces GitHub state from them. Idempotent — every
+generated issue carries a hidden marker holding its manifest key, so a re-run patches
+rather than duplicates. Every milestone is synced (the roadmap is free); only a milestone
+whose `issues:` list is non-empty gets issues filed, per PROGRAM_PLAN.md §9. Each of those
+also gets its `owner_gate` as a tick-off task list — the play-it-yourself check that
+actually closes the milestone. Needs `GITHUB_TOKEN` to write; stdlib plus PyYAML.
+
+```
+python3 tools/gen_issues.py [--apply] [--repo owner/name] [--track client|backend|art|qa]
 ```
 
 ## Usage

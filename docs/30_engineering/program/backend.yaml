@@ -1,0 +1,177 @@
+# Track B — Backend (Elixir/OTP on the BEAM, Phoenix for socket/presence/channel tiers).
+# Shape documented in docs/30_engineering/program/client.yaml's header.
+# Rules: docs/30_engineering/PROGRAM_PLAN.md §5.
+#
+# B-M0 is documentation work owned by ROLE_INTEGRATION_ENGINEER, not by this track's engineer,
+# and it can run in parallel with the entire client slice.
+
+track: backend
+role: backend-engineer
+
+milestones:
+  - key: B-M0
+    title: "B-M0 — Close the backend design debt"
+    summary: "The four filed flags and the unwritten ops runbook, before any code depends on them."
+    cites:
+      - "docs/70_integrations/NETWORK_PROTOCOL.md, WORLD_CHANNELS.md (S4/P2)"
+      - "docs/70_integrations/DATABASE_PERSISTENCE.md (S6/S9, moderation schema)"
+      - "docs/70_integrations/TELEMETRY_ANALYTICS.md (P9)"
+      - "memory/activeContext.md (the filed flags)"
+    slice: false
+    needs: []
+    owner_gate:
+      - "For each of the four flags, the owning doc now states a rule rather than a question. Read the four paragraphs; you should not have to guess at any of them."
+      - "OPERATIONS_RUNBOOK.md exists and names who or what is paged when a budget breaches — AUTONOMOUS_MAINTENANCE §2 consumes that contract and cannot work without it."
+      - "Nothing here is code. If this milestone produced code, it went wrong."
+    issues:
+      - key: b-m0-interest-filtering
+        title: "Rule S4/P2 — snapshot interest filtering and delta encoding"
+        tier: opus
+        type: infra
+        check: "NETWORK_PROTOCOL and WORLD_CHANNELS state per-client area-of-interest filtering concretely; the anti-map-radar rationale is preserved; the snapshot is no longer whole-visible-state by default."
+      - key: b-m0-lock-discipline
+        title: "Rule S6/S9 — DB row-lock order and parameterized-SQL-only"
+        tier: opus
+        type: infra
+        check: "DATABASE_PERSISTENCE states explicit lock ordering and serializable-retry rules for multi-row swaps, plus the parameterized-only rule; Q-M5's concurrency suite has something to assert against."
+      - key: b-m0-apm-ownership
+        title: "Rule P9 — give operational APM an owning doc"
+        tier: opus
+        type: infra
+        check: "Tick and query latency percentiles, throughput, concurrent users, and alerting have a named owner; TELEMETRY_ANALYTICS stays balance-only or absorbs it explicitly."
+      - key: b-m0-moderation-schema
+        title: "Add the report/moderation durable schema"
+        tier: sonnet
+        type: infra
+        check: "The social schema gains the moderation table DATABASE_PERSISTENCE §3.3 calls for; the report flow in CHAT_SOCIAL_BACKEND §2 has somewhere to persist."
+      - key: b-m0-ops-runbook
+        title: "Author 70_integrations/OPERATIONS_RUNBOOK.md"
+        tier: opus
+        type: infra
+        check: "Owns deploys, hotfix, rollback, GM tooling, and the budget-breach contract AUTONOMOUS_MAINTENANCE §2 consumes; cited as a first-milestone deliverable by CODING_PASS_BRIEF §6."
+
+  - key: B-M1
+    title: "B-M1 — OTP skeleton, supervision tree, gateway/login tier"
+    summary: "A server that starts, supervises, and accepts a connection."
+    cites: ["docs/70_integrations/BACKEND_ARCHITECTURE.md §1–§2"]
+    slice: false
+    needs: [B-M0]
+    owner_gate:
+      - "Start the server. Kill a worker process by hand. It restarts and the server keeps serving — that is the whole point of the supervision tree."
+      - "Kill the same process in a loop. Escalation fires rather than restarting forever."
+      - "Connect a bare client. The handshake completes."
+    issues: []
+
+  - key: B-M2
+    title: "B-M2 — Accounts, auth, sessions, roster, reconnect"
+    summary: "You can make an account, log in, pick a character, and survive a dropped connection."
+    cites: ["docs/70_integrations/ACCOUNTS_AUTH.md"]
+    slice: false
+    needs: [B-M1]
+    owner_gate:
+      - "Create an account, log in, pick a character, pull the network cable, plug it back in. You reconnect to the same session rather than losing your character."
+      - "Log in twice from two places. Behavior matches ACCOUNTS_AUTH rather than silently allowing a ghost session."
+      - "Fail the password enough times. Lockout fires."
+    issues: []
+
+  - key: B-M3
+    title: "B-M3 — Persistence: schema, transactions, migrations"
+    summary: "Every row of the server truth ledger has a home and atomic writes."
+    cites: ["docs/70_integrations/DATABASE_PERSISTENCE.md", "docs/10_systems/PERSISTENCE.md §8"]
+    slice: false
+    needs: [B-M1, B-M0]
+    owner_gate:
+      - "Interrupt an inventory move mid-transaction. The item exists in exactly one place afterward — never zero, never two."
+      - "Materialize a wallet from the ledger. It equals the stored balance exactly; a mismatch is the anomaly the maintenance loop watches for."
+    issues: []
+
+  - key: B-M4
+    title: "B-M4 — Wire protocol: envelope, opcodes, reconciliation"
+    summary: "The full packet catalog against the minted opcode block."
+    cites: ["docs/70_integrations/NETWORK_PROTOCOL.md", "docs/ID_REGISTRY.md (opcode block)"]
+    slice: false
+    needs: [B-M2, B-M0]
+    owner_gate:
+      - "Every opcode in the registry either has an implementation or an explicit not-yet marker. None is silently missing."
+      - "Move a character with artificial latency. Reconciliation corrects without visible rubber-banding at the stated cadence."
+    issues: []
+
+  - key: B-M5
+    title: "B-M5 — CombatMath Elixir port"
+    summary: "The second implementation, pinned to the first by shared vectors."
+    cites: ["docs/70_integrations/GAMEPLAY_SIMULATION.md §3"]
+    slice: false
+    needs: [B-M1, Q-M1]
+    owner_gate:
+      - "Run the same fixture file the client suite runs. Every vector passes bit-for-bit."
+      - "Change one constant in the Elixir port. Its suite goes red. If it stays green, the port is not actually reading the fixtures."
+    issues: []
+
+  - key: B-M6
+    title: "B-M6 — Simulation tick"
+    summary: "Combat, skills, status, spawn, and AI executing server-side."
+    cites: ["docs/70_integrations/GAMEPLAY_SIMULATION.md §2/§4"]
+    slice: false
+    needs: [B-M5, B-M4]
+    owner_gate:
+      - "With a modified client, try to assert a kill, an item, a stat, or a shards amount. Every one is refused — the client only ever requests."
+      - "Watch tick latency under load. It stays inside the budget B-M0 set."
+    issues: []
+
+  - key: B-M7
+    title: "B-M7 — World channels, map instances, handoff"
+    summary: "Channels, instances, and clean transitions between them."
+    cites: ["docs/70_integrations/WORLD_CHANNELS.md"]
+    slice: false
+    needs: [B-M6]
+    owner_gate:
+      - "Change channel mid-session. Your character arrives intact and party and chat survive the move."
+      - "Fill a channel to its capacity target. Overflow behaves as WORLD_CHANNELS says rather than degrading silently."
+    issues: []
+
+  - key: B-M8
+    title: "B-M8 — Chat and social services"
+    summary: "Every channel, its rate ladder, and the moderation hook."
+    cites: ["docs/70_integrations/CHAT_SOCIAL_BACKEND.md", "docs/10_systems/social/CHAT.md"]
+    slice: false
+    needs: [B-M7]
+    owner_gate:
+      - "Send on every channel. Each reaches exactly the audience CHAT says it should."
+      - "Spam past the rate limit. You are throttled, not disconnected."
+      - "File a report. It persists to the moderation table B-M0 added."
+    issues: []
+
+  - key: B-M9
+    title: "B-M9 — Economy services: market, mail, trading, wallet and ledger"
+    summary: "Every path that moves value, atomically."
+    cites: ["docs/10_systems/social/MARKET.md, MAIL.md, TRADING.md", "docs/10_systems/ECONOMY.md"]
+    slice: false
+    needs: [B-M8, B-M3]
+    owner_gate:
+      - "Try hard to duplicate an item: disconnect mid-trade, mid-listing, mid-mail-collect. Every attempt leaves exactly one copy."
+      - "Every value movement writes a ledger row. Sum the rows; the wallet matches."
+      - "The MARKET proceeds question must be answered before this milestone opens — wallet credit or mail delivery. It blocks both market and mail code."
+    issues: []
+
+  - key: B-M10
+    title: "B-M10 — Party, party finder, raid instancing"
+    summary: "Groups, matchmaking, and one party per raid per channel."
+    cites: ["docs/10_systems/social/PARTY.md, PARTY_FINDER.md, RAID.md", "docs/70_integrations/WORLD_CHANNELS.md §2.1"]
+    slice: false
+    needs: [B-M9]
+    owner_gate:
+      - "Form a party, enter a raid instance, and have a member disconnect and rejoin. The instance survives."
+      - "Try to open a second party in the same raid on the same channel. Refused."
+    issues: []
+
+  - key: B-M11
+    title: "B-M11 — Ops, telemetry, and the maintenance loop"
+    summary: "The server can be operated and can wake an agent when it breaks."
+    cites: ["docs/70_integrations/TELEMETRY_ANALYTICS.md", "docs/60_agents/AUTONOMOUS_MAINTENANCE.md"]
+    slice: false
+    needs: [B-M10, Q-M6]
+    owner_gate:
+      - "Force a budget breach. An alert fires carrying severity, the failing component, the evidence, and a dedup key — one incident, not fifty."
+      - "Deploy, then roll back, following only the runbook. Both work without you improvising."
+      - "Confirm the autonomy ladder holds: a tier-C change cannot land without you."
+    issues: []

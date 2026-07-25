@@ -1,0 +1,155 @@
+# Track Q — Test & QA. Shape documented in docs/30_engineering/program/client.yaml's header.
+# Rules: docs/30_engineering/PROGRAM_PLAN.md §7.
+#
+# Q-M1 is the highest-leverage item in the whole program: it gates C-M2 and B-M5 both, and it is
+# the only thing between two independent combat implementations and a silent divergence.
+
+track: qa
+role: qa-validator
+
+milestones:
+  - key: Q-M0
+    title: "Q-M0 — Author TESTING_STRATEGY.md"
+    summary: "The missing owner doc for code testing; gates the rest of this track."
+    cites:
+      - "docs/30_engineering/CODING_PASS_BRIEF.md §7 (the seed)"
+      - "docs/70_integrations/GAMEPLAY_SIMULATION.md §3 (the rigor to match)"
+      - "docs/30_engineering/ENGINEERING_STANDARDS.md (Testing/validation clause, ES-005)"
+    slice: false
+    needs: []
+    owner_gate:
+      - "Read it once. For each of client, backend, art, and content, you can point at the paragraph that says what is tested and what a green build means."
+      - "Check it did not restate a design value anywhere. If a number from LEVELING or COMBAT_FORMULA appears in it, it is a Law 2 violation and the doc is wrong."
+      - "Ask of any milestone in this program: could an agent write its acceptance criteria from this doc alone? If not, it is not finished."
+    issues:
+      - key: q-m0-testing-strategy
+        title: "Write docs/30_engineering/TESTING_STRATEGY.md"
+        tier: opus
+        type: infra
+        check: "Owns test strategy for all four tracks; cites CODING_PASS_BRIEF §7 and GAMEPLAY_SIMULATION §3 rather than restating them; defines what a green build means once code exists; names the owner of each test layer per ORG.md."
+      - key: q-m0-scatter-consolidation
+        title: "Point the five scattered test one-liners at the new owner doc"
+        tier: sonnet
+        type: infra
+        check: "ENGINEERING_STANDARDS' testing clause is left alone (change-controlled, Law 5) but every non-locked mention — CODING_PASS_BRIEF §7, ROLE_GAMEPLAY_DEVELOPER, ROLE_BACKEND_ENGINEER, ROLE_QA_VALIDATOR — cites the new doc instead of half-stating a rule."
+      - key: q-m0-qa-role-scope
+        title: "Extend ROLE_QA_VALIDATOR's scope to code, not only content batches"
+        tier: sonnet
+        type: infra
+        check: "The charter names code test ownership explicitly; today it is scoped to content batches only, which is why code testing had no owner."
+
+  - key: Q-M1
+    title: "Q-M1 — The shared vector fixture set"
+    summary: "One language-neutral fixture table; two suites assert against it bit-for-bit."
+    cites: ["docs/70_integrations/GAMEPLAY_SIMULATION.md §3", "docs/10_systems/COMBAT_FORMULA.md §2 canonical order"]
+    slice: true
+    needs: [Q-M0]
+    owner_gate:
+      - "The fixture file is data, not code — open it and confirm you could hand it to any language."
+      - "Change one expected value by hand. Both the client suite and (later) the server suite must go red. If only one notices, the parity guarantee is fiction."
+      - "Confirm every pipeline step §3 enumerates has at least one vector: hit roll and its clamps, element immunity short-circuit, mitigation curve, element multiplier, crit, variance and rounding, the damage-dealt multipliers, and the level-difference dampener."
+    issues:
+      - key: q-m1-fixture-format
+        title: "Define the language-neutral fixture format"
+        tier: opus
+        type: test
+        check: "Fixtures are plain data loadable by both a GDScript and an Elixir suite; the tuple shape is GAMEPLAY_SIMULATION §3's; no engine or language type appears in the file."
+      - key: q-m1-combat-vectors
+        title: "Author CombatMath vectors covering the whole §2 pipeline"
+        tier: opus
+        type: test
+        check: "Every step §3 enumerates has coverage including the ±variance and rounding convention it pins; the §13 stat-budget checksums seed the set."
+      - key: q-m1-roller-vectors
+        title: "Author drop-roller and enhancement-roller vector sets"
+        tier: opus
+        type: test
+        check: "Each seeded roller carries its own vectors per §3's closing rule, so no client can reproduce or pre-empt a roll it cannot seed."
+      - key: q-m1-rounding-confirm
+        title: "Confirm the round-half-up convention with COMBAT_FORMULA's owner"
+        tier: sonnet
+        type: infra
+        check: "The fixtures pin round-half-up pending confirmation (GAMEPLAY_SIMULATION §3); once confirmed, COMBAT_FORMULA states it and the fixtures cite that rather than carrying an unratified default."
+
+  - key: Q-M2
+    title: "Q-M2 — GUT harness in CI plus content-load integrity"
+    summary: "Tests run on every push; every content ID resolves."
+    cites: ["docs/30_engineering/ENGINEERING_STANDARDS.md (Testing/validation)", "docs/VALIDATION.md"]
+    slice: true
+    needs: [Q-M0]
+    owner_gate:
+      - "Push a branch with a deliberately broken test. CI goes red and the failure names the test."
+      - "Break a content reference and push. CI goes red before any test runs, because validate gates first."
+    issues: []
+
+  - key: Q-M3
+    title: "Q-M3 — Save-migration fixtures"
+    summary: "One round-trip per version step; mandatory per ES-005."
+    cites: ["docs/30_engineering/ENGINEERING_STANDARDS.md (ES-005)", "docs/10_systems/PERSISTENCE.md §8"]
+    slice: false
+    needs: [Q-M2]
+    owner_gate:
+      - "Bump save_version without shipping its migration. The build must refuse rather than write a save it cannot read back."
+    issues: []
+
+  - key: Q-M4
+    title: "Q-M4 — Client integration tests"
+    summary: "The couplings that fail silently: map load, portals, state machine, hit-frame wiring."
+    cites: ["docs/30_engineering/CODING_PASS_BRIEF.md §7"]
+    slice: false
+    needs: [Q-M2]
+    owner_gate:
+      - "Deliberately move a damage call off the hit-frame onto a timer. A test must catch it — that coupling is the one the standards care most about and it fails invisibly."
+    issues: []
+
+  - key: Q-M5
+    title: "Q-M5 — Backend ExUnit suites"
+    summary: "Transactions, concurrency, replay/dedup, rate limits."
+    cites: ["docs/70_integrations/DATABASE_PERSISTENCE.md §4", "docs/60_agents/roles/ROLE_SECURITY_ENGINEER.md"]
+    slice: false
+    needs: [Q-M2, B-M0]
+    owner_gate:
+      - "Run two concurrent operations on the same inventory row. One wins cleanly; nothing duplicates and nothing is lost."
+      - "Replay a captured packet. It is rejected as a duplicate rather than applied twice."
+    issues: []
+
+  - key: Q-M6
+    title: "Q-M6 — Performance budgets and APM acceptance criteria"
+    summary: "Make the standards' Performance clause measurable."
+    cites: ["docs/30_engineering/ENGINEERING_STANDARDS.md (Performance)", "docs/70_integrations/TELEMETRY_ANALYTICS.md"]
+    slice: false
+    needs: [Q-M2, B-M0]
+    owner_gate:
+      - "Every budget has a number and a way to read it. A breach fires the alert the maintenance loop consumes, rather than being noticed by a player."
+    issues: []
+
+  - key: Q-M7
+    title: "Q-M7 — Art QA automation"
+    summary: "Mechanize the checkable half of the art gate."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §5", "docs/40_assets/ART_BIBLE.yaml (change-controlled — cite only)"]
+    slice: false
+    needs: [Q-M2, A-M0]
+    owner_gate:
+      - "Feed it a known-bad sprite — off-palette, wrong pivot, missing a required state. It rejects each for the right reason."
+      - "Confirm it did not replace the human gate: silhouette read and biome coherence stay ROLE_ART_DIRECTOR's judgment call."
+    issues: []
+
+  - key: Q-M8
+    title: "Q-M8 — Security review gates"
+    summary: "Every red-team scenario mapped to a test hook."
+    cites: ["docs/60_agents/roles/ROLE_SECURITY_ENGINEER.md", "docs/10_systems/PERSISTENCE.md §7"]
+    slice: false
+    needs: [Q-M5]
+    owner_gate:
+      - "Pick three things the client must never be trusted to assert — an item gain, a shards amount, a stat. Try to assert each from a modified client. All three are refused server-side."
+    issues: []
+
+  - key: Q-M9
+    title: "Q-M9 — Playtest and balance validation harness"
+    summary: "Measure time-to-kill, kills per hour, and faucet/sink against stated intent."
+    cites: ["docs/70_integrations/TELEMETRY_ANALYTICS.md §3/§6", "docs/10_systems/ECONOMY.md, LEVELING.md"]
+    slice: false
+    needs: [Q-M6]
+    owner_gate:
+      - "Play one hour at three different level bands. The harness reports kills per hour and time-to-kill, and you can compare each against what the design doc says it intended."
+      - "This is the input to the balance pass. First-pass numbers are expected to be wrong here — that is the point, and the fix lands in the owning doc, never in content directly."
+    issues: []

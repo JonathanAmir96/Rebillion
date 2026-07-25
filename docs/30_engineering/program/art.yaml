@@ -1,0 +1,194 @@
+# Track A — Art (PixelLab MCP). Shape documented in docs/30_engineering/program/client.yaml's
+# header. Rules: docs/30_engineering/PROGRAM_PLAN.md §6.
+#
+# ATTENDED-ONLY. The connector authorizes interactively against the owner's login and there is no
+# token path (ART_GENERATION_RUNBOOK §1/§2), so no milestone here can be scheduled, CI-run, or
+# handed to a background agent. Owner gate and work session are the same session.
+#
+# Region order and within-region class order are ART_GENERATION_RUNBOOK §3's and are not
+# re-derived here. Every class in every region is exemplar-gated: one representative asset clears
+# ROLE_ART_DIRECTOR's §5 QA gate before the bulk run for that class opens.
+
+track: art
+role: art-director
+
+milestones:
+  - key: A-M0
+    title: "A-M0 — Compositing spike"
+    summary: "Base body plus one outfit plus two hairs. Hard gate on every later A milestone."
+    cites:
+      - "docs/40_assets/CHARACTER_COMPOSITING.md §9"
+      - "docs/40_assets/ART_BIBLE.yaml AB-002 (change-controlled — cite only)"
+    slice: false
+    needs: []
+    owner_gate:
+      - "Look at the composited character in every required pose. Parts align at the pivot; no seam, no float, no layer fighting."
+      - "Swap the outfit and each hair. Every combination reads correctly without a per-combination fix."
+      - "This is the milestone that proves AB-002's claim that cost is linear in parts rather than combinations. If it needs per-combination touch-ups, that claim is wrong and the whole art budget changes — stop and flag it before any bulk run."
+    issues:
+      - key: a-m0-spike-generate
+        title: "Generate the spike set: base body, one outfit, two hairs"
+        tier: sonnet
+        type: content
+        check: "Per-part generation per COMPOSITING §9; exported per SPRITESHEET_SPEC's Player exception with the part ID in the entity_id position."
+      - key: a-m0-spike-qa
+        title: "Run the spike through the full §5 QA checklist"
+        tier: opus
+        type: test
+        check: "All five §5 items get an explicit verdict; a single failure is a reject, never a close-enough pass; a second failure for the same reason escalates as a brief or spec gap rather than a prompt problem."
+      - key: a-m0-cost-baseline
+        title: "Record measured cost per tool as the batch-sizing baseline"
+        tier: haiku
+        type: infra
+        check: "ROLE_ART_QUARTERMASTER records measured cost per tool after first use, per ART_GENERATION_RUNBOOK §6; the next batch is sized from measurement, never from a guessed number."
+
+  - key: A-M1
+    title: "A-M1 — Player wardrobe, arc 1"
+    summary: "The global player batch, run once before any region's monsters."
+    cites: ["docs/40_assets/CHARACTER_COMPOSITING.md §9", "docs/40_assets/SPRITESHEET_SPEC.md"]
+    slice: false
+    needs: [A-M0]
+    owner_gate:
+      - "Drop the wardrobe into the game and walk around. The player reads clearly at gameplay distance against the placeholder background."
+      - "Check the silhouette in solid black. You can still tell it is your character."
+    issues: []
+
+  - key: A-M2
+    title: "A-M2 — Region art: Emberfoot Isle (R1)"
+    summary: "First region; its assets set the palette and silhouette baseline for everything after."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §3", "docs/WORLD_PLAN.md (R1)"]
+    slice: false
+    needs: [A-M1]
+    owner_gate:
+      - "Walk the region with real art in place. It reads as one place, not five separate batches."
+      - "Terrain chunks snap to the authored footholds at arbitrary angles with no seam or floating edge."
+      - "Every monster reads at its size class and its element accent is legible at a glance."
+      - "This is the baseline region. Anything you accept here you will see repeated ten more times — be harder on it than feels necessary."
+    issues: []
+
+  - key: A-M3
+    title: "A-M3 — Region art: Millbrook (R2)"
+    summary: "Second region; completes the threshold that opens the global UI batch."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §3"]
+    slice: false
+    needs: [A-M2]
+    owner_gate:
+      - "Walk it. It reads as a different place from Emberfoot while clearly belonging to the same game."
+      - "Between R1 and R2 you have now seen the full rarity ramp and enough element variety — that is what unlocks A-M13."
+    issues: []
+
+  - key: A-M4
+    title: "A-M4 — Region art: Verdant (R3)"
+    summary: "Region batch per §3's order."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §3"]
+    slice: false
+    needs: [A-M3]
+    owner_gate: ["Walk it. Reads as one place; terrain snaps clean; monsters read at size class."]
+    issues: []
+
+  - key: A-M5
+    title: "A-M5 — Region art: Tidewatch (R4)"
+    summary: "Region batch per §3's order."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §3"]
+    slice: false
+    needs: [A-M4]
+    owner_gate: ["Walk it. Reads as one place; terrain snaps clean; monsters read at size class."]
+    issues: []
+
+  - key: A-M6
+    title: "A-M6 — Region art: Gloomwood (R5)"
+    summary: "Region batch per §3's order."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §3"]
+    slice: false
+    needs: [A-M5]
+    owner_gate: ["Walk it. Reads as one place; terrain snaps clean; monsters read at size class."]
+    issues: []
+
+  - key: A-M7
+    title: "A-M7 — Region art: Ashfall (R6)"
+    summary: "Region batch per §3's order."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §3"]
+    slice: false
+    needs: [A-M6]
+    owner_gate: ["Walk it. Reads as one place; terrain snaps clean; monsters read at size class."]
+    issues: []
+
+  - key: A-M8
+    title: "A-M8 — Region art: Sunken Depths (R7)"
+    summary: "Region batch per §3's order."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §3"]
+    slice: false
+    needs: [A-M7]
+    owner_gate: ["Walk it. Reads as one place; terrain snaps clean; monsters read at size class."]
+    issues: []
+
+  - key: A-M9
+    title: "A-M9 — Region art: Clockwork Ruins (R8)"
+    summary: "Region batch per §3's order; the arcane-element region of arc 1."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §3"]
+    slice: false
+    needs: [A-M8]
+    owner_gate: ["Walk it. Reads as one place; terrain snaps clean; the arcane accent is distinct from every other element you have seen."]
+    issues: []
+
+  - key: A-M10
+    title: "A-M10 — Region art: Frostpeak Isle (R9)"
+    summary: "First arc-2 region."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §3"]
+    slice: false
+    needs: [A-M9]
+    owner_gate: ["Walk it. Arc 2 should feel like an escalation of arc 1's language, not a different game."]
+    issues: []
+
+  - key: A-M11
+    title: "A-M11 — Region art: Arcane Reach (R10)"
+    summary: "Region batch per §3's order."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §3"]
+    slice: false
+    needs: [A-M10]
+    owner_gate: ["Walk it. Reads as one place; terrain snaps clean; monsters read at size class."]
+    issues: []
+
+  - key: A-M12
+    title: "A-M12 — Region art: Voidshore (R11)"
+    summary: "Final authored region."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §3"]
+    slice: false
+    needs: [A-M11]
+    owner_gate:
+      - "Walk it. Reads as one place; terrain snaps clean; monsters read at size class."
+      - "Then walk R1 again. Eleven regions later, Emberfoot should still look like it belongs — if it now looks amateur, that is a re-do list, not a failure."
+    issues: []
+
+  - key: A-M13
+    title: "A-M13 — UI global batch"
+    summary: "Frames, buttons, windows, tags, cursor, crest parts, icons. Once per project."
+    cites: ["docs/40_assets/UI_ART_SPEC.md (change-controlled — cite only)", "docs/70_integrations/ART_GENERATION_RUNBOOK.md §3"]
+    slice: false
+    needs: [A-M3]
+    owner_gate:
+      - "Open every window with real UI art. Nine-slice frames stretch without distortion at every size."
+      - "Line up an icon from every rarity and element. The ring and tint rules are distinguishable at actual gameplay scale, not just zoomed in."
+    issues: []
+
+  - key: A-M14
+    title: "A-M14 — Projectiles and fx"
+    summary: "Skill fx clip families per their owning brief."
+    cites: ["docs/40_assets/SKILL_ANIMATION.md"]
+    slice: false
+    needs: [A-M13]
+    owner_gate:
+      - "Cast every skill that has an fx. The effect starts on the right frame and ends without popping."
+      - "Fire several at once. The screen stays readable — you can still see the monster and your own character."
+    issues: []
+
+  - key: A-M15
+    title: "A-M15 — Atlas packing tool"
+    summary: "Frames to atlases, deterministically, for free."
+    cites: ["docs/70_integrations/ART_GENERATION_RUNBOOK.md §6", "docs/40_assets/SPRITESHEET_SPEC.md §7"]
+    slice: false
+    needs: [A-M2]
+    owner_gate:
+      - "Delete an atlas and re-run the tool. It rebuilds byte-identically from the raw frames."
+      - "Confirm it spent no generation credit. A regenerated atlas must never cost a PixelLab call — that is the whole reason packing is a coding-pass tool and not part of the art pass."
+    issues: []

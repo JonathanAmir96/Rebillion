@@ -1,0 +1,472 @@
+# Track C — Client (Godot, GDScript). Rows only; rules live in
+# docs/30_engineering/PROGRAM_PLAN.md. The slice's Definition of Done per milestone is
+# docs/30_engineering/CODING_PASS_BRIEF.md §5's (cited, never restated — Law 2).
+#
+# Manifest shape (all four track files share it):
+#   track            slug used in the `track:` label
+#   role             ORG.md role charter that owns the work
+#   milestones[]     .key         stable GitHub milestone prefix, never renumbered
+#                    .title       milestone title
+#                    .summary     one line; what closing it means
+#                    .cites       owning docs. Issues link these, never copy them
+#                    .slice       true = on the CODING_PASS_BRIEF §5 critical path
+#                    .needs       milestone keys that must close first
+#                    .owner_gate  what the OWNER plays to close it (PROGRAM_PLAN.md §2).
+#                                 Every step names what you should see. Never "review the code."
+#                                 Must be answerable on placeholder art.
+#                    .issues[]    .key stable dedup id, .title, .tier, .type,
+#                                 .check mechanical acceptance — CI's job, not the owner's
+#
+# `issues: []` means deliberately unfiled — PROGRAM_PLAN.md §9: only a milestone whose
+# predecessors have closed gets its issues created.
+
+track: client
+role: gameplay-dev
+
+milestones:
+  - key: C-M0
+    title: "C-M0 — Project skeleton + data pipeline"
+    summary: "Content converts, Database loads it, CI gates the conversion, boot is clean."
+    cites:
+      - "docs/30_engineering/CODING_PASS_BRIEF.md §2, §3, §4"
+      - "docs/30_engineering/ENGINEERING_STANDARDS.md (Project structure, Data layer)"
+    slice: true
+    needs: []
+    owner_gate:
+      - "Open the project in Godot. The Output panel shows no red on load."
+      - "Run it. It boots to an empty scene and stays there — no error spam."
+      - "Look in data/. There is a .tres for every content file; spot-check that mob_001 and map_001 are both present."
+      - "Break something on purpose: rename a drop_table reference in a monster YAML and re-run the converter. It must refuse loudly, not import quietly."
+    issues:
+      - key: c-m0-project-skeleton
+        title: "Create the Godot project in the standards' folder structure"
+        tier: sonnet
+        type: infra
+        check: "Project opens in the pinned Godot version; every folder the standards name exists; .godot/ is ignored and data/*.tres is not."
+      - key: c-m0-resource-classes
+        title: "Eight Resource classes, one per schema, 1:1"
+        tier: opus
+        type: feature
+        check: "One class per row of CODING_PASS_BRIEF §3's table; every field carries a doc comment naming its owning schema section; fields and required/optional status match the schema doc exactly."
+      - key: c-m0-yaml-to-tres
+        title: "YAML-to-.tres converter as an editor-side tool script"
+        tier: opus
+        type: infra
+        check: "Every content file under docs/50_content/ converts; the content ID is the resource filename; conversion is one-way and reproducible; no runtime YAML parser exists anywhere in the project."
+      - key: c-m0-database-autoload
+        title: "Database autoload — read-only content lookups"
+        tier: sonnet
+        type: feature
+        check: "Every getter in CODING_PASS_BRIEF §4.2 exists and hard-errors on an unknown ID; references validate on load and a broken ref is a hard error, never a null; loads once at boot."
+      - key: c-m0-eventbus
+        title: "EventBus autoload — pure signal declarations, zero logic"
+        tier: sonnet
+        type: feature
+        check: "The §4.1 minimum signal set is declared and nothing else; no state, no helper methods, no conditional emitting; every payload passes IDs and numbers, never node references."
+      - key: c-m0-gamestate
+        title: "GameState autoload — the save facade, sole writer"
+        tier: opus
+        type: feature
+        check: "Owns the character record PERSISTENCE §2 enumerates; every field tagged client/server/shared at declaration; no other script writes save data."
+      - key: c-m0-scenemanager
+        title: "SceneManager autoload — map transitions"
+        tier: sonnet
+        type: feature
+        check: "Only caller of the scene-change API; owns unload/load/spawn-placement; keeps no per-map state; map-scoped systems are nodes inside the map scene."
+      - key: c-m0-ci-gate
+        title: "Extend CI: converter run plus a clean-boot smoke check"
+        tier: sonnet
+        type: infra
+        check: "A failing tools/validate.py fails the build before conversion runs; the converter runs in CI; boot produces no error output."
+
+  - key: C-M1
+    title: "C-M1 — One map, one player, movement"
+    summary: "A hand-picked Emberfoot map is traversable end to end."
+    cites:
+      - "docs/15_maps_system/MAP_TRAVERSAL.md, MAP_LAYERS.md"
+      - "docs/10_systems/CONTROLS.md, CAMERA.md, DISPLAY.md"
+    slice: true
+    needs: [C-M0]
+    owner_gate:
+      - "Launch. You stand on solid ground and do not fall through the floor."
+      - "Hold right. You run at a steady speed; the camera follows with no shimmer, jitter, or half-pixel wobble."
+      - "Jump the authored gap. You clear it. Jump into a wall — you neither stick to it nor climb it."
+      - "Grab a rope: climb up, climb down, dismount onto a platform. Only one climb behavior exists; it feels the same on every rope."
+      - "Toggle fullscreen. Pixels stay square and unblurred at every scale."
+      - "Feel check: is running and jumping responsive, or floaty? A wrong feel here is a real failure — flag it against MAP_TRAVERSAL rather than tuning code silently."
+    issues:
+      - key: c-m1-map-loader
+        title: "Load a map scene from MapData"
+        tier: sonnet
+        type: feature
+        check: "One TileMapLayer stack per map per MAP_LAYERS; footholds come from authored data, not hand-placed in the scene."
+      - key: c-m1-map-geometry
+        title: "Author real foothold geometry for the slice map"
+        tier: sonnet
+        type: content
+        check: "Map YAML describes structure at design granularity only (SCOPE's deliberate limits), so engine-side foothold segments and chunk placement are authored here and match MAP_TRAVERSAL's gap and apex budgets."
+      - key: c-m1-player-scene
+        title: "Player scene built from shared components"
+        tier: opus
+        type: feature
+        check: "Composition over inheritance; Life/Hurtbox/StateMachine are components shared with Monster; Player and Monster stay separate scenes."
+      - key: c-m1-movement-jump
+        title: "Run and jump against MAP_TRAVERSAL's figures"
+        tier: opus
+        type: feature
+        check: "Run speed, gravity, and initial jump velocity are MAP_TRAVERSAL §1's values read from tunable data, not literals; §5's M1 row clears."
+      - key: c-m1-climb-state
+        title: "Climbing as one first-class state, implemented once"
+        tier: opus
+        type: feature
+        check: "One climb state in the shared state machine; no per-map reimplementation; climbable is the canonical collision layer; dismount hop matches MAP_TRAVERSAL."
+      - key: c-m1-camera-display
+        title: "Pixel-snapped camera and integer-scaled display"
+        tier: sonnet
+        type: feature
+        check: "Nearest filter, per-texture filter and mipmaps off, 2D pixel snapping on, integer window scaling, borderless fullscreen, pivot at feet-center — per the standards' pixel-rendering clause and DISPLAY.md."
+
+  - key: C-M2
+    title: "C-M2 — One monster, real combat"
+    summary: "Damage resolves through a pure CombatMath and fires off the animation hit-frame."
+    cites:
+      - "docs/10_systems/COMBAT_FORMULA.md §1–§12"
+      - "docs/40_assets/ANIMATION_TIMING.md, docs/10_systems/AI_BEHAVIOR.md"
+    slice: true
+    needs: [C-M1, Q-M1]
+    owner_gate:
+      - "Walk toward the monster. It notices you at its aggro range and approaches; walk far enough away and it leashes back."
+      - "Attack it. A damage number appears at the moment the swing visually connects — not on windup, not after recovery."
+      - "Let it hit you. You flash and are briefly untouchable; a second immediate hit does not land during that window."
+      - "Kill it. It dies once, not twice."
+      - "Feel check: does the hit land when it looks like it lands? If the number appears off-beat, that is the hit-frame wiring, not latency."
+    issues:
+      - key: c-m2-combatmath
+        title: "CombatMath — pure, stateless, engine-type-free in every signature"
+        tier: opus
+        type: feature
+        check: "Takes and returns plain numbers and dictionaries; no Node, no Resource, no engine type in any signature, so the Elixir port can mirror it; the only place the formula exists."
+      - key: c-m2-vector-suite
+        title: "Assert CombatMath against the shared vector fixtures"
+        tier: opus
+        type: test
+        check: "The Q-M1 fixture set loads unmodified and every vector passes; a divergence fails CI rather than surfacing as a runtime desync."
+      - key: c-m2-seeded-rng
+        title: "One seeded RNG service with a specified algorithm"
+        tier: opus
+        type: feature
+        check: "All randomness flows through it; the algorithm is specified rather than inherited from the engine default, so client and server can agree on a sequence."
+      - key: c-m2-monster-entity
+        title: "Data-driven monster entity"
+        tier: sonnet
+        type: feature
+        check: "One monster scene and script driven by injected MonsterData; the spawner calls setup(data) before adding to the tree; a new monster needs zero code."
+      - key: c-m2-hitboxes
+        title: "Hurtbox and Hitbox on the canonical collision layers"
+        tier: sonnet
+        type: feature
+        check: "Areas use the Layers enum, never raw bits; nodes decide when, CombatMath decides how much."
+      - key: c-m2-hit-frame
+        title: "Damage fires off the animation hit-frame, never a duplicate timer"
+        tier: opus
+        type: feature
+        check: "The animation's hit-frame emits the signal combat listens for, per the standards' state-machine clause and ANIMATION_TIMING; no parallel timer path exists."
+      - key: c-m2-iframes
+        title: "Invulnerability frames per COMBAT_FORMULA §12"
+        tier: sonnet
+        type: feature
+        check: "The i-frame window matches §12; overlapping hits inside it are dropped, not queued."
+      - key: c-m2-ai-profile
+        title: "One AI profile end to end"
+        tier: sonnet
+        type: feature
+        check: "One AI_BEHAVIOR profile drives aggro, leash, and telegraph; radii are in tiles at the locked tile scale."
+
+  - key: C-M3
+    title: "C-M3 — Pools, death, recovery"
+    summary: "Survival pools, regen by combat state, and a death that costs the right thing."
+    cites: ["docs/10_systems/STATS.md, COMBAT_FORMULA.md §16, DEATH_PENALTY.md"]
+    slice: true
+    needs: [C-M2]
+    owner_gate:
+      - "Take damage, then break off and stand still. Life refills — and noticeably faster than it did while the monster was still chasing you."
+      - "Spend essence, then wait, in combat and out. Out of combat is clearly faster."
+      - "Stop being hit and count: the combat flag drops on §16's delay, and the HUD reflects it at the same moment regen speeds up."
+      - "Die deliberately at a level boundary. You lose exp, you do NOT drop a level, and you respawn at your bind point."
+    issues:
+      - key: c-m3-pools
+        title: "Life and essence pools from the STATS formulas"
+        tier: sonnet
+        type: feature
+        check: "Pools derive from STATS.md's formulas; the component is named Life per amendment ES-001."
+      - key: c-m3-regen
+        title: "Combat-state regen per COMBAT_FORMULA §16"
+        tier: sonnet
+        type: feature
+        check: "In-combat and out-of-combat rates are §16's, as percent of max; the combat flag clears on §16's delay after last damage and drives both regen and the HUD tint through the EventBus signal."
+      - key: c-m3-death
+        title: "Death penalty with the no-de-level clamp"
+        tier: opus
+        type: feature
+        check: "The graduated exp penalty matches DEATH_PENALTY.md; the clamp makes de-leveling impossible; respawn is at the bind point."
+
+  - key: C-M4
+    title: "C-M4 — Kill, drop, equip"
+    summary: "You kill a thing, it drops a thing, you wear the thing."
+    cites: ["docs/10_systems/DROPS.md, INVENTORY.md, ITEMS.md, ECONOMY.md"]
+    slice: true
+    needs: [C-M3]
+    owner_gate:
+      - "Grind the same monster twenty times. Drops appear, and the mix roughly matches its drop table — no item that is not on the table ever appears."
+      - "Leave a drop on the ground past its ownership window, then pick it up. Behavior matches DROPS.md rather than being silently permissive."
+      - "Open the inventory: three tabs, and each item sits in the tab its category says."
+      - "Equip a weapon. Your attack stat changes immediately and your next hits visibly do more. Unequip: it goes back exactly."
+    issues:
+      - key: c-m4-drop-roller
+        title: "Drop rolls through the seeded RNG service"
+        tier: opus
+        type: feature
+        check: "Rolls resolve against the monster's drop table and pools; the roller is the seeded service, never a local random call."
+      - key: c-m4-ownership
+        title: "Drop ownership timers"
+        tier: sonnet
+        type: feature
+        check: "Ownership windows match DROPS.md; an unowned pickup attempt is refused rather than silently allowed."
+      - key: c-m4-inventory
+        title: "Three-tab inventory"
+        tier: sonnet
+        type: feature
+        check: "Tabs and stacking rules match INVENTORY.md; tabs are the schema's item categories, not invented ones."
+      - key: c-m4-equip
+        title: "Equipping recomputes derived stats"
+        tier: opus
+        type: feature
+        check: "Slot rules match ITEMS.md §8/§9; equip and unequip recompute derived stats through one path; a folded-in slot adds worn positions, not power."
+
+  - key: C-M5
+    title: "C-M5 — Exp, levels, skills"
+    summary: "Kills pay exp on the ratified curve; a first-job skill casts."
+    cites: ["docs/10_systems/LEVELING.md, SKILL_SYSTEM.md, JOBS.md, COMBO_SYSTEM.md"]
+    slice: true
+    needs: [C-M4]
+    owner_gate:
+      - "Kill things until you level. The exp bar fills at a rate that matches LEVELING §1's curve, and level-up grants allocatable points."
+      - "Allocate a point. The stat moves and every derived stat that depends on it moves with it."
+      - "Cast a first-job skill. Essence drops by its cost, the skill goes on its own cooldown — and a different skill is still usable instantly, because there is no global cooldown."
+      - "Log off for a while and come back. Your first kills pay extra from rested credit; turning in a quest does not."
+      - "Feel check: does levelling early on feel like progress or like a wall? Flag pacing against LEVELING, do not retune in code."
+    issues:
+      - key: c-m5-exp-curve
+        title: "exp_to_next matches the ratified curve exactly"
+        tier: opus
+        type: feature
+        check: "The curve is LEVELING.md §1's, read from data; §5's M5 anchor and the ratified checksums all reproduce."
+      - key: c-m5-kill-exp
+        title: "Kills pay exp per LEVELING §3"
+        tier: sonnet
+        type: feature
+        check: "Per-kill exp matches §3 including the level-difference treatment; rested exp multiplies kill exp only, never quest or event exp."
+      - key: c-m5-level-up
+        title: "Level-up grants allocatable points"
+        tier: sonnet
+        type: feature
+        check: "Grant and allocation validation match STATS.md; an allocation that would exceed the free-point budget is refused."
+      - key: c-m5-skill-cast
+        title: "A first-job skill casts, costs essence, respects its own cooldown"
+        tier: opus
+        type: feature
+        check: "Rank, prereq, and essence cost checked per SKILL_SYSTEM.md; cooldown is per-skill with no global cooldown; effects resolve through SKILL_EFFECTS ops."
+
+  - key: C-M6
+    title: "C-M6 — Save and load"
+    summary: "Quit and relaunch restores the character exactly."
+    cites:
+      - "docs/10_systems/PERSISTENCE.md"
+      - "docs/30_engineering/ENGINEERING_STANDARDS.md (Save migration, ES-005)"
+    slice: true
+    needs: [C-M5]
+    owner_gate:
+      - "Level up, pick up items, equip something, walk somewhere distinctive, trip a quest flag. Quit."
+      - "Relaunch. Level, exp, stats, inventory, equipment, position, quest flags, and rested credit are all exactly as you left them."
+      - "Kill the process mid-autosave (close the window during a save). Relaunch: you get the previous good save, never a corrupt or empty one."
+      - "Hand-edit save_version in the file to a number from the future. The game refuses to load it rather than silently truncating your character."
+    issues:
+      - key: c-m6-round-trip
+        title: "Full save and load round-trip"
+        tier: opus
+        type: feature
+        check: "Everything §5's M6 row enumerates restores; GameState remains the only writer."
+      - key: c-m6-migration-framework
+        title: "save_version plus the identity migration, from the first write"
+        tier: opus
+        type: feature
+        check: "Migrations are an ordered list of pure dict-in/dict-out functions; the facade refuses to write before the current version's identity migration exists; an unknown future version refuses to load rather than truncating; autosave writes to a temp file and atomically renames."
+
+  - key: C-M7
+    title: "C-M7 — Second map, spawn, portals"
+    summary: "Two maps, correct arrival spawns, gated doors, pooled monsters."
+    cites:
+      - "docs/10_systems/SPAWN.md"
+      - "docs/15_maps_system/MAP_CONNECTIONS.md, MAP_INTERACTABLES.md"
+    slice: true
+    needs: [C-M6]
+    owner_gate:
+      - "Take a portal. You arrive at the correct spawn point on the second map — not at the origin, not mid-air."
+      - "Go back. You arrive where you left, and the first map's monsters have reset rather than remembering their old state."
+      - "Walk up to a portal whose open_condition you do not meet. You are refused. This is the one to check hardest: absent means open, so an unimplemented gate silently opens every raid door."
+      - "Leave a spawn area and return. Monsters have respawned — and you never saw one pop into existence on screen."
+      - "Stand where many monsters are active and watch for stutter. Frame pacing stays even; nothing hitches on spawn."
+    issues:
+      - key: c-m7-portals
+        title: "Portal transition with the correct arrival spawn"
+        tier: sonnet
+        type: feature
+        check: "Arrival spawn resolves per MAP_CONNECTIONS; SceneManager owns the transition and keeps no per-map state."
+      - key: c-m7-open-condition
+        title: "Implement portal open_condition before any gated portal ships"
+        tier: opus
+        type: feature
+        check: "An unmet condition refuses passage. CODING_PASS_BRIEF §6 names the hazard: absent means open, so an unimplemented check silently opens every raid door — the gate lands before the doors do."
+      - key: c-m7-dead-end-audit
+        title: "Set dead_end on the one-way travel portals the validator warns about"
+        tier: haiku
+        type: content
+        check: "tools/validate.py emits no unpaired-portal warnings; each pier, coach, and longship boarding portal without a return is explicitly marked rather than silently unpaired."
+      - key: c-m7-spawn-density
+        title: "Spawn density driven by MapData zones"
+        tier: sonnet
+        type: feature
+        check: "Density and counts come from the map's zones per SPAWN.md's model; respawn happens off-screen only."
+      - key: c-m7-pooling
+        title: "Pool monsters and projectiles"
+        tier: opus
+        type: feature
+        check: "No instantiate or free in hot paths; off-screen mobs sleep via the visibility enabler; gameplay in the physics step, visuals in the frame step."
+
+  # Breadth. Issues deliberately unfiled until the slice closes (PROGRAM_PLAN.md §9).
+  - key: C-M8
+    title: "C-M8 — Content breadth: all maps and monsters"
+    summary: "Every authored map loads, spawns, and is traversable."
+    cites: ["docs/15_maps_system/", "docs/10_systems/SPAWN.md", "docs/WORLD_PLAN.md"]
+    slice: false
+    needs: [C-M7]
+    owner_gate:
+      - "Pick ten maps at random across all eleven regions and load each. Every one loads, is traversable, and has no unreachable authored area."
+      - "Check the monster level band on each against WORLD_PLAN's gradient law: nothing is wildly over or under level for where it sits."
+    issues: []
+
+  - key: C-M9
+    title: "C-M9 — UI windows and HUD"
+    summary: "Every window and HUD element the design names."
+    cites:
+      - "docs/10_systems/UI_WINDOWS.md, HUD.md, INVENTORY.md, DISPLAY.md, WORLD_MAP.md"
+      - "docs/40_assets/UI_ART_SPEC.md (change-controlled — cite only)"
+    slice: false
+    needs: [C-M7]
+    owner_gate:
+      - "Open every window UI_WINDOWS names, then close it. Each opens, closes, and is keyboard-navigable."
+      - "Play at the smallest and largest supported window scale. Nothing clips, overlaps, or falls off screen."
+    issues: []
+
+  - key: C-M10
+    title: "C-M10 — NPCs, dialog, quests"
+    summary: "Every authored quest and NPC is playable."
+    cites: ["docs/10_systems/QUESTS.md, WRITING_STYLE.md", "docs/20_schemas/npc.schema.md, quest.schema.md"]
+    slice: false
+    needs: [C-M8, C-M9]
+    owner_gate:
+      - "Complete one full quest chain in each of three different regions, start to turn-in."
+      - "Try to turn in a quest you have not finished, and to start one you are under-level for. Both refuse cleanly."
+    issues: []
+
+  - key: C-M11
+    title: "C-M11 — Jobs, full skill set, combo layer"
+    summary: "Every job line, advancement, and skill; the combo layer live."
+    cites: ["docs/10_systems/JOBS.md, SKILL_SYSTEM.md, SKILL_EFFECTS.md, COMBO_SYSTEM.md"]
+    slice: false
+    needs: [C-M8]
+    owner_gate:
+      - "Take one character per line to its first advancement, then one to a second-job specialization. The branch is permanent and the other option is closed."
+      - "Cast every skill in one line at rank 1 and at max rank. None errors, none does nothing."
+      - "Build a combo chain and let it drop. The counter behaves as COMBO_SYSTEM says and the HUD shows it."
+    issues: []
+
+  - key: C-M12
+    title: "C-M12 — Items, enhancement, scrolls, economy sinks"
+    summary: "The full equipment ladder plus its sinks."
+    cites: ["docs/10_systems/ITEMS.md, ENHANCEMENT.md, SCROLLS.md, ECONOMY.md"]
+    slice: false
+    needs: [C-M8]
+    owner_gate:
+      - "Enhance an item until it fails. The failure behaves as ENHANCEMENT says and cannot be rerolled by retrying."
+      - "Buy and sell at a shop. Your shards balance moves by exactly what ECONOMY's prices say."
+      - "Equip one item in every slot across the T1–T12 ladder. No slot is missing gear at any tier."
+    issues: []
+
+  - key: C-M13
+    title: "C-M13 — Status effects, elements, AI profiles, boss phases"
+    summary: "All status effects, all elements, every AI profile, boss phase contracts."
+    cites: ["docs/10_systems/STATUS_EFFECTS.md, ELEMENTS.md, AI_BEHAVIOR.md"]
+    slice: false
+    needs: [C-M8]
+    owner_gate:
+      - "Apply every status effect and watch each tick, stack, and expire per STATUS_EFFECTS."
+      - "Hit an element-immune monster. Damage is zero, not merely reduced."
+      - "Fight a boss through a phase shift. The telegraph is legible before the hit lands, every time."
+    issues: []
+
+  - key: C-M14
+    title: "C-M14 — Account, roster, character creation"
+    summary: "Entry flow, the character roster, and runtime paper-doll compositing."
+    cites: ["docs/10_systems/ACCOUNT.md, DISPLAY.md", "docs/40_assets/CHARACTER_COMPOSITING.md"]
+    slice: false
+    needs: [C-M9]
+    owner_gate:
+      - "Create a character. The paper doll updates as you change each part, and layers stack in the right order at every pose."
+      - "Fill all roster slots, delete one, recreate. Name checking behaves as ACCOUNT says."
+    issues: []
+
+  - key: C-M15
+    title: "C-M15 — FTUE, audio, camera and controls polish"
+    summary: "The first-time experience and the sensory layer."
+    cites: ["docs/10_systems/ONBOARDING_FTUE.md, AUDIO_DESIGN.md, CAMERA.md, CONTROLS.md"]
+    slice: false
+    needs: [C-M10, C-M14]
+    owner_gate:
+      - "Delete your save and play the FTUE cold, all the way to its level gate, without using anything you know as the designer."
+      - "Write down every moment you were confused or bored. Those notes are the deliverable — they go to ONBOARDING_FTUE as questions, not to code as guesses."
+      - "Rebind a key and play with it. Audio ducks and layers as AUDIO_DESIGN says."
+    issues: []
+
+  - key: C-M16
+    title: "C-M16 — Collections, cosmetics, charter, capsule"
+    summary: "The live-ops surfaces, cosmetic-only per the standing amendments."
+    cites: ["docs/10_systems/COLLECTIONS.md, COSMETICS.md, BATTLE_PASS.md, GACHAPON.md, MONETIZATION.md"]
+    slice: false
+    needs: [C-M12, C-M14]
+    owner_gate:
+      - "Complete a collection, equip a cosmetic, buy a charter tier with shards, and pull the capsule."
+      - "Confirm nothing stat-bearing came out of the capsule, that its caps hold, and that no path converts real money into shards. These are amendment-locked; a violation here is a pillar breach, not a bug."
+    issues: []
+
+  - key: C-M17
+    title: "C-M17 — Social client surfaces"
+    summary: "Party, chat, guild, mail, market, and trading clients against the live server."
+    cites: ["docs/10_systems/social/"]
+    slice: false
+    needs: [C-M16, B-M8, B-M9]
+    owner_gate:
+      - "Run two clients. Party up, chat on every channel, mail an item, list and buy on the market, and complete a trade."
+      - "Try to duplicate an item across a trade or a market listing by disconnecting mid-operation. It must be impossible."
+    issues: []
+
+  - key: C-M18
+    title: "C-M18 — Raid client and the five signature mechanics"
+    summary: "Instanced co-op runs, one party per raid per channel."
+    cites: ["docs/10_systems/social/RAID.md", "docs/70_integrations/WORLD_CHANNELS.md §2.1"]
+    slice: false
+    needs: [C-M17, B-M10]
+    owner_gate:
+      - "Run one raid start to finish with a full party. Its signature mechanic is legible without explanation."
+      - "Try to enter the same raid twice on one channel. Refused, per WORLD_CHANNELS §2.1."
+    issues: []

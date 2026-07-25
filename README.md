@@ -22,7 +22,12 @@ Start here:
 - `docs/30_engineering/` + `docs/40_assets/` — engineering standards and art/UI bible
   (change-controlled, `CLAUDE.md` Law 5) · `docs/30_engineering/CODING_PASS_BRIEF.md` — the
   build order (M0–M7 vertical slice), the YAML→`.tres` pipeline, the autoload API surfaces, and
-  the schema→Resource map (**not** change-controlled; cites the standards, never restates them)
+  the schema→Resource map (**not** change-controlled; cites the standards, never restates them) ·
+  [`docs/30_engineering/PROGRAM_PLAN.md`](docs/30_engineering/PROGRAM_PLAN.md) — the whole build
+  as four parallel tracks (client, backend, art, test/QA), the two gates every milestone carries
+  (CI's mechanical check and the owner's play-it-yourself gate), and the dependency graph between
+  them. Its rows live in `docs/30_engineering/program/*.yaml` and sync to GitHub issues via
+  `tools/gen_issues.py`
 - `docs/40_assets/PIXELLAB_PROMPT_LIBRARY.md` — the per-asset-class PixelLab MCP call recipes
   (tool + parameters + description shape) the art pass generates from, entered through the
   `.claude/skills/pixellab-art-pass/SKILL.md` skill (not change-controlled)
