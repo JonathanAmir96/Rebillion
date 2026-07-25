@@ -11,6 +11,7 @@ config_version=5
 config/name="Rebillion"
 config/description="2D side-scrolling MMORPG platformer. docs/ is the source of truth."
 run/main_scene="res://main.tscn"
+; 4.7 is ENGINEERING_STANDARDS' pin (ES-009). Change it there first.
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
