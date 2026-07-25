@@ -224,7 +224,7 @@ where §2.2's login resolution sits in the order, and what the flow leaves behin
 
 | Stage | What it establishes | Owner doc (cited, not restated) | Interim solo build |
 |---|---|---|---|
-| 1. Credential login | Which account is acting | `70_integrations/ACCOUNTS_AUTH.md` §3.1/§3.3 — handle + password, where §3.1 fixes the handle as the account email | Stubbed: one install is one implicit account, no credential prompt (`70_integrations/ACCOUNTS_AUTH.md` §7) |
+| 1. Credential login | Which account is acting | `70_integrations/ACCOUNTS_AUTH.md` §3.1/§3.3 — username + password, where §3.1 fixes the username as the login handle (never an email, never a character `nickname`) | Stubbed: one install is one implicit account, no credential prompt (`70_integrations/ACCOUNTS_AUTH.md` §7) |
 | 2. Character select | Which character's `GameState` is bound — one per session | `70_integrations/ACCOUNTS_AUTH.md` §4.1; player-facing roster and creation `10_systems/ACCOUNT.md` §1/§2 | The one live stage: the roster screen reads the §6 local save slots through the facade |
 | 3. Channel select | Which copy of the resolved login map the character enters | `70_integrations/WORLD_CHANNELS.md` §1/§3/§7 — that doc owns channel selection entirely, including which of its §3 rules an explicit pick overrides and what a capped or vanished target does | Stubbed: one implicit `channel_01`, never chosen and never crossed (`70_integrations/WORLD_CHANNELS.md` §9) |
 | 4. Connect | The live connection bound to account + character; world simulation begins | `70_integrations/ACCOUNTS_AUTH.md` §4.2 gateway binding | Stubbed: no gateway — the facade loads the slot and play begins |

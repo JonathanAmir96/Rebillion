@@ -65,7 +65,8 @@ hard-code 4 as a structural limit — it is a per-account quota, server-owned.
 
 ### 2.3 Account creation & migration entry point
 
-- **Account creation.** A prospective account submits an email handle (§6 minimal PII) and a
+- **Account creation.** A prospective account submits a **username** (the login handle, §3.1), a
+  **recovery email** (§6 minimal PII), and a
   password. The password is checked against a minimum-strength policy (length floor and a
   breached-password screen), hashed per §3, and stored; the account is created in a
   `pending-verification` state and an ownership-proof email is sent (email provider is an external
@@ -157,15 +158,34 @@ _(BACKEND_ARCHITECTURE.md §9 cites this section for credential handling / no-au
 
 ### 3.1 Credential options
 
-- **Baseline: email + password.** Email is the account handle; it is minimal PII (§6). This is the
-  one credential path the design assumes always exists.
+- **Baseline: username + password.** The **username** is the account handle — the string a player
+  types to sign in. It is the one credential path the design assumes always exists. It is *not* an
+  email address and *not* a character `nickname` (§5): three separate fields in three separate
+  namespaces, so a username may equal some character's `nickname` with no conflict.
+  - **Username law.** Globally unique across accounts (it is the login key) and **immutable** — a
+    login handle needs no rename story, because a player who wants a different *visible* identity
+    renames a character (§5). Validated against §5's **format** rules only: letters and digits,
+    3–12 characters, no spaces, one script. It deliberately does **not** run §5's reserved-name or
+    profanity gates — a username is never displayed anywhere (no speech bubble, roster, guild list,
+    or whisper), so it carries none of the impersonation surface those gates exist to close.
+  - **Email is retained for recovery only.** An account still holds an email address (§2.3, §6),
+    because verification, password reset, and security notices need a reachable address — it is
+    simply no longer what you sign in with. Demoting it from handle to recovery field also demotes
+    it from authentication factor: it can be changed, re-verified at the new address, without
+    changing who the account is.
+  - **The enumeration trade is favorable.** Telling a signup that a username is taken is an
+    unavoidable existence oracle, so the availability probe is rate-limited per source exactly as
+    §3.5 caps sign-in, and §3.3's uniform failure response still hides which half of a submitted
+    pair was wrong. What is bought for it: with email no longer the handle, a credential dump
+    leaked from some other service is no longer directly stuffable here — an attacker holding a
+    valid email/password pair still does not know the username to try it against.
 - **Platform / storefront SSO — seams, not launch commitments.** Console/platform accounts and
   PC-storefront sign-in attach to an account as federated identities, so a single account may carry
-  email/password plus zero or more linked identities. Which providers and their token-exchange
+  username/password plus zero or more linked identities. Which providers and their token-exchange
   contracts are owner-priced and `70_integrations/BACKEND_ARCHITECTURE.md`'s to wire (Open Questions).
   No provider is assumed present. **Failure mode:** an SSO provider outage disables *that* sign-in
-  path only; email/password remains, and linked-identity sign-in fails closed (never falls back to an
-  unauthenticated session).
+  path only; username/password remains, and linked-identity sign-in fails closed (never falls back to
+  an unauthenticated session).
 
 ### 3.2 Password storage (algorithm + parameter posture — SET here)
 
@@ -196,7 +216,7 @@ hosting hardware (target ~250–500 ms/hash) and rotated in ops from environment
    spends no hashing budget.
 3. Argon2id verify (§3.2). On mismatch, the failure counter increments (§3.5) and a **uniform**
    "invalid credentials" response is returned — the same message and comparable timing whether the
-   email exists or not, so the endpoint is not an account-enumeration oracle.
+   username exists or not, so the endpoint is not an account-enumeration oracle.
 4. On success: issue tokens (§3.4), reset the failure counter, and return the character roster for
    character-select (§4.1).
 
@@ -240,7 +260,7 @@ token).
   **double each subsequent trip** (1 → 2 → 4 → 8 …) capped at **15 minutes**; the failure counter and
   backoff reset on a clean login or after **1 hour** of no attempts. Rationale: escalating backoff
   defeats a patient online brute-forcer while the cap + auto-reset denies an attacker a permanent
-  denial-of-service lever against a known email. Rejected: **permanent lock after N** (a DoS lever
+  denial-of-service lever against a known username. Rejected: **permanent lock after N** (a DoS lever
   against any known address); **fixed short lock** (too weak against a slow brute-forcer).
 - **Per-source (IP) sign-in:** an aggregate cap (baseline **30 attempts / 15 min / source**) catches
   credential-stuffing that stays under each account's radar; a tripped source is met with escalating
@@ -322,6 +342,11 @@ stolen-credential and stuck-session cases predictably. Displacement requires a c
 
 ## 5. Character name policy
 
+This section governs the **character `nickname`** — the name other players see. It is not the
+account **username** (§3.1), which is a credential, never displayed, and subject to §3.1's own
+shorter law. The gates below exist because a `nickname` is public; that is exactly why a username
+does not inherit them.
+
 - **Uniqueness scope.** A character name is **globally unique across the live world** at creation
   time (server-enforced), mirroring `10_systems/social/GUILD.md` §2's global-uniqueness stance for
   guild names — names surface in social contexts (`10_systems/social/CHAT.md` speech
@@ -353,8 +378,12 @@ stolen-credential and stuck-session cases predictably. Displacement requires a c
 ## 6. Account data & privacy
 
 - **Minimal PII.** An account stores the least identifying data that lets someone sign in and recover
-  access: the account handle (email), authentication material (§3, hashed — never the password),
-  linked-identity references for SSO (§3), and account-lifecycle timestamps. No real name, address, or
+  access: the **username** (the login handle, §3.1 — a player-chosen string, not itself identifying),
+  a **recovery email** (the one genuinely identifying field, held solely to prove ownership and reset
+  a password), authentication material (§3, hashed — never the password),
+  linked-identity references for SSO (§3), and account-lifecycle timestamps. Separating the two is a
+  privacy gain as well as a security one: the identifier a player types in public support channels
+  is no longer their email address. No real name, address, or
   payment data is designed into the account record here; anything payment-adjacent belongs to a
   storefront/monetization design out of this run's scope (`00_vision/SCOPE.md`).
 - **Deletion & export posture.** The design assumes a data-subject **deletion** path (account +
@@ -396,7 +425,8 @@ can revoke (§3).
 
 | Field | Owner | Authority tag |
 |---|---|---|
-| Account handle (email) | this doc §2/§6 | `server` |
+| Account username (login handle, §3.1 — unique, immutable) | this doc §2/§3 | `server` |
+| Recovery email (verification / password reset only, §3.1) | this doc §2/§6 | `server` |
 | Password hash + salt (Argon2id, §3.2) | this doc §3 | `server` (never on client) |
 | Linked SSO identity refs | this doc §3 | `server` |
 | Character-slot roster + quota | this doc §2 | `server` |
@@ -410,11 +440,19 @@ can revoke (§3).
 
 - **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
   appended here per CLAUDE.md Law 4.
+- **Resolved (owner directive) — the login handle is a username, not an email.** §3.1 sets it:
+  unique, immutable, §5's format rules without §5's display gates, and a third namespace distinct
+  from both the email and the character `nickname`. Email is **retained as a recovery address
+  only** — verification, password reset, and security notices need a reachable address, and
+  deleting it would make a forgotten password an unrecoverable account. The demotion costs one
+  extra stored field and buys two things: a leaked email/password pair from another service is no
+  longer directly stuffable against this login, and the identifier a player quotes in public
+  support channels is no longer their email.
 - **Resolved — 4 character slots, not purchasable at launch.** The quota stays server-owned
   data, so raising it later is a config change rather than a schema change.
   `10_systems/MONETIZATION.md` permits slot sales in principle (no in-world power), but nothing
   is priced or sold this run.
-- **Resolved — SSO is not supported at launch.** Accounts are email + password (§3). Every
+- **Resolved — SSO is not supported at launch.** Accounts are username + password (§3). Every
   platform identity adds a token-exchange contract, a vendor dependency and an account-linking
   path, for a single-storefront game that has not chosen its storefront
   (`70_integrations/BUILD_DISTRIBUTION.md`). Adding one later is additive to §3, not a rewrite.
