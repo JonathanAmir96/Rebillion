@@ -57,7 +57,7 @@ room** (`10_systems/social/RAID.md` §6.E), minted in `docs/ID_REGISTRY.md`'s `m
 extension range because every region block is full. Region totals above include them.
 
 Four ring regions likewise carry one extra map over their contiguous block — the **wide junction
-fields** (`map_330`–`map_333`, owner directive 2026-07-25), one crossroads hung additively off the
+fields** (`map_330`–`map_333`, owner directive), one crossroads hung additively off the
 Millbrook, Verdant, Tidewatch, and Ashfall roads (three existing field maps apiece) in a second
 `docs/ID_REGISTRY.md` extension range. They add no monsters or bosses; the region totals above
 include them.
@@ -245,7 +245,7 @@ reward. Raid rules/rewards are owned by RAID.md (reference, never restated here)
   → finale arena `map_244` (Skoldir, the Rimewyrm; `mob_178`) → bonus room `map_327` (The Deepfrost Hoard).
 - **`raid_orrery` — the Shattered Orrery** (Lv 56–69, party 3–6): stages `map_277`–`map_279`
   → finale arena `map_284` (Aetheron, the Unmoored; `mob_206`) → bonus room `map_329` (The
-  Orrery Reliquary). Added 2026-07-24 to close the Lv 56–69 raid gap; it mints **no** *stage*
+  Orrery Reliquary). Added to close the Lv 56–69 raid gap; it mints **no** *stage*
   map or mob IDs — its stage maps are R10's existing open Shattered Orrery dungeons, instanced
   on raid entry (RAID.md §4), and its finale is the region's own boss arena. Only its bonus
   room is a new map, in the `map_325`+ raid-bonus extension range (`docs/ID_REGISTRY.md`).

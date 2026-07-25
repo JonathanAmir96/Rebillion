@@ -190,7 +190,7 @@ such a change as a content error rather than a silent hole.
   assumes one overlay with an Island⇄World zoom, merging the travel-network view
   (`docs/mockups/world_travel_mockup.html`, UA-003) with the you-are-here island view. Confirm with
   `40_assets/UI_ART_SPEC.md`'s owner; that mock-up may also be independently refreshed (owner note,
-  2026-07-24) — this doc references its *role*, not its current pixels.
+  ) — this doc references its *role*, not its current pixels.
 - **`island` as a first-class token/field?** Islands are derived from `region` (§3). If content or
   the runtime ever needs island as an authored value, it belongs in `00_vision/GLOSSARY.md` /
   `docs/WORLD_PLAN.md`, not invented here (Law 1/2). Flagged, not resolved. Related: a

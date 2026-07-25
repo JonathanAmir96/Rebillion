@@ -28,7 +28,7 @@ tag-eligibility rule, or the zone-declaration mechanism — it cites them.
   `quest_099`–`100` (`raid_deepfrost`), `quest_119`–`120` (`raid_voidtide`) — which are ordinary
   quest files serving `10_systems/social/RAID.md` §3's intro/handler pattern.
   `quest_121`–`132` (the 3rd-advancement quest lines, `10_systems/JOBS.md` §1.1) and
-  `quest_133`–`134` (`raid_orrery`'s intro/handler pair, appended 2026-07-24) are **reserved,
+  `quest_133`–`134` (`raid_orrery`'s intro/handler pair, appended) are **reserved,
   unauthored** (`docs/ID_REGISTRY.md`) — no file exists for them this run; when `133`/`134` are
   authored they take the same ordinary-quest shape as the other raid pairs.
   The file's `id` is its filename stem; both immutable.

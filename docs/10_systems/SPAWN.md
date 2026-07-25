@@ -22,7 +22,7 @@ Questions); this doc specifies the required contents:
 |---|---|
 | `zone_id` | Unique within the map, `snake_case` (e.g. `field_west_upper`) |
 | `rect` | `x, y, width, height` in tiles, map-local, top-left origin |
-| `mob_pool` | List of `{mob, count}` entries — which `mob_NNN` (`docs/ID_REGISTRY.md`) lives here and its **absolute target population** (owner ruling 2026-07-24: the `20_schemas/map.schema.md` `spawn_zones` count model is adopted; the earlier `{mob_id, weight}` relative-odds sketch is retired) |
+| `mob_pool` | List of `{mob, count}` entries — which `mob_NNN` (`docs/ID_REGISTRY.md`) lives here and its **absolute target population** (owner ruling: the `20_schemas/map.schema.md` `spawn_zones` count model is adopted; the earlier `{mob_id, weight}` relative-odds sketch is retired) |
 | `target_count` | How many concurrent mobs this zone tries to maintain — **derived as the sum of `mob_pool[].count`** (`20_schemas/map.schema.md`), never authored independently |
 | `max_concurrent` | Hard ceiling this zone's spawner will never exceed (§4); `target_count ≤ max_concurrent` |
 
@@ -163,7 +163,7 @@ the instance, per the boss respawn decision in §3 and the re-entry model in
 `10_systems/social/RAID.md` §5.
 
 ## Open Questions
-- **Resolved (2026-07-24 contradiction fix):** §2 is re-anchored to a fixed world-space unit
+- **Resolved (contradiction fix):** §2 is re-anchored to a fixed world-space unit
   (per 20 tiles of walkable extent) instead of "per screen-width," removing the dependency on the
   undecided default camera zoom (`10_systems/CAMERA.md` §5 Open Question) and covering the full
   dynamic range of map sizes. If CAMERA later locks a zoom whose visible width differs sharply
@@ -173,7 +173,7 @@ the instance, per the boss respawn decision in §3 and the re-entry model in
   flagged for the validator owner.
 - `target_count`/`max_concurrent` defaults (§2, §4) are first-pass and tunable per region once
   the content pass populates real zones.
-- **Resolved (2026-07-24, owner ruling): the absolute-count spawn model is adopted.** §1 now
+- **Resolved (owner ruling): the absolute-count spawn model is adopted.** §1 now
   carries the `20_schemas/map.schema.md` `{mob, count}` shape (target-population maintenance;
   `target_count` = sum) — the model all minted content-pass maps already use. The old weighted-random
   sketch is retired.

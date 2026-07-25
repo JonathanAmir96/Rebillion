@@ -12,19 +12,44 @@ import os
 import re
 import sys
 import json
+import subprocess
 from collections import deque, defaultdict
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+def _drop_gitignored(paths):
+    """Filter out anything .gitignore excludes.
+
+    We walk the filesystem rather than `git ls-files` on purpose: a doc that has been
+    authored but not yet `git add`ed must still show up, since catching those is the
+    whole point of the tool. But the walk must not count files git would never track --
+    gitignored report dirs, build output, nested checkouts. Ask git instead of
+    restating .gitignore here (Law 2). Fails open: no git, no filtering.
+    """
+    if not paths:
+        return paths
+    try:
+        p = subprocess.run(["git", "-C", REPO, "check-ignore", "--stdin"],
+                           input="\n".join(paths), capture_output=True, text=True)
+    except (OSError, subprocess.SubprocessError):
+        return paths
+    if p.returncode not in (0, 1):        # 0 = some ignored, 1 = none; 128 = not a repo
+        return paths
+    ignored = set(p.stdout.split("\n")) - {""}
+    return [f for f in paths if f not in ignored]
+
 def find_md_files():
     out = []
     for root, dirs, files in os.walk(REPO):
-        if ".git" in root.split(os.sep):
-            continue
+        # Prune .git and any nested checkout. A linked worktree's .git is a *file*,
+        # not a dir, so a name-only skip walks straight into .claude/worktrees/ and
+        # counts every doc once per worktree.
+        dirs[:] = [d for d in dirs
+                   if d != ".git" and not os.path.exists(os.path.join(root, d, ".git"))]
         for f in files:
             if f.endswith(".md"):
                 out.append(os.path.relpath(os.path.join(root, f), REPO))
-    return sorted(out)
+    return sorted(_drop_gitignored(out))
 
 MD_LINK = re.compile(r'\]\(([^)]+)\)')           # markdown link targets
 # inline references: a path ending in .md, or a bare FILENAME.md, possibly in backticks

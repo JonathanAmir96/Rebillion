@@ -47,7 +47,7 @@ every state required for their entity class (e.g., elites/bosses must include `t
 Skill `animation` IDs follow 40_assets/SKILL_ANIMATION.md naming (`<skill_id>_cast`, actives
 only); icon **assets** are named by 1:1 derivation from the entity `id` — skill
 `ui_icon_skill_<line>_<NNN>`, item `ui_icon_item_<id stem>` — and content files store **no**
-`icon` field (owner ruling 2026-07-24; 20_schemas/skill.schema.md rule 10 /
+`icon` field (owner ruling; 20_schemas/skill.schema.md rule 10 /
 20_schemas/item.schema.md rule 16; asset naming 40_assets/SKILL_ANIMATION.md §5 /
 40_assets/UI_ART_SPEC.md).
 Appearance-style references resolve to the ID_REGISTRY.md `style_<category>_NN` blocks
@@ -71,7 +71,7 @@ landed "to fix later."
 - tools/validate.py's `item_use` ID ceiling (0060) predates the scroll block
   `item_use_0061`–`0100` (ID_REGISTRY.md) — raise it when scroll content mints (owner:
   validator/tools).
-- **Resolved (2026-07-24, owner ruling): the icon field is derived-implicit — option (b).**
+- **Resolved (owner ruling): the icon field is derived-implicit — option (b).**
   Content stores no `icon` field; the asset id derives 1:1 from the entity `id` (schemas'
   rules 10/16, §6 above). Minted content was already compliant (zero stored fields), and
   tools/validate.py's unknown-field gate now correctly *enforces* the ruling by rejecting any

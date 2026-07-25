@@ -169,6 +169,25 @@ interactability gate.
 
 ## Open Questions
 
+- **Portals have no state condition — only `level_gate` (§2). Proposal below; owner decides.**
+  Three separate rules currently live in YAML comments that neither `tools/validate.py` nor the
+  runtime can read: `10_systems/social/RAID.md` §8's "bonus rooms ship unreachable" (the five
+  `map_325`–`map_329` doors), the herald door on `map_037`, and every "stage exit stays shut
+  until the objective completes". A comment is not a gate, so all three are unenforceable today.
+
+  **Proposal — one optional `open_condition` param on portals, modeled on §10's existing
+  `required_quest_flag`, not a new mechanism.** §10 already establishes the shape (a declarative
+  state ref that makes an object non-interactable until satisfied, with the state vocabulary
+  delegated to `10_systems/QUESTS.md` rather than fixed here); this generalizes that shape from
+  `quest_object` to `portal` and widens the ref to cover raid-instance state as well as quest
+  state. Absent = open, so **every existing portal is unchanged** and no content is re-minted.
+  One param closes all three gaps, and `tools/validate.py` gains a check that a portal marked
+  unreachable-by-design is actually gated rather than merely commented.
+
+  Alternatives considered: (a) a distinct `locked_portal` kind — rejected, it duplicates every
+  portal param for one flag; (b) leaving it to the coding pass — rejected, it silently moves a
+  design rule into engine code, which Law 2 forbids. **Owner call:** whether `open_condition`
+  is one field with a typed ref, or split per source (quest / raid-instance / world-flag).
 - Whether `reactor`/`quest_object` drop references need their own `docs/ID_REGISTRY.md` prefix
   (e.g. a `reactor_drop_NNN` block) or reuse the existing `drop_mob_NNN`/pool space is unresolved —
   flagged for `docs/ID_REGISTRY.md` at the C gate, not decided here.

@@ -42,7 +42,7 @@ The wiki does not include deleted or deprecated content from prior patches — i
 
 ## 4. Pipeline sketch
 
-**Landed tool (2026-07-24):** `tools/wiki_gen.py` (stdlib-only; usage in `tools/README.md`)
+**Landed tool:** `tools/wiki_gen.py` (stdlib-only; usage in `tools/README.md`)
 already implements the generator core of this sketch — 805 cross-linked static pages built from
 `docs/50_content/` into the gitignored `wiki/` output. The hosting/versioning design below (CDN,
 version banner, manifest/checksums, release gating) remains future coding-pass scope on top of it.
@@ -69,8 +69,8 @@ The generator's input set is closed, which doubles as its disclosure boundary:
 - **May read:** `50_content/*` YAML (the only source of entity values), `docs/20_schemas/*`
   (field shapes and which fields are public), `docs/WORLD_PLAN.md` (region ordering for
   indexes), and `docs/00_vision/GLOSSARY.md` (display spellings of tokens).
-- **May not read:** internal process docs — `docs/60_agents/*`, `docs/wave_reports/*`,
-  `memory.md`, role charters, and any `## Open Questions` section anywhere. Design rationale,
+- **May not read:** internal process docs — `docs/60_agents/*`,
+  the `memory/` Bank, role charters, and any `## Open Questions` section anywhere. Design rationale,
   unresolved questions, and agent workflow never leak into player-facing pages.
 - Flavor text renders verbatim from content fields; the generator never composes new prose
   (`docs/10_systems/WRITING_STYLE.md` governs the words at authoring time, not export time).

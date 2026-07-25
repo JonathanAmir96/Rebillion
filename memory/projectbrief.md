@@ -1,16 +1,17 @@
 # projectbrief.md — What Rebillion Is and What We Are Building
 
 > Memory Bank file 1/5. Read first, then `systemPatterns.md` → `techContext.md` →
-> `activeContext.md` → `progress.md`. Root `memory.md` is the generation-history log
-> (newest-first decisions); this directory is the distilled persistent context for the
-> coding pass. On any conflict: the owning doc under `docs/` wins — link, never restate.
+> `activeContext.md` → `progress.md`. This directory is the tree's only live-state memory:
+> distilled persistent context for the coding pass. Generation *history* is not kept here —
+> it lives in `git log`. On any conflict: the owning doc under
+> `docs/` wins — link, never restate.
 
 ## Core vision
 
 **Rebillion** is a 2D side-scrolling MMORPG platformer (MapleStory-inspired
 "hunt-and-hangout", deliberately *not* a clone — original vocabulary, look, and world).
 Target engine: **Godot 4.3+** client, **server-authoritative** backend
-(Elixir/OTP + Phoenix, owner-confirmed 2026-07-24). This repository is the
+(Elixir/OTP + Phoenix, owner-confirmed). This repository is the
 **design-documentation tree**: prose rules, entity schemas, and machine-loadable YAML
 content that a later coding pass implements. The end-state is an **autonomously
 maintained live game** — production incidents trigger agent repair sessions
@@ -39,7 +40,7 @@ Design pillars (`docs/00_vision/PILLARS.md` — a pillar wins any conflict):
   **No content, curve rows, or systems beyond the Lv-80 arc boundary may be generated**;
   Lv 100–300 leveling is a provisional softcap sketch only. 3rd-tier jobs are
   named-and-reserved, gate Lv 80, future arcs.
-- World: **5 islands / 11 regions (r01–r11) / 324 maps / 234 monsters (178 normal,
+- World: **5 islands / 11 regions (r01–r11) / 333 maps / 234 monsters (178 normal,
   45 elite, 11 boss) / 5 raids / 120 NPCs / 120 quests / 98 skills**. Arc 1: Emberfoot
   Isle (1–8) → paid ferry → Harthmoor Isle Victoria-style ring (Millbrook ↔ Verdant ↔
   Gloomwood ↔ Ashfall ↔ Tidewatch) around Clockwork Ruins, Sunken Depths spur. Arc 2:
@@ -92,7 +93,7 @@ change-controlled files (owner-directed amendments only) · validate before land
 
 ## Reading order for a fresh session
 
-`README.md` → `docs/00_vision/GLOSSARY.md` → `docs/WORLD_PLAN.md` → root `memory.md` →
+`README.md` → `docs/00_vision/GLOSSARY.md` → `docs/WORLD_PLAN.md` →
 this directory. For code work: `docs/30_engineering/ENGINEERING_STANDARDS.md` (locked)
 and the `docs/70_integrations/` backend suite (see `techContext.md`).
 

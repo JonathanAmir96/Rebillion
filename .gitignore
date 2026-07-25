@@ -3,3 +3,7 @@ __pycache__/
 wiki/
 .claude/worktrees/
 .claude/.worktree/
+
+# Per-wave generation reports. Untracked on purpose — they duplicated `git log`
+# and rotted. The directory may exist locally for reference; it never lands.
+docs/wave_reports/

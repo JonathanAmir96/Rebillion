@@ -1,8 +1,7 @@
 # systemPatterns.md — Architecture & Non-Negotiable Laws
 
-> Memory Bank file 2/5. Backend decisions here were gated in the backend wave
-> (`docs/wave_reports/BACKEND_WAVE_REPORT.md`) and audited against the owner's
-> security/performance checklist (`docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md`).
+> Memory Bank file 2/5. Backend decisions here were gated in the backend wave and audited
+> against the owner's security/performance checklist.
 > Owning docs win on detail; this file is the map.
 
 ## System architecture overview
@@ -51,7 +50,7 @@ append-only off-Postgres RNG audit log, written *before* the applying transactio
 Redis/ETS are cache tiers, **never truth**. Explicit row-lock/isolation discipline for
 multi-row swap paths is a filed Open Question (checklist S6) — resolve before writing
 trade/market code. Note: the owner checklist named Supabase/Colyseus as references;
-**owner-confirmed 2026-07-24 that the Elixir/OTP + Phoenix + PostgreSQL decision
+**owner-confirmed that the Elixir/OTP + Phoenix + PostgreSQL decision
 stands** — those names were illustrative only.
 
 ## Non-negotiable laws
@@ -118,8 +117,27 @@ landing · US spelling.
 - Object-pool hot paths; hierarchical state machines; canonical collision-layer enum;
   GUT tests + CI validator block merges.
 
+## Process patterns (learned the hard way — apply to every wave)
+
+- **A rendering inherits its source's changes.** Mock-ups, summaries, and index docs are
+  *renderings* of canon, so a long branch silently accumulates drift as the owning docs
+  move underneath it. Re-diff every rendering against its owning doc **at rebase time**,
+  not just at authoring time. (A mock-up wave landed with three facts drawn from
+  pre-rebase canon; all three were stale by merge.)
+- **A doc that restates a log will rot.** Anything hand-maintained that mirrors another
+  source goes stale at the next wave and nothing mechanical catches it — Law 2 is a
+  staleness defense, not just a tidiness rule. This is why there is no decisions-log doc:
+  history is `git log`; live state is this Bank.
+- **A gate only protects what it walks.** `validate.py` scans `docs/` + root, so `memory/`
+  is neither token- nor link-checked; `md_graph.py` had to be taught to prune nested git
+  worktrees (a worktree's `.git` is a *file*, so a name-only skip walked into them and
+  reported ~8x the real file count). When a count looks absurd, suspect the walker's
+  scope before the tree.
+
 ## Open Questions
 
 - None owned here. Live architectural flags (interest filtering S4, row-lock discipline
   S6/S9, APM ownership P9, snapshot delta-encoding) are indexed in `activeContext.md`
   and owned by their `70_integrations/` docs.
+- Should `memory/` join the validator's default scan scope, given it is now the tree's
+  only live-state memory? Default: yes, at the next tools revision.

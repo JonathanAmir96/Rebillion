@@ -5,7 +5,7 @@ docs/40_assets/SPRITESHEET_SPEC.md, docs/30_engineering/ENGINEERING_STANDARDS.md
 
 **Mission:** guard the visual identity. Sole operator of **all three** change-controlled files'
 amendment channels (ART_BIBLE `AB-`, UI_ART_SPEC `UA-`, ENGINEERING_STANDARDS `ES-` — owner
-ruling 2026-07-24; edits land only on explicit owner direction, CLAUDE.md Law 5), owner of the
+ruling; edits land only on explicit owner direction, CLAUDE.md Law 5), owner of the
 40_assets specs, and final QA gate for every generated asset in the future art pass.
 
 **Model tier:** judgment calls (amendments, style rulings, QA rejections) → **Opus**;
@@ -39,7 +39,7 @@ and there is no token to hold (`docs/70_integrations/ART_GENERATION_RUNBOOK.md` 
 **Escalation:** owner (the human) for identity-level changes.
 
 ## Open Questions
-- **Resolved (2026-07-24, owner ruling):** Agent-3 (this role) operates all three amendment
+- **Resolved (owner ruling):** Agent-3 (this role) operates all three amendment
   channels — `AB-`/`UA-`/`ES-` — matching CLAUDE.md Law 5's "owner Agent-3 / master brief"
   grouping. For ES- entries touching engineering substance (not structure/naming), Agent-3
   coordinates with ROLE_INTEGRATION_ENGINEER / ROLE_GAMEPLAY_DEVELOPER before the owner

@@ -169,7 +169,7 @@ enforcement shape as GLOSSARY tokens even though `bgm`/`amb`/`sfx` tags are not 
 - Do the raids (roster: `10_systems/social/RAID.md` §2) need bespoke instance `bgm` distinct
   from their host region's dungeon/arena tags, or do they simply reuse the host region's identity
   per §3/§8? Default assumed here: reuse host-region tags; flag for
-  `10_systems/social/RAID.md` to confirm or override. `raid_orrery` (added 2026-07-24) makes the
+  `10_systems/social/RAID.md` to confirm or override. `raid_orrery` (added) makes the
   default cheaper still: its stage maps *are* R10 open dungeons (`RAID.md` §4), so a bespoke
   instance tag there would need an entry-context switch on one `map_NNN`, not just a new tag.
 - Per-status SFX granularity (§5's `sfx_status_apply`/`cleanse` pair vs. a richer set split by

@@ -46,13 +46,13 @@ disjoint map ranges; `tools/validate.py`'s `MAP_EXT_BLOCKS` carries the same fac
 | `map_329` The Orrery Reliquary | `arcane_reach` | `raid_orrery` | `map_284` on a raid-entry kill |
 
 All five are `map_type: secret`. This is one of **two** extension ranges in the map category (the
-other is the junction-field range below); new regions still take new contiguous blocks. `map_329` was appended 2026-07-24 with `raid_orrery` —
+other is the junction-field range below); new regions still take new contiguous blocks. `map_329` was appended with `raid_orrery` —
 the fifth raid's one new map ID (`10_systems/social/RAID.md` §2); `map_325`–`map_328` are
 untouched (Law 3).
 
 ### Junction-field extension range — `map_330`–`map_333`
 
-Four **wide crossroads fields** (owner directive 2026-07-25) — additive convergence maps that hang
+Four **wide crossroads fields** (owner directive) — additive convergence maps that hang
 off three existing ring roads apiece without rerouting any existing edge. Each belongs to its host
 ring region (biome, tileset, and level band all follow that region) but its ID sits in this second
 appended extension range, because every region block above is full and Law 3 forbids renumbering.
@@ -66,7 +66,7 @@ appended extension range, because every region block above is full and Law 3 for
 | `map_333` | `ashfall` | Ashfall Dune Crossroads | `map_130` · `map_136` · `map_140` |
 
 All four are `map_type: field`; their 7–8-screen width is the recognized wide-junction sub-case
-(`15_maps_system/MAPS_SYSTEM.md` §2, owner ruling 2026-07-25). The four host regions each now own
+(`15_maps_system/MAPS_SYSTEM.md` §2, owner ruling). The four host regions each now own
 two disjoint map ranges (their contiguous block plus one ID here).
 
 ### Raid bonus drop tables — `drop_raid_bonus_<raid>`
@@ -118,14 +118,14 @@ Exactly one per monster, number matching its `mob_NNN`. Region equip pools:
 | Face accessory (`face_accessory` slot, **both arcs**: T1–T12) | `0353`–`0364` | 12 |
 | Eye accessory (`eye_accessory` slot, **both arcs**: T1–T12) | `0365`–`0376` | 12 |
 
-**Fifth-raid equip append (2026-07-24):** the raid-exclusive sub-block `0223`–`0230` was
+**Fifth-raid equip append:** the raid-exclusive sub-block `0223`–`0230` was
 exactly full at 2 per raid × 4 raids, and `0231`–`0300` are **minted** arc-2 content, so
 `raid_orrery`'s pair was appended into the never-minted `0301`–`0340` growth reserve rather
 than renumbering anything (Law 3: extend, never renumber). The raid-exclusive family is
 therefore deliberately discontiguous — `0223`–`0230` + `0301`–`0302`. `0303`–`0340` stay
 reserved growth.
 
-**Accessory-slot extension (owner directive 2026-07-25).** `earring` / `face_accessory` /
+**Accessory-slot extension (owner directive).** `earring` / `face_accessory` /
 `eye_accessory` joined the roster (`10_systems/ITEMS.md` §2.2) and, like `shield`/`overall`, are
 authored across the **whole T1–T12 ladder** rather than one arc — 36 IDs. Rather than squeeze them
 into the scattered growth tails, the **category range was extended** `0340` → `0400` in this commit
@@ -138,7 +138,7 @@ Boss unique mapping: boss #n (region order) owns `item_equip_{0199+2n}` and `{02
 0209–0210, Karnothal 0211–0212, Drowned Warden 0213–0214, Custodian 0215–0216, Skoldir
 0217–0218, Aetheron 0219–0220, Nyxaris 0221–0222).
 
-**Shield/overall re-homing note (2026-07-25).** These two slots were first carved from
+**Shield/overall re-homing note.** These two slots were first carved from
 `0231`–`0250`, but the arc-2 batch had already **minted** `0231`–`0300` as arc-2
 weapons/armor/accessories content. Minted IDs never move (Law 3), so they re-homed into the
 never-minted growth space below the boss uniques. Authoring them across the **whole T1–T12
@@ -167,7 +167,7 @@ reference them before item files exist (stats authored in the content pass):
 | 0008 | Greater Essence Tonic | 0016 | Ironhide Draught |
 | 0017 | Sovereign Life Tonic | 0019 | Mythic Life Tonic |
 | 0018 | Sovereign Essence Tonic | 0020 | Mythic Essence Tonic |
-| 0021 | Capsule Ticket (10_systems/GACHAPON.md §3; vendor value 0; minted 2026-07-24) | | |
+| 0021 | Capsule Ticket (10_systems/GACHAPON.md §3; vendor value 0; minted) | | |
 
 Tonic tiers bind to level bands per 10_systems/ITEMS.md (seven tiers across the
 authored Lv 1–80+ arcs).
@@ -193,7 +193,7 @@ appended past the former `0060` cap in a new commit; `0001`–`0060` are unmoved
 
 **Raid tokens** (`10_systems/DROPS.md` §5.4, `10_systems/social/RAID.md`): `0177` Undervault
 Seal · `0178` Mainspring Cog · `0179` Deepfrost Shard · `0180` Voidtide Pearl · `0181` Orrery
-Bearing (`raid_orrery`, minted 2026-07-24 from the reserved growth below) — one per raid,
+Bearing (`raid_orrery`, minted from the reserved growth below) — one per raid,
 guaranteed to each eligible member on a finale clear, spent at the Raid Quartermaster.
 `0182`–`0192` reserved (future raid tokens / growth).
 Enhancement materials: `item_etc_0193`–`0197` = Emberstone I–V (band mapping per
@@ -204,15 +204,15 @@ arc-2 bands — pending the ENHANCEMENT.md mapping decision, see Open Questions)
 Cosmetic-only rewards (titles, dyes, crest flourishes, weapon/armor skins) per the
 cosmetic-only charter (`10_systems/MONETIZATION.md`); they carry no stats (`00_vision/PILLARS.md`
 anti-pay-to-win). **Owner of the cosmetic system + earn/equip rules: `10_systems/COSMETICS.md`**
-(assigned 2026-07-24). Sub-blocks (carved before any cosmetic ID was minted — the permitted kind
+(assigned). Sub-blocks (carved before any cosmetic ID was minted — the permitted kind
 of re-blocking):
 
 | Sub-block | Range | Channel (`10_systems/COSMETICS.md` §4) |
 |---|---|---|
 | Raid-exclusive | `0001`–`0008` | One title + one cosmetic effect per raid, Quartermaster-bought with `raid_token`s (the first four raids; `raid_orrery`'s pair is the appended row below) |
 | Guild | `0009`–`0032` | Guild-level unlocks + crest options (`10_systems/social/GUILD.md` §9) |
-| Event / charter | `0033`–`0048` | Live-ops/seasonal — assigned 2026-07-24 to the Wayfarer's Charter season cosmetics (up to 6 per season; rule owner `10_systems/BATTLE_PASS.md` §5) |
-| Capsule | `0049`–`0064` | Cogwork Capsule gacha exclusives (rule owner `10_systems/GACHAPON.md` §5; PA-001) — reassigned 2026-07-24 from unassigned growth, no IDs minted |
+| Event / charter | `0033`–`0048` | Live-ops/seasonal — assigned to the Wayfarer's Charter season cosmetics (up to 6 per season; rule owner `10_systems/BATTLE_PASS.md` §5) |
+| Capsule | `0049`–`0064` | Cogwork Capsule gacha exclusives (rule owner `10_systems/GACHAPON.md` §5; PA-001) — reassigned from unassigned growth, no IDs minted |
 | Raid-exclusive, fifth raid | `0065`–`0066` | One title + one cosmetic effect for `raid_orrery`; **range extension** appended past the former `0064` cap in this commit, `0001`–`0064` unmoved (Law 3) |
 
 `0067`–`0080` are reserved growth inside the extended block.
@@ -275,7 +275,7 @@ run's content may reference these IDs.
 ## Raids — `raid_undervault` · `raid_mainspring` · `raid_deepfrost` · `raid_orrery` · `raid_voidtide`
 Owner: 10_systems/social/RAID.md. Future raids mint `raid_<name>` tokens here first (the
 legacy `pq_<name>` family is retired and must not appear in content). `raid_orrery` (R10
-Arcane Reach, band 56–69) was minted 2026-07-24 and reuses existing maps and the existing
+Arcane Reach, band 56–69) was minted and reuses existing maps and the existing
 region boss — it mints **no** `map_NNN` and **no** `mob_NNN`; its per-raid IDs are
 `item_etc_0181`, `item_equip_0301`–`0302`, `item_cosmetic_0065`–`0066`, and
 `quest_133`–`134` (reserved).
@@ -341,7 +341,7 @@ in a new commit; existing blocks never move.
 
 ## Appearance styles — `style_<category>_NN`
 
-Owner: 40_assets/CHARACTER_COMPOSITING.md (owner directive 2026-07-24). Character-creation
+Owner: 40_assets/CHARACTER_COMPOSITING.md (owner directive). Character-creation
 appearance parts and palette swatches only — a worn equip's sprite part reuses its own
 `item_equip_NNNN`, cosmetic skins/dyes stay in the `item_cosmetic_NNNN` block above
 (10_systems/COSMETICS.md), and player characters themselves are server-minted opaque ids,
@@ -363,7 +363,7 @@ Owner: 10_systems/BATTLE_PASS.md (the Wayfarer's Charter). One ID per 30-day sea
 chronological order; season content files land under `50_content/seasons/` (schema
 `20_schemas/season.schema.md`). `season_001` is the launch season (authored at the content pass);
 `002`–`050` reserved. Charter tasks carry no global IDs — they are per-season keys inside the
-season file. (Block added 2026-07-24, before any season IDs were minted.)
+season file. (Block added, before any season IDs were minted.)
 
 ## Open Questions
 - Reserved-growth blocks assume no category outgrows its range before the coding pass; if
@@ -375,17 +375,17 @@ season file. (Block added 2026-07-24, before any season IDs were minted.)
   either way).
 - The Event/charter cosmetic sub-block (`item_cosmetic_0033`–`0048`, 16 IDs) covers ≈ 2.5
   seasons at the charter's up-to-6-per-season budget. The block cap moved `0064` → `0080`
-  with the `raid_orrery` append (2026-07-24), so `0067`–`0080` are the growth the charter
+  with the `raid_orrery` append, so `0067`–`0080` are the growth the charter
   extension can draw on; carve the Event/charter widening there in a new commit before
   `season_003` content is authored. Owner: 10_systems/BATTLE_PASS.md with this file.
 - `raid_orrery`'s intro/handler quests (`quest_133`–`134`) and its `item_cosmetic_0065`–`0066`
   SKUs are **reserved but unauthored** — Phase-D follow-up tracked in
   10_systems/social/RAID.md's Open Questions. Its `item_equip_0301`–`0302` pair **is** authored
-  (2026-07-25) with the rest of the raid-exclusive gear.
+   with the rest of the raid-exclusive gear.
 - `item_etc_0198` is proposed as Emberstone VI for the arc-2 enhancement bands; the band
   mapping decision belongs to 10_systems/ENHANCEMENT.md (see ITEMS.md Open Questions). Mint
   only once that doc lands the mapping.
-- **Resolved (2026-07-25):** the `shield`/`overall` slots are integrated — ITEMS.md §2/§2.1/§8/§10
+- **Resolved:** the `shield`/`overall` slots are integrated — ITEMS.md §2/§2.1/§8/§10
   carry the eleven-token roster, GLOSSARY promoted both, the schema and validator accept them, and
   content is minted at `0177`–`0200` (T1–T12 each). Still open from that wave: **scroll content**
   (`item_use_0061`–`0078`) is registered but unauthored, and the scroll vocabulary stays

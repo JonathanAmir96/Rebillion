@@ -19,7 +19,7 @@ looks like at the end of week one. That is this doc.
 
 | Side | Language | Owner doc |
 |---|---|---|
-| **Client** | **GDScript, statically typed.** No C#. | `30_engineering/ENGINEERING_STANDARDS.md` (owner ruling 2026-07-25 confirms it) |
+| **Client** | **GDScript, statically typed.** No C#. | `30_engineering/ENGINEERING_STANDARDS.md` (owner ruling confirms it) |
 | **Server** | **Elixir/OTP on the BEAM**, Phoenix for socket/presence/channel tiers. The server does **not** embed Godot. | `70_integrations/BACKEND_ARCHITECTURE.md` §2 |
 | Server hot paths | Rust NIF/port, **escape hatch only** — a coding-pass optimization, never the default | `70_integrations/BACKEND_ARCHITECTURE.md` §2 |
 
@@ -197,7 +197,7 @@ per function — a test per load-bearing number.
 - **Godot version pin.** The standards say "4.3+"; the coding pass should pin an exact minor
   version at M0 and record it here, since `4.3` → `4.7` changed animation and IK APIs the later art
   and animation work will touch. Owner: `30_engineering/ENGINEERING_STANDARDS.md` amendment channel.
-- **Resolved (owner ruling 2026-07-25): GDScript only, no C#** — see §0, which also records the
+- **Resolved (owner ruling): GDScript only, no C#** — see §0, which also records the
   already-settled server side (Elixir/OTP + Phoenix, `70_integrations/BACKEND_ARCHITECTURE.md` §2)
   and the `CombatMath` cross-language consequence (§0.1).
 - **`ENGINEERING_STANDARDS.md`'s "move server-side untouched" wording is inaccurate** now that the

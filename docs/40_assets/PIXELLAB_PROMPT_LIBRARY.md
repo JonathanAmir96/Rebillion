@@ -29,7 +29,7 @@ side-scrolling platformer; a top-down asset is a rejected asset, not a stylistic
 
 ## 0. The verified tool surface
 
-**Verified against the live PixelLab MCP schemas on 2026-07-24.** Every enum, limit and default
+**Verified against the live PixelLab MCP schemas on.** Every enum, limit and default
 below was read from the server, not assumed. Re-read them at the start of any batch and correct
 this doc before executing against it (Open Questions). Tool names are the MCP's own, minus the
 `mcp__claude_ai_Pixellab_AI__` prefix.
@@ -759,7 +759,7 @@ collisions are recorded as **proposals for that channel**, not recipes:
   §0.1(4) shows is ~40% larger — enough to shift a size class across a cost boundary. Its rubric
   additionally tiers "small objects" cheaply, which does not fit `create_1_direction_object`.
   Reconcile after the first measured batch; that role owns the file.
-- ~~This doc proposes a ledger extension it does not own (§5.2 step 7).~~ **Resolved 2026-07-24:**
+- ~~This doc proposes a ledger extension it does not own (§5.2 step 7).~~ **Resolved:**
   `seed` and the tool-surface date landed in `ART_GENERATION_RUNBOOK.md` §6's per-job ledger by
   that doc's own edit — §5.2 step 7 now cites an existing requirement rather than proposing one.
 - **`tool_surface_verified` will go stale.** Every enum, limit and default here was read from the

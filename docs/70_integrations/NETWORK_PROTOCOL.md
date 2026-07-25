@@ -615,8 +615,8 @@ that cannot prove a `server` truth refuses the action, never fabricates it.
   §1.1; the envelope (§3) and the reliable-ordered transport (§1) support either encoding. §9.5's
   `entity_snapshot` (`op_0400`) is authored as whole-visible-state per broadcast; revisit that row (not
   its opcode — minted opcodes are immutable) if delta-encoding or area-of-interest filtering is adopted
-  at those docs' next revision. The owner's backend security checklist (2026-07-24,
-  `docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md`) adds an **anti-cheat rationale** to this
+  at those docs' next revision. The owner's backend security checklist (
+  the backend security/performance checklist audit) adds an **anti-cheat rationale** to this
   item beyond capacity: whole-visible-state broadcast means a modified client can render entities the
   player has not scouted (map-radar tooling); per-client interest filtering is the structural fix, so
   the capacity revisit should weigh that, not bandwidth alone.
@@ -631,7 +631,7 @@ that cannot prove a `server` truth refuses the action, never fabricates it.
   handshake; if Godot's and Phoenix's support matures, revisiting the transport is a `protocol_version`
   bump, not a redesign — flagged, not scheduled.
 - **Stage-2 catalog authoring** (§9) is **complete** — 106 opcodes minted across the 13 domain blocks
-  (103 at the backend wave + the 2026-07-24 entry-flow wave's `op_0105`/`op_0194`/`op_0406`)
+  (103 at the backend wave + the entry-flow wave's `op_0105`/`op_0194`/`op_0406`)
   against the §9.0 template, each citing its `70_integrations/GAMEPLAY_SIMULATION.md` (or domain-owning
   doc) validating section. Residue surfaced during the fill, now flagged at its own domain row rather
   than here: no `70_integrations/GAMEPLAY_SIMULATION.md` section owns shop pricing or coach-fare

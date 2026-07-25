@@ -10,7 +10,7 @@ Owner doc for the **gachapon system**, in-world the **Cogwork Capsule**: salvage
 automata from the Clockwork Ruins, restored by Millbrook tinkers, that dispense a random prize
 per **capsule ticket** (`item_use_0021`). Tickets are earned free (charter lanes, rare world
 drops) **and purchasable for real money** — the game's only real-money product, permitted by
-owner amendment **PA-001** (2026-07-24): the single bounded exception to
+owner amendment **PA-001**: the single bounded exception to
 `10_systems/MONETIZATION.md`'s MON-001 cosmetic-only charter, logged there and in
 `00_vision/PILLARS.md`, and bounded by the §1 caps. This doc owns the machine, ticket sources, odds/pity, prize-pool rules, and the
 containment guardrails. The prize pool's values are content
@@ -32,7 +32,7 @@ load-bearing; a change to any of them is a new pillar-amendment decision, not a 
    `10_systems/BATTLE_PASS.md` §5.1) and as a rare world drop — a paying player accelerates
    pulls, never accesses content others cannot reach.
 3. **Purchase cap.** At most **10 tickets per account per week** may be bought with real money
-   — **account-wide, not per character** (owner amendment **PA-002**, 2026-07-24, logged in
+   — **account-wide, not per character** (owner amendment **PA-002**, logged in
    `10_systems/MONETIZATION.md`; `70_integrations/ACCOUNTS_AUTH.md` §2.2's 4 character slots
    would otherwise make the true bound 40/week). No bulk discounts beyond §6's single small
    pack bonus; no "limited-time" pressure mechanics, ever.
@@ -170,10 +170,10 @@ before live-ops launch is flagged in Open Questions.
   drops from all at-level normals or elites only (default: all at-level normals, very low
   rate).
 - ~~Whether the weekly purchase cap should be account-wide rather than per-character once
-  accounts exist~~ **resolved 2026-07-24 (owner amendment PA-002,
+  accounts exist~~ **resolved (owner amendment PA-002,
   `10_systems/MONETIZATION.md`):** the deferral condition is met —
   `70_integrations/ACCOUNTS_AUTH.md` §2.2 grants **4 character slots at launch** (owner
-  directive 2026-07-24), which made the per-character wording an effective 40
+  directive), which made the per-character wording an effective 40
   tickets/week/account, 4× the intended bound. §1.3 is now **account-wide**. Changing a §1 cap
   is a pillar amendment per PA-001, not a D-gate tune — hence PA-002 rather than an edit in
   place.

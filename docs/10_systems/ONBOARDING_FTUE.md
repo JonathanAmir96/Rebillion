@@ -38,7 +38,7 @@ player real progress. The hour's job is confidence, not challenge.
 | 7 | Cindermaw, the graduation fight | `map_016` | 42–52 min | 52 min |
 | 8 | Ferry boarding | `map_015` → `map_017` | 52–60 min | 60 min |
 
-**Lv 8 by end of hour — decision (2026-07-24): front-loaded scripted grants.** `10_systems/LEVELING.md`
+**Lv 8 by end of hour — decision: front-loaded scripted grants.** `10_systems/LEVELING.md`
 §1's table gives cumulative `/played` for Lv 1→8 as the sum of its per-level rows: 0.08+0.10+0.12+
 0.15+0.17+0.20+0.23 ≈ **1.1 h** on open at-level pacing — ≈6 minutes past the 60-minute budget.
 The intro closes that overage with margin by budgeting a full Lv 7→8 level of **scripted
@@ -202,13 +202,13 @@ system already uses. This keeps the FTUE fully inside the authority model
 
 ## Open Questions
 
-- **Resolved (2026-07-24 contradiction fix): Lv-8 gate vs the 60-minute intro.** Decision in §2:
+- **Resolved (contradiction fix): Lv-8 gate vs the 60-minute intro.** Decision in §2:
   the intro front-loads scripted first-clear/guided-quest `exp` (top-of-band quest `pct`s +
   LEVELING §4 "other" one-time grants) so Lv 8 lands inside the hour; the ferry gate stays a real
-  60-minute promise. **Budget verified at the 2026-07-24 quest-exp regen:** the authored
+  60-minute promise. **Budget verified at the quest-exp regen:** the authored
   `quest_001`–`010` block sums to 3,804 `exp` on the ratified curve — ≥ the 3,800 §2 target even
   before the one-time first-clear grants (`tools/regen_quest_exp.py`;
-  `docs/wave_reports/MD_AUDIT_REPORT_2026-07-24.md`). Still open: sanity-check real
+  the md-audit wave). Still open: sanity-check real
   kills-to-Lv-8 against LEVELING's unmeasured ≈480-kills/hour assumption once playable.
 - Whether the Kiln Heart arena portal (`map_016`) should carry a soft level-suggestion gate (a
   sign/dialogue warning, not a hard block) for a player who rushes there under-leveled is undecided

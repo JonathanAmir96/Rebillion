@@ -26,16 +26,7 @@ Start here:
   loop (`AUTONOMOUS_MAINTENANCE.md`) · `docs/VALIDATION.md` — pass/fail rules
 - `docs/70_integrations/` — platform & pipeline design (backend, accounts/auth, telemetry,
   build/distribution, PixelLab art-pass runbook, wiki export)
-- `docs/wave_reports/` — per-wave generation reports (`VISION_WAVE_REPORT.md`,
-  `SYSTEMS_WAVE_REPORT.md`, `CONTENT_WAVE_ARC2_REPORT.md`, `ARC2_PLAN_REPORT.md`,
-  `INTEGRATIONS_WAVE_REPORT.md`, `EQUIPMENT_WAVE_REPORT.md`,
-  `CONSISTENCY_WAVE_REPORT.md`, `BACKEND_WAVE_REPORT.md`,
-  `SYNC_AUDIT_2026-07-23.md`, `MD_CONNECTIVITY_REPORT.md`,
-  `BACKEND_CHECKLIST_AUDIT_2026-07-24.md`, `DESIGN_REVIEW_CONTRADICTIONS_2026-07-24.md`,
-  `GAMEPLAY_LOOP_REVIEW_2026-07-24.md`, `MD_AUDIT_REPORT_2026-07-24.md`), plus
-  `docs/wave_reports/design_reviews/` — the standing Design Critic passes
-  (`REVIEW_2026-07-24_01.md`) ·
-  `tools/validate.py` — the
+- `tools/validate.py` — the
   batch validator, usage in `tools/README.md` (VALIDATION checks 1–6);
   `tools/md_graph.py` — the doc connectivity graph; `tools/wiki_gen.py` — static reference
   wiki built from `docs/50_content/` (gitignored `wiki/` output); `tools/regen_quest_exp.py`
@@ -45,7 +36,7 @@ Start here:
   all eleven. The original six are referenced from `docs/40_assets/UI_ART_SPEC.md` (UA-003):
   `gameplay_scene_mockup.html`, `entry_roster_creation_mockup.html`,
   `town_hub_millbrook_mockup.html`, `inventory_character_windows_mockup.html`,
-  `world_travel_mockup.html`, `raid_boss_hud_mockup.html`. Added 2026-07-25 (animated, honoring
+  `world_travel_mockup.html`, `raid_boss_hud_mockup.html`. Added (animated, honoring
   `prefers-reduced-motion`): `combat_combo_mockup.html` (combo layer + damage pipeline),
   `monster_ai_bestiary_mockup.html` (tier readouts, AI state machine, aggro/leash, telegraph
   floors, all 12 profiles), `core_mechanics_mockup.html` (traversal, elements, status row,
@@ -56,14 +47,14 @@ Start here:
   UI_ART_SPEC's UA-003 amendment still enumerates only the original six — extending that
   enumeration is an owner-directed edit to a change-controlled file (CLAUDE.md Law 5), flagged
   not made.
-- `memory.md` — generation state & decisions log (newest-first) · `memory/` — Memory Bank
-  (`projectbrief` → `systemPatterns` → `techContext` → `activeContext` → `progress`),
-  distilled current-state context for future sessions
+- `memory/` — the Memory Bank, the tree's live-state memory
+  (`projectbrief` → `systemPatterns` → `techContext` → `activeContext` → `progress`):
+  distilled current-state context for future sessions and the coding pass. Generation
+  *history* is not kept as a doc at all — it lives in `git log`
 
-Rules of the tree: `CLAUDE.md` Laws 1–6 (glossary tokens · single source of truth · immutable
-IDs · flag-don't-guess · change-controlled files · validate before landing).
+Rules of the tree: `CLAUDE.md` Laws 1–7 (glossary tokens · single source of truth · immutable
+IDs · flag-don't-guess · change-controlled files · validate before landing · no dates in prose).
 
 **There is only one canon.** The design tree has no versioned editions — every doc under `docs/`
-is current as written. Where `docs/wave_reports/` and `memory.md` still say "v2" / "v3", those
-are *generation-wave vintages* in a dated historical record, never document versions; the living
-docs carry no such tags. Dates and owner directives are the only change markers that matter.
+is current as written. There are no version tags anywhere in the tree; owner directives are
+the only change markers that matter.

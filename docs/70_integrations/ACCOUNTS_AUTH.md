@@ -55,7 +55,7 @@ _(BACKEND_ARCHITECTURE.md §9 cites this section for account/character binding +
 
 ### 2.2 Character slots
 
-An account has **4 character slots at launch** (owner directive 2026-07-24; raised from the
+An account has **4 character slots at launch** (owner directive; raised from the
 original 3), matching `10_systems/PERSISTENCE.md` §6's 4 local save slots exactly — deliberate, so
 the interim solo build's slot shape and the live account's slot shape are identical and migration is
 a re-homing, not a reshaping. This section is the quota's single source of truth (the player-facing

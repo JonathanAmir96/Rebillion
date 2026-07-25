@@ -201,6 +201,25 @@ owns that separately). Concretely:
 
 ## Open Questions
 
+- **Operational telemetry (APM) is unowned by any doc. Proposal below; owner decides.** This
+  doc is deliberately *balance*-only: it measures the game, not the servers. Nothing owns P95/P99
+  tick latency, query time, throughput, CCU, pool saturation, memory growth, or alerting — yet
+  two landed designs already depend on them. `docs/60_agents/AUTONOMOUS_MAINTENANCE.md` §2 lists
+  "APM / budget-breach alerts" as a trigger source that wakes a repair agent, and its §5
+  fail-closed rule means **the maintenance loop cannot verify a fix when its own signal source
+  does not exist** — the loop stops and escalates, which is every incident until APM lands.
+
+  **Proposal — a new `70_integrations/OPERATIONS_RUNBOOK.md`, authored at the start of the
+  backend coding pass, not now.** Scope: the metric set and its budgets (sourced from
+  `BACKEND_ARCHITECTURE.md`'s tick/latency numbers rather than invented here), alert thresholds
+  and routing, dashboards, and the on-call/escalation path. It is the natural owner of
+  AUTONOMOUS_MAINTENANCE §2's budget-breach trigger contract.
+
+  Why a separate doc rather than a section here: mixing player-behavior analytics with server
+  health puts two different retention regimes, two different audiences, and two different
+  privacy postures in one file — this doc's §5 pseudonymization rules are meaningless for tick
+  latency. **Owner call:** whether it is a doc now or a coding-pass deliverable, and whether the
+  vendor choice (self-hosted vs managed APM) is priced with the other hosting decisions.
 - Exact raw-retention window (§5, proposed 90 days) is owner-priced (storage/vendor cost), not
   fixed here — flagged for the owner alongside `ACCOUNTS_AUTH.md`'s cost decisions.
 - The pseudonymous `player_id`'s minting/rotation/deletion mechanism is jointly owned with the
@@ -222,8 +241,8 @@ owns that separately). Concretely:
   in the `70_integrations/` suite owns runtime performance monitoring — P95/P99 tick-processing
   time per map process, database query/transaction latency percentiles, WebSocket throughput and
   payload-size distributions, per-node memory/process counts, connection/CCU gauges, and
-  alerting on budget breaches (the owner's backend performance checklist, 2026-07-24, requires
-  them: `docs/wave_reports/BACKEND_CHECKLIST_AUDIT_2026-07-24.md`). Proposed owner: the backend
+  alerting on budget breaches (the owner's backend performance checklist, requires
+  them: the backend security/performance checklist audit). Proposed owner: the backend
   coding pass, as an ops runbook beside `70_integrations/BACKEND_ARCHITECTURE.md` — flagged, not
   designed here (this doc's event taxonomy and privacy stance are unaffected; process metrics
   observe servers, not players).

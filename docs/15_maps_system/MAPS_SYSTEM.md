@@ -33,7 +33,7 @@ Every map file carries:
 | `spawn_points` | Named entry points (`main`, `from_<slug>`, `coach_stop`, …) | `MAP_CONNECTIONS.md` |
 | `portals` | Edge/door/coach/longship exits | `MAP_INTERACTABLES.md` (params) + `MAP_CONNECTIONS.md` (rules) |
 | `spawn_zones` | Monster population zones | `10_systems/SPAWN.md` |
-| `trigger_zones` | Optional named quest-`reach` zones — `{zone_id, rect}` list, rect shape as `10_systems/SPAWN.md` §1's zone rect (owner ruling 2026-07-24) | consumer `10_systems/QUESTS.md` §3 |
+| `trigger_zones` | Optional named quest-`reach` zones — `{zone_id, rect}` list, rect shape as `10_systems/SPAWN.md` §1's zone rect (owner ruling) | consumer `10_systems/QUESTS.md` §3 |
 | `interactables` | Non-portal, non-mob objects | `MAP_INTERACTABLES.md` |
 | `layers` | Depth/TileMapLayer/tileset declarations | `MAP_LAYERS.md` |
 | `dead_end` | Per-portal flag (not map-level) | `docs/VALIDATION.md` §5, `MAP_CONNECTIONS.md` |
@@ -54,7 +54,7 @@ Size guidance is authoring guidance for the content pass, not a `docs/VALIDATION
 | `arena` | Gated boss encounter | 1–2 screens (~40–80 tiles) | 1 screen (~23 tiles), up to 2 for a vertical fight | Yes — boss-scripted only, no zone spawner (§7) |
 | `secret` | Bonus/reward pocket off the main path | ≤2 screens any dimension (~≤80 tiles) | ≤2 screens (~≤45 tiles) | Optional, sparse — `10_systems/SPAWN.md` §2 |
 
-**Junction sub-case (owner ruling 2026-07-25).** Wide **crossroads/junction** field maps may run
+**Junction sub-case (owner ruling).** Wide **crossroads/junction** field maps may run
 **7–8 screens wide (~280–320 tiles)**, beyond the ordinary field width band above, when the map's
 purpose is to converge three or more roads. Four such maps exist — the ring junctions
 `map_330`–`map_333` (`docs/ID_REGISTRY.md` junction extension range), each hung additively off
@@ -182,7 +182,7 @@ owned by `15_maps_system/MAP_TRAVERSAL.md` §6) and phase-triggered `camera_lock
   `amb_wind` vs. `amb_windy`) is unowned; flag for `40_assets/` at the C gate.
 - Whether `interior` should ever allow a scripted, non-zone-spawned combat beat (a forced NPC
   fight) is out of scope here; default holds strictly combat-free per §6.
-- **Resolved (2026-07-24, owner ruling): `reach`-step trigger zones declared.** §1 now carries
+- **Resolved (owner ruling): `reach`-step trigger zones declared.** §1 now carries
   the optional `trigger_zones` field (named `{zone_id, rect}` list, SPAWN-style rect — exactly
   what `10_systems/QUESTS.md` §3 assumed). Still deferred to the coding pass: wiring validator
   resolution of quest `reach` targets against declared zones, and backfilling `trigger_zones`

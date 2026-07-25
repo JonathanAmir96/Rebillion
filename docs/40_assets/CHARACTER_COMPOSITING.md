@@ -8,7 +8,7 @@ References: 00_vision/GLOSSARY.md, 00_vision/SCOPE.md, 40_assets/ART_BIBLE.yaml,
 Owner doc for the **composited player sprite**: the player character is never one baked
 spritesheet — it is a fixed-order stack of independently authored **part layers** (base body,
 face, hair, and the visible equipment slots) composited at runtime, in the tradition of
-classic side-scrolling MMOs. Authorized by owner directive 2026-07-24 (recorded as a scope
+classic side-scrolling MMOs. Authorized by owner directive (recorded as a scope
 amendment in `00_vision/SCOPE.md`): players customize appearance at character creation
 (hair style, face, hair color, skin tone) and every worn equip changes the visible sprite —
 while **art generation cost stays linear in the number of parts, not the product of their
@@ -69,7 +69,7 @@ verbatim** — no parallel naming. `ring`/`amulet`/`earring`/`face_accessory`/`e
   item means the content pass authors **one** animated part spanning torso-to-ankle instead of a
   matched pair; the item still occupies only its own slot (`10_systems/ITEMS.md` slot rules
   unchanged — this is a visual field, not an equip rule).
-- **`shield` / `overall` (landed 2026-07-25 with `10_systems/ITEMS.md` §2).** `overall` is
+- **`shield` / `overall` (landed with `10_systems/ITEMS.md` §2).** `overall` is
   exactly this table's `covers` mechanism promoted to a real slot: an `overall` equip authors
   **one** animated torso-to-ankle part drawn on the `body` layer with `legs` skipped — no
   eleventh *layer*, matching the way it is no eleventh *worn position* (ITEMS §2.1). `shield`
@@ -78,7 +78,7 @@ verbatim** — no parallel naming. `ring`/`amulet`/`earring`/`face_accessory`/`e
   have been the single most expensive line in §9's token economy. Its z sits directly under
   `weapon` — the off-hand reads in front of the torso, the swung weapon still reads over
   everything — and it is hidden during `climb`, the same rule `weapon` already follows.
-- **`earring` / `face_accessory` / `eye_accessory` (added to the roster 2026-07-25) render no
+- **`earring` / `face_accessory` / `eye_accessory` (added to the roster) render no
   layer.** Not an oversight and not a deferral: at `40_assets/ART_BIBLE.yaml`'s locked
   `sizing.player_frame` (`small`, `[32,32]`) an eye or face accessory is 1–3 px and an earring
   less than that, so a layer for them would cost real generation budget to draw something that
@@ -170,7 +170,7 @@ off-palette colors; a remap between authored ramps cannot leave palette):
   is authored once in the canonical ramp and shipped in all swatches.
 
 Swatch values are canon via `ART_BIBLE.yaml` amendment **AB-002** (owner-authorized
-2026-07-24): five 4-step skin ramps (`skin_00`–`skin_04`, the only new colors) and six 3-step
+): five 4-step skin ramps (`skin_00`–`skin_04`, the only new colors) and six 3-step
 hair swatches (`hair_black`/`brown`/`blonde`/`red`/`blue`/`violet`, composed entirely of
 existing palette values). Catalog entries map 1:1: `style_skin_NN` → `skin_NN`,
 `style_haircolor_00`–`05` → the six `hair_*` keys in AB-002's listed order. These ramps are
@@ -297,13 +297,13 @@ nearest/no-mipmap/pixel-snap all inherit unchanged.
 
 ## Open Questions
 
-- ~~Skin/hair swatch ramps need an ART_BIBLE amendment (Agent-3).~~ **Resolved 2026-07-24:**
+- ~~Skin/hair swatch ramps need an ART_BIBLE amendment (Agent-3).~~ **Resolved:**
   landed as `ART_BIBLE.yaml` `amendments[]` AB-002 (owner-authorized) — 5 skin ramps + 6
   hair swatches, layer-restricted; §5 binds the catalog to those keys.
 - **`20_schemas/item.schema.md` needs the visual fields.** `covers`/`hides` (§2) and an
   implicit "this equip has a sprite part" marker are not in the item schema today; flagged
   for that schema's owner. Until then, content-pass equip content must not author these fields.
-- **Player schema half of the `entity_id` question stays open (narrowed 2026-07-24).** §6
+- **Player schema half of the `entity_id` question stays open (narrowed).** §6
   settles export naming (part IDs), and the appearance fields now land on
   `10_systems/ACCOUNT.md` §3's character record — what remains of the cross-doc question
   `ANIMATION_STATES.md` flagged is only whether a formal `player.schema.md` should exist for
@@ -325,7 +325,7 @@ nearest/no-mipmap/pixel-snap all inherit unchanged.
 - **Cape motion.** Cape as anchored-with-optional-`walk`-variant (§3.1) is a first-pass
   economy call; if capes read as stiff in playtest, promote `cape` to an animated part (costs
   ~34 frames per cape) — a per-part class change, no contract change.
-- **`shield` cross-body poses (follow-on to the 2026-07-25 integration).** The single global
+- **`shield` cross-body poses (follow-on to the integration).** The single global
   z (shield under `weapon`, over the body) is right for a guard held on the near side. A pose
   that swings the shield across to the far side would want it *behind* the torso for those
   frames — the same per-state-override question the `weapon` note above already raises, and it

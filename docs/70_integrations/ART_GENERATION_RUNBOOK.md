@@ -34,9 +34,9 @@ binaries have no home here.
 PixelLab is reached exclusively through the PixelLab MCP tools, authorized as the **claude.ai
 PixelLab connector** — the owner authenticates it interactively (`/mcp` → *claude.ai Pixellab
 AI* → authorize) against their own claude.ai login. **No API token is consumed by any PixelLab
-MCP tool** — verified 2026-07-24 across the whole tool surface, so there is none to hold: not in
+MCP tool** — verified across the whole tool surface, so there is none to hold: not in
 the repo, not in an environment variable, not in Claude Code settings
-(verified 2026-07-24 against the live MCP; the `PIXELLAB_SECRET` env-var plan this section
+(verified against the live MCP; the `PIXELLAB_SECRET` env-var plan this section
 previously described was a forward guess that never materialized). Rules, no exceptions:
 
 - **Never ask the owner to paste a PixelLab token**, and never accept one if offered — there is
@@ -72,7 +72,7 @@ previously described was a forward guess that never materialized). Rules, no exc
 ## 3. Batch order — region-scoped, exemplar-first
 
 Generation follows the same region-scoped, exemplar-first, validator-gated discipline the content
-phases already use (`docs/wave_reports/VISION_WAVE_REPORT.md`, `SYSTEMS_WAVE_REPORT.md`): nothing bulk-
+phases already use: nothing bulk-
 generates before a small, representative sample has cleared QA.
 
 **Region order** follows `docs/WORLD_PLAN.md`'s numbering exactly — Emberfoot Isle (`emberfoot`,

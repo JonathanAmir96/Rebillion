@@ -98,7 +98,7 @@ roster that defines who is in the channel.
 The interim solo build ships only **roster, chat, crest, and MOTD** as live surfaces (§Server
 Dependency). The owner-directed social-package incentives — **`guild_contribution` & guild levels
 (§9), the grouping buff (§10), and the weekly guild goal (§11)** — are designed here but, like all
-guild state, server-deferred and dormant in that solo build (`memory.md`, 2026-07-24). They are the
+guild state, server-deferred and dormant in that solo build. They are the
 "guild activity" layer this section previously deferred, now designed at the owner's direction;
 they never gate content for solo or non-guild players (§9–§11, `00_vision/PILLARS.md` P2/P3).
 
@@ -112,11 +112,11 @@ guild-**wide** objective, not the per-member quest board, and is not blocked by 
 
 `guild_contribution` (`00_vision/GLOSSARY.md`) is a **guild-owned** point total — earned by members'
 grouped play, credited to the *guild*, never to the character — that drives a **guild level** and the
-perks below. It is the owner-directed social package's guild carrot (`memory.md`, 2026-07-24): a
+perks below. It is the owner-directed social package's guild carrot: a
 reason to log in *with* the guild, layered on the launch surfaces (§1–§7) and, like all guild state,
 server-deferred (§Server Dependency).
 
-**Earning (set at the 2026-07-24 balance pass).** Contribution accrues from the two grouped
+**Earning (set at the balance pass).** Contribution accrues from the two grouped
 activities the package rewards, both consumed by reference — this doc mints no new play mechanic:
 
 - **Raid clears — +10 `guild_contribution` each.** Every successful finale-boss clear
@@ -182,7 +182,7 @@ guild member, or two guildmates on different maps, gets nothing.
   to own (reference, never restated); this doc supplies only the +5% factor and the "2+ same-guild,
   same-map" trigger. See Handoffs.
 
-**Magnitude locked at the 2026-07-24 balance pass: +5% / +5%, flat — no guild-level scaling.**
+**Magnitude locked at the balance pass: +5% / +5%, flat — no guild-level scaling.**
 The buff is deliberately small next to the party bonuses it stacks with (each added party member is
 worth +10–30% `exp`; the full-party pool is ×2.00), so it reads as "the guild tag matters," never
 as a second progression axis; keeping it flat fixes the stacked grouping ceiling
@@ -195,7 +195,7 @@ P2/P3).
 ## 11. Weekly guild goal
 
 A **rotating weekly guild objective** — the guild's recurring coordination beat, the social
-heartbeat that gives the roster a shared reason to log in each week. **Set at the 2026-07-24
+heartbeat that gives the roster a shared reason to log in each week. **Set at the
 balance pass:** the objective alternates weekly between the two grouped activities §9 counts, sized
 to roughly equal member-hours (≈ 12–13 across the guild — about half a modestly active guild's
 weekly grouped play under §9's pacing model, so an engaged guild comfortably clears it and a small
@@ -259,7 +259,7 @@ resolves.
 - Guild-hop cooldown: none at launch (§1) since there is no bank/reward to farm by hopping (§8);
   revisit if that changes.
 - Guild bank and a per-member guild-quest board (§8) are deferred future features, not designed here.
-- **`guild_contribution` earn rates and guild-level thresholds (§9) — set 2026-07-24.** Raid clear
+- **`guild_contribution` earn rates and guild-level thresholds (§9) — set.** Raid clear
   +10 · milestone (100 kills) +5 · levels 1–5 at 0/2,000/6,000/15,000/30,000, paced to the §9 model
   (≈ 24 points/hour/member either activity; a modestly active guild reaches level 5 in ≈ 4–5
   months). Remaining open only for telemetry: real grouped-hours distributions may shift the
@@ -268,29 +268,29 @@ resolves.
   quantity like `guild_contribution` (already canonical) but is only described in prose here.
   Whether the §10 grouping buff and §11 weekly-goal reward also need their own tokens is open. Owner:
   GLOSSARY gatekeeper at the next gate (this doc cannot mint tokens).
-- **Roster headroom above 60 — resolved 2026-07-24:** guild levels 2–5 each unlock one further
+- **Roster headroom above 60 — resolved:** guild levels 2–5 each unlock one further
   **paid** +10 step (ceiling **100** at level 5); direct unpaid raises rejected (§9). Step `shards`
   amounts remain reserved to `10_systems/ECONOMY.md` exactly as §4's are. Owner: this doc with
   `10_systems/ECONOMY.md` (amounts only).
-- **Grouping-buff magnitude (§10) — locked 2026-07-24 at +5% `exp` / +5% drop, flat (no
+- **Grouping-buff magnitude (§10) — locked at +5% `exp` / +5% drop, flat (no
   guild-level scaling).** The drop side's composition and the combined ceiling are settled in
   `10_systems/DROPS.md` §4.1 (locked the same day); the `exp` side stays acknowledged by
   `10_systems/LEVELING.md` §4 as an elective accelerator. The only sanctioned variation is §11's
   time-boxed weekly-goal lift to +10% / +10%. Owner: this doc, consumed by DROPS / LEVELING.
-- **Weekly guild goal (§11) — set 2026-07-24:** two-week rotation (25 raid clears / 60 party-hunt
+- **Weekly guild goal (§11) — set:** two-week rotation (25 raid clears / 60 party-hunt
   milestones, ≈ 12–13 guild member-hours each); reward = next week's grouping buff at
   +10% / +10%. Remaining open: whether the targets should eventually scale with roster size (flat
   targets favor big guilds; default stays flat for legibility, P1), and the `shards`-to-guild
   variant stays contingent on the deferred guild bank (§8). Owner: this doc with
   `10_systems/ECONOMY.md`.
-- **Resolved (2026-07-24 contradiction fix): week/day boundary (§11).** `10_systems/PERSISTENCE.md`
+- **Resolved (contradiction fix): week/day boundary (§11).** `10_systems/PERSISTENCE.md`
   §2.1 now defines the shared boundaries — a fixed **daily reset at 00:00 UTC** and a **weekly
   anchor at Monday 00:00 UTC** (fixed UTC rollover chosen over per-account local and rolling-window
   variants) — and explicitly names this doc's weekly-goal counters among the state that resets
   there. §11 and `10_systems/social/RAID.md` §6.D both consume that one definition; the only
   remaining revisit (per-region local resets if timezoned shards ever ship) is PERSISTENCE §2.1's
   own. Owner: `10_systems/PERSISTENCE.md`; this doc consumes.
-- **Guild cosmetics — owner assigned 2026-07-24:** the guild sub-block is `item_cosmetic_0009`–
+- **Guild cosmetics — owner assigned:** the guild sub-block is `item_cosmetic_0009`–
   `0032` (`docs/ID_REGISTRY.md`) and the cosmetic system + earn/equip rules are
   `10_systems/COSMETICS.md`'s (its §4 keys guild unlocks to §9's guild-level ladder;
   `10_systems/MONETIZATION.md` still holds the no-stats charter). Concrete guild-cosmetic SKUs

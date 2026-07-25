@@ -109,8 +109,9 @@ claimed no other party on that channel may enter that raid.
   node-local state, not a distributed lock: a channel lives on exactly one world node (§7), so a
   claim never crosses nodes and needs no consensus.
 - **Released on** clear, any `10_systems/social/RAID.md` §5 wipe cause (including the §4.1 run
-  clock expiring), the instance emptying, and the 60 s disconnect grace elapsing for a dropped
-  party. Release is driven by **worker teardown**, so a claim can neither outlive the run it guards
+  clock expiring), the instance emptying, and the disconnect grace elapsing for a dropped party
+  — that window is `70_integrations/ACCOUNTS_AUTH.md` §4.3's, not restated here (Law 2).
+  Release is driven by **worker teardown**, so a claim can neither outlive the run it guards
   nor be dropped while a live worker still holds the instance.
 - **No queue, no reservation.** A blocked party is refused at the herald and told to change
   channels; this doc holds no waitlist state.
@@ -320,7 +321,7 @@ capacity numbers and §1's channel-eligibility mechanism are decided in this doc
   windows in §4, raid headroom target) are first-pass**, sized from best-practice reasoning rather than
   live telemetry (and originally sized against the pre-Arc-2 two-island world — still valid as
   launch targets since world nodes scale horizontally, per
-  `docs/wave_reports/BACKEND_WAVE_REPORT.md` §6) — retune once real concurrency data exists, matching the precedent
+  the backend wave) — retune once real concurrency data exists, matching the precedent
   `10_systems/SPAWN.md` §2/§4 sets for its own first-pass density defaults.
 - **Whether channel-hop kill/quest-target farming (§4) should ever be throttled beyond the 30 s
   switch cooldown** is a balance call, not an engineering one — this doc's default is "accepted,

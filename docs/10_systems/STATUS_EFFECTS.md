@@ -158,7 +158,7 @@ apply to DoT ticks exactly as to direct hits.
   player buffs. Owner: `10_systems/SKILL_EFFECTS.md`.
 - Hard-CC DR window (10 s) and immunity duration (8 s) are first-pass; may need retuning for
   party-instanced finales. Owner: `10_systems/COMBAT_FORMULA.md` / `10_systems/social/PARTY.md`.
-- **Raid-boss CC-immunity — resolved (2026-07-23):** `10_systems/COMBAT_FORMULA.md` §13.2
+- **Raid-boss CC-immunity — resolved:** `10_systems/COMBAT_FORMULA.md` §13.2
   now carries a live raid-boss tier row (full CC immunity via raid entry); §3 aligns with it.
   Whether the non-CC classes (damage debuffs, DoTs) should also tighten on that row is that
   doc's call — default keeps the `boss` row scaling for them.

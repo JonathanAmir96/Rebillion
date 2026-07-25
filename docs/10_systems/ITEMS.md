@@ -115,9 +115,9 @@ refusals.
 | pendant | maps to `amulet` | name mapping only |
 | overall | **`overall`** | one piece over `body`+`legs` (§2.1) |
 | shield | **`shield`** | silhouette-bearing off-hand, folded into the §8 armor budget |
-| earrings | **`earring`** (owner directive 2026-07-25) | the pair is one item, one worn position |
-| face accessory | **`face_accessory`** (owner directive 2026-07-25) | — |
-| eye accessory | **`eye_accessory`** (owner directive 2026-07-25) | — |
+| earrings | **`earring`** (owner directive) | the pair is one item, one worn position |
+| face accessory | **`face_accessory`** (owner directive) | — |
+| eye accessory | **`eye_accessory`** (owner directive) | — |
 | 2nd / 3rd / 4th ring slots | **not adopted** | `ring` stays ×1. Extra copies of an existing slot multiply the same lines rather than adding a decision; if wanted later they are a pure §9 re-split, not new design |
 | belt / shoulder / medal / badge / pocket / android / totem | **not adopted** | each needs a rule of its own to be interesting, and none has one here. Future-arc candidates, not refusals on principle |
 
@@ -182,7 +182,7 @@ rather than replace it.
 | T12 | 78 | 2 | Voidshore (arc-2 top) |
 
 Exact per-region level bands are owned by `docs/WORLD_PLAN.md`; the arc-2 island bands cited above
-are the owner revision of 2026-07-23.
+are the owner revision of.
 
 **ID-block layout** within `item_equip` (`docs/ID_REGISTRY.md` owns the ranges; this is the
 intra-block convention). **Arc 1 (`0001`–`0180`):** weapons `0001`–`0040` = 4 lines × 6 tiers,
@@ -471,7 +471,7 @@ stays viable).
   one title + one cosmetic effect per raid.** No
   stats (`10_systems/MONETIZATION.md` cosmetic-only charter; `00_vision/PILLARS.md` anti-pay-to-win).
   Purely the "I cleared the Voidtide" flex that drives social prestige.
-- **Pricing (locked 2026-07-24, `raid_token`s).** Prices are set so a piece takes **several
+- **Pricing (locked, `raid_token`s).** Prices are set so a piece takes **several
   clears**, not one — aspirational but attainable against the faucet of 1 token/clear (2 on the
   first-of-day, `10_systems/social/RAID.md` §6.D):
 
@@ -488,7 +488,7 @@ stays viable).
   budget above — never best-in-slot over same-band boss uniques). Tokens are per-raid variants, so
   each catalog is chased by running *its* raid.
 
-**Authored (2026-07-25), `50_content/items/equip/uniques.yaml`.** All ten equips exist. Two
+**Authored, `50_content/items/equip/uniques.yaml`.** All ten equips exist. Two
 authoring conventions, neither an ITEMS rule: (a) `req_level` = the **floor** of the raid's band
 (15 · 32 · 45 · 56 · 70) so anyone who can legally enter can wear what the run pays out — note
 `raid_undervault` and `raid_mainspring` sit **below Lv 40**, so raid gear is not arc-2-only; and
@@ -512,15 +512,15 @@ it. Each carries one signature flourish keyed to its raid's `raid_signature`.
   balance pass against `10_systems/COMBAT_FORMULA.md` §15's `power_ref`; if it matters, the lever
   is the rarity ceiling on these three slots, not the §9 pool.
 - **Half-integer rounding is not consistent across this doc's tables (pre-existing, flagged
-  2026-07-25).** §8/§9 break exact `.5` ties **half-up** (`boots` Lv 22 = 25 from 24.5), while
+  ).** §8/§9 break exact `.5` ties **half-up** (`boots` Lv 22 = 25 from 24.5), while
   §10's `u(L)` breaks its one tie **down** (`u(50)` = 12 from 12.5). §9's `cape` column is
   inconsistent with itself — arc-1 tiers rounded half-up (T2 = 11 from 10.5) and arc-2 tiers down
   (T8 = 52 from 52.5) — because the two arcs were authored in different batches. Every affected
-  value is off by at most 1 and none is load-bearing, so nothing was renumbered here; the 2026-07-25
+  value is off by at most 1 and none is load-bearing, so nothing was renumbered here; the
   equipment wave matched each table's existing convention rather than imposing one. Pick a single
   rule (recommend half-up, the majority) and regenerate at the balance pass.
 
-- **Resolved (2026-07-24 md audit): the ID_REGISTRY arc-2 re-block + `item_use` mints landed.**
+- **Resolved (md audit): the ID_REGISTRY arc-2 re-block + `item_use` mints landed.**
   `docs/ID_REGISTRY.md` carries the full layout (weapons `0231`–`0254`, armor `0255`–`0284`,
   accessories `0285`–`0300`, uniques `0201`–`0222`, `0223`–`0230` + `0301`–`0302` raid gear), the tonics
   `item_use_0017`–`0020` are minted in `50_content/items/use/consumables.yaml`, §1.1 reads seven
@@ -531,7 +531,7 @@ it. Each carries one signature flourish keyed to its raid's `raid_signature`.
   (Lv 1–14), II → T3–T4 (15–28), III → T5–T6 (29–42), IV → T7–T8 (43–56), V → T9–T10 (57–70),
   VI → T11–T12 (71–80). Owner ENHANCEMENT; do not edit from here. (The stale worked-example
   clause once flagged here was fixed in ENHANCEMENT §4 — T6 `W` = 151 is cited correctly there.)
-- **Resolved (2026-07-25): `shield` / `overall` slot integration landed.** §2 carries the eleven
+- **Resolved: `shield` / `overall` slot integration landed.** §2 carries the eleven
   slot tokens, §2.1 the dual-position rule, §8 the six-slot `w[slot]` re-split (`shield` folded
   into `Σ = 1.0`, so the five existing armor slots' base lines moved and every authored armor row
   was recomputed), §10 the eligibility rows; the tokens are GLOSSARY-promoted and content is
@@ -566,7 +566,7 @@ it. Each carries one signature flourish keyed to its raid's `raid_signature`.
 - Set bonuses (wearing N pieces of a themed group) are **not** in this pass; if wanted they attach
   to boss-unique groups (§11) via `passive_stat_bonus` and need a `set_id` field in
   `20_schemas/item.schema.md`. Flagged, not designed.
-- (MON-001) **Resolved owner (2026-07-24):** the zero-stat cosmetic appearance layer reserved by
+- (MON-001) **Resolved owner:** the zero-stat cosmetic appearance layer reserved by
   `10_systems/MONETIZATION.md` §3.1 is now owned by `10_systems/COSMETICS.md` — its §5 fixes the
   loadout slot list (title / weapon skin / outfit skin / dye / crest flourish) rendered above this
   doc's §2 equipment slots. Still open here: the paper-doll layer *ordering* must be settled with

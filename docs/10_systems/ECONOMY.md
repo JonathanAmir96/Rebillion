@@ -171,7 +171,7 @@ non-dominant faucet.
 
 Unlocking a season's gilt reward lane costs a **`shards` fee bracketed by the buyer's `level`
 band**, MapleStory-tax style: as the band rises, so do both the fee and the *share of income* it
-takes (**owner directive 2026-07-24** — "you can do fee like maple story (in section 3) that when
+takes (**owner directive** — "you can do fee like maple story (in section 3) that when
 amount increase the tax increased"; supersedes the earlier flat 6,000). Per character, per 30-day
 season. Brackets are `10_systems/ITEMS.md` §1.1's tonic bands — the ladder §4.1 already prices —
 with the Lv 40–42 Prime/Sovereign handoff resolved **down** to Prime, so the brackets partition
@@ -265,7 +265,7 @@ Designed now so the eventual live economy does not inflate (`00_vision/PILLARS.m
   properties the game's one real-money product has no path into the `shards` supply, so §1's
   faucet list is unchanged.
 - **The Gilded Charter is a recurring sink, not a faucet** (§4.4): a monthly `shards` outflow per
-  participating character, **bracketed by `level` band** (owner directive 2026-07-24) so it obeys
+  participating character, **bracketed by `level` band** (owner directive) so it obeys
   the first guardrail above — its share of a season's income *rises* with the band (5% → 24%)
   instead of decaying as income grows, which a flat fee did. Reward-lane vendor value stays
   budget-capped (`10_systems/BATTLE_PASS.md` §5.3) so claiming never becomes a `shards` entry point.
@@ -293,7 +293,7 @@ sail (`15_maps_system/MAP_CONNECTIONS.md` §8), not the shards, is the trip's tr
 | Harborwind Ferry (Emberfoot ↔ Rosen Harbor, `map_015`) | 40 | Flat; the small crossing fare `docs/WORLD_PLAN.md` previews (Lv ~8 band — ≈ 30 s of Lv 10 income, §5). |
 | Coach — 1 ring segment | 120 | Adjacent Harthmoor Coachworks stations. |
 | Coach — 2 ring segments | 220 | Longest current hop (e.g. Mossmere ↔ Tidewatch Port, either way around). |
-| Coach — 3+ ring segments | 320 | **Future headroom — no current station pair spans 3+ segments** (owner ruling 2026-07-24: `docs/WORLD_PLAN.md`'s ring closure makes Cindershelf ↔ Tidewatch Port adjacent; row kept for future stations). |
+| Coach — 3+ ring segments | 320 | **Future headroom — no current station pair spans 3+ segments** (owner ruling: `docs/WORLD_PLAN.md`'s ring closure makes Cindershelf ↔ Tidewatch Port adjacent; row kept for future stations). |
 
 Coach ring-distance = number of ring-road segments between the two stations (station adjacency per
 `docs/WORLD_PLAN.md`). The one free Rosen Harbor→instructor-town ride (the advancement pilgrimage)
@@ -327,13 +327,13 @@ server-authoritative flag (`10_systems/PERSISTENCE.md`); every later crossing pa
   `10_systems/LEVELING.md` §1. Retune at the D gate once real spawn density and potion restore
   values land; adjust **prices/fees**, never the `10_systems/DROPS.md` faucet or
   `10_systems/COMBAT_FORMULA.md` `normal_life`.
-- **Tonic demand must be re-checked against `10_systems/COMBAT_FORMULA.md` §16** (2026-07-25 owner
+- **Tonic demand must be re-checked against `10_systems/COMBAT_FORMULA.md` §16** (owner
   ruling on pool recovery). §16.2 gives `essence` 2.5 %/s in-combat regen and `life` **none**, which
   moves the two halves of the §4.1 tonic pair in opposite directions: **life** tonics now carry the
   consumable sink essentially alone, while **essence** tonics shift from sustain to burst (boss and
   raid windows). The §5 "18 drinks/hour" model predates that rule and is the specific number to
   re-derive. Adjust §4.1 prices and the §5 model only — §16's rates are combat design, not economy.
-- **The §1.2 specialization re-choice fee is filed here for ownership** (2026-07-25 owner ruling,
+- **The §1.2 specialization re-choice fee is filed here for ownership** (owner ruling,
   `10_systems/JOBS.md` §1.2). Shape as ruled: `respec_spec_fee(L) = round(1000 · L)` — 40,000 at
   Lv 40, 80,000 at Lv 80, ≈ 2–3 h of at-band §5 income, deliberately 20× the §3.1 stat-reallocation
   coefficient. JOBS owns *that the choice is reversible*; this doc owns *what it costs*. Tune the
@@ -370,7 +370,7 @@ server-authoritative flag (`10_systems/PERSISTENCE.md`); every later crossing pa
 - §7 fares (ferry 40; coach 120/220/320 by ring distance; longship 300/500/800 by route length)
   are first-pass, anchored to §5 income and §3's `mean_shards_normal`. §7.1 also *fills*
   `docs/WORLD_PLAN.md`'s previously-unwritten ferry/coach fare delegation (§4.3's earlier sketch —
-  ferry 25, coach `100 × hops` — is superseded; §4.3 is now a pointer, resolved 2026-07-24); if
+  ferry 25, coach `100 × hops` — is superseded; §4.3 is now a pointer, resolved); if
   that owner intended a
   different band, retune here (never the `10_systems/DROPS.md` faucet). Route→length-class mapping
   for §7.2 is `docs/WORLD_PLAN.md`'s arc-2 edge table's; confirm the class count matches the fare
@@ -380,7 +380,7 @@ server-authoritative flag (`10_systems/PERSISTENCE.md`); every later crossing pa
   differently, align the flag. Whether the waiver should instead attach to the Deepway
   (`15_maps_system/MAP_CONNECTIONS.md` §9, the free walking route) rather than the paid longship is
   a minor call — default keeps it on the longship (the paid mode, where a waiver is meaningful).
-- **Resolved (2026-07-24, owner directive): the Gilded Charter fee is progressive, not flat.**
+- **Resolved (owner directive): the Gilded Charter fee is progressive, not flat.**
   The old flat 6,000 decayed from ≈ 48 min of net income at Lv 10 to ≈ 14 min at Lv 70 (§5 net
   column) — exactly the drift §6's first guardrail exists to prevent — so `BATTLE_PASS.md`'s
   free/gilt split carried no decision. §4.4 now brackets the fee by `level` band on the §4.1 /
@@ -393,7 +393,7 @@ server-authoritative flag (`10_systems/PERSISTENCE.md`); every later crossing pa
   (`62+`), so its share decays above ≈ Lv 82 the way the flat fee did — it needs a new row when
   arc 3 lands a tonic band above Mythic (§4.1 carries the same open top). Owner: this doc with
   `10_systems/BATTLE_PASS.md`.
-- **Resolved (2026-07-24, owner ruling): the 3+-segment coach tier stays as explicit future
+- **Resolved (owner ruling): the 3+-segment coach tier stays as explicit future
   headroom.** §7.1's row now says so (no current station pair spans 3+ segments — WORLD_PLAN's
   ring closure makes the old example pair adjacent), and the 2-segment row carries the real
   longest-hop example (Mossmere ↔ Tidewatch Port).

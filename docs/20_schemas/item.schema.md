@@ -84,7 +84,7 @@ Front-matter obeys `docs/VALIDATION.md` check 3.
 | `items[].price.buy` | int | equip/use: yes; etc: **omit** | `ECONOMY` §4.1 (use)/§4.2 (equip) | Etc items are not vendor-purchasable (`10_systems/ITEMS.md` §1 "mostly vendor/trade value"; emberstones specifically never purchasable, `10_systems/ENHANCEMENT.md` §6) — omit `buy` entirely for `etc` rows. |
 | `items[].price.sell` | int | yes | `ECONOMY` §4 | Equip/use: `= round(0.25 · buy)` (hard, `ECONOMY` §4). Etc: authored directly (no `buy` to derive from — see Open Questions, `ECONOMY.md` prices only `use`/`equip`). |
 | `items[].flavor` | string | no | `00_vision/PILLARS.md` P1 | ≤2 sentences, US spelling, optional (task brief marks it optional here, unlike monster/skill `flavor`). `client`. |
-| *(no `icon` field — derived)* | — | — | `40_assets/UI_ART_SPEC.md` icon naming (`ui_icon_{category}_{name}`, category `item`) | **Owner ruling 2026-07-24:** the icon asset id is derived 1:1 from the row's `id` (`ui_icon_item_<id stem>` — e.g. `item_equip_0002` → `ui_icon_item_equip_0002`) and is **never stored** in content; a stored `icon:` is redundant and fails §3's unknown-field gate (rule 16). Rarity ring/border comes from `rarity` + `40_assets/ART_BIBLE.yaml` `rarity_code` at the slot frame, never baked into the icon. `client`. |
+| *(no `icon` field — derived)* | — | — | `40_assets/UI_ART_SPEC.md` icon naming (`ui_icon_{category}_{name}`, category `item`) | **Owner ruling:** the icon asset id is derived 1:1 from the row's `id` (`ui_icon_item_<id stem>` — e.g. `item_equip_0002` → `ui_icon_item_equip_0002`) and is **never stored** in content; a stored `icon:` is redundant and fails §3's unknown-field gate (rule 16). Rarity ring/border comes from `rarity` + `40_assets/ART_BIBLE.yaml` `rarity_code` at the slot frame, never baked into the icon. `client`. |
 
 ### Row — `equip` only
 
@@ -256,7 +256,7 @@ referential integrity, §3 schema conformance/front-matter/unknown-fields, §4 I
     order rule, File conventions).
 15. **Rarity mechanical scope (warn).** `rarity` on `use`/`etc` rows has no budget consequence
     (rule 4 applies to `equip` only) — see Open Questions.
-16. **Icon derivation (owner ruling 2026-07-24 — derived, never stored).** The icon **asset** id
+16. **Icon derivation (owner ruling — derived, never stored).** The icon **asset** id
     equals exactly `ui_icon_item_<id stem>` for this row's `id`, derived by UI/tooling at load;
     content rows carry **no** `icon` field (a stored value would be pure redundancy and fails §3's
     unknown-field gate). The asset-naming law itself
