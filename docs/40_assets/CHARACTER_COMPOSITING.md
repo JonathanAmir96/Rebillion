@@ -23,8 +23,10 @@ everything here inherits it unchanged).
 ## 1. Compositing law
 
 - **One skeleton, many skins.** Every part is authored against the **single canonical pose
-  set** of the base body (`style_base_00`, §2): same `size_class: small` 32x32 content box
-  (`40_assets/ART_BIBLE.yaml` `sizing.player_frame`), same feet-center pivot
+  set** of the base body (`style_base_00`, §2): same content box, whose dimensions are
+  `40_assets/ART_BIBLE.yaml` `sizing.size_classes[ sizing.player_frame ]` and are **not restated
+  here** (Law 2 — amendment **AB-005** rescaled them and made that class non-square, so no reader
+  may assume a square player frame), same feet-center pivot
   (`SPRITESHEET_SPEC.md` §5), same 9 player states and per-state frame counts
   (`ANIMATION_STATES.md` §5 player row), same frame indices. Layer N frame `walk_03` is
   drawn directly over layer M frame `walk_03` with **zero per-part offset math** — alignment
@@ -38,7 +40,9 @@ everything here inherits it unchanged).
   each part must also read cleanly against any other legal part — the readability check runs
   on the composite, worst case (darkest skin + darkest outfit), not on isolated parts.
 - **Facing** is a horizontal flip of the whole stack, never per-layer. Anchor X mirrors as
-  **`cw - 1 - x`** (content-local, `cw = 32`); no part authors separate left/right art. An anchor
+  **`cw - 1 - x`**, content-local, where `cw` is the player content box's width from
+  `ART_BIBLE.yaml` (above) — a variable, never a literal, since **AB-005** moved it; no part
+  authors separate left/right art. An anchor
   is a **sampled pixel index** in `[0, cw-1]`, so the mirror lands inside that range —
   `SPRITESHEET_SPEC.md` §5's pivot `cw/2` is a *boundary* coordinate, a different quantity that
   only looks like the same formula. This was measured, not derived: flipping a real 16x16 RGBA
@@ -85,15 +89,18 @@ verbatim** — no parallel naming. `ring`/`amulet`/`earring`/`face_accessory`/`e
   have been the single most expensive line in §9's token economy. Its z sits directly under
   `weapon` — the off-hand reads in front of the torso, the swung weapon still reads over
   everything — and it is hidden during `climb`, the same rule `weapon` already follows.
-- **`earring` / `face_accessory` / `eye_accessory` (added to the roster) render no
-  layer.** Not an oversight and not a deferral: at `40_assets/ART_BIBLE.yaml`'s locked
-  `sizing.player_frame` (`small`, `[32,32]`) an eye or face accessory is 1–3 px and an earring
-  less than that, so a layer for them would cost real generation budget to draw something that
-  cannot read — the same reason the pre-existing note below rejects a separate mouth layer at this
-  scale. They are equip-window and stat-sheet slots (`10_systems/UI_WINDOWS.md` §3), where icon
-  scale makes them legible. Giving them sprite presence means enlarging the player frame, which is
-  an ART_BIBLE amendment and the owner's call (CLAUDE.md Law 5) — flagged, not taken. If that ever
-  happens they become anchored parts on the existing `head_px`, no new anchor needed.
+- **`earring` / `face_accessory` / `eye_accessory` render no layer — but the reason has
+  changed, and the door this bullet named is now open.** The original ruling was a *legibility*
+  one: at the old player frame an eye or face accessory was 1–3 px and an earring less, so a layer
+  would spend generation budget on something that could not read. It closed by naming the exact
+  thing that would reverse it — "giving them sprite presence means enlarging the player frame,
+  which is an ART_BIBLE amendment and the owner's call". **Amendment AB-005 is that enlargement.**
+  At the current frame these accessories are legible, so the legibility argument no longer holds
+  and the slots stay layerless on a narrower ground: no arc-1 content authors art for them, and
+  adding three anchored layers means three new part sets across the T1–T12 ladder. That is a
+  content-budget call, not an art-physics one, and it is **the owner's to make** — as this bullet
+  always said. Nothing structural blocks it: they attach to the existing `head_px`, need no new
+  anchor, and cost 1–2 stills each as anchored parts (§3.1), not a ~34-frame animated set.
 - This fixed global z-order is deliberately state-independent (no per-frame z-map) — one
   invariant, no downstream reorder tables. If a specific clip proves to need a weapon-behind-
   body frame, that is an Open Question, not a silent exception.

@@ -48,8 +48,9 @@ than one entity per sheet at a single `size_class`):
 ### 2.1 Grid math
 
 Let `cw, ch` = the entity's `size_class` content dimensions (`ART_BIBLE.yaml sizing.size_classes`,
-always square today: `tiny 24, small 32, medium 48, large 64, boss 96`), `pad = 1`, `cols` = the
-column count (§3), `rows` = the row count (§4):
+read at build time and **not restated here** — Law 2; amendment **AB-005** made `small` non-square,
+so nothing downstream may assume `cw == ch`), `pad = 1`, `cols` = the column count (§3),
+`rows` = the row count (§4):
 
 ```
 cell_box_w = cw + 2*pad
@@ -78,17 +79,25 @@ if a future VRAM audit wants tighter (ragged) packing instead.
 
 ### 2.3 Worked examples
 
-**Small player, full 9-state set** (`idle, walk, jump, fall, climb, attack, cast, hit, die` —
-`40_assets/ANIMATION_STATES.md` §5 player row; `size_class: small` → `cw=ch=32`): `cols=8` (walk's
-locked max), `rows=9`. `cell_box = 34x34`. `sheet_content = 272x306` → `sheet = 512x512`.
+Worked against the post-**AB-005** classes. Both examples take `cols=8` (walk's locked max,
+`ART_BIBLE.yaml animation.frame_budgets`) and `rows=9`.
+
+**Player, full 9-state set** (`idle, walk, jump, fall, climb, attack, cast, hit, die` —
+`40_assets/ANIMATION_STATES.md` §5 player row; `size_class: small`, the **non-square** class →
+`cw=96, ch=112`): `cell_box = 98x114`. `sheet_content = 784x1026` → `sheet = 1024x2048`.
 
 **Boss, full elite/boss-class set** (`idle, walk, attack, cast, hit, die, telegraph, phase_shift,
-spawn`; `size_class: boss` → `cw=ch=96`): `cols=8`, `rows=9`. `cell_box = 98x98`.
-`sheet_content = 784x882` → `sheet = 1024x1024`.
+spawn`; `size_class: boss` → `cw=ch=256`): `cell_box = 258x258`.
+`sheet_content = 2064x2322` → `sheet = 4096x4096`.
 
 In the boss example, `attack`'s row is index 2 (canonical-order position, §3); if that row's
 `hit_frame` is 2 (`40_assets/ANIMATION_TIMING.md` default formula for a 5-frame clip), its content
-rect is `content_x = 2*98+1 = 197`, `content_y = 2*98+1 = 197`, size `96x96`.
+rect is `content_x = 2*258+1 = 517`, `content_y = 2*258+1 = 517`, size `256x256`.
+
+These sheets are large enough to matter: §2.2's full-width-row policy trades sheet area for the
+column-index-equals-frame-index invariant, and that trade was priced against 32 px cells. At AB-005
+sizes a boss sheet is 4096x4096, so the ragged-packing question §2.2 defers is worth reopening if a
+VRAM audit ever runs — noted here rather than silently re-decided.
 
 ## 3. Row layout: canonical order, filtered to the entity's declared set
 
@@ -117,15 +126,10 @@ or padded internally — a `medium` entity's every cell is exactly `48x48` conte
 `40_assets/ART_BIBLE.yaml` `sizing.pivot: feet-center` and `export_contract.pivot_export`
 ("feet-center; document exact pixel per asset") are the rule; this section is that documentation.
 Because pivot is a pure function of `size_class` (every asset in a class shares identical cell
-dimensions), the exact pixel is fixed and enumerable:
-
-| `size_class` | Content `(w, h)` | Pivot, content-local `(x, y)` |
-|---|---|---|
-| `tiny` | 24, 24 | 12, 24 |
-| `small` | 32, 32 | 16, 32 |
-| `medium` | 48, 48 | 24, 48 |
-| `large` | 64, 64 | 32, 64 |
-| `boss` | 96, 96 | 48, 96 |
+dimensions), the exact pixel is fixed and derivable. The per-class table that used to sit here is
+**deleted, not updated**: it restated `ART_BIBLE.yaml sizing.size_classes` (Law 2), and amendment
+**AB-005** rescaled every one of those five pairs, which is exactly the rot a restatement invites.
+One formula covers all classes, including the non-square `small` AB-005 introduced:
 
 Formula: `pivot = (cw/2, ch)` — horizontal center, vertical **at the content box's bottom edge**
 (the feet-ground contact line), never `ch-1`, since the pivot is a boundary between the sprite and

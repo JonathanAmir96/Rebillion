@@ -14,7 +14,11 @@ pixel:
   no_sub_pixel: true
 sizing:
   pivot: "feet-center"   # HARD RULE — prevents float/sink between maps
-  size_classes: { tiny:[24,24], small:[32,32], medium:[48,48], large:[64,64], boss:[96,96] }
+  # AB-005 — sized to the classic side-scrolling MMO reference the owner set (~40-90 px wide,
+  # ~60-100 px tall per action frame). `small` is the only non-square class: it is the player's,
+  # and one cell must hold the widest action frame, not just the standing pose. Every value is a
+  # multiple of environment.tile_grid_px so map/jump metrics stay authored in whole tiles.
+  size_classes: { tiny:[64,64], small:[96,112], medium:[144,144], large:[192,192], boss:[256,256] }
   player_frame: small
 palette:
   outline: { mode: selective, color: "#241726", internal_lines: "darker shade of local color" }
@@ -195,3 +199,72 @@ amendments:
          readability.contrast and the whole size_class ladder rest on."
     followup: "40_assets/PIXELLAB_PROMPT_LIBRARY.md §1.1 drops the boss-sizing caveat;
          tools/art_check.py check 4 reads ramp_steps with the meaning fixed above."
+  - id: AB-005
+    authorized_by: "owner (chat directive: 'we maple story inspire so it seems need update the
+         ART_BIBLE and also enlarge boss sizes', with the reference figures ~40-90 px wide and
+         ~60-100 px tall per action frame, ~70-85 px standing height)"
+    summary: "sizing.size_classes rescaled to the genre reference; boss enlarged; small is now
+         non-square"
+    changes:
+      - "sizing.size_classes is rescaled from 24/32/48/64/96 to
+         tiny [64,64], small [96,112], medium [144,144], large [192,192], boss [256,256].
+         sizing.player_frame is UNCHANGED as a key — it still names `small`; only that class's
+         value moved. Every number is a multiple of environment.tile_grid_px, which is what lets
+         15_maps_system/MAP_TRAVERSAL.md keep authoring distances in whole tiles."
+      - "`small` is the first NON-SQUARE size class, deliberately. 40_assets/SPRITESHEET_SPEC.md
+         fixes one cell size per entity for every state, while the reference sprites vary their
+         bounding box per action frame. A single cell must therefore hold the WIDEST and TALLEST
+         action frame (~90 x ~100 with cape/weapon spread), not the standing pose (~35-60 x
+         ~70-85). [96,112] is that envelope rounded up to the tile grid. The pivot formula
+         (cw/2, ch) in SPRITESHEET_SPEC.md §5 is already written for cw != ch and needs no change."
+      - "boss rises 96 -> 256, which is the CEILING OF THE TOOL, not a cautious pick. The owner
+         directed bosses larger still; the surface will not deliver it through this pipeline.
+         create_character caps at 128 px in standard/pro mode and 256 px in v3, and a boss must
+         come from create_character because animate_character requires a character_id to produce
+         the 9 states 40_assets/ANIMATION_STATES.md §5 requires of the boss class. 256 is
+         therefore the largest animated entity the verified surface can produce, and boss now
+         sits exactly on it. Generate a boss at a REQUESTED `size` near 200: the spike measured
+         the rendered subject landing 4-12% above the request, so ~200 lands ~215-225 and leaves
+         action-frame headroom inside the 256 cell. A boss beyond 256 exists only off this
+         pipeline — create_map_object reaches 400 px and animate_object can drive it — which is
+         untested here and is a proposal, not a landed route (see followup)."
+      - "Bosses keep MULTIPLE sizes, and needed no new class to do it. `size_class` is a per-entity
+         field independent of `tier` (20_schemas/monster.schema.md), and the 11 authored bosses
+         already use two: 4 at `large`, 7 at `boss`. The rescale carries both (64 -> 192 and
+         96 -> 256) and a boss may sit anywhere on the ladder its presence calls for. Adding a
+         boss_small/boss_large split would put a second sizing authority beside a field that
+         already answers the question. Only the CC rule keys off the class name
+         (monster.schema.md rule 10: `size_class: boss` implies knockback/CC immunity), so moving
+         a boss DOWN the ladder for art reasons also drops that immunity — the one coupling to
+         check before doing it."
+      - "AB-004's boss ruling is SUPERSEDED on one point and only one. Its finding that a closed
+         ladder kept every class inside create_character's 128 px standard-mode ceiling no longer
+         holds: `medium` (144), `large` (192) and `boss` (256) all exceed it, so each must
+         generate in v3 mode,
+         and 40_assets/PIXELLAB_PROMPT_LIBRARY.md §1.1's 'if resolved upward, forces v3' branch
+         REOPENS. AB-004's other two rulings (scaling factors, ramp_steps' meaning) stand
+         untouched. The reason AB-004 gave for closing the ladder was tool reach, not art law —
+         and the owner has now priced that reach against the look."
+    rationale: "The compositing spike generated the base body at the old 32x32 and the owner
+         rejected it on sight as too simple. The measurement behind that judgment: at 32x32 the
+         side profile came back 8-11 px wide, its solid-black silhouette carried no arm, shoulder
+         or leg information, and three of four idle frames were silhouette-identical. The same
+         prompt at ~85 px returned a face, hands, separated legs and real cel shading. The
+         binding constraint was never the prompt, the mode or the proportions preset — it was the
+         frame. 40_assets/CHARACTER_COMPOSITING.md §2 had already conceded the point from the
+         other side, ruling earring/face_accessory/eye_accessory unrenderable because at the old
+         frame they were 1-3 px, and naming an enlarged player frame as the owner's call that
+         would reverse it."
+    followup: "TWO consequences are NOT decided here and need their own directive, because both
+         move numbers this file does not own alone.
+         (1) environment.tile_grid_px (16) and pixel.resolution_policy.render_base ([640,360]):
+         every authored map and every 15_maps_system/MAP_TRAVERSAL.md §1.1 jump metric was tuned
+         against a 2-tile-tall player. At 112 px the player is 7 tiles tall, so the crossable
+         5-tile gap becomes shorter than the character is tall and every authored map reads as
+         cramped. Scaling tile_grid_px 16 -> 48 restores every tile-authored number at once
+         without touching a single map file, and render_base then wants to rise with it.
+         (2) Restatements this invalidates: 40_assets/SPRITESHEET_SPEC.md §2.1's 'always square
+         today' list and §5's pivot table, 40_assets/CHARACTER_COMPOSITING.md §1/§4's anchor
+         space (content-local cw = 32), and its §2 ruling on the three no-layer accessory slots,
+         which is now reversible. Generation cost also rises: animate_character v3 bills by
+         canvas, so a boss moves from ~1 to ~8 generations per direction per state."
