@@ -20,14 +20,20 @@ sequences the work and gates it, per this role's runbook remit
 ## 1. Scope and trigger
 
 This pass **does not run during this design-doc generation run**. It is a future operational
-phase, triggered only once the content pass (`50_content/*` YAML — maps, monsters, NPCs, items, skills)
+stage, triggered only once the content pass (`50_content/*` YAML — maps, monsters, NPCs, items, skills)
 has landed and passed `docs/VALIDATION.md` checks 1–6 for the region(s) in scope. Inputs are
 strictly: the validated `50_content/*` YAML for those regions (source of entity IDs, `tier`,
 `element`, `size_class`-implying stats, `animation_states`) and the locked `40_assets/*` specs
 (the generation brief, §4). Outputs are generated sprite, tile, and UI assets that land in the
-**future game project repo** (`docs/70_integrations/BUILD_DISTRIBUTION.md` §1) — they are never
-committed to this design tree. This design repo's role in the pass ends at the brief; asset
-binaries have no home here.
+**future game project repo** (`docs/70_integrations/BUILD_DISTRIBUTION.md` §1, which fixes the
+exact `assets/` mount point once that repo exists) — they are never committed to this design tree.
+This pass exports to a staging directory and never writes into a repo it does not own; this design
+repo's role ends at the brief, and asset binaries have no home here.
+
+**The pass is attended-only.** §2's connector authorizes interactively against the owner's login
+and there is no token fallback, so an unattended run (cron, CI, a background agent) has no
+credential path — by design, not by omission. Scheduled art generation is out of scope: §2's halt
+rule fires and the batch waits for an operator.
 
 ## 2. Credentials
 
@@ -71,9 +77,8 @@ previously described was a forward guess that never materialized). Rules, no exc
 
 ## 3. Batch order — region-scoped, exemplar-first
 
-Generation follows the same region-scoped, exemplar-first, validator-gated discipline the content
-phases already use: nothing bulk-
-generates before a small, representative sample has cleared QA.
+Generation follows the same region-scoped, exemplar-first, validator-gated discipline the earlier
+content waves used: nothing bulk-generates before a small, representative sample has cleared QA.
 
 **Region order** follows `docs/WORLD_PLAN.md`'s numbering exactly — Emberfoot Isle (`emberfoot`,
 R1) first (it is the training island; its assets set the palette/silhouette baseline before
@@ -98,8 +103,9 @@ player is on screen everywhere): per-part generation per
 5. **Items and icons** (equipment, use/etc icons, drop-visual sprites).
 6. **UI** — last, and only once per the whole project, not once per region: UI is a shared
    global system (`docs/40_assets/UI_ART_SPEC.md`), so it exemplar-and-bulk-generates on its own
-   schedule after enough regions exist to exercise every rarity/element color it must carry
-   (rather than per-region reruns).
+   schedule rather than in per-region reruns. It starts **after Emberfoot + Millbrook** — those two
+   exercise the full rarity ramp and enough element variety to prove the icon and rarity-ring
+   rules, which is the threshold's whole purpose.
 
 **The exemplar gate, per asset class per region:** generate exactly one representative asset (one
 terrain chunk, one normal-tier monster, etc.), submit it to the ROLE_ART_DIRECTOR QA gate (§5).
@@ -121,7 +127,7 @@ that doc also records which recipes are currently blocked and must not be batch-
 | Structure tilesets (towns/interiors/dungeon brickwork/props) | `40_assets/ART_BIBLE.yaml` `environment.tile_grid_px` + `AB-001`'s carve-out that the 16px grid still governs these |
 | UI (frames, buttons, windows, tags, cursor, guild-crest parts) | `40_assets/UI_ART_SPEC.md` (9-slice geometry, font, color roles, naming) |
 | Items / icons | `40_assets/ART_BIBLE.yaml` `rarity_code` (ring/tint colors) + `40_assets/UI_ART_SPEC.md` icon-grid rules (16/24/32px, single motif) |
-| Projectiles / fx | No dedicated brief exists yet in `40_assets/*` — generate against `40_assets/ART_BIBLE.yaml`'s general `pixel`/`palette`/`shading` rules only, and flag the gap (Open Questions) rather than improvising a brief. |
+| Projectiles / fx | `40_assets/SKILL_ANIMATION.md` (fx clip families, naming, per-skill ids) + `40_assets/ART_BIBLE.yaml`'s general `pixel`/`palette`/`shading` rules. No separate brief is owed. |
 
 `ART_BIBLE.yaml`'s `pixellab_defaults` (`style_prompt_core`, `negatives`,
 `per_asset_injects_only`) is the shared prompt scaffold underneath every row above — each brief
@@ -163,11 +169,21 @@ entities, the atlas manifest sidecar (`40_assets/SPRITESHEET_SPEC.md` §7, `<ent
 beside `<entity_id>.png`). `entity_id` is always the entity's own registered ID
 (`mob_NNN`/`npc_NNN`/`item_equip_NNNN`/etc. per `docs/ID_REGISTRY.md`) — no ad hoc naming. A batch
 run log records, per job: content ID, brief doc + version cited, PixelLab job ID, the QA
-verdict (§5), and — where the tool accepts one — the `seed` plus the tool-surface verification date
-from `40_assets/PIXELLAB_PROMPT_LIBRARY.md` §0, so a rejected asset can be re-rolled
-deterministically against a corrected prompt and anyone can tell which schema revision a call was
-written against. Enough for anyone to trace a shipped asset back to the exact brief it was generated
-against.
+verdict (§5), and — where the tool accepts one — the `seed` plus the
+`40_assets/PIXELLAB_PROMPT_LIBRARY.md` commit the call was written against (§0), so a rejected
+asset can be re-rolled deterministically against a corrected prompt and anyone can tell which
+schema revision a call was written against. Enough for anyone to trace a shipped asset back to the
+exact brief it was generated against.
+
+**Packing is not this pass's job.** The bulk stage exports raw named frames only; assembling
+them into atlases is a coding-pass tool, because packing is deterministic from the frames plus
+`40_assets/SPRITESHEET_SPEC.md`'s contract and therefore belongs where it can be re-run for free.
+A regenerated atlas must never cost a PixelLab call.
+
+**Batch sizing is measured, not predicted.** PixelLab publishes no concurrency or credit-cost
+model in the MCP surface, so `docs/60_agents/roles/ROLE_ART_QUARTERMASTER.md` records measured cost
+per tool after each first use and sizes the next batch from it — that role's standing job, not a
+number guessed here.
 
 **Failure modes and retry stance:**
 
@@ -180,30 +196,3 @@ against.
 
 Bounded retries only (2 regeneration attempts per asset before escalation, per §5); an asset is
 never shipped "close enough" to a failed checklist line.
-
-## Open Questions
-
-- **None.** Every entry below is a landed ruling, kept for provenance; new unknowns are
-  appended here per CLAUDE.md Law 4.
-- **Resolved — the bulk stage exports raw named frames only; packing is a coding-pass tool.**
-  Packing is deterministic from the frames plus `40_assets/SPRITESHEET_SPEC.md`'s contract, so
-  it belongs where it can be re-run without spending generation credit. A regenerated atlas
-  must never cost a PixelLab call.
-- **Resolved — projectiles/fx are covered by `40_assets/SKILL_ANIMATION.md`.** That doc
-  landed and owns fx clip families, naming and per-skill ids; §4's last row cites it. No
-  separate brief is owed.
-- **Resolved — the art pass is attended-only.** The claude.ai PixelLab connector authorizes
-  interactively against the owner's login and there is no token fallback, so an unattended run
-  has no credential path — by design, not by omission (CLAUDE.md records that no MCP tool
-  consumes an API token). Scheduled/CI art generation is out of scope; §2's halt rule fires
-  and the batch waits for an operator.
-- **Resolved — batch sizing is measured, not predicted.** PixelLab publishes no
-  concurrency or credit-cost model in the MCP surface, so
-  `docs/60_agents/roles/ROLE_ART_QUARTERMASTER.md` records measured cost per tool after each
-  first use and sizes the next batch from it. Measurement is that role's standing job.
-- **Resolved — the destination path is `70_integrations/BUILD_DISTRIBUTION.md`'s, fixed when
-  the game repo exists.** Generated assets land under that repo's `assets/`; this runbook
-  exports to a staging directory and never writes into a repo it does not own.
-- **Resolved — the global UI batch starts after Emberfoot + Millbrook.** Those two regions
-  exercise the full rarity ramp and enough element variety to prove the icon and rarity-ring
-  rules, which is the trigger's actual purpose. It is a threshold with a reason, not a guess.
