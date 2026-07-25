@@ -49,7 +49,7 @@ interactables:
     params:
       text: "Warden Tolvic's camp marks the vent mouths -- the cinder tunnels run deep and hot from here."
       interact_prompt: "Read"
-npcs: []
+npcs: [npc_068]
 platform_brief: |
   Two low ash terraces stepped by ~2-tile rises, each crossable in a single running jump
   (MAP_TRAVERSAL §1.1: gaps <=5 tiles horizontal / <=3.5 tiles rise). Terrain is foothold

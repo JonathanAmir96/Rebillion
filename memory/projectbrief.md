@@ -40,7 +40,7 @@ Design pillars (`docs/00_vision/PILLARS.md` — a pillar wins any conflict):
   **No content, curve rows, or systems beyond the Lv-80 arc boundary may be generated**;
   Lv 100–300 leveling is a provisional softcap sketch only. 3rd-tier jobs are
   named-and-reserved, gate Lv 80, future arcs.
-- World: **5 islands / 11 regions (r01–r11) / 324 maps / 234 monsters (178 normal,
+- World: **5 islands / 11 regions (r01–r11) / 333 maps / 234 monsters (178 normal,
   45 elite, 11 boss) / 5 raids / 120 NPCs / 120 quests / 98 skills**. Arc 1: Emberfoot
   Isle (1–8) → paid ferry → Harthmoor Isle Victoria-style ring (Millbrook ↔ Verdant ↔
   Gloomwood ↔ Ashfall ↔ Tidewatch) around Clockwork Ruins, Sunken Depths spur. Arc 2:

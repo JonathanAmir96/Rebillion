@@ -4,13 +4,13 @@ This run produces the **design-documentation tree only**: prose system docs, sch
 machine-loadable YAML content. No game code, no generated art, no backend. A later coding pass
 (briefed in `60_agents/`) implements against these docs in Godot 4.3+.
 
-## Content totals (authoritative counts)
+## Content totals (summary — owner: `docs/WORLD_PLAN.md`)
 
 | Category | Count | Notes |
 |---|---|---|
 | Islands | 5 | Emberfoot Isle (Lv 1–8) → ferry → Harthmoor Isle (Lv 8–40) → Deepway/longship → Frostpeak Isle (40–55), Arcane Reach (53–68), Voidshore (66–80) |
 | Regions | 11 | Level-banded Lv 1 → 82 (authored arcs 1–2); see WORLD_PLAN.md |
-| Maps | 329 | 12 towns, 30 interiors (incl. ferry + 3 longship decks), 153 fields, 95 dungeons (incl. 12 **dedicated** raid stage maps + 3 shared with `raid_orrery` + 3 Deepway), 28 secrets (incl. 5 raid bonus rooms, `10_systems/social/RAID.md` §6.E), 11 boss arenas |
+| Maps | 333 | 12 towns, 30 interiors (incl. ferry + 3 longship decks), 157 fields, 95 dungeons (incl. 12 **dedicated** raid stage maps + 3 shared with `raid_orrery` + 3 Deepway), 28 secrets (incl. 5 raid bonus rooms, `10_systems/social/RAID.md` §6.E), 11 boss arenas |
 | Monsters | 234 | 178 normal + 45 elite + 11 boss |
 | Raids | 5 | `raid_undervault` (15–22), `raid_mainspring` (32–40), `raid_deepfrost` (45–55), `raid_orrery` (56–69), `raid_voidtide` (70–80); social/RAID.md. `raid_orrery` reuses existing R10 stage maps and its region boss — its bonus room `map_329` is its only minted ID, no mob IDs |
 | Drop tables | 234 + 5 + 11 pools | One per monster, 5 raid bonus-room tables (`10_systems/social/RAID.md` §6.E), plus one equip pool per region |
