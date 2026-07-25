@@ -34,6 +34,12 @@ jobs:
           python3 tools/md_graph.py --selftest
           python3 tools/art_check.py --selftest
           python3 tools/rng_reference.py
+          # The selftest only asserts invariants (range, distinctness), which survive a wrong
+          # constant -- flipping one bit in mix32's multiplier still passes it. So only GDScript
+          # was ever pinned to the vectors file and Python was pinned to itself, which is not the
+          # two-implementation parity tests/test_rng.gd:9 claims. Diff the reference against the
+          # committed vectors so both sides are pinned to the same artifact.
+          python3 tools/rng_reference.py --vectors | diff -u - tests/rng_vectors.json
 
       - name: Content validation (VALIDATION.md §1-§6)
         run: python3 tools/validate.py
@@ -66,14 +72,34 @@ jobs:
       # `data/*.tres` is a committed build artifact (CODING_PASS_BRIEF §2). The conversion is
       # one-way and reproducible, so a re-run must produce byte-identical output — if it does
       # not, either a .tres was hand-edited or content landed without regenerating.
+      # `git diff` compares tracked files only, so a .tres that was never `git add`ed was
+      # invisible to it: CI regenerated the file into the workspace, every downstream gate
+      # consumed it, the build went green, and a fresh clone of that commit booted
+      # "Database loaded 1196". `git status --porcelain` sees untracked files too.
       - name: data/ matches its YAML source
-        run: git diff --exit-code -- data/
+        run: |
+          set -euo pipefail
+          git status --porcelain data/ | tee /dev/stderr | (! grep -q .)
 
       - name: Import project
         run: godot --headless --import
 
       - name: Seeded RNG vectors (ES-007)
         run: godot --headless --script tests/test_rng.gd
+
+      # --- M1 client slice: the movement contract (CODING_PASS_BRIEF §5, M1 row) -------------
+      # After the M0 steps above, per this file's existing ordering logic: these assert behavior
+      # that only means anything once the content underneath it is known good.
+
+      # ES-008's quarantine contract, which had zero coverage and -- being uncalled outside
+      # change_map -- had never once executed.
+      - name: Database error contract (ES-008)
+        run: godot --headless --script tests/test_database.gd
+
+      # MAP_TRAVERSAL §1/§4's load-bearing numbers, against the real authored map.
+      # `--fixed-fps` disables real-time sync, so the physics are deterministic in CI.
+      - name: Movement contract (MAP_TRAVERSAL §1/§4)
+        run: godot --headless --fixed-fps 60 --script tests/test_movement.gd
 
       # Issue #51: converting is not the test. Load each .tres back and deep-compare to the YAML.
       - name: Lossless round trip (issue #51)
@@ -84,12 +110,17 @@ jobs:
 
       # M0 DoD: "push_error-free boot". Godot logs push_error to stderr and still exits 0, so the
       # check has to read the output rather than trust the exit code.
-      - name: push_error-free boot
+      # M1 extends this: the boot now enters map_013 rather than printing and stopping, so it
+      # needs more than 2 frames (the transition is deferred by one frame -- during `_ready` the
+      # tree root is still setting up children).
+      - name: push_error-free boot into the first map
         run: |
           set -euo pipefail
-          godot --headless --quit-after 2 main.tscn 2>&1 | tee boot.log
+          godot --headless --quit-after 10 main.tscn 2>&1 | tee boot.log
           ! grep -qE '^(ERROR|SCRIPT ERROR|USER ERROR)' boot.log
-          grep -q 'Database loaded' boot.log
+          # Assert the COUNT, not just the string. `grep -q 'Database loaded'` passed on a boot
+          # that loaded 1196 of 1197, because the number it prints was never checked.
+          grep -q "Database loaded $(find docs/50_content -name '*.yaml' | wc -l | tr -d ' ') content resources" boot.log
 
     env:
       # The pin is ENGINEERING_STANDARDS' (ES-009), not this file's. Change it there first.

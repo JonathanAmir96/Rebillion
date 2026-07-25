@@ -31,7 +31,8 @@ Start here:
   (`docs/60_agents/BACKEND_KICKOFF_PROMPT.md`) · `docs/VALIDATION.md` — pass/fail rules
 - `SESSION_KICKOFFS.md` — the four parallel coding-readiness tracks (what each owns, which
   issues it works, and the merge order), whose evidence is the critique in
-  `grill-report-2026-07-25.md`. The issues themselves are the spec; both files are working
+  `grill-report-2026-07-25.md`, joined at the coding pass by the M0-code critique in
+  `grill-report-2026-07-25-m1.md`. The issues themselves are the spec; these files are working
   documents for that push, not rules of the tree
 - `docs/70_integrations/` — platform & pipeline design: backend, accounts/auth, telemetry,
   build/distribution, PixelLab art-pass runbook, the player-facing reference wiki

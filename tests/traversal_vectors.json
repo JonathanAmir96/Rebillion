@@ -1,0 +1,43 @@
+{
+  "_comment": [
+    "Expected values for the platforming movement contract, hand-transcribed from",
+    "docs/15_maps_system/MAP_TRAVERSAL.md. This file exists so tests/test_movement.gd cannot",
+    "read its expectations out of the code under test: a test asserting against",
+    "Traversal.RUN_SPEED_TILES could never fail when Traversal.RUN_SPEED_TILES changed, which",
+    "is a tautology wearing a test's clothes. Same reason tests/rng_vectors.json exists.",
+    "Numbers here are the DESIGN CONTRACT (MAP_TRAVERSAL §1's three headline figures and §4's",
+    "climb table), never the derived reference pair -- §1 rules the derived pair 'a starting",
+    "point, not a separate lock'.",
+    "If a value here disagrees with MAP_TRAVERSAL, the doc wins and this file is the bug."
+  ],
+  "source": "docs/15_maps_system/MAP_TRAVERSAL.md",
+  "tile_px": 16,
+  "physics_hz": 60,
+
+  "run_speed_tiles_s": 8.0,
+  "jump_apex_tiles": 3.5,
+  "jump_distance_tiles": 5.0,
+  "air_time_s": 0.625,
+
+  "climb_speed_tiles_s": 4.0,
+  "dismount_hop_tiles": 1.5,
+  "drop_through_window_s": 0.3,
+
+  "_negative_controls": [
+    "A gap or rise past the cap must NOT be clearable. Without these, gravity = 0 satisfies",
+    "every positive assertion in the suite. tools/test_validate.py's GOOD fixture establishes",
+    "the same discipline: a control that proves the gate discriminates."
+  ],
+  "unreachable_gap_tiles": 6.0,
+  "unreachable_rise_tiles": 4.5,
+
+  "_authored_geometry": [
+    "Measured against maps/geometry/map_013.tscn, which authors the gap and rise at exactly the",
+    "§1.1 caps. Px values are world-space and follow from that scene."
+  ],
+  "spawn_shelf_right_edge_px": 240,
+  "landing_shelf_left_edge_px": 320,
+  "landing_shelf_top_px": 1104,
+  "high_ledge_top_px": 1072,
+  "high_ledge_rise_tiles": 2.0
+}

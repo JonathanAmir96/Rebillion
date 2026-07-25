@@ -13,3 +13,11 @@ extends Node
 ## directive 1). M0 is the project skeleton and the data pipeline: nothing emits and nothing
 ## listens. §4.1's minimum set for M1–M6 is a menu for the milestone that first emits each
 ## signal, not a list to pre-declare here. Add a signal in the commit that emits it.
+
+
+## A map transition completed. `SceneManager.change_map` is the only emitter.
+##
+## Ids only — a `Node2D` payload would be unemittable server-side and would outlive the map that
+## sent it. Emitted after the arriving scene is current, never during teardown of the outgoing
+## one, so a listener that reacts by touching the tree cannot touch a half-torn-down one.
+signal map_changed(map_id: StringName, spawn_id: StringName)
