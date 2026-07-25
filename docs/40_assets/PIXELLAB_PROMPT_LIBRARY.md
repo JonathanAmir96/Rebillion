@@ -525,11 +525,21 @@ illegal (`lead-jab` returns 3 against `attack`'s [4,6]) or that its drawing carr
 brief forbids — neither survives into the interpolated output, because only the pose is used.
 Deleting a template because its *rendering* is wrong throws away the one thing it was for.
 
-**Corollary — the two endpoints do not have to be the same pose.** `start = end` closes a cycle
-(§3.1.1), but a strike is better served by `start = neutral guard, end = the template's peak
-extension`: both ends are then real poses and the interpolation traces the action instead of
-inventing it. The peak lands on the final frame, which is a legal `hit_frame`
-(`ANIMATION_TIMING.md` §3.1 override) and is how the value is written anyway (§3.1.1 rule 3).
+**Corollary — anchor on the ACTION'S OWN stance, not on the neutral rotation.** For a one-shot
+that must close, `start = end` is right (§3.1.1 rule 4) but *which* pose decides whether it works.
+The neutral idle rotation produced a punch v3 had to invent around; the same call anchored on the
+`lead-jab` template's own **stance frame** produced, measured on 6 frames:
+
+| | result |
+|---|---|
+| feet at f0 vs f5 | `(109,115)` vs `(109,115)` — **pixel-identical**, no leg jump |
+| forward reach | 0, -6, -7, **46**, -1, 0 — chamber, snap, retract |
+| peak | **f3**, which is `ceil(0.6*6)-1` — no `hit_frame` override needed |
+| loop seam | **0.47x** the interior mean |
+
+The stance frame carries the legs, the weight and the guard the action starts from, so the model
+interpolates *only the strike*. The neutral rotation carries none of that and leaves the whole
+action to be invented. **Harvest the stance from the same template you harvest the extension from.**
 
 **This is also how a specific look is honoured without naming an IP.** `identity.anti_goals` bars
 cloning any existing IP and §1.2.1 makes a franchise name a rejected call before it is sent — but a
