@@ -31,6 +31,7 @@ jobs:
         run: |
           python3 tools/test_validate.py
           python3 tools/oq_check.py --selftest
+          python3 tools/md_graph.py --selftest
           python3 tools/art_check.py --selftest
 
       - name: Content validation (VALIDATION.md §1-§6)
