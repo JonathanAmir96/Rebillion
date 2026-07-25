@@ -29,6 +29,10 @@ Start here:
 - `docs/60_agents/` — coding-pass phase briefs, role charters, the autonomous-maintenance
   loop (`AUTONOMOUS_MAINTENANCE.md`), and the backend session kickoff
   (`docs/60_agents/BACKEND_KICKOFF_PROMPT.md`) · `docs/VALIDATION.md` — pass/fail rules
+- `SESSION_KICKOFFS.md` — the four parallel coding-readiness tracks (what each owns, which
+  issues it works, and the merge order), whose evidence is the critique in
+  `grill-report-2026-07-25.md`. The issues themselves are the spec; both files are working
+  documents for that push, not rules of the tree
 - `docs/70_integrations/` — platform & pipeline design: backend, accounts/auth, telemetry,
   build/distribution, PixelLab art-pass runbook, and the player-facing reference wiki
   (`docs/70_integrations/WIKI_EXPORT.md`)
