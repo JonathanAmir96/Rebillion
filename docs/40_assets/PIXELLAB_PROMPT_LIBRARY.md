@@ -109,10 +109,20 @@ live schemas, that is **largely false**, and the gaps below shape every recipe t
    — and, for `pose_ref`, as a Lane C reference input (§2.3). Neither needs an `AB-` amendment to
    restate what they already are in practice.
 
-4. **Canvas ≠ content box, in both directions.** `create_character`'s `size` is the *character*
-   size; its contract states the canvas comes out ~40% larger to leave animation headroom (its
-   own example: 48 px character → ~68 px canvas). That is the *too-large* direction, and §5.2
-   step 1's crop handles it. The **inverse** case shapes §2.2: `create_map_object`
+4. **Canvas ≠ content box, in both directions — and `size` is nominal for the subject too.**
+   `create_character`'s `size` is the *character* size; its contract states the canvas comes out
+   ~40% larger to leave animation headroom (its own example: 48 px character → ~68 px canvas).
+   That is the *too-large* direction, and §5.2 step 1's crop handles it.
+
+   **What the contract does not say, and the spike measured: the rendered SUBJECT also overshoots
+   the requested `size`, by 4-12%.** Requesting `size: 32` produced a subject **36 px** tall on a
+   48 px canvas — solid, no stray pixels — which does not fit a 32 px content box, and the only
+   route back is a downscale barred twice (`no_sub_pixel`, `export_contract.forbidden`). Measured
+   again at 28 -> 29, 80 -> 85 and 96 -> 88. **So request roughly 0.9x the content-box dimension
+   and measure the result**, rather than requesting the box size and discovering the clip at export.
+   This is the cheapest mistake in the library to make and one of the more expensive to notice.
+
+   The **inverse** case shapes §2.2: `create_map_object`
    and `create_1_direction_object` both floor at a 32 px canvas which the subject fills, but an
    anchored part must occupy a *fraction* of the player frame. Cropping relocates, it does not
    rescale, and downscaling is barred by `ART_BIBLE.yaml` `no_sub_pixel` and
@@ -303,10 +313,48 @@ none of them reaches this case. What the route buys:
   base frame* is the placement, so the sidecar value below is measured rather than eyeballed off a
   free-floating image.
 
-Its failure mode is bounded and stated: if the edit moves the body instead of only adding the part,
-the difference is unusable — QA rejects it and that part falls back to Lane A hand-authoring at
-32×32 (`ROLE_ART_QUARTERMASTER.md`), which for one still is cheap. Measure it at the global
-wardrobe spike alongside Lane C, on the same gate.
+### 2.2.0 ⚠ MEASURED AT THE WARDROBE SPIKE: the route above FAILS. Anchored parts are Lane A.
+
+The paragraph above ends "Measure it at the global wardrobe spike." It was measured. It fails, and
+the failure is the one this recipe named as its own bounded risk — *"if the edit moves the body
+instead of only adding the part, the difference is unusable."* The edit moves the body every time.
+
+Two hairstyles were generated as `create_character_state` edits of a QA-passed base body and
+differenced against it. Base sprite 2024 opaque px, head band y[45..78]:
+
+| Part | Changed px | Difference bbox | Changed BELOW the head band |
+|---|---|---|---|
+| long braid | 1712 | y[47..134] | 1057 = **62%** |
+| short crop | 1510 | y[47..134] | 692 = **46%** |
+
+A clean part-only layer changes **zero** pixels below the head. Both differences instead run head to
+feet — a ghost of the whole character. **The short crop is the datum that settles it**: a cropped
+haircut cannot physically reach the feet, so what changed down there is not the part.
+`create_character_state` preserves **identity, not pixels** — it re-renders the whole sprite, and
+the difference picks up every re-rendered pixel.
+
+**This is the same wall §2.3 already hit, not a new one.** §2.3 concluded that "no PixelLab
+primitive animates a part-only layer against an external skeleton" and routed animated parts to
+Lane C. §2.2 assumed anchored parts escaped that wall because they author only 1–3 stills and could
+be differenced out. They do not escape it: **every generative route in this surface re-renders the
+whole sprite, so no difference is ever a part.** One wall, both part classes.
+
+**Cost makes it worse, not better.** `create_character_state` measured at **~24 generations per
+call** — roughly 10x a whole `v3` character. Against `CHARACTER_COMPOSITING.md` §9's 56 arc-1
+anchored parts (12 hair + 8 face + 6 head + 6 shield + 24 weapon) the ruled route prices at
+**~1,344 generations for output that cannot be used**, for the asset class §9 exists to make cheap.
+
+**Ruled: anchored parts are authored in Lane A** (`ROLE_ART_QUARTERMASTER.md`'s self-generate
+contract) against the approved base body's exported frames. Zero generations, and registration is
+exact *by construction* — the part is drawn **on** the base frames rather than regenerated beside
+them, which is the property §2.2 wanted from `create_character_state` and did not get. `origin_px`
+is read off the authored part directly, and `tools/art_check.py --anchor x,y` holds it against the
+mirror law. The runtime model in `CHARACTER_COMPOSITING.md` is untouched by this: only the route
+that produces the part image changes.
+
+`create_character_state` keeps exactly one use here — §3.2.1's `jump`/`fall`/`hit` held poses, where
+the output is used **whole** and never differenced, so the re-render is harmless. Price it before
+batching those: ~24 generations x 3 states x every humanoid is not a rounding error.
 
 - The part-only *clause* is gone with the object-tool call — `edit_description` names what the
   body is wearing or holding, and the differencing step is what makes the output part-only. Do not
@@ -445,11 +493,46 @@ animate_character(
   QA-gate responsibility.
 - `action_description` carries movement only, per the tool's own contract. The style spine (§1.2)
   lives on `create_character`; re-injecting it here does nothing.
-- **`mode: "template"` does not save money.** Its cost matches `v3` at every `size_class` in
-  `ART_BIBLE.yaml` `sizing.size_classes`, so the only reason to choose it is frame count — and
-  several template ids publish theirs in the identifier (`walking-6-frames`, `walking-8-frames`,
-  `running-4-frames`, `fight-stance-idle-8-frames`, …). Where a published count falls inside a
-  state's budget, template mode is a legitimate alternative; where it does not, it is not.
+- **`mode: "template"` is the DEFAULT for locomotion and idle, on two measured grounds.**
+
+  1. **It is far cheaper at production canvases, not equal.** This section previously read "its
+     cost matches `v3` at every `size_class`". That was measured at the old 32 px frame, where
+     both bill 1. `v3` bills by **canvas x frames** (`ceil(w*h*frames/65536)` per direction) while
+     template bills **1 per direction, flat**. At the AB-005 player frame (a 244 px canvas) the
+     spike measured template **1** against `v3`'s **4** for a 4-frame idle and **6** for a 6-frame
+     walk — 4-6x, and the gap widens with every size class above the player.
+  2. **`v3` invents the motion; the template rides an authored skeleton.** `action_description` is
+     free text, and the spike's `v3` walk came back with per-frame foot separations of
+     8, 9, **40**, 4, 8, 10 px — one giant stride among five near-standing frames, which is not a
+     gait. Its `v3` idle swung the sprite's own width 35 -> 48 -> 44 -> 38 px, i.e. it invented an
+     arm gesture nobody asked for. Neither defect is visible to `tools/art_check.py`, which counts
+     frames and checks registration, not whether the frames form a cycle.
+
+  **Ruled (owner directive: "i understand v3 is more expensive but it is more accurate and what I
+  desire"): `v3` is the default mode, and the cost is accepted.** The two measurements above are
+  not an argument against it — they are the two things that must be actively managed when using it:
+
+  - **Budget for canvas-scaled cost.** `v3` is not ~1/direction outside small frames. Price the
+    call before a bulk run (`ROLE_ART_QUARTERMASTER.md`), and note the multiplier compounds across
+    9 states, 234 monsters and every size class above the player.
+  - **Never let `action_description` stay vague.** "walking" is what produced the broken gait.
+    Describe the *cycle*: which limbs alternate, what the weight does, what stays level. A
+    described gait is the only lever `v3` gives, since `frame_count` only sets how finely the
+    motion it invents is sampled.
+
+  **Template mode stays as the cheap fallback and the correctness check**, not the default: when a
+  `v3` clip fails QA twice on motion (not on style), generate the template equivalent to see
+  whether the state is reachable at all before escalating to a spec question. Several ids publish
+  their frame count in the identifier (`walking-6-frames`, `walking-8-frames`, `running-4-frames`,
+  `fight-stance-idle-8-frames`, …); the rest do not, so verify the stored count against the budget
+  on arrival (§5.2 step 3) — a template that returns outside the budget is a reject, not a
+  renegotiation. `ai_freedom: 0` keeps the template pose rigid; it is template-only and ignored in
+  `v3`/`pro`.
+
+  **Smoothness is bought with frame count inside the budget, never outside it.** `walk`'s budget
+  tops out at 8, so `walking-8-frames` is the smoothest legal walk. There is no smoother one, and
+  the clip's on-screen duration is `ANIMATION_TIMING.md` §1's fps, not a rendering setting — what
+  is authored is what ships.
 
 ### 3.2 Frame count, and the `pro`-mode precondition ⚠
 
@@ -525,8 +608,18 @@ the engine mirrors it. `animate_character` in `v3` mode defaults to a single non
 `directions` is always passed explicitly. **Which cardinal corresponds to the side profile under
 `view: "side"` is established by a mandatory one-frame probe before the first batch**, never
 assumed — a wrong cardinal generates a full state set in the wrong rotation without erroring,
-which is the most expensive failure in this library. Record the probe's result here; §3.1 carries
-a placeholder until it is run.
+which is the most expensive failure in this library.
+
+**PROBE RESULT — the side-profile cardinal is `east`, and its mirror is `west`.** Measured at the
+compositing spike, not assumed, and obtained for **zero extra generations**: `create_character`
+returns its rotations already named, so the four were measured directly instead of spending a probe
+frame. Opaque bounding boxes at the old 32 px frame came back `south` 12x28, `east` **8x29**,
+`north` 12x28, `west` **8x29** — the two profiles are the narrow pair, and `east` mirrored against
+`west` agrees on 2284/2304 px (99.1%), so they are one profile generated as a near-mirrored pair.
+Confirmed a second time on the first `animate_character` v3 call, which is what this section
+actually asks the probe to establish. **`east` is the authored facing**; `north` is the rear
+rotation §2.1 keeps as the `climb` reference. Re-run the measurement if the tool surface changes;
+do not re-derive it from the name.
 
 ### 3.4 Generation order
 
@@ -610,6 +703,30 @@ QA is `ART_GENERATION_RUNBOOK.md` §5 line 4 — the chunk must snap to its brie
 with no visible seam or floating edge. Chunks generate **first** in a region (that runbook's §3
 order), because every other class's ground-relative framing is judged against them.
 
+⚠ **MEASURED AT THE SPIKE: this call does not produce a spanning ground chunk.** Two attempts at
+128x48, the second with a prompt explicitly demanding a slab "filling the entire frame edge to
+edge":
+
+| Attempt | Opaque coverage | Columns occupied |
+|---|---|---|
+| 1 — "continuous gentle terrace" | 7.2% | 41..91 of 128 |
+| 2 — "filling the entire frame edge to edge" | **0.5%** | 59..64 of 128 |
+
+The prompt correction made it **worse**, which is the signature of a tool doing what it was built
+to do rather than misunderstanding the brief: `create_map_object`'s own contract is a *discrete
+object on a transparent background* ("wooden barrel", "stone fountain"). It centres a subject and
+leaves margin. It has no notion of a span that must reach its own edges, and no parameter asks for
+one. Two attempts is `ART_GENERATION_RUNBOOK.md` §6's ceiling, so this is a recipe question, not a
+prompt-tuning one.
+
+**Not ruled here** — the replacement route is an open choice with real consequences, and it is
+recorded rather than guessed: (a) `create_sidescroller_tileset` is purpose-built for side-view
+platform ground and seamless spans, but AB-001 rules organic ground is *not* tile-built, so using
+it needs an amendment; (b) Lane A authoring, which is free and exact but hand-made; (c) generate
+chunks as small *props* well inside the canvas and compose the span in-engine, which is what §4.4
+already does for parallax bands. §4.3's set-pieces are unaffected — a barrel or a portal **is** a
+discrete centred object, which is exactly what this tool makes well.
+
 ### 4.3 Static set-pieces
 
 Buildings, portals, NPC stalls, ropes, ladders, reactors — `create_map_object` at `view: "side"`,
@@ -673,12 +790,25 @@ an approved scene first, so it is a second-and-later-prop tool.
 
 Each exists because of a verified property of the generator. Nothing below overrides §5.1.
 
-1. **Crop to content box and register the pivot.** PixelLab returns a canvas larger than the
-   requested character size (§0.1(4)). Every frame is cropped to its `SPRITESHEET_SPEC.md` §4
-   content box and positioned so the feet-contact line sits on §5's pivot row for that
-   `size_class`. Cropping to the *sprite's* bounding box instead is the classic failure — it makes
-   the character bob between states, the float/sink that `ART_BIBLE.yaml` `sizing.pivot`'s
-   HARD-RULE comment exists to prevent. Crop to the **content box**, then place the art inside it.
+1. **Crop to content box and register EVERY FRAME on its own feet-center.** PixelLab returns a
+   canvas larger than the requested character size (§0.1(4)). Every frame is cropped to its
+   `SPRITESHEET_SPEC.md` §4 content box and positioned so the feet-contact line sits on §5's pivot
+   row for that `size_class`. Cropping to the *sprite's* bounding box instead is the classic
+   failure — it makes the character bob between states, the float/sink that `ART_BIBLE.yaml`
+   `sizing.pivot`'s HARD-RULE comment exists to prevent.
+
+   **Per-frame, not per-clip — measured.** It is tempting to compute one crop window from a
+   reference frame and reuse it for the whole clip. That is wrong: `animate_character` v3 does not
+   hold the feet line steady. The spike measured an `idle` whose four frames placed the feet at
+   y=134, 134, 132, 132 on the raw canvas, and a `walk` drifting the same 2 px — so a shared window
+   preserves the generator's drift as a visible bob. Register each frame independently.
+
+   **Register on the feet, not on the bounding box centre.** The horizontal reference is the
+   midpoint of the **bottom-most opaque row** — the literal reading of `pivot: feet-center`. The
+   bbox centre shifts whenever an arm extends, a cape spreads or a weapon swings, which slides the
+   whole body sideways mid-clip. After this step every frame's lowest opaque row is the content
+   box's last row and its feet sit within a pixel of `cw/2`; `tools/art_check.py` check 5 is what
+   proves it.
 2. **Indexed palette remap.** Because no palette parameter exists (§0.1(2)), every accepted asset
    is remapped to `ART_BIBLE.yaml` `palette` ramps at import — the same build-step mechanism
    `CHARACTER_COMPOSITING.md` §5/§10 specifies for skin and hair swatches. A remap that cannot land

@@ -56,8 +56,9 @@ role's brief, and — always — a **fresh balance** (step 1 below).
 | `create_portrait_character` | 20 (1K) / 25 (2K) |
 | `create_font` | 20 (1K) / 25 (2K) |
 | Tileset tools (`create_sidescroller_tileset`, `create_topdown_tileset`, `create_tiles_pro`, `create_building_kit`, `create_path_tiles`) | not stated in the tool contract — measure via balance delta on first use and record here |
-| `create_map_object` | not stated — measure on first use. **The most-used tool in `PIXELLAB_PROMPT_LIBRARY.md`** (anchored parts, terrain chunks, set-pieces, parallax), so measure it before the first region batch or step 2 cannot run for most of the pass |
-| `create_character_state` | not stated — measure on first use. Load-bearing for `jump`/`fall` on every humanoid and for the library's §2.3 Lane B; it re-renders every rotation, so do not assume it is cheaper than the v3 clip it replaces |
+| `create_map_object` | **MEASURED: 1** (128x48, basic mode). Cheap — the rubric's "small objects" tier put it in Tier M expecting expense; it is nearer Tier S on price. Note the library's §4.2 finding that it cannot produce a *spanning* terrain chunk regardless of cost |
+| `create_character_state` | **MEASURED: ~24** (244 px canvas; the tool quotes 20-40 by canvas size). The warning below was right and understated: this is ~10x a whole `v3` character. `PIXELLAB_PROMPT_LIBRARY.md` §2.2.0 has since ruled anchored parts to Lane A on correctness grounds anyway, leaving only §3.2.1's `jump`/`fall`/`hit` held poses on this tool — still ~24 x 3 states x every humanoid, so budget it explicitly |
+| `animate_character` **template** | **MEASURED: 1 per direction, FLAT** — it does not scale with canvas. At the AB-005 player frame this is 4-6x cheaper than `v3` for the same clip. Owner directive keeps `v3` as the default for fidelity (`PIXELLAB_PROMPT_LIBRARY.md` §3.1); template is the cheap fallback, so the gap is a budgeting fact, not a routing rule |
 
 The `animate_character` v3 band above is stated against **character** size, but the vendor formula
 scales on **canvas**, which comes out materially larger (`PIXELLAB_PROMPT_LIBRARY.md` §0.1(4)) —
