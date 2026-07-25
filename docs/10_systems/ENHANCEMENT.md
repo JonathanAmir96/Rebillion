@@ -17,7 +17,7 @@ downgraded**, and worst-case cost is bounded by pity. **Affix-line modification 
 ## 1. Emberstone tiers → gear-band mapping
 
 Five emberstone tiers (`item_etc_0193`–`0197`, `docs/ID_REGISTRY.md`), each covering two gear
-tiers of the v3 twelve-tier ladder (`10_systems/ITEMS.md` §4). The stone tier must match the
+tiers of the twelve-tier ladder (`10_systems/ITEMS.md` §4). The stone tier must match the
 item's tier band — you cannot enhance a T10 item with Emberstone I.
 
 | Emberstone | ID | Enhances gear tiers | Item `req_level` range (`10_systems/ITEMS.md` §4) |

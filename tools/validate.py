@@ -62,7 +62,8 @@ REGISTRY = {
     # owner: 15_maps_system/MAPS_SYSTEM.md (GLOSSARY Map types)
     "map_type": _s("field", "dungeon", "town", "interior", "arena", "secret"),
     # owner: 10_systems/ITEMS.md (GLOSSARY Equipment slots)
-    "slot": _s("weapon", "head", "body", "legs", "boots", "gloves", "cape", "ring", "amulet"),
+    "slot": _s("weapon", "shield", "head", "body", "legs", "overall", "boots", "gloves",
+               "cape", "ring", "amulet", "earring", "face_accessory", "eye_accessory"),
     # owner: 10_systems/ITEMS.md (GLOSSARY Weapon types)
     "weapon_type": _s("blade", "bow", "staff", "dirk"),
     # owner: 10_systems/JOBS.md (GLOSSARY Job lines) — no novice weapon line
@@ -108,7 +109,7 @@ BANNED = ["STR", "DEX", "INT", "LUK", "HP", "MP", "meso", "mesos"]
 BANNED_RE = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(BANNED) + r")(?![A-Za-z0-9_])")
 
 # ---------------------------------------------------------------------------
-# ID_REGISTRY.md v3 ranges + mob tier layout.
+# ID_REGISTRY.md ranges + mob tier layout.
 # ---------------------------------------------------------------------------
 # Map region blocks: (slug, lo, hi)
 MAP_BLOCKS = [
@@ -142,7 +143,7 @@ MOB_BLOCKS = [
 ID_RANGES = {
     "map": (1, 333, 3), "mob": (1, 234, 3), "drop_mob": (1, 234, 3),
     "npc": (1, 120, 3), "quest": (1, 120, 3),
-    "item_equip": (1, 300, 4), "item_use": (1, 60, 4), "item_etc": (1, 200, 4),
+    "item_equip": (1, 400, 4), "item_use": (1, 100, 4), "item_etc": (1, 200, 4),
     "skill": (1, 60, 3),  # per line; novice caps at 10 but 1-60 is the block
     "pool_equip": (1, 11, 2),
 }
@@ -691,7 +692,7 @@ def validate_item(rep, path, ln, data):
                 rep.fail(3, path, ln, "items[%s].line_hint '%s' not a job line" % (rid, row["line_hint"]))
         t = row.get("tier")
         if cat == "equip" and not (isinstance(t, int) and 1 <= t <= 12):
-            # T1-T12 per ITEMS.md v3 §4 (arc 1 T1-T6, arc 2 T7-T12)
+            # T1-T12 per ITEMS.md §4 (arc 1 T1-T6, arc 2 T7-T12)
             rep.fail(3, path, ln, "items[%s].tier must be int 1-12" % rid)
         # required-by-category
         if cat == "equip":

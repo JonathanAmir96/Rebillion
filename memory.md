@@ -5,6 +5,57 @@ Companion Memory Bank (distilled current state, coding-pass context):
 `memory/projectbrief.md` → `memory/systemPatterns.md` → `memory/techContext.md` →
 `memory/activeContext.md` → `memory/progress.md`.
 
+## 2026-07-25 — earring / face / eye accessory slots (owner-directed)
+
+Branch `worktree-cleanup-and-lowlevel-equipment`, follow-on to the equipment entry below.
+
+Owner: "i want earrings/face/eye inspire like maplestory, need update the mockup too." Landed as
+three real equipment slots, not cosmetics.
+
+**Roster: fourteen tokens over thirteen worn positions.** ITEMS §2 adds `earring` (the pair is one
+item), `face_accessory`, `eye_accessory`. New **§2.2** records the whole genre-roster mapping in one
+place so it stops being re-argued per wave: what maps by name, what was added (`overall`, `shield`,
+these three), and what was **not** — extra `ring` slots (they multiply an existing line rather than
+adding a decision) and belt/shoulder/medal/badge/pocket/android/totem (each needs a rule of its own
+and none has one here; future-arc candidates, not refusals on principle).
+
+**Owner call: small stats, folded into the existing budget.** §9's accessory primary is now a
+**fixed pool** — `acc_primary_pool(L) = round(4 + 0.70·L)`, exactly what `ring` + `amulet` paid on
+their own before — split `a[slot]`: ring .30 · amulet .30 · earring .20 · face .10 · eye .10, with a
+`max(1, …)` floor so the two 0.10 slots aren't blank at T1. So **every ring and amulet base primary
+was recomputed** (24 rows; T12 primary 29 → 18). Thirteen worn positions and eleven carry the same
+accessory primary total. The three new slots carry **only** a primary — crit/evasion stay with
+ring/amulet/cape, which is what those older slots buy with the larger share — and their §10 affix
+eligibility is restricted to primary/`precision`/`essence`/`life`, no crit and no flat `power`, so
+three more worn items can't multiply the high-leverage stats.
+
+**Content:** 36 rows at `item_equip_0341`–`0376` (earring `0341`–`0352`, face `0353`–`0364`, eye
+`0365`–`0376`), **T1–T12 each** per the standing rule that no slot is arc-2-only, in
+`accessories.yaml`; 51 rows added to the drop pools so all three have a field faucet from Lv 1. IDs:
+the category range was **extended** `0340` → `0400` (Law 3's extension case — nothing moved) and the
+three slots blocked contiguously at `0341`–`0376`; `0377`–`0400` is the new growth tail.
+
+**At 32px they are UI slots, not sprite layers.** A face or eye accessory is 1–3 px at ART_BIBLE's
+locked `sizing.player_frame`; an earring is smaller. All three render **no layer** — the treatment
+`ring`/`amulet` already get. Making them visible means enlarging the player frame, an ART_BIBLE
+amendment and the owner's call (Law 5) — flagged in CHARACTER_COMPOSITING, not taken.
+
+**Mockup rebuilt** (`inventory_character_windows_mockup.html`): the paper-doll now rings **13 worn
+positions** (7 left rail, 6 right) with five new wireframe glyphs, and demonstrates the §2.1 rule
+live — an `overall` occupies the body square while the legs square renders **disabled, not hidden**.
+The old dashed "shield/overall reserved (provisional)" stub is gone. UI_WINDOWS §3's ASCII diagram
+and slot list follow.
+
+**Two Open Questions filed rather than guessed** (ITEMS): the residual **affix line-count** growth
+(the primary pool is conserved but three more worn items roll three more lines — ≈23 pe at Lv 78 at
+`uncommon`; the lever if it matters is a rarity ceiling on these slots, not the §9 pool), and a
+pre-existing **half-integer rounding inconsistency** found while regenerating — §8/§9 break `.5`
+ties half-up, §10's `u(50)` breaks down, and §9's `cape` column disagrees with itself across arcs
+because the two arcs were authored in different batches. Every affected value is off by at most 1;
+this wave matched each table's existing convention rather than imposing one.
+
+`validate.py` 0/0; `md_graph` one component, 124/124.
+
 ## 2026-07-25 — four design holes closed + the coding-pass brief (owner-directed)
 
 Branch `worktree-design-holes-and-coding-brief`. Owner asked whether the design is well-defined
@@ -54,6 +105,59 @@ whose §3 items had not.
 
 Checks: `validate.py` 0/0 · `md_graph.py` one component, 126/126, 0 orphans / 0 unreferenced ·
 `oq_index.py --selftest` passes. Both new docs linked from README per the connectivity rule.
+## 2026-07-25 — vintage-tag cleanup + the shield/overall and raid-gear equipment landing
+
+Branch `worktree-cleanup-and-lowlevel-equipment`. Two owner asks: strip the misleading "v2/v3"
+version tags, and make sure equipment covers **up to Lv 40**, not only Lv 40+.
+
+**1. There is only one canon.** ~100 generation-wave vintage tags (`v2` · `v2.2` · `v2.3` · `v2.4`
+· `v3` · `v3.1` · `pre-v3` · "equipment-v2 wave") were removed from every living doc — systems,
+schemas, vision, maps, integrations, `ID_REGISTRY`, content YAML headers, `validate.py`, README,
+CLAUDE.md. They read as if the tree had versioned editions; it does not. Where a tag carried
+meaning it was reworded rather than dropped (`pre-v3 numbers` → `superseded numbers`, `at the v3
+merge` → a date, `the v3 rename` → `the raid rename`). **Deliberately kept:** PixelLab's
+`mode: "v3"` and `create_character`/`animate_character` v3 (real vendor API values),
+MAP_TRAVERSAL's `v0` (jump velocity), BUILD_DISTRIBUTION's product `v1`, and the dated history in
+`docs/wave_reports/` + this file — a log is a record, not a stale doc. `SYNC_AUDIT_v3_2026-07-23.md`
+→ `SYNC_AUDIT_2026-07-23.md` (all inbound links fixed). README now states the one-canon rule and
+explains what a "v3" in the history means, so the question does not come back.
+
+**2. `shield` + `overall` landed, full ladder.** The equipment wave had been reverted at the arc-2
+merge: GLOSSARY carried both tokens as Provisional, SCROLLS `armor_family` already listed them, but
+ITEMS §2 was back to nine slots and the content was never authored — `ID_REGISTRY` said "6 planned"
+each, which reads as one arc's worth. Now: ITEMS §2 carries **eleven slot tokens over ten worn
+positions**, §2.1 the `overall` dual-position rule (fills `body`+`legs`, one item's affix budget —
+that is the trade), §10 the eligibility rows; GLOSSARY promoted both out of Provisional;
+`item.schema` + `validate.py` accept them. Content is **T1–T12 each** — `item_equip_0177`–`0188`
+shield, `0189`–`0200` overall, Lv 1/8/15/22/29/36/43/50/57/64/71/78 — in `armor.yaml`, plus a
+shield+overall row in every one of the 11 region drop pools so they have a field faucet from Lv 1.
+
+**The §8 re-split is the load-bearing consequence.** `shield` was folded **into** `w[slot]`'s
+`Σ = 1.0` (body .24 · legs .20 · head .16 · shield .14 · boots .13 · gloves .13; `w[overall]` =
+0.44 = body+legs), not added on top — so the at-level set still targets `K(L)/3` and the roster
+gained a *position*, not power. That moved every existing armor base line: **59 rows in
+`armor.yaml` and 5 armor-slot boss uniques were recomputed** from the formula.
+
+**3. Raid-exclusive gear authored** (`uniques.yaml`, where `flourish` lines are legal):
+`item_equip_0223`–`0230` + `0301`–`0302`, two per raid. `req_level` = the **floor** of each raid's
+band (15 · 32 · 45 · 56 · 70) — note `raid_undervault` and `raid_mainspring` are **sub-Lv-40**
+raids, so this gear is not arc-2-only either. The ten pieces take the ten **non-weapon** slots
+exactly once each (weapons are the one line-locked slot, so a class-agnostic catalog is usable by
+everyone in the party that earned it); each carries one flourish keyed to its `raid_signature`.
+
+**ID bookkeeping (Law 3, nothing renumbered).** 12 tiers × 2 slots needs 24 IDs where the old plan
+reserved 20, so the block moved to `0177`–`0200`, shortening the accessories growth reserve to
+`0157`–`0176`. `0157`–`0200` never held minted content — the same condition under which
+`0231`–`0300` was legally re-blocked for arc 2. Also fixed two stale `validate.py` caps that would
+have rejected already-registered IDs: `item_equip` 300→340 (`raid_orrery`'s `0301`–`0302`) and
+`item_use` 60→100 (the registered scroll block `0061`–`0078`).
+
+CHARACTER_COMPOSITING gained the `shield` layer — **anchored** (`offhand_px`), not animated, so it
+costs ~2 images instead of ~34 frames; `overall` needs no layer at all, riding the existing `covers`
+mechanism. Equip total ~170 → **~206** (SCOPE). `validate.py` 0/0; `md_graph` one component,
+124/124, no new docs. Still open from the old wave: **scroll content** (`item_use_0061`–`0078`)
+is registered but unauthored, and `req_line` stays Provisional and unused — no authored piece
+carries an equip lock.
 
 ## 2026-07-25 — four wide junction fields on the Harthmoor ring (owner-directed)
 
@@ -660,7 +764,7 @@ only forward work remains — the coding pass (coding-pass briefs), the art pass
 ## 2026-07-23 — full-tree markdown sync vs v3.1 (session: markdown-sync-check)
 
 Audited every markdown doc against v3.1 canon and fixed the stragglers the merge waves
-missed — report: `docs/wave_reports/SYNC_AUDIT_v3_2026-07-23.md`. Headlines: DEATH_PENALTY
+missed — report: `docs/wave_reports/SYNC_AUDIT_2026-07-23.md`. Headlines: DEATH_PENALTY
 rebuilt from its untouched v1 state (brackets, canon bind towns incl. the three arc-2
 ports, raid deaths via social/RAID.md); STATUS_EFFECTS/AI_BEHAVIOR off the deleted
 PARTY_QUEST.md; job.schema rebuilt to the branching 15-job model and the other schemas

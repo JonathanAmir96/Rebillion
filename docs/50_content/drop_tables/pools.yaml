@@ -17,7 +17,12 @@ references: [DROPS, ITEMS, WORLD_PLAN]
 # band. R7/R8 share the same T6 set (both bands only fit the arc-1-top tier) rather than
 # leaving either region without a pool. Full per-region set: R1 T1+T2, R2 T2, R3 T2+T3, R4
 # T3+T4, R5 T4, R6 T5, R7 T6, R8 T6. Composition per DROPS §6: weapons(4)+armor(5)+
-# accessories(2-3, cape authored only at T1/T2/T4/T6 per accessories.yaml) per included tier.
+# accessories(2-3, cape authored only at T1/T2/T4/T6 per accessories.yaml) per included tier,
+# plus shield(1)+overall(1) per included tier, appended at the end of each pool (ITEMS §2/§8;
+# item_equip_0177-0200, authored T1-T12 so both slots drop from Lv 1 onward, not only in arc 2).
+# Without these rows the two slots would have no field faucet at all. The same applies to
+# earring/face_accessory/eye_accessory (item_equip_0341-0376, ITEMS §2.2), appended alongside:
+# every pool carries all three for each tier it already covers.
 pools:
   - id: pool_equip_r01                 # region order matches DROPS §6 / ITEMS §4 tier-fit rule below
     region: emberfoot
@@ -46,6 +51,16 @@ pools:
       - { item: item_equip_0142 }       # T2 ring (accessories.yaml)
       - { item: item_equip_0148 }       # T2 amulet (accessories.yaml)
       - { item: item_equip_0154 }       # T2 cape (accessories.yaml)
+      - { item: item_equip_0177 }       # T1 shield (armor.yaml)
+      - { item: item_equip_0189 }       # T1 overall (armor.yaml)
+      - { item: item_equip_0178 }       # T2 shield (armor.yaml)
+      - { item: item_equip_0190 }       # T2 overall (armor.yaml)
+      - { item: item_equip_0341 }       # T1 earring (accessories.yaml)
+      - { item: item_equip_0353 }       # T1 face_accessory (accessories.yaml)
+      - { item: item_equip_0365 }       # T1 eye_accessory (accessories.yaml)
+      - { item: item_equip_0342 }       # T2 earring (accessories.yaml)
+      - { item: item_equip_0354 }       # T2 face_accessory (accessories.yaml)
+      - { item: item_equip_0366 }       # T2 eye_accessory (accessories.yaml)
     # Boss uniques (item_equip_0201-0216) are NOT in pools (DROPS §6, rule 10). Weight omitted =
     # uniform across all entries.
 
@@ -64,6 +79,11 @@ pools:
       - { item: item_equip_0142 }       # T2 ring (accessories.yaml)
       - { item: item_equip_0148 }       # T2 amulet (accessories.yaml)
       - { item: item_equip_0154 }       # T2 cape (accessories.yaml)
+      - { item: item_equip_0178 }       # T2 shield (armor.yaml)
+      - { item: item_equip_0190 }       # T2 overall (armor.yaml)
+      - { item: item_equip_0342 }       # T2 earring (accessories.yaml)
+      - { item: item_equip_0354 }       # T2 face_accessory (accessories.yaml)
+      - { item: item_equip_0366 }       # T2 eye_accessory (accessories.yaml)
     # Boss uniques (item_equip_0201-0216) are NOT in pools (DROPS §6, rule 10). Weight omitted =
     # uniform across all entries.
 
@@ -93,6 +113,16 @@ pools:
       - { item: item_equip_0067 }       # T3 gloves (armor.yaml)
       - { item: item_equip_0143 }       # T3 ring (accessories.yaml)
       - { item: item_equip_0149 }       # T3 amulet (accessories.yaml)
+      - { item: item_equip_0178 }       # T2 shield (armor.yaml)
+      - { item: item_equip_0190 }       # T2 overall (armor.yaml)
+      - { item: item_equip_0179 }       # T3 shield (armor.yaml)
+      - { item: item_equip_0191 }       # T3 overall (armor.yaml)
+      - { item: item_equip_0342 }       # T2 earring (accessories.yaml)
+      - { item: item_equip_0354 }       # T2 face_accessory (accessories.yaml)
+      - { item: item_equip_0366 }       # T2 eye_accessory (accessories.yaml)
+      - { item: item_equip_0343 }       # T3 earring (accessories.yaml)
+      - { item: item_equip_0355 }       # T3 face_accessory (accessories.yaml)
+      - { item: item_equip_0367 }       # T3 eye_accessory (accessories.yaml)
     # Boss uniques (item_equip_0201-0216) are NOT in pools (DROPS §6, rule 10). Weight omitted =
     # uniform across all entries.
 
@@ -122,6 +152,16 @@ pools:
       - { item: item_equip_0144 }       # T4 ring (accessories.yaml)
       - { item: item_equip_0150 }       # T4 amulet (accessories.yaml)
       - { item: item_equip_0155 }       # T4 cape (accessories.yaml)
+      - { item: item_equip_0179 }       # T3 shield (armor.yaml)
+      - { item: item_equip_0191 }       # T3 overall (armor.yaml)
+      - { item: item_equip_0180 }       # T4 shield (armor.yaml)
+      - { item: item_equip_0192 }       # T4 overall (armor.yaml)
+      - { item: item_equip_0343 }       # T3 earring (accessories.yaml)
+      - { item: item_equip_0355 }       # T3 face_accessory (accessories.yaml)
+      - { item: item_equip_0367 }       # T3 eye_accessory (accessories.yaml)
+      - { item: item_equip_0344 }       # T4 earring (accessories.yaml)
+      - { item: item_equip_0356 }       # T4 face_accessory (accessories.yaml)
+      - { item: item_equip_0368 }       # T4 eye_accessory (accessories.yaml)
     # Boss uniques (item_equip_0201-0216) are NOT in pools (DROPS §6, rule 10). Weight omitted =
     # uniform across all entries.
 
@@ -140,6 +180,11 @@ pools:
       - { item: item_equip_0144 }       # T4 ring (accessories.yaml)
       - { item: item_equip_0150 }       # T4 amulet (accessories.yaml)
       - { item: item_equip_0155 }       # T4 cape (accessories.yaml)
+      - { item: item_equip_0180 }       # T4 shield (armor.yaml)
+      - { item: item_equip_0192 }       # T4 overall (armor.yaml)
+      - { item: item_equip_0344 }       # T4 earring (accessories.yaml)
+      - { item: item_equip_0356 }       # T4 face_accessory (accessories.yaml)
+      - { item: item_equip_0368 }       # T4 eye_accessory (accessories.yaml)
     # Boss uniques (item_equip_0201-0216) are NOT in pools (DROPS §6, rule 10). Weight omitted =
     # uniform across all entries.
 
@@ -157,6 +202,11 @@ pools:
       - { item: item_equip_0069 }       # T5 gloves (armor.yaml)
       - { item: item_equip_0145 }       # T5 ring (accessories.yaml)
       - { item: item_equip_0151 }       # T5 amulet (accessories.yaml)
+      - { item: item_equip_0181 }       # T5 shield (armor.yaml)
+      - { item: item_equip_0193 }       # T5 overall (armor.yaml)
+      - { item: item_equip_0345 }       # T5 earring (accessories.yaml)
+      - { item: item_equip_0357 }       # T5 face_accessory (accessories.yaml)
+      - { item: item_equip_0369 }       # T5 eye_accessory (accessories.yaml)
     # Boss uniques (item_equip_0201-0216) are NOT in pools (DROPS §6, rule 10). Weight omitted =
     # uniform across all entries.
 
@@ -175,6 +225,11 @@ pools:
       - { item: item_equip_0146 }       # T6 ring (accessories.yaml)
       - { item: item_equip_0152 }       # T6 amulet (accessories.yaml)
       - { item: item_equip_0156 }       # T6 cape (accessories.yaml)
+      - { item: item_equip_0182 }       # T6 shield (armor.yaml)
+      - { item: item_equip_0194 }       # T6 overall (armor.yaml)
+      - { item: item_equip_0346 }       # T6 earring (accessories.yaml)
+      - { item: item_equip_0358 }       # T6 face_accessory (accessories.yaml)
+      - { item: item_equip_0370 }       # T6 eye_accessory (accessories.yaml)
     # Boss uniques (item_equip_0201-0216) are NOT in pools (DROPS §6, rule 10). Weight omitted =
     # uniform across all entries.
 
@@ -193,6 +248,11 @@ pools:
       - { item: item_equip_0146 }       # T6 ring (accessories.yaml)
       - { item: item_equip_0152 }       # T6 amulet (accessories.yaml)
       - { item: item_equip_0156 }       # T6 cape (accessories.yaml)
+      - { item: item_equip_0182 }       # T6 shield (armor.yaml)
+      - { item: item_equip_0194 }       # T6 overall (armor.yaml)
+      - { item: item_equip_0346 }       # T6 earring (accessories.yaml)
+      - { item: item_equip_0358 }       # T6 face_accessory (accessories.yaml)
+      - { item: item_equip_0370 }       # T6 eye_accessory (accessories.yaml)
     # Boss uniques (item_equip_0201-0216) are NOT in pools (DROPS §6, rule 10). Weight omitted =
     # uniform across all entries.
 
@@ -223,6 +283,16 @@ pools:
       - { item: item_equip_0292 }       # T8 amulet (accessories.yaml)
       - { item: item_equip_0297 }       # T7 cape (accessories.yaml)
       - { item: item_equip_0298 }       # T8 cape (accessories.yaml)
+      - { item: item_equip_0183 }       # T7 shield (armor.yaml)
+      - { item: item_equip_0195 }       # T7 overall (armor.yaml)
+      - { item: item_equip_0184 }       # T8 shield (armor.yaml)
+      - { item: item_equip_0196 }       # T8 overall (armor.yaml)
+      - { item: item_equip_0347 }       # T7 earring (accessories.yaml)
+      - { item: item_equip_0359 }       # T7 face_accessory (accessories.yaml)
+      - { item: item_equip_0371 }       # T7 eye_accessory (accessories.yaml)
+      - { item: item_equip_0348 }       # T8 earring (accessories.yaml)
+      - { item: item_equip_0360 }       # T8 face_accessory (accessories.yaml)
+      - { item: item_equip_0372 }       # T8 eye_accessory (accessories.yaml)
     # No arc-1 tail: DROPS §6 pools carry only the region-band tiers, and R9 is Lv 40-55 (T7-T8).
     # Boss uniques (item_equip_0217-0222) are NOT in pools (DROPS §6, rule 10). Weight omitted =
     # uniform across all 24 entries (weapons+armor+accessories T7-T8, DROPS §6 Open Questions
@@ -254,6 +324,16 @@ pools:
       - { item: item_equip_0293 }       # T9 amulet (accessories.yaml)
       - { item: item_equip_0294 }       # T10 amulet (accessories.yaml)
       - { item: item_equip_0299 }       # T10 cape (accessories.yaml; no T9 cape authored, see accessories.yaml header)
+      - { item: item_equip_0185 }       # T9 shield (armor.yaml)
+      - { item: item_equip_0197 }       # T9 overall (armor.yaml)
+      - { item: item_equip_0186 }       # T10 shield (armor.yaml)
+      - { item: item_equip_0198 }       # T10 overall (armor.yaml)
+      - { item: item_equip_0349 }       # T9 earring (accessories.yaml)
+      - { item: item_equip_0361 }       # T9 face_accessory (accessories.yaml)
+      - { item: item_equip_0373 }       # T9 eye_accessory (accessories.yaml)
+      - { item: item_equip_0350 }       # T10 earring (accessories.yaml)
+      - { item: item_equip_0362 }       # T10 face_accessory (accessories.yaml)
+      - { item: item_equip_0374 }       # T10 eye_accessory (accessories.yaml)
     # Boss uniques (item_equip_0219-0220) are NOT in pools (DROPS §6, rule 10). Weight omitted =
     # uniform across all 23 entries.
 
@@ -283,5 +363,15 @@ pools:
       - { item: item_equip_0295 }       # T11 amulet (accessories.yaml)
       - { item: item_equip_0296 }       # T12 amulet (accessories.yaml)
       - { item: item_equip_0300 }       # T12 cape (accessories.yaml; no T11 cape authored, see accessories.yaml header)
+      - { item: item_equip_0187 }       # T11 shield (armor.yaml)
+      - { item: item_equip_0199 }       # T11 overall (armor.yaml)
+      - { item: item_equip_0188 }       # T12 shield (armor.yaml)
+      - { item: item_equip_0200 }       # T12 overall (armor.yaml)
+      - { item: item_equip_0351 }       # T11 earring (accessories.yaml)
+      - { item: item_equip_0363 }       # T11 face_accessory (accessories.yaml)
+      - { item: item_equip_0375 }       # T11 eye_accessory (accessories.yaml)
+      - { item: item_equip_0352 }       # T12 earring (accessories.yaml)
+      - { item: item_equip_0364 }       # T12 face_accessory (accessories.yaml)
+      - { item: item_equip_0376 }       # T12 eye_accessory (accessories.yaml)
     # Boss uniques (item_equip_0221-0222) are NOT in pools (DROPS §6, rule 10). Weight omitted =
     # uniform across all 23 entries.

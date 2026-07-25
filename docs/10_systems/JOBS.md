@@ -15,9 +15,9 @@ acquisition/targeting/level_data are `10_systems/SKILL_SYSTEM.md`, effect-op par
 `10_systems/SKILL_EFFECTS.md`, stat growth is `10_systems/STATS.md`, elements are
 `10_systems/ELEMENTS.md`, statuses are `10_systems/STATUS_EFFECTS.md`.
 
-**v3 owner revision (2026-07-23):** the 2nd advancement (Lv 40) now **branches** into per-line
+**Owner revision (2026-07-23):** the 2nd advancement (Lv 40) now **branches** into per-line
 specializations — a character picks **one** and keeps it for life. This repeals the earlier
-"linear, no branching" model (repealed in `00_vision/SCOPE.md` at the v3 revision). Level cap is
+"linear, no branching" model (repealed in `00_vision/SCOPE.md` at that revision). Level cap is
 **300** (`00_vision/SCOPE.md`); this run authors two arcs to Lv 80 (Voidshore elites overshoot
 to 82).
 
@@ -34,7 +34,7 @@ Specialization tokens are `snake_case`, one or two words joined, one per spec.
 | `weaver` | `focus` | `staff` | elemental caster | Novice | Weaver | Runeweaver · Cindercall · Frostbind | Highweaver (reserved) |
 | `flicker` | `fortune` | `dirk` | crit / mobility skirmisher | Novice | Flicker | Duskstep · Wildcard | Nightdancer (reserved) |
 
-Specialization tokens (10 total; spec #1 tokens are already GLOSSARY-promoted as the v2 second-job
+Specialization tokens (10 total; spec #1 tokens are already GLOSSARY-promoted as the earlier second-job
 names, spec #2/#3 are **new** and proposed for promotion):
 
 | Line | Spec #1 (token) | Spec #2 (token) | Spec #3 (token) |
@@ -72,7 +72,7 @@ names, spec #2/#3 are **new** and proposed for promotion):
   changeable only through §1.2.
 - **Advancement requirement = level gate + a trainer quest.** Each advancement needs (a) the level
   above **and** (b) completing that line's **job-trainer quest** from the line's home-town
-  instructor. Trainer geography is owned by `docs/WORLD_PLAN.md` (§Job instructors, v2.3): each
+  instructor. Trainer geography is owned by `docs/WORLD_PLAN.md` (§Job instructors): each
   line has a home ring-town instructor who issues **both** advancements, and the Lv 40 trial routes
   through the Clockwork Ruins. The quest-line anatomy per advancement is §1.1; the minted quest
   IDs live in `docs/ID_REGISTRY.md` / `docs/50_content/quests/`:
@@ -90,10 +90,10 @@ names, spec #2/#3 are **new** and proposed for promotion):
   (`10_systems/STATS.md` §4.2, already at Lv 9); it grants no stat swap — the line's main primary
   was implicit from Lv 8. The **2nd** unlocks the **chosen** spec's roster (`10_systems/SKILL_SYSTEM.md`
   gates skill tiers/specs on advancement); it grants no extra skill points and no stat swap.
-- **Skill budget per line: `skill_<line>_001`–`060`** (re-blocked v3; content YAML was never
+- **Skill budget per line: `skill_<line>_001`–`060`** (re-blocked; content YAML was never
   minted, so re-blocking is legal — proposed for `docs/ID_REGISTRY.md`, Open Questions):
   - `001`–`006` — **first-job**, shared by all of the line's specs (**6**).
-  - `007`–`013` — **spec #1** roster (**7**; the verbatim v2 second-job tables).
+  - `007`–`013` — **spec #1** roster (**7**; the verbatim earlier second-job tables).
   - `014`–`020` — **spec #2** roster (**7**).
   - `021`–`027` — **spec #3** roster (**7**; `bulwark`/`weaver` only — reserved for the others).
   - `028`–`045` — reserved **3rd tier** (future arc).
@@ -544,7 +544,7 @@ per line when authored.
   landed.** `docs/ID_REGISTRY.md` carries the `skill_<line>_001`–`060` layout exactly as §1
   specifies, and all six specialization tokens are canonical in `00_vision/GLOSSARY.md`'s
   Job-lines table.
-- **`00_vision/SCOPE.md` linear-advancement / 56-skills lines — resolved:** SCOPE's v3 revision
+- **`00_vision/SCOPE.md` linear-advancement / 56-skills lines — resolved:** SCOPE's 2026-07-23 revision
   (2026-07-23) now states branching at Lv 40 (10 specs) and 98 authored skills, matching this doc.
 - **3rd-tier mapping.** The four reserved 3rd-job names (Aegis/Skypiercer/Highweaver/Nightdancer)
   stay named-and-reserved. Whether each maps as **one capstone per line** (all of a line's specs
@@ -557,7 +557,7 @@ per line when authored.
   chosen spec + first-job + novice stays free (`10_systems/SKILL_SYSTEM.md` §3).
 - **Skill-point economy vs the cap-300 branch.** `10_systems/SKILL_SYSTEM.md` §1 owns the +1/level
   total; a character now accesses 13 line skills (6 first-job + one spec's 7) + 4 novice, so the
-  point-vs-rank ratio changed from the v2 21-skill assumption. `10_systems/SKILL_SYSTEM.md` §1 is
+  point-vs-rank ratio changed from the earlier 21-skill assumption. `10_systems/SKILL_SYSTEM.md` §1 is
   patched to reflect branching; the exact end-state (Lv 300) point budget is flagged there.
 - Trainer NPC IDs and the 1st/2nd advancement quest IDs are **minted** (§1.1 lists them); the
   3rd-advancement line is reserved (`quest_121`–`132`, unauthored) — author it with the

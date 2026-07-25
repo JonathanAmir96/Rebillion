@@ -1,4 +1,4 @@
-# SYNC_AUDIT — Full-Tree Markdown Consistency Check vs v3.1 Canon (2026-07-23)
+# SYNC_AUDIT — Full-Tree Markdown Consistency Check (2026-07-23)
 
 Audit + same-pass remediation of every markdown doc against the current canon (v3.1, owner
 revision 2026-07-23: `CLAUDE.md`, `docs/00_vision/SCOPE.md`, `docs/WORLD_PLAN.md`,

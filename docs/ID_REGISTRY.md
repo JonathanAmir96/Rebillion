@@ -99,21 +99,24 @@ Exactly one per monster, number matching its `mob_NNN`. Region equip pools:
 `pool_equip_r01`–`pool_equip_r11` (semantics in 10_systems/DROPS.md; contents authored in
 `50_content/drop_tables/pools.yaml`).
 
-## Items — `item_equip_0001`–`0340`
+## Items — `item_equip_0001`–`0400`
 
-| Sub-block | Range | Authored (v3 plan) |
+| Sub-block | Range | Authored |
 |---|---|---|
 | Weapons, arc 1 (4 lines × T1–T6: Lv 1/8/15/22/29/36) | `0001`–`0040` | 24 |
 | Armor, arc 1 (head/body/legs/boots/gloves × T1–T6) | `0041`–`0140` | 30 |
-| Accessories, arc 1 (cape/ring/amulet) | `0141`–`0180` | 16 |
-| Shield (`shield` slot, equipment-v2 wave; re-homed at the v3 merge) | `0181`–`0190` | 6 planned |
-| Overall (`overall` slot, equipment-v2 wave; re-homed at the v3 merge) | `0191`–`0200` | 6 planned |
+| Accessories, arc 1 (cape/ring/amulet) | `0141`–`0176` | 16 |
+| Shield (`shield` slot, **both arcs**: T1–T12 = Lv 1/8/15/22/29/36/43/50/57/64/71/78) | `0177`–`0188` | 12 |
+| Overall (`overall` slot, **both arcs**: T1–T12, same level ladder) | `0189`–`0200` | 12 |
 | Boss uniques (2 per boss, boss order #1–#11) | `0201`–`0222` | 22 |
 | Raid-exclusive equipment, first four raids (2 per raid, token-bought; undervault 0223–24 · mainspring 0225–26 · deepfrost 0227–28 · voidtide 0229–30) | `0223`–`0230` | 8 |
 | Weapons, arc 2 (4 lines × T7–T12: Lv 43/50/57/64/71/78) | `0231`–`0254` | 24 |
 | Armor, arc 2 (5 slots × T7–T12) | `0255`–`0284` | 30 |
 | Accessories, arc 2 | `0285`–`0300` | 16 |
 | Raid-exclusive equipment, fifth raid (`raid_orrery`, 2 token-bought) | `0301`–`0302` | 2 |
+| Earring (`earring` slot, **both arcs**: T1–T12) | `0341`–`0352` | 12 |
+| Face accessory (`face_accessory` slot, **both arcs**: T1–T12) | `0353`–`0364` | 12 |
+| Eye accessory (`eye_accessory` slot, **both arcs**: T1–T12) | `0365`–`0376` | 12 |
 
 **Fifth-raid equip append (2026-07-24):** the raid-exclusive sub-block `0223`–`0230` was
 exactly full at 2 per raid × 4 raids, and `0231`–`0300` are **minted** arc-2 content, so
@@ -122,17 +125,30 @@ than renumbering anything (Law 3: extend, never renumber). The raid-exclusive fa
 therefore deliberately discontiguous — `0223`–`0230` + `0301`–`0302`. `0303`–`0340` stay
 reserved growth.
 
+**Accessory-slot extension (owner directive 2026-07-25).** `earring` / `face_accessory` /
+`eye_accessory` joined the roster (`10_systems/ITEMS.md` §2.2) and, like `shield`/`overall`, are
+authored across the **whole T1–T12 ladder** rather than one arc — 36 IDs. Rather than squeeze them
+into the scattered growth tails, the **category range was extended** `0340` → `0400` in this commit
+and the three slots blocked contiguously at `0341`–`0376` (Law 3: extend ranges, never renumber —
+this is the extension case, and nothing existing moved). `0377`–`0400` is the new growth tail;
+`0303`–`0340` is untouched. `tools/validate.py`'s `ID_RANGES` carries the same cap.
+
 Boss unique mapping: boss #n (region order) owns `item_equip_{0199+2n}` and `{0200+2n}`
 (Cindermaw 0201–0202, Cellar King 0203–0204, Thornback 0205–0206, Morva 0207–0208, Gloam
 0209–0210, Karnothal 0211–0212, Drowned Warden 0213–0214, Custodian 0215–0216, Skoldir
 0217–0218, Aetheron 0219–0220, Nyxaris 0221–0222).
 
-**Equipment-v2 re-homing note (v3 merge):** the equipment-v2 wave originally carved
-shield/overall from `0231`–`0250`, but the v3 arc-2 batch had already **minted**
-`0231`–`0300` as arc-2 weapons/armor/accessories content. Minted IDs never move, so
-shield/overall re-homed into the never-minted `0181`–`0200` growth reserve (10 + 10 slots).
-Their content and the ITEMS §2 slot-roster integration with the v3 T1–T12 ladder are a
-follow-up wave (see Open Questions).
+**Shield/overall re-homing note (2026-07-25).** These two slots were first carved from
+`0231`–`0250`, but the arc-2 batch had already **minted** `0231`–`0300` as arc-2
+weapons/armor/accessories content. Minted IDs never move (Law 3), so they re-homed into the
+never-minted growth space below the boss uniques. Authoring them across the **whole T1–T12
+ladder** — 12 pieces each, so a Lv-1 character can hold a buckler and a Lv-78 one a Tidesunder
+Bulwark — needs 24 IDs where the earlier 6-per-slot plan needed 12. They were therefore blocked
+as `0177`–`0200`, shortening the accessories growth reserve from `0157`–`0180` to `0157`–`0176`.
+**Nothing was renumbered**: `0157`–`0200` had no minted content at any point, the same condition
+under which `0231`–`0300` was legally re-blocked for arc 2. Content is minted in
+`50_content/items/equip/armor.yaml` (`shield`/`overall` share the armor file — same ITEMS §8
+formula, same `armor_family` for `10_systems/SCROLLS.md` §3).
 
 ## Items — `item_use_0001`–`0100`
 
@@ -153,11 +169,11 @@ reference them before item files exist (stats authored in the content pass):
 | 0018 | Sovereign Essence Tonic | 0020 | Mythic Essence Tonic |
 | 0021 | Capsule Ticket (10_systems/GACHAPON.md §3; vendor value 0; minted 2026-07-24) | | |
 
-Tonic tiers bind to level bands per 10_systems/ITEMS.md (v3: seven tiers across the
+Tonic tiers bind to level bands per 10_systems/ITEMS.md (seven tiers across the
 authored Lv 1–80+ arcs).
 `0022`–`0060` reserved for the content pass (region specialties, raid consumables, quest consumables).
 
-**Gear-modification scrolls (equipment-v2 wave; semantics 10_systems/SCROLLS.md):**
+**Gear-modification scrolls (semantics 10_systems/SCROLLS.md):**
 `0061`–`0078` = 18 SKUs, 3 slot families × 2 kinds × 3 tiers, laid out `0061`–`0066`
 weapon_family, `0067`–`0072` armor_family, `0073`–`0078` accessory_family (each family in
 order aspect steady/bold/perilous, then temper steady/bold/perilous). `0079`–`0090`
@@ -209,7 +225,7 @@ Line tokens (owner 10_systems/JOBS.md): `bulwark` (might), `keeneye` (finesse), 
 (focus), `flicker` (fortune). Per-line layout: `001`–`006` first-job (shared by the line's
 specs) · `007`–`013` specialization #1 · `014`–`020` specialization #2 · `021`–`027`
 specialization #3 (`bulwark`/`weaver` only; reserved for `keeneye`/`flicker`) · `028`–`045`
-reserved 3rd tier · `046`–`060` reserved growth. **v3 authored budget:** `bulwark`/`weaver`
+reserved 3rd tier · `046`–`060` reserved growth. **Authored budget:** `bulwark`/`weaver`
 27 each, `keeneye`/`flicker` 20 each (spec rosters in 10_systems/JOBS.md).
 `skill_novice_001`–`010` reserved for the novice kit (up to 4 authored).
 
@@ -362,13 +378,15 @@ season file. (Block added 2026-07-24, before any season IDs were minted.)
   with the `raid_orrery` append (2026-07-24), so `0067`–`0080` are the growth the charter
   extension can draw on; carve the Event/charter widening there in a new commit before
   `season_003` content is authored. Owner: 10_systems/BATTLE_PASS.md with this file.
-- `raid_orrery`'s intro/handler quests (`quest_133`–`134`) and its `item_equip_0301`–`0302` /
-  `item_cosmetic_0065`–`0066` SKUs are **reserved but unauthored** — Phase-D follow-up
-  tracked in 10_systems/social/RAID.md's Open Questions.
+- `raid_orrery`'s intro/handler quests (`quest_133`–`134`) and its `item_cosmetic_0065`–`0066`
+  SKUs are **reserved but unauthored** — Phase-D follow-up tracked in
+  10_systems/social/RAID.md's Open Questions. Its `item_equip_0301`–`0302` pair **is** authored
+  (2026-07-25) with the rest of the raid-exclusive gear.
 - `item_etc_0198` is proposed as Emberstone VI for the arc-2 enhancement bands; the band
   mapping decision belongs to 10_systems/ENHANCEMENT.md (see ITEMS.md Open Questions). Mint
   only once that doc lands the mapping.
-- Equipment-v2 integration (v3 merge debt): shield/overall content (`0181`–`0200`) and
-  scroll content (`item_use_0061`–`0078`) are registered but unauthored; ITEMS.md §2's v3
-  slot roster and the schemas/validator must adopt `shield`/`overall`/`req_line` and the
-  scroll vocabulary before that content-pass batch runs. Owner: ITEMS.md + SCROLLS.md wave.
+- **Resolved (2026-07-25):** the `shield`/`overall` slots are integrated — ITEMS.md §2/§2.1/§8/§10
+  carry the eleven-token roster, GLOSSARY promoted both, the schema and validator accept them, and
+  content is minted at `0177`–`0200` (T1–T12 each). Still open from that wave: **scroll content**
+  (`item_use_0061`–`0078`) is registered but unauthored, and the scroll vocabulary stays
+  GLOSSARY-Provisional until it lands. Owner: 10_systems/SCROLLS.md + a content-pass batch.

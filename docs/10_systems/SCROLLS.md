@@ -116,14 +116,14 @@ Whether a soft-pity should ease repeated `perilous` failures later is an Open Qu
 ## 3. Slot families (`slot_family`)
 
 A scroll SKU targets one `slot_family`; it applies only to equips in that family
-(`10_systems/ITEMS.md` §2 slot roster, being extended with `shield`/`overall` in that doc's §2/§10
-revision — this doc binds to the family grouping, not a hardcoded slot count):
+(`10_systems/ITEMS.md` §2 slot roster — this doc binds to the family grouping, not a hardcoded
+slot count, which is why the §2 roster gaining `shield`/`overall` needed no change here):
 
 | `slot_family` | Equip slots covered |
 |---|---|
 | `weapon_family` | `weapon` |
 | `armor_family` | `head`, `body`, `legs`, `boots`, `gloves`, `shield`, `overall` |
-| `accessory_family` | `cape`, `ring`, `amulet` |
+| `accessory_family` | `cape`, `ring`, `amulet`, `earring`, `face_accessory`, `eye_accessory` |
 
 A family mismatch is UI-blocked (an `armor_family` scroll cannot be applied to a `weapon`). Within a
 family, the reroll/temper menu is still the **per-slot** §10 eligibility set (a `cape` and a `ring`

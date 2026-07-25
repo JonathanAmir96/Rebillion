@@ -15,7 +15,7 @@ instances for raid content — and never restates it; this doc fixes *how many* 
 *which* maps, selected *how*, torn down *when*, and how party/chat/market state keeps working
 across them. It never restates a value owned elsewhere: respawn timers stay `10_systems/SPAWN.md`'s,
 exp-share math stays `10_systems/social/PARTY.md`'s, fares stay `10_systems/ECONOMY.md`'s. It
-consumes `docs/WORLD_PLAN.md`'s map allocation (v3: two authored arcs; that doc owns the count) and
+consumes `docs/WORLD_PLAN.md`'s map allocation (two authored arcs; that doc owns the count) and
 `docs/ID_REGISTRY.md`'s ID blocks as given facts, not decisions of its own.
 
 ## 1. Channel-eligible maps
@@ -148,7 +148,7 @@ manual switch), world routing (`70_integrations/BACKEND_ARCHITECTURE.md` §1) as
    guarantee (a full channel still forces a split). This is a routing preference only; it changes no
    membership or reward rule (`10_systems/social/PARTY.md` §1/§4 unaffected) and requires no new
    client-facing feature (there is still no teleport-to-partymate — `15_maps_system/MAP_CONNECTIONS.md`
-   v2.2's "no free warps" law holds; a party still has to travel to the same map together to land on
+   the "no free warps" law holds; a party still has to travel to the same map together to land on
    the same channel).
 3. **Spin-up on exhaustion.** If every existing channel (up to the §7 max) is at cap, spin up the
    next channel index fresh (an empty map process is near-free, `70_integrations/BACKEND_ARCHITECTURE.md`

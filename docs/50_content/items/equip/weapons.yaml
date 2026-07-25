@@ -2,7 +2,7 @@ id: item_table_weapons
 schema: 20_schemas/item.schema.md
 references: [ITEMS, ECONOMY, ENHANCEMENT]
 # All line weapons live in this one table (ITEMS §12 grouping): arc-1 item_equip_0001-0040 AND
-# arc-2 item_equip_0231-0254 (v3 re-block, ID_REGISTRY / ITEMS §4; item.schema's File-conventions
+# arc-2 item_equip_0231-0254 (arc-2 re-block, ID_REGISTRY / ITEMS §4; item.schema's File-conventions
 # row lists both ranges; ID_REGISTRY is authoritative). Intra-block layout (ITEMS §4): arc-2
 # weapons contiguous by line, blade 0231-0236 / bow 0237-0242 / staff 0243-0248 / dirk
 # 0249-0254, each T7->T12.

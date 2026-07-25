@@ -103,7 +103,7 @@ total:
 |---|---|---|---|
 | `/played` | 34.6 h | 50.9 h | 64.7 h |
 
-**Pacing (owner directive, v3):** every arc-2 level is a **full session or more** — a significant,
+**Pacing (owner directive):** every arc-2 level is a **full session or more** — a significant,
 session-scale climb per level in the classic-MMO tradition, yet each level is only a few percent
 heavier than the last (no spikes) and the level-up refill (§5) plus the Lv-40 job-advancement beat
 (Open Questions) keep it fair, not cruel (P2). The reachable authored climb is ≈ 166 `/played` hours

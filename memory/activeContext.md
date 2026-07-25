@@ -94,13 +94,13 @@ providers · character-slot expansion pricing · platform priority sign-off
   verified — quest sum 3,804 ≥ 3,800, `ONBOARDING_FTUE.md` §2), the ITEMS/JOBS registry
   re-blocks (landed long since; stale OQs closed), and **all six md-audit calls**
   (owner-ruled same day — icon derived-implicit · SPAWN count model · trigger_zones ·
-  shield/overall stays tracked debt · Agent-3 runs AB-/UA-/ES- · coach 3+-tier =
+  shield/overall was tracked debt, since landed 2026-07-25 · Agent-3 runs AB-/UA-/ES- · coach 3+-tier =
   future headroom; see `memory.md`).
 
-**Known design debts (non-blocking, tracked in owning docs):** shields/overalls/
-scrolls content integration (blocks 0181–0200, `item_use_0061`–`0100` reserved;
-validator `item_use` ceiling needs raising when scrolls mint; now discoverable from
-ITEMS.md's own OQ) · COLLECTIONS/AUDIO deep hooks · `map_109` `from_clockwork` chute
+**Known design debts (non-blocking, tracked in owning docs):** scroll content
+(`item_use_0061`–`0078` reserved, vocabulary still GLOSSARY-Provisional; the validator
+`item_use` ceiling was already raised to 0100 by the 2026-07-25 equipment wave, so minting
+is unblocked) · `req_line` Provisional and unused · COLLECTIONS/AUDIO deep hooks · `map_109` `from_clockwork` chute
 residue · wiki_gen.py generates no job pages yet (WIKI_EXPORT lists 7 page types).
 
 ## Ground rules for this workflow (owner-directed)

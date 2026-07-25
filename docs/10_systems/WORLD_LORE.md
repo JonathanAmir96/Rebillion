@@ -66,7 +66,7 @@ cinders that keep the dunes hot and the spires charred.
   remains reserved future-space (`GLOSSARY.md`; `WORLD_PLAN.md` Open Questions), and this
   file does not name what, if anything, waits there.
 
-**Note (factual, v3.1):** Frostpeak Isle (`frostpeak`), Arcane Reach (`arcane_reach`), and
+**Note (factual):** Frostpeak Isle (`frostpeak`), Arcane Reach (`arcane_reach`), and
 Voidshore (`voidshore`) are built Arc-2 isles, no longer unanswered space — but their lore,
 along with the Deepway passage's and the Harthmoor Longship Line's, is not yet written in
 this primer. Until it is, Arc-2 flavor text may reference only `docs/WORLD_PLAN.md`'s

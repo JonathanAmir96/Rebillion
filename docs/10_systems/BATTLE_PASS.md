@@ -185,7 +185,7 @@ launch.
   `shards`-purchased gilt lane, with **cosmetics as the premium offer** (§5.1). No pillar
   amendment needed.
 - ~~Vanity pieces occupy real equipment slots, so wearing one forgoes a stat-bearing
-  `cape`/`head`.~~ **Resolved at the v3 merge (2026-07-24):** the appearance layer landed
+  `cape`/`head`.~~ **Resolved (2026-07-24):** the appearance layer landed
   (`10_systems/COSMETICS.md` §5); charter cosmetics are unlock entries displayed there,
   occupying no equipment slot and visible during combat.
 - The "at-level window" used by task scoping (§4) is not formally defined in

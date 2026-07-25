@@ -8,7 +8,7 @@ docs/VALIDATION.md
 ## Purpose
 
 Defines the **JobData Resource** shape — one per job for the 15 authored jobs (`novice` + the 4
-first jobs + the 10 second-job **specializations**) in `10_systems/JOBS.md` §0–§1 (v3 branching
+first jobs + the 10 second-job **specializations**) in `10_systems/JOBS.md` §0–§1 (branching
 model: the Lv-40 2nd advancement is a permanent choice of one of the line's 2–3 specs,
 `00_vision/SCOPE.md`). The four 3rd-tier jobs (Aegis/Skypiercer/Highweaver/Nightdancer) are
 named-and-reserved for a future arc (`00_vision/GLOSSARY.md` Job lines; `00_vision/SCOPE.md`
@@ -84,7 +84,7 @@ Points at owners; never redefines members.
 |---|---|
 | `line` | `10_systems/JOBS.md` / `00_vision/GLOSSARY.md` Job lines (+`novice`). |
 | `tier` | `10_systems/JOBS.md` §1: `novice`·`first`·`second`·`third`. |
-| `spec` | `10_systems/JOBS.md` §0 / `00_vision/GLOSSARY.md` Job lines (v3): `ironbrand`·`stoneguard`·`warcaller` (bulwark) · `pathstalker`·`sureshot` (keeneye) · `runeweaver`·`cindercall`·`frostbind` (weaver) · `duskstep`·`wildcard` (flicker). |
+| `spec` | `10_systems/JOBS.md` §0 / `00_vision/GLOSSARY.md` Job lines: `ironbrand`·`stoneguard`·`warcaller` (bulwark) · `pathstalker`·`sureshot` (keeneye) · `runeweaver`·`cindercall`·`frostbind` (weaver) · `duskstep`·`wildcard` (flicker). |
 | `weapon_type` | `00_vision/GLOSSARY.md` Weapon types (owner `10_systems/ITEMS.md`): `blade`·`bow`·`staff`·`dirk`. |
 | `stat_growth.main_primary` | `00_vision/GLOSSARY.md` Primary stats (owner `10_systems/STATS.md`): `might`·`finesse`·`focus`·`fortune` (or `null`). |
 | `advancement.trainer_town` | `docs/WORLD_PLAN.md` region slugs (job-instructor home towns per `docs/WORLD_PLAN.md` "Job instructors"): `ashfall`·`tidewatch`·`verdant`·`millbrook` (or `null`). |
@@ -144,7 +144,7 @@ per File conventions; it is still subject to referential integrity (check 2) and
 4. **Growth baked from STATS (hard).** `stat_growth.base_primaries`, `growth_rows`, and
    `free_points_per_level` must equal the `10_systems/STATS.md` §4.1/§4.2/§4.3 values (the generator
    copies them; a mismatch means the resource drifted from the owner doc).
-5. **Advancement tree (hard).** `advancement.requires_prior` forms the v3 branching tree
+5. **Advancement tree (hard).** `advancement.requires_prior` forms the branching tree
    (`00_vision/SCOPE.md`, `10_systems/JOBS.md` §1): `first`←`job_novice`; every spec of a line ←
    that line's `job_<line>_first`. A character holds exactly one spec at a time and the sibling
    specs are locked for it — a per-character runtime rule (`10_systems/SKILL_SYSTEM.md`
