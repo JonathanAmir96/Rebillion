@@ -33,6 +33,7 @@ jobs:
           python3 tools/oq_check.py --selftest
           python3 tools/md_graph.py --selftest
           python3 tools/art_check.py --selftest
+          python3 tools/rng_reference.py
 
       - name: Content validation (VALIDATION.md §1-§6)
         run: python3 tools/validate.py
@@ -44,3 +45,54 @@ jobs:
       # once rather than true — the next wave adds a bullet and nothing notices.
       - name: No unresolved Open Questions
         run: python3 tools/oq_check.py
+
+      # --- M0 client slice: the data pipeline (CODING_PASS_BRIEF §2/§5) ------------------
+      # Deliberately after the doc gates above. Track A ordered those so a broken tool cannot
+      # report success; the same logic puts the converter after the validator it gates on.
+
+      - name: Install Godot (ENGINEERING_STANDARDS' pinned minor)
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+          chmod +x /usr/local/bin/godot
+          godot --version
+
+      - name: Convert content (validate.py gates; abort on first failure)
+        run: python3 tools/yaml_to_tres.py
+
+      # `data/*.tres` is a committed build artifact (CODING_PASS_BRIEF §2). The conversion is
+      # one-way and reproducible, so a re-run must produce byte-identical output — if it does
+      # not, either a .tres was hand-edited or content landed without regenerating.
+      - name: data/ matches its YAML source
+        run: git diff --exit-code -- data/
+
+      - name: Import project
+        run: godot --headless --import
+
+      - name: Seeded RNG vectors (ES-007)
+        run: godot --headless --script tests/test_rng.gd
+
+      # Issue #51: converting is not the test. Load each .tres back and deep-compare to the YAML.
+      - name: Lossless round trip (issue #51)
+        run: |
+          set -euo pipefail
+          godot --headless --script tests/dump_resources.gd -- roundtrip_dump.json
+          python3 tools/roundtrip_check.py roundtrip_dump.json
+
+      # M0 DoD: "push_error-free boot". Godot logs push_error to stderr and still exits 0, so the
+      # check has to read the output rather than trust the exit code.
+      - name: push_error-free boot
+        run: |
+          set -euo pipefail
+          godot --headless --quit-after 2 main.tscn 2>&1 | tee boot.log
+          ! grep -qE '^(ERROR|SCRIPT ERROR|USER ERROR)' boot.log
+          grep -q 'Database loaded' boot.log
+
+    env:
+      # ENGINEERING_STANDARDS says "Godot 4.3+" — a floor, not the pin CODING_PASS_BRIEF's Open
+      # Questions says M0 records there. Pinned here provisionally pending the owner's amendment;
+      # see the tracking issue.
+      GODOT_VERSION: '4.7'
