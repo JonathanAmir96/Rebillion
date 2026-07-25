@@ -5,6 +5,43 @@ Companion Memory Bank (distilled current state, coding-pass context):
 `memory/projectbrief.md` → `memory/systemPatterns.md` → `memory/techContext.md` →
 `memory/activeContext.md` → `memory/progress.md`.
 
+## 2026-07-25 — job-lines mock-up: all 19 jobs, tabbed and animated (owner-directed)
+
+Branch `worktree-jobs-mockup-2026-07-25`. Owner: "do mockup of all 1st jobs, 2nd jobs and 3rd jobs
+with animation (can do tabs or something like that) so ill be able to see the jobs types."
+
+**Landed:** `docs/mockups/job_lines_mockup.html`, the twelfth page in the mock-up set. Four
+CSS-only radio tabs (no JavaScript on the page at all) over the whole advancement ladder:
+`novice` · the 4 Lv-8 lines · the 10 Lv-40 specializations grouped by line · the 4 reserved
+3rd-tier names. Nineteen cards, each carrying the job's token, primary, weapon, element lean,
+home town, identity paragraph, full skill roster and `skill_<line>_NNN` ID block — all quoted
+from `10_systems/JOBS.md`, nothing invented. A 640×164 ladder panel above the tabs draws the
+gates (Lv 8 permanent line → Lv 40 re-choosable spec → reserved Lv 80) with the §1.2 fee and
+cooldown, and the 3rd-tier panel carries the still-open one-capstone-per-line vs per-spec-capstone
+question rather than resolving it.
+
+**Sprites are placeholders, and say so.** Each figure is authored in the 32×32
+`ART_BIBLE sizing.player_frame` content box from ART_BIBLE ramp values only (validator-checked:
+zero off-palette hex), one dominant ramp + neutrals + ≤1 accent per kit, selective ink outline.
+They are **not** the shipping composited paper-doll (`40_assets/CHARACTER_COMPOSITING.md`) and no
+job has authored art — the page states this twice. Kit palettes are the design read, not art
+direction: `bulwark` earth · `keeneye` verdant · `weaver` arcane (Cindercall ember, Frostbind
+tide) · `flicker` neutrals+arcane, with Wildcard the one light flicker kit ("trades the shadows
+for the spotlight"). Card backdrop is `#2e2033` rather than ink precisely so the shadow-ramp kits
+keep a silhouette — on pure ink the flicker family disappeared.
+
+**Animation:** every figure loops a 2-frame `idle` bob at the ART_BIBLE budget plus **one
+signature clip drawn from its own roster** (Shield Bash, Piercing Shot, Firebolt, Shadowstep,
+Charge, Stonewall+Retaliation, War Cry, Arrow Rain+Falcon, Aimed Shot, Elemental Harmony's
+fire→frost→arcane swap, Meteor Strike, Frozen Ground→Entomb, Vanish→Backstab, Whirlblade+Coin
+Toss), named in a caption under each sprite so the motion is legible as design, not decoration.
+Clips share a 3 s cycle; reserved 3rd-tier cards pulse only, since they have no roster to draw
+from. `prefers-reduced-motion` honored throughout.
+
+Linked from `docs/mockups/index.html` (new "Characters & progression" section) and README's
+mock-up list; `tools/md_graph.py` re-run — 126 files, one component, 0 unreferenced. No system
+doc changed: this page reads JOBS.md, it does not amend it.
+
 ## 2026-07-25 — earring / face / eye accessory slots (owner-directed)
 
 Branch `worktree-cleanup-and-lowlevel-equipment`, follow-on to the equipment entry below.

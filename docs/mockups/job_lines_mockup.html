@@ -1,0 +1,792 @@
+<!-- Non-binding wireframe mock-up (added 2026-07-25). Binding specs: docs/10_systems/JOBS.md,
+     docs/10_systems/SKILL_SYSTEM.md, docs/10_systems/STATS.md, docs/10_systems/ELEMENTS.md,
+     docs/40_assets/ART_BIBLE.yaml, docs/40_assets/ANIMATION_STATES.md + cited docs.
+     Job names, tokens, rosters and ID blocks are quoted from docs/10_systems/JOBS.md. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebillion — Job Lines, Specializations &amp; 3rd Tier Mock-up</title>
+<style>
+  :root{
+    --ink:#241726; --shadow:#3a2b40; --stone:#6b6270; --ash:#9a92a0; --bone:#e8e2d8; --white:#fbf7ef;
+    --em1:#5a1e14; --em2:#8f2d1b; --em3:#c8461f; --em4:#eb7a2c; --em5:#f6c34b;
+    --vd1:#173a24; --vd2:#256b34; --vd3:#3f9a45; --vd4:#7ac04b; --vd5:#c6e37a;
+    --td1:#122a4a; --td2:#1e4c78; --td3:#2f7aa0; --td4:#54b0c6; --td5:#a7e0e3;
+    --ar1:#2a1a4a; --ar2:#4b2a78; --ar3:#7a3f9a; --ar4:#b064c6; --ar5:#e0a7e3;
+    --ea1:#3a2b1e; --ea2:#6b4a2d; --ea3:#9a6f3f; --ea4:#c09a54; --ea5:#e3c67a;
+    --skin:#b06a48; --skin_hi:#d99a6c;
+    --emph:#f6c34b; --link:#54b0c6; --warn:#c8461f; --good:#3f9a45;
+    --bg:#241726; --panel:#3a2b40; --line:#6b6270;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:#e8e2d8;font:14px/1.55 ui-sans-serif,system-ui,sans-serif;padding:24px}
+  .wrap{max-width:1320px;margin:0 auto}
+  h1{font-size:20px;color:var(--emph);margin:0 0 4px}
+  h2{font-size:15px;color:var(--link);margin:26px 0 8px}
+  h3{font-size:12px;color:var(--ash);margin:20px 0 8px;letter-spacing:.06em;text-transform:uppercase;
+     border-bottom:1px solid var(--line);padding-bottom:5px}
+  p.sub{margin:0 0 14px;color:#9a92a0;font-size:13px}
+  code{font-family:ui-monospace,monospace;color:var(--link);font-size:.92em}
+  .frame{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:10px;overflow-x:auto}
+  svg{display:block;image-rendering:pixelated}
+  .frame > svg{margin:0 auto}
+  .px{shape-rendering:crispEdges}
+  .note{font-size:12px;color:#9a92a0;margin-top:12px;border-left:3px solid var(--warn);padding-left:10px}
+  .motion{font-size:12px;color:#9a92a0;margin:0 0 14px;border-left:3px solid var(--link);padding-left:10px}
+  .law{font-size:12.5px;color:#e8e2d8;margin:14px 0 0;border-left:3px solid var(--good);padding-left:10px}
+  .law b{color:var(--emph)}
+
+  /* ---------- tabs: CSS-only, radio-driven (keyboard: arrow keys switch tiers) ---------- */
+  .tabs input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+  .tabbar{display:flex;gap:5px;flex-wrap:wrap;margin:20px 0 16px;border-bottom:1px solid var(--line)}
+  .tabbar label{cursor:pointer;padding:8px 15px 7px;background:#2e2033;color:var(--ash);
+                border:1px solid var(--line);border-bottom:none;border-radius:2px 2px 0 0;
+                font-size:13.5px;font-weight:700;line-height:1.25;user-select:none;margin-bottom:-1px}
+  .tabbar label small{display:block;font:11px/1.4 ui-monospace,monospace;font-weight:400;color:var(--stone)}
+  .tabbar label:hover{color:var(--bone)}
+  #t0:checked ~ .tabbar label[for=t0], #t1:checked ~ .tabbar label[for=t1],
+  #t2:checked ~ .tabbar label[for=t2], #t3:checked ~ .tabbar label[for=t3]{
+    background:var(--panel);color:var(--emph);border-color:var(--emph);border-bottom:1px solid var(--panel)}
+  #t0:focus-visible ~ .tabbar label[for=t0], #t1:focus-visible ~ .tabbar label[for=t1],
+  #t2:focus-visible ~ .tabbar label[for=t2], #t3:focus-visible ~ .tabbar label[for=t3]{outline:2px solid var(--link);outline-offset:2px}
+  .panel{display:none}
+  #t0:checked ~ .panel[data-p="0"], #t1:checked ~ .panel[data-p="1"],
+  #t2:checked ~ .panel[data-p="2"], #t3:checked ~ .panel[data-p="3"]{display:block}
+
+  /* ---------- job cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--edge,var(--stone));
+        border-radius:2px;padding:12px 14px 13px;display:flex;flex-direction:column}
+  /* backdrop is one step off pure ink so the shadow-ramp kits (flicker family) keep a silhouette */
+  .card .art{background:#2e2033;border:1px solid var(--line);border-radius:2px;margin:0 0 10px;
+             display:flex;justify-content:center;align-items:flex-end}
+  .card h4{margin:0;font-size:16px;color:var(--emph)}
+  .card .tok{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--link);display:block;margin-top:1px}
+  .card .meta{margin:7px 0 0;font-size:12px;color:var(--bone);font-family:ui-monospace,monospace}
+  .card .meta em{color:var(--ash);font-style:normal}
+  .card .idr{margin:6px 0 0;font-size:12.5px;color:var(--white);font-weight:700}
+  .card .desc{margin:6px 0 0;font-size:12.5px;color:#e8e2d8}
+  .card .kit{margin:9px 0 0;padding:0;list-style:none;font-size:11.5px;font-family:ui-monospace,monospace;
+             display:grid;grid-template-columns:1fr 1fr;gap:1px 10px}
+  .card .kit li{color:var(--bone)}
+  .card .kit li.p{color:var(--ash)}
+  .card .ids{margin:9px 0 0;font-size:11px;font-family:ui-monospace,monospace;color:var(--stone);
+             border-top:1px solid var(--line);padding-top:7px}
+  .card .sig{margin:8px 0 0;font-size:11.5px;color:var(--link);font-family:ui-monospace,monospace}
+  .card .sig b{color:var(--emph);font-weight:700}
+  .card.reserved{opacity:.92;border-left-style:dashed}
+  .card.reserved h4{color:var(--ash)}
+  .tag{display:inline-block;border:1px solid var(--good);color:var(--good);background:var(--ink);
+       border-radius:2px;padding:0 5px;font:10px/1.7 ui-monospace,monospace;margin-left:6px;vertical-align:2px}
+  .tag.res{border-color:var(--warn);color:var(--warn)}
+
+  /* per-line kit palettes — 1 dominant ramp + neutrals + <=1 accent (ART_BIBLE palette.usage_rules) */
+  .k-novice   {--kit1:#6b6270;--kit2:#3a2b40;--acc:#9a92a0;--hair:#6b4a2d;--edge:#9a92a0}
+  .k-bulwark  {--kit1:#6b4a2d;--kit2:#3a2b1e;--acc:#c09a54;--hair:#6b4a2d;--edge:#c09a54}
+  .k-keeneye  {--kit1:#256b34;--kit2:#173a24;--acc:#7ac04b;--hair:#c09a54;--edge:#7ac04b}
+  .k-weaver   {--kit1:#4b2a78;--kit2:#2a1a4a;--acc:#b064c6;--hair:#7a3f9a;--edge:#b064c6}
+  .k-flicker  {--kit1:#3a2b40;--kit2:#2a1a4a;--acc:#7a3f9a;--hair:#241726;--edge:#7a3f9a}
+  .k-ironbrand{--kit1:#6b4a2d;--kit2:#3a2b1e;--acc:#c8461f;--hair:#6b4a2d;--edge:#c8461f}
+  .k-stoneguard{--kit1:#6b6270;--kit2:#3a2b1e;--acc:#9a92a0;--hair:#6b4a2d;--edge:#9a92a0}
+  .k-warcaller{--kit1:#6b4a2d;--kit2:#3a2b1e;--acc:#f6c34b;--hair:#9a6f3f;--edge:#f6c34b}
+  .k-pathstalker{--kit1:#256b34;--kit2:#173a24;--acc:#9a6f3f;--hair:#c09a54;--edge:#9a6f3f}
+  .k-sureshot {--kit1:#173a24;--kit2:#241726;--acc:#eb7a2c;--hair:#c09a54;--edge:#eb7a2c}
+  .k-runeweaver{--kit1:#4b2a78;--kit2:#2a1a4a;--acc:#e0a7e3;--hair:#7a3f9a;--edge:#e0a7e3}
+  .k-cindercall{--kit1:#8f2d1b;--kit2:#5a1e14;--acc:#eb7a2c;--hair:#8f2d1b;--edge:#eb7a2c}
+  .k-frostbind{--kit1:#1e4c78;--kit2:#122a4a;--acc:#54b0c6;--hair:#2f7aa0;--edge:#54b0c6}
+  .k-duskstep {--kit1:#3a2b40;--kit2:#2a1a4a;--acc:#b064c6;--hair:#241726;--edge:#b064c6}
+  /* Wildcard "trades the shadows for the spotlight" — the one flicker kit that reads light */
+  .k-wildcard {--kit1:#6b6270;--kit2:#3a2b40;--acc:#f6c34b;--hair:#6b4a2d;--edge:#f6c34b}
+  .k-reserved {--kit1:#6b6270;--kit2:#3a2b40;--acc:#9a92a0;--hair:#3a2b40;--edge:#6b6270}
+
+  /* ---------- motion ---------- */
+  .anim{animation-iteration-count:infinite}
+  /* 2-frame idle bob at the ART_BIBLE idle budget (2-4 frames), snapped with steps(1) */
+  @keyframes bob{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(-1px)}}
+  .bob{animation-name:bob;animation-duration:.8s;animation-timing-function:steps(1,end)}
+  .bob2{animation-name:bob;animation-duration:1.1s;animation-timing-function:steps(1,end)}
+
+  /* every signature clip runs on the same 3 s loop so the cards read as one set */
+  .anim{animation-duration:3s;animation-timing-function:linear}
+
+  @keyframes lunge{0%,55%{transform:translateX(0)}64%{transform:translateX(4px)}76%,100%{transform:translateX(0)}}
+  .lunge{animation-name:lunge;animation-timing-function:ease-out}
+  @keyframes slash{0%,58%{opacity:0}64%{opacity:1}74%,100%{opacity:0}}
+  .slash{animation-name:slash}
+
+  @keyframes bash{0%,52%{transform:translateX(0)}62%{transform:translateX(7px)}76%,100%{transform:translateX(0)}}
+  .bash{animation-name:bash;animation-timing-function:ease-out}
+  @keyframes spark{0%,60%{opacity:0;transform:scale(.4)}66%{opacity:1;transform:scale(1)}78%,100%{opacity:0;transform:scale(1.6)}}
+  .spark{animation-name:spark;transform-box:fill-box;transform-origin:center}
+
+  @keyframes fly{0%,42%{opacity:0;transform:translateX(0)}46%{opacity:1}88%{opacity:1;transform:translateX(26px)}92%,100%{opacity:0;transform:translateX(26px)}}
+  .fly{animation-name:fly}
+  @keyframes draw{0%,30%{transform:translateX(0)}42%{transform:translateX(-4px)}44%,100%{transform:translateX(0)}}
+  .draw{animation-name:draw}
+
+  @keyframes cast{0%,34%{opacity:.25;transform:scale(.75)}46%{opacity:1;transform:scale(1.25)}56%,100%{opacity:.25;transform:scale(.75)}}
+  .cast{animation-name:cast;transform-box:fill-box;transform-origin:center}
+
+  @keyframes blink{0%,38%{opacity:1;transform:translateX(0)}42%,52%{opacity:0;transform:translateX(0)}
+                   56%{opacity:0;transform:translateX(14px)}60%,100%{opacity:1;transform:translateX(14px)}}
+  .blink{animation-name:blink;animation-timing-function:steps(1,end)}
+  @keyframes ghost{0%,40%{opacity:0}44%{opacity:.55}70%,100%{opacity:0}}
+  .ghost{animation-name:ghost}
+
+  @keyframes charge{0%,22%{transform:translateX(0)}34%{transform:translateX(-4px)}
+                    56%{transform:translateX(20px)}70%{transform:translateX(20px)}96%,100%{transform:translateX(0)}}
+  .charge{animation-name:charge;animation-timing-function:ease-in-out}
+  @keyframes dust{0%,40%{opacity:0}52%{opacity:.8}70%,100%{opacity:0}}
+  .dust{animation-name:dust}
+
+  @keyframes plant{0%,30%{opacity:0;transform:scaleY(.2)}40%,80%{opacity:.8;transform:scaleY(1)}92%,100%{opacity:0;transform:scaleY(1)}}
+  .plant{animation-name:plant;transform-box:fill-box;transform-origin:bottom}
+  @keyframes thorn{0%,58%{opacity:0}64%{opacity:1}74%,100%{opacity:0}}
+  .thorn{animation-name:thorn}
+
+  @keyframes ring{0%,26%{opacity:0;transform:scale(.25)}34%{opacity:.95;transform:scale(.55)}70%,100%{opacity:0;transform:scale(1.7)}}
+  .ring{animation-name:ring;transform-box:fill-box;transform-origin:center}
+  @keyframes wave{0%,100%{transform:skewX(0deg)}50%{transform:skewX(-8deg)}}
+  .wave{animation-name:wave;animation-duration:1.6s;animation-timing-function:ease-in-out}
+
+  @keyframes rain{0%,20%{opacity:0;transform:translateY(-14px)}26%{opacity:1}62%{opacity:1;transform:translateY(20px)}68%,100%{opacity:0;transform:translateY(20px)}}
+  .rain{animation-name:rain}
+  .rain-b{animation-name:rain;animation-delay:-.5s}
+  .rain-c{animation-name:rain;animation-delay:-1s}
+  @keyframes orbit{0%{transform:translate(0,0)}25%{transform:translate(9px,5px)}50%{transform:translate(0,10px)}75%{transform:translate(-9px,5px)}100%{transform:translate(0,0)}}
+  .orbit{animation-name:orbit;animation-duration:4s;animation-timing-function:ease-in-out}
+
+  @keyframes chargebar{0%,10%{transform:scaleX(0)}56%{transform:scaleX(1)}62%,100%{transform:scaleX(0)}}
+  .chargebar{animation-name:chargebar;transform-box:fill-box;transform-origin:left center}
+  @keyframes beam{0%,58%{opacity:0;transform:scaleX(0)}62%{opacity:1;transform:scaleX(1)}74%,100%{opacity:0;transform:scaleX(1)}}
+  .beam{animation-name:beam;transform-box:fill-box;transform-origin:left center}
+
+  /* Runeweaver element swap: fire -> frost -> arcane, one 3 s cycle */
+  @keyframes sw1{0%,26%{opacity:1}30%,96%{opacity:0}100%{opacity:1}}
+  @keyframes sw2{0%,26%{opacity:0}30%,60%{opacity:1}64%,100%{opacity:0}}
+  @keyframes sw3{0%,60%{opacity:0}64%,96%{opacity:1}100%{opacity:0}}
+  .sw1{animation-name:sw1;animation-timing-function:steps(1,end)}
+  .sw2{animation-name:sw2;animation-timing-function:steps(1,end)}
+  .sw3{animation-name:sw3;animation-timing-function:steps(1,end)}
+
+  @keyframes meteor{0%,18%{opacity:0;transform:translate(16px,-18px)}24%{opacity:1}62%{opacity:1;transform:translate(0,10px)}66%,100%{opacity:0;transform:translate(0,10px)}}
+  .meteor{animation-name:meteor}
+  @keyframes burn{0%,62%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1)}88%,100%{opacity:0;transform:scale(1.5)}}
+  .burn{animation-name:burn;transform-box:fill-box;transform-origin:center}
+
+  @keyframes nova{0%,30%{opacity:0;transform:scale(.2)}38%{opacity:1;transform:scale(.6)}76%,100%{opacity:0;transform:scale(1.8)}}
+  .nova{animation-name:nova;transform-box:fill-box;transform-origin:center}
+  @keyframes crystal{0%,44%{opacity:0}52%,84%{opacity:.95}92%,100%{opacity:0}}
+  .crystal{animation-name:crystal}
+
+  @keyframes whirl{0%,30%{transform:rotate(0deg)}72%{transform:rotate(360deg)}100%{transform:rotate(360deg)}}
+  .whirl{animation-name:whirl;transform-box:fill-box;transform-origin:center;animation-timing-function:ease-in-out}
+  @keyframes coin{0%,34%{opacity:0;transform:translate(0,0)}40%{opacity:1}72%{opacity:1;transform:translate(18px,-9px)}78%,100%{opacity:0;transform:translate(18px,-9px)}}
+  .coin{animation-name:coin}
+
+  @keyframes pulse{0%,100%{opacity:.32}50%{opacity:.9}}
+  .pulse{animation-name:pulse;animation-duration:2.4s;animation-timing-function:ease-in-out}
+
+  /* ladder token walking the four bands */
+  @keyframes ladder{0%,16%{transform:translateX(0)}24%,40%{transform:translateX(148px)}
+                    48%,64%{transform:translateX(296px)}72%,100%{transform:translateX(444px)}}
+  .ladder{animation-name:ladder;animation-duration:10s;animation-timing-function:ease-in-out}
+
+  @media (prefers-reduced-motion: reduce){
+    .anim{animation:none!important}
+    .slash,.spark,.fly,.dust,.thorn,.ring,.rain,.rain-b,.rain-c,.beam,.meteor,.burn,.nova,.crystal,.coin,.ghost{opacity:0}
+    .chargebar{transform:scaleX(1)}
+    .plant{opacity:.8}
+    .sw1,.sw2{opacity:0}.sw3{opacity:1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Rebillion — Job Lines, Specializations &amp; 3rd Tier</h1>
+<p class="sub">Every job a character can hold, tier by tier: the shared <code>novice</code> start, the four
+<b>lines</b> chosen at Lv 8, the ten <b>specializations</b> that branch at Lv 40, and the four reserved 3rd-tier names.
+Names, tokens, primaries, weapons, rosters and ID blocks are quoted verbatim from <code>JOBS.md</code>.
+Sprites are silhouette-and-palette placeholders built from <code>ART_BIBLE.yaml</code> ramp values only
+(one dominant ramp + neutrals + ≤1 accent per kit) — art identity is <code>ART_BIBLE.yaml</code>'s, never this page's.</p>
+<p class="motion">▶ Every figure loops a 2-frame <code>idle</code> bob plus one <b>signature clip</b> from its own roster — the skill named
+under each sprite. Clips share a 3 s cycle so the tier reads as a set. Motion is honored per <code>prefers-reduced-motion</code>.</p>
+
+<!-- ============================================================= sprite symbols ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+
+  <!-- base body, authored in the 32x32 player content box (ART_BIBLE sizing.player_frame),
+       3/4 pose facing right. Selective ink silhouette pass, then colored parts on top. -->
+  <g id="body" class="px">
+    <g fill="#241726">
+      <rect x="9" y="2" width="14" height="6"/><rect x="8" y="5" width="16" height="11"/>
+      <rect x="5" y="14" width="22" height="14"/><rect x="9" y="24" width="14" height="9"/>
+    </g>
+    <rect x="6" y="16" width="4" height="8" fill="var(--kit2)"/>
+    <rect x="6" y="24" width="4" height="3" fill="var(--skin)"/>
+    <rect x="11" y="25" width="4" height="5" fill="var(--kit2)"/>
+    <rect x="17" y="25" width="4" height="5" fill="var(--kit2)"/>
+    <rect x="10" y="29" width="6" height="3" fill="#241726"/>
+    <rect x="16" y="29" width="6" height="3" fill="#241726"/>
+    <rect x="10" y="15" width="12" height="10" fill="var(--kit1)"/>
+    <rect x="10" y="15" width="12" height="2" fill="var(--acc)"/>
+    <rect x="10" y="22" width="12" height="2" fill="var(--acc)"/>
+    <rect x="22" y="16" width="4" height="8" fill="var(--kit2)"/>
+    <rect x="22" y="24" width="4" height="3" fill="var(--skin)"/>
+    <rect x="11" y="7" width="10" height="8" fill="var(--skin)"/>
+    <rect x="11" y="7" width="10" height="2" fill="var(--skin_hi)"/>
+    <rect x="15" y="11" width="2" height="2" fill="#241726"/>
+    <rect x="18" y="11" width="2" height="2" fill="#241726"/>
+    <rect x="10" y="3" width="12" height="5" fill="var(--hair)"/>
+    <rect x="9" y="6" width="2" height="5" fill="var(--hair)"/>
+    <rect x="21" y="6" width="2" height="5" fill="var(--hair)"/>
+  </g>
+
+  <!-- weapons. Slot A = forward/right hand (x 22-32), slot B = rear/left hand (x 2-10). -->
+  <g id="w-blade" class="px">
+    <rect x="5" y="4" width="4" height="19" fill="#241726"/>
+    <rect x="6" y="5" width="2" height="17" fill="#9a92a0"/><rect x="6" y="5" width="1" height="17" fill="#e8e2d8"/>
+    <rect x="3" y="21" width="8" height="2" fill="var(--acc)"/>
+    <rect x="6" y="23" width="2" height="4" fill="#3a2b1e"/><rect x="5" y="27" width="4" height="1" fill="var(--acc)"/>
+  </g>
+  <g id="w-shield" class="px">
+    <rect x="22" y="12" width="10" height="16" fill="#241726"/>
+    <rect x="23" y="13" width="8" height="14" fill="var(--kit1)"/>
+    <rect x="23" y="13" width="8" height="2" fill="var(--acc)"/>
+    <rect x="25" y="18" width="4" height="4" fill="var(--acc)"/>
+  </g>
+  <g id="w-bow" class="px">
+    <path d="M24,6 Q31,17 24,28" fill="none" stroke="#3a2b1e" stroke-width="3"/>
+    <path d="M24,6 Q30,17 24,28" fill="none" stroke="#6b4a2d" stroke-width="2"/>
+    <rect x="24" y="6" width="1" height="22" fill="#e8e2d8"/>
+    <rect x="18" y="16" width="9" height="1" fill="#9a6f3f"/>
+    <rect x="26" y="15" width="2" height="3" fill="var(--acc)"/>
+  </g>
+  <g id="w-staff" class="px">
+    <rect x="24" y="4" width="4" height="25" fill="#241726"/>
+    <rect x="25" y="5" width="2" height="23" fill="#6b4a2d"/>
+    <rect x="22" y="0" width="8" height="7" fill="#241726"/>
+    <rect x="23" y="1" width="6" height="5" fill="var(--acc)"/>
+    <rect x="24" y="2" width="2" height="2" fill="#fbf7ef"/>
+  </g>
+  <g id="w-dirks" class="px">
+    <rect x="24" y="15" width="4" height="12" fill="#241726"/>
+    <rect x="25" y="16" width="2" height="8" fill="#9a92a0"/>
+    <rect x="23" y="24" width="6" height="1" fill="var(--acc)"/>
+    <rect x="25" y="25" width="2" height="3" fill="#241726"/>
+    <rect x="5" y="17" width="4" height="11" fill="#241726"/>
+    <rect x="6" y="18" width="2" height="7" fill="#9a92a0"/>
+    <rect x="4" y="25" width="6" height="1" fill="var(--acc)"/>
+    <rect x="6" y="26" width="2" height="3" fill="#241726"/>
+  </g>
+  <g id="w-staffplain" class="px">
+    <rect x="24" y="6" width="4" height="23" fill="#241726"/>
+    <rect x="25" y="7" width="2" height="21" fill="#6b4a2d"/>
+  </g>
+  <g id="ground" class="px"><rect x="12" y="47" width="40" height="2" fill="#3a2b40"/><rect x="18" y="49" width="28" height="1" fill="#2e2033"/></g>
+</defs></svg>
+
+<!-- ============================================================= advancement ladder ========= -->
+<h2>The advancement ladder — one permanent choice, one weighty-but-reversible one</h2>
+<div class="frame">
+<svg viewBox="0 0 640 164" width="1280" height="328" role="img"
+     aria-label="Advancement ladder: Novice levels 1 to 7, first job at level 8, second job specialization at level 40, third tier reserved at level 80">
+  <rect x="0" y="0" width="640" height="164" fill="#241726" class="px"/>
+
+  <!-- band rails -->
+  <g class="px">
+    <rect x="16" y="66" width="608" height="2" fill="#3a2b40"/>
+    <rect x="16" y="52" width="140" height="30" fill="#2e2033" stroke="#6b6270" stroke-width="1"/>
+    <rect x="164" y="52" width="140" height="30" fill="#2e2033" stroke="#6b6270" stroke-width="1"/>
+    <rect x="312" y="52" width="140" height="30" fill="#2e2033" stroke="#6b6270" stroke-width="1"/>
+    <rect x="460" y="52" width="140" height="30" fill="#2e2033" stroke="#6b6270" stroke-width="1" stroke-dasharray="4 3"/>
+  </g>
+
+  <g font-family="ui-monospace,monospace" text-anchor="middle">
+    <g font-size="10" font-weight="700" fill="#e8e2d8">
+      <text x="86" y="71">Novice</text><text x="234" y="71">1st job — the line</text>
+      <text x="382" y="71">2nd job — the spec</text><text x="530" y="71" fill="#9a92a0">3rd tier — reserved</text>
+    </g>
+    <g font-size="9" fill="#f6c34b" font-weight="700">
+      <text x="86" y="44">Lv 1–7</text><text x="234" y="44">Lv 8</text><text x="382" y="44">Lv 40</text>
+      <text x="530" y="44" fill="#6b6270">Lv 80 (default gate)</text>
+    </g>
+    <g font-size="8" fill="#9a92a0">
+      <text x="86" y="98">shared kit · 4 skills</text>
+      <text x="234" y="98">4 lines · permanent</text>
+      <text x="382" y="98">10 specs · re-choosable (§1.2)</text>
+      <text x="530" y="98" fill="#6b6270">4 names · unauthored</text>
+    </g>
+    <g font-size="8" fill="#54b0c6">
+      <text x="86" y="110">skill_novice_001–004</text>
+      <text x="234" y="110">skill_&lt;line&gt;_001–006</text>
+      <text x="382" y="110">one spec's 7 of 007–027</text>
+      <text x="530" y="110" fill="#6b6270">skill_&lt;line&gt;_028–045</text>
+    </g>
+    <g font-size="7.5" fill="#9a6f3f">
+      <text x="234" y="122">"First Rite" trainer quest</text>
+      <text x="382" y="122">"Second Rite" + Clockwork trial</text>
+      <text x="530" y="122" fill="#6b6270">quest_121–132 reserved</text>
+    </g>
+  </g>
+
+  <!-- gate arrows -->
+  <g class="px" fill="#f6c34b">
+    <rect x="156" y="66" width="8" height="2"/><rect x="304" y="66" width="8" height="2"/>
+    <rect x="452" y="66" width="8" height="2" fill="#6b6270"/>
+  </g>
+
+  <!-- the character token walking the bands -->
+  <g class="ladder anim">
+    <g class="px k-novice">
+      <rect x="78" y="14" width="16" height="4" fill="#f6c34b"/>
+      <rect x="82" y="20" width="8" height="10" fill="#6b6270"/>
+      <rect x="83" y="10" width="6" height="6" fill="#b06a48"/>
+    </g>
+  </g>
+
+  <g font-family="ui-monospace,monospace" font-size="8" fill="#6b6270">
+    <text x="16" y="146">the line (Lv 8) is permanent for life; the spec (Lv 40) is default-permanent but re-choosable</text>
+    <text x="16" y="157">at the same home-town instructor — 1000·L shards, on a 7 real-time day per-character cooldown</text>
+  </g>
+</svg>
+</div>
+<p class="law"><b>Branch rule (JOBS §1).</b> At Lv 40 a character holds <b>exactly one</b> of its line's specs — 2 for
+<code>keeneye</code>/<code>flicker</code>, 3 for <code>bulwark</code>/<code>weaver</code>. The sibling rosters are <b>locked</b> while that spec is held.
+A character ever ranks 6 first-job + 7 spec = <b>13</b> line skills; the rest is line content it can never reach.</p>
+
+<!-- ============================================================= tabs ====================== -->
+<div class="tabs">
+  <input type="radio" name="tier" id="t0">
+  <input type="radio" name="tier" id="t1" checked>
+  <input type="radio" name="tier" id="t2">
+  <input type="radio" name="tier" id="t3">
+
+  <nav class="tabbar" role="tablist" aria-label="Job tier">
+    <label for="t0">Novice<small>Lv 1–7 · 1</small></label>
+    <label for="t1">1st jobs<small>Lv 8 · 4 lines</small></label>
+    <label for="t2">2nd jobs<small>Lv 40 · 10 specs</small></label>
+    <label for="t3">3rd tier<small>reserved · 4</small></label>
+  </nav>
+
+  <!-- ------------------------------------------------------------- NOVICE ---------------- -->
+  <section class="panel" data-p="0">
+    <p class="sub">Every character starts here. Undifferentiated stats (5/5/5/5, +1 to all per level), a plain starter weapon,
+    and four skills that teach the verbs every line builds on — <b>strike, dodge, defend, sustain</b>. No build is locked before Lv 8.</p>
+    <div class="grid">
+
+      <article class="card k-novice">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Novice sprite, idle bob and a Lunge clip">
+          <use href="#ground"/>
+          <g class="lunge anim"><g class="bob anim">
+            <use href="#w-staffplain" x="16" y="16"/><use href="#body" x="16" y="16"/>
+          </g></g>
+          <g class="px slash anim"><rect x="49" y="30" width="2" height="10" fill="#e8e2d8"/><rect x="51" y="33" width="2" height="4" fill="#fbf7ef"/></g>
+        </svg></div>
+        <h4>Novice <span class="tag">start</span></h4><span class="tok">novice · Lv 1–7</span>
+        <p class="meta"><em>primary</em> none (5/5/5/5) · <em>weapon</em> plain starter</p>
+        <p class="idr">The shared pre-advancement class</p>
+        <p class="desc">Weapon-agnostic and stat-flat by design: nothing you do before Lv 8 can trap a build. Novice skills stay
+        known and usable after advancing, and their points are never stranded — skill points respec free at any town trainer.</p>
+        <ul class="kit"><li>Lunge</li><li>Tumble</li><li>Brace</li><li>Second Wind</li></ul>
+        <p class="sig"><b>▶ clip</b> Lunge — <code>deal_damage</code> · <code>melee_arc</code></p>
+        <p class="ids">skill_novice_001–004 · 010 reserved · JOBS §6</p>
+      </article>
+
+    </div>
+    <p class="law"><b>No job choice at creation.</b> The creation screen picks a name and an appearance, never a class —
+    the first advancement is a Lv 8 pilgrimage to a line's home-town instructor and its "First Rite" quest.</p>
+  </section>
+
+  <!-- ------------------------------------------------------------- 1ST JOBS -------------- -->
+  <section class="panel" data-p="1">
+    <p class="sub">Chosen at <b>Lv 8</b> and <b>permanent for life</b>. The line fixes the main primary, the weapon type, and the
+    six-skill first-job kit that <i>every</i> specialization of that line keeps. Each line has a home ring town whose instructor issues both advancements.</p>
+    <div class="grid">
+
+      <article class="card k-bulwark">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Bulwark sprite with blade and shield, idle bob and a Shield Bash clip">
+          <use href="#ground"/>
+          <g class="bob anim">
+            <use href="#w-blade" x="16" y="16"/><use href="#body" x="16" y="16"/>
+            <g class="bash anim"><use href="#w-shield" x="16" y="16"/></g>
+          </g>
+          <g class="px spark anim" fill="#f6c34b"><rect x="51" y="32" width="6" height="2"/><rect x="53" y="28" width="2" height="4"/><rect x="53" y="35" width="2" height="4"/></g>
+        </svg></div>
+        <h4>Bulwark</h4><span class="tok">bulwark · might · blade</span>
+        <p class="meta"><em>lean</em> neutral · stun/sunder · <em>town</em> Cindershelf</p>
+        <p class="idr">Frontline brawler</p>
+        <p class="desc">The town's shield made flesh. Opens with a taunt, drags stragglers into reach, and turns incoming
+        punishment into staying power — a warm-hearted wall that only hits harder the longer it stands.</p>
+        <ul class="kit"><li>Shield Bash</li><li>Taunting Roar</li><li>Bulwark Stance</li><li>Iron Grip</li><li class="p">Toughened ·P</li><li class="p">Sure Footing ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Shield Bash — <code>deal_damage</code> · <code>stun</code></p>
+        <p class="ids">skill_bulwark_001–006 · 4A/2P · quest_059 "First Rite"</p>
+      </article>
+
+      <article class="card k-keeneye">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Keeneye sprite with bow, idle bob and a Piercing Shot clip">
+          <use href="#ground"/>
+          <g class="bob anim">
+            <g class="draw anim"><use href="#w-bow" x="16" y="16"/></g><use href="#body" x="16" y="16"/>
+          </g>
+          <g class="px fly anim"><rect x="44" y="32" width="10" height="1" fill="#9a6f3f"/><rect x="54" y="31" width="3" height="3" fill="#c6e37a"/><rect x="42" y="31" width="2" height="3" fill="#7ac04b"/></g>
+        </svg></div>
+        <h4>Keeneye</h4><span class="tok">keeneye · finesse · bow</span>
+        <p class="meta"><em>lean</em> neutral + nature · <em>town</em> Tidewatch Port</p>
+        <p class="idr">Ranged precision</p>
+        <p class="desc">A trail-wise hunter who feeds the town and never wastes a shot. Opens from distance, plants traps,
+        kites with backsteps and slows, and makes every gap-closer pay for the ground it crosses.</p>
+        <ul class="kit"><li>Piercing Shot</li><li>Venom Arrow</li><li>Backstep</li><li>Snare Trap</li><li class="p">Steady Aim ·P</li><li class="p">Fleet Feet ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Piercing Shot — <code>deal_damage</code> · <code>line</code></p>
+        <p class="ids">skill_keeneye_001–006 · 4A/2P · quest_037 "First Rite"</p>
+      </article>
+
+      <article class="card k-weaver">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Weaver sprite with staff, idle bob and a Firebolt clip">
+          <use href="#ground"/>
+          <g class="bob anim">
+            <use href="#w-staff" x="16" y="16"/><use href="#body" x="16" y="16"/>
+          </g>
+          <g class="px cast anim"><rect x="43" y="13" width="8" height="8" fill="#eb7a2c"/><rect x="45" y="15" width="4" height="4" fill="#f6c34b"/></g>
+          <g class="px fly anim"><rect x="46" y="30" width="6" height="6" fill="#c8461f"/><rect x="48" y="32" width="3" height="3" fill="#f6c34b"/></g>
+        </svg></div>
+        <h4>Weaver</h4><span class="tok">weaver · focus · staff</span>
+        <p class="meta"><em>lean</em> fire · frost · arcane · <em>town</em> Mossmere</p>
+        <p class="idr">Elemental caster</p>
+        <p class="desc">The town's wise spellhand, weaving raw essence into the elements. Bursts with fire, locks ground with
+        frost, pierces stealth with arcane — and, alone among the lines, mends and cleanses allies.</p>
+        <ul class="kit"><li>Firebolt</li><li>Frost Shard</li><li>Arcane Missiles</li><li>Mend</li><li class="p">Attunement ·P</li><li class="p">Essence Flow ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Firebolt — <code>fire</code> · <code>projectile</code></p>
+        <p class="ids">skill_weaver_001–006 · 4A/2P · quest_025 "First Rite"</p>
+      </article>
+
+      <article class="card k-flicker">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Flicker sprite with paired dirks, idle bob and a Shadowstep clip">
+          <use href="#ground"/>
+          <g class="px ghost anim" opacity=".5"><rect x="26" y="30" width="14" height="18" fill="#7a3f9a"/></g>
+          <g class="blink anim"><g class="bob anim">
+            <use href="#w-dirks" x="16" y="16"/><use href="#body" x="16" y="16"/>
+          </g></g>
+        </svg></div>
+        <h4>Flicker</h4><span class="tok">flicker · fortune · dirk</span>
+        <p class="meta"><em>lean</em> neutral + shadow · <em>town</em> Millbrook</p>
+        <p class="idr">Crit / mobility skirmisher</p>
+        <p class="desc">A charming scoundrel with a good heart and quicker feet. Flickers through shadow, opens a throat, and is
+        gone before the body drops. Uniquely, the dirk routes <code>power</code> off <code>fortune</code> — one primary feeds everything.</p>
+        <ul class="kit"><li>Twin Fangs</li><li>Shadowstep</li><li>Throwing Dirk</li><li>Vanish</li><li class="p">Sleight ·P</li><li class="p">Fortune's Favor ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Shadowstep — <code>dash</code> · i-frames · behind target</p>
+        <p class="ids">skill_flicker_001–006 · 4A/2P · quest_011 "First Rite"</p>
+      </article>
+
+    </div>
+    <p class="law"><b>What the 1st advancement grants.</b> The first-job skill tier (<code>001</code>–<code>006</code>, shared by every spec of the line)
+    and the auto-growth switch to +3 main primary per level. No stat swap — the line's primary was implicit from Lv 8.</p>
+  </section>
+
+  <!-- ------------------------------------------------------------- 2ND JOBS -------------- -->
+  <section class="panel" data-p="2">
+    <p class="sub">Chosen at <b>Lv 40</b> after the Second Rite chain and its Clockwork Ruins trial. Every spec of a line shares the
+    same primary and weapon, so this is a <b>skill-kit</b> choice, not a stat re-class — gear carries over intact. Each spec adds
+    <b>7 skills</b> (5 active / 2 passive) and carries a mechanic its line-siblings do not.</p>
+
+    <h3>Bulwark — 3 specs</h3>
+    <div class="grid">
+
+      <article class="card k-ironbrand">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Ironbrand sprite, idle bob and a Charge clip">
+          <use href="#ground"/>
+          <g class="px dust anim" fill="#6b4a2d"><rect x="20" y="44" width="4" height="2"/><rect x="26" y="46" width="6" height="2"/><rect x="16" y="46" width="3" height="2"/></g>
+          <g class="charge anim"><g class="bob anim">
+            <use href="#w-blade" x="16" y="16"/><use href="#body" x="16" y="16"/><use href="#w-shield" x="16" y="16"/>
+          </g></g>
+          <g class="px spark anim" fill="#c8461f"><rect x="52" y="31" width="8" height="2"/><rect x="55" y="26" width="2" height="5"/><rect x="55" y="34" width="2" height="5"/></g>
+        </svg></div>
+        <h4>Ironbrand</h4><span class="tok">ironbrand · bulwark</span>
+        <p class="meta"><em>lean</em> might → power · neutral + stun</p>
+        <p class="idr">The aggressive vanguard</p>
+        <p class="desc">Wins by <i>pressing</i> — converting momentum into a wall that bleeds the enemy dry. Charges, staggering
+        slams, and a rallying strike keep pressure on while lifesteal and a party shield turn offense into survival.</p>
+        <ul class="kit"><li>Charge</li><li>Ground Slam</li><li>Aegis Wall</li><li>Last Stand</li><li>Rallying Strike</li><li class="p">Bloodied Resolve ·P</li><li class="p">Immovable ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Charge — <code>dash</code> · <code>knockback</code> · <code>line</code></p>
+        <p class="ids">skill_bulwark_007–013 · 5A/2P</p>
+      </article>
+
+      <article class="card k-stoneguard">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Stoneguard sprite, idle bob and a Stonewall clip with retaliation thorns">
+          <use href="#ground"/>
+          <g class="px plant anim" opacity=".8"><rect x="22" y="18" width="22" height="30" fill="none" stroke="#9a92a0" stroke-width="1" stroke-dasharray="3 2"/></g>
+          <g class="bob2 anim">
+            <use href="#w-blade" x="16" y="16"/><use href="#body" x="16" y="16"/><use href="#w-shield" x="16" y="16"/>
+          </g>
+          <g class="px thorn anim" fill="#e8e2d8"><rect x="14" y="26" width="4" height="2"/><rect x="48" y="26" width="4" height="2"/><rect x="31" y="12" width="2" height="4"/></g>
+        </svg></div>
+        <h4>Stoneguard</h4><span class="tok">stoneguard · bulwark</span>
+        <p class="meta"><em>lean</em> life · armor · warding</p>
+        <p class="idr">The fortress-protector</p>
+        <p class="desc">Stops caring about the kill and starts caring about the wall. Taunts the biggest threat onto itself, plants
+        an unmoving <code>fortify</code> stance with self-cleanse, and punishes attackers with <code>on_take</code> retribution.</p>
+        <ul class="kit"><li>Provoke</li><li>Stonewall</li><li>Intercept</li><li>Retaliation</li><li>Anchored</li><li class="p">Unyielding ·P</li><li class="p">Sentinel's Aura ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Stonewall + Retaliation thorns</p>
+        <p class="ids">skill_bulwark_014–020 · 5A/2P</p>
+      </article>
+
+      <article class="card k-warcaller">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Warcaller sprite with banner, idle bob and a War Cry clip">
+          <use href="#ground"/>
+          <g class="px ring anim"><circle cx="32" cy="34" r="15" fill="none" stroke="#f6c34b" stroke-width="2"/></g>
+          <g class="px"><rect x="45" y="12" width="2" height="36" fill="#3a2b1e"/>
+            <g class="wave anim" style="transform-box:fill-box;transform-origin:left top">
+              <rect x="47" y="13" width="12" height="10" fill="#f6c34b"/><rect x="49" y="16" width="4" height="4" fill="#8f2d1b"/>
+            </g></g>
+          <g class="bob anim">
+            <use href="#w-blade" x="16" y="16"/><use href="#body" x="16" y="16"/>
+          </g>
+        </svg></div>
+        <h4>Warcaller</h4><span class="tok">warcaller · bulwark</span>
+        <p class="meta"><em>lean</em> party_aura · empower uptime</p>
+        <p class="idr">The warband commander</p>
+        <p class="desc">Wins by making everyone else hit harder. Opens with a party war cry, plants a battle standard, keeps allies
+        moving with <code>swiftness</code> and topped-up <code>essence</code>, then leaps into the enemy line to break it.</p>
+        <ul class="kit"><li>War Cry</li><li>Battle Standard</li><li>Rallying Horn</li><li>Second Breath</li><li>Break Their Line</li><li class="p">Commanding Presence ·P</li><li class="p">Inspiring Victory ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> War Cry — <code>empower</code> · <code>party</code></p>
+        <p class="ids">skill_bulwark_021–027 · 5A/2P</p>
+      </article>
+    </div>
+
+    <h3>Keeneye — 2 specs</h3>
+    <div class="grid">
+
+      <article class="card k-pathstalker">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Pathstalker sprite with falcon, idle bob and an Arrow Rain clip">
+          <use href="#ground"/>
+          <g class="px orbit anim"><rect x="46" y="12" width="6" height="3" fill="#9a6f3f"/><rect x="44" y="13" width="3" height="2" fill="#c09a54"/><rect x="52" y="11" width="3" height="2" fill="#e3c67a"/></g>
+          <g class="bob anim"><use href="#w-bow" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <g class="px" fill="#7ac04b">
+            <g class="rain anim"><rect x="46" y="16" width="1" height="7"/></g>
+            <g class="rain-b anim"><rect x="52" y="16" width="1" height="7"/></g>
+            <g class="rain-c anim"><rect x="40" y="16" width="1" height="7"/></g>
+          </g>
+        </svg></div>
+        <h4>Pathstalker</h4><span class="tok">pathstalker · keeneye</span>
+        <p class="meta"><em>lean</em> precision + fortune crit splash</p>
+        <p class="idr">The trapper-beastmaster</p>
+        <p class="desc">Owns the ground around it — kiting with a falcon at its side, an arrow rain overhead, and slows and
+        knockbacks that keep everything at arm's length. Sustained precision and a crit-fed <code>essence</code> engine.</p>
+        <ul class="kit"><li>Barrage</li><li>Arrow Rain</li><li>Hamstring Shot</li><li>Falcon</li><li>Concussive Shot</li><li class="p">Keen Precision ·P</li><li class="p">Deadly Momentum ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Arrow Rain + Falcon (<code>summon_entity</code>, cap 1)</p>
+        <p class="ids">skill_keeneye_007–013 · 5A/2P</p>
+      </article>
+
+      <article class="card k-sureshot">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Sureshot sprite, idle bob, a charge bar and an Aimed Shot beam">
+          <use href="#ground"/>
+          <g class="px"><rect x="20" y="12" width="26" height="3" fill="#3a2b40"/>
+            <g class="chargebar anim"><rect x="20" y="12" width="26" height="3" fill="#eb7a2c"/></g></g>
+          <g class="bob2 anim"><use href="#w-bow" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <g class="px beam anim"><rect x="44" y="31" width="20" height="2" fill="#eb7a2c"/><rect x="44" y="32" width="20" height="1" fill="#f6c34b"/></g>
+        </svg></div>
+        <h4>Sureshot</h4><span class="tok">sureshot · keeneye</span>
+        <p class="meta"><em>lean</em> precision · crit_power · single-target</p>
+        <p class="idr">The marksman</p>
+        <p class="desc">Where Pathstalker zones and kites, the Sureshot deletes one target from across the map. Charged
+        <code>line</code> shots, armor-<code>sunder</code>, caster-<code>silence</code>, and a guaranteed-crit kill shot that executes the wounded.</p>
+        <ul class="kit"><li>Aimed Shot</li><li>Sunder Shot</li><li>Disabling Shot</li><li>Kill Shot</li><li>Take Aim</li><li class="p">Deadeye Focus ·P</li><li class="p">Executioner's Eye ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Aimed Shot — charged <code>line</code>. The deliberate single-target outlier.</p>
+        <p class="ids">skill_keeneye_014–020 · 5A/2P</p>
+      </article>
+    </div>
+
+    <h3>Weaver — 3 specs</h3>
+    <div class="grid">
+
+      <article class="card k-runeweaver">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Runeweaver sprite, idle bob and an element-swap clip cycling fire, frost and arcane">
+          <use href="#ground"/>
+          <g class="bob anim"><use href="#w-staff" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <g class="px">
+            <g class="sw1 anim"><rect x="43" y="12" width="10" height="10" fill="#c8461f"/><rect x="46" y="15" width="4" height="4" fill="#f6c34b"/></g>
+            <g class="sw2 anim"><rect x="43" y="12" width="10" height="10" fill="#2f7aa0"/><rect x="46" y="15" width="4" height="4" fill="#a7e0e3"/></g>
+            <g class="sw3 anim"><rect x="43" y="12" width="10" height="10" fill="#7a3f9a"/><rect x="46" y="15" width="4" height="4" fill="#e0a7e3"/></g>
+          </g>
+          <g class="px cast anim"><circle cx="32" cy="38" r="11" fill="none" stroke="#e0a7e3" stroke-width="1" stroke-dasharray="2 3"/></g>
+        </svg></div>
+        <h4>Runeweaver</h4><span class="tok">runeweaver · weaver</span>
+        <p class="meta"><em>lean</em> all three attuned elements + support</p>
+        <p class="idr">The versatile battlemage</p>
+        <p class="desc">Keeps every element and — uniquely — the mending arts. Reads the encounter to burst with fire, freeze with
+        frost, pierce with arcane, and still heal and cleanse the party. The only spec in the game with <code>heal</code>.</p>
+        <ul class="kit"><li>Fireball</li><li>Frost Nova</li><li>Arcane Beam</li><li>Renew</li><li>Cleansing Light</li><li class="p">Elemental Harmony ·P</li><li class="p">Warding Weave ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Elemental Harmony — fire → frost → arcane swap</p>
+        <p class="ids">skill_weaver_007–013 · 5A/2P</p>
+      </article>
+
+      <article class="card k-cindercall">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Cindercall sprite, idle bob and a Meteor Strike clip">
+          <use href="#ground"/>
+          <g class="bob anim"><use href="#w-staff" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <g class="px meteor anim"><rect x="42" y="16" width="8" height="8" fill="#c8461f"/><rect x="44" y="18" width="4" height="4" fill="#f6c34b"/><rect x="50" y="12" width="5" height="2" fill="#eb7a2c"/><rect x="53" y="9" width="4" height="2" fill="#8f2d1b"/></g>
+          <g class="px burn anim"><rect x="34" y="42" width="18" height="4" fill="#eb7a2c"/><rect x="38" y="38" width="4" height="5" fill="#f6c34b"/><rect x="45" y="39" width="3" height="4" fill="#c8461f"/></g>
+        </svg></div>
+        <h4>Cindercall</h4><span class="tok">cindercall · weaver</span>
+        <p class="meta"><em>lean</em> fire + arcane · focus · crit_rate</p>
+        <p class="idr">The destroyer</p>
+        <p class="desc">A Weaver who drops the mending and picks up the match. Stacks <code>burn</code>, lances with a fire beam, drops a
+        telegraphed meteor, and overloads itself for uninterrupted burst. No heals, no cleanse — that stays Runeweaver's.</p>
+        <ul class="kit"><li>Incinerate</li><li>Cinder Beam</li><li>Meteor Strike</li><li>Overload</li><li>Arcane Detonation</li><li class="p">Pyromania ·P</li><li class="p">Combustion ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Meteor Strike — <code>fire</code> · <code>burn</code> · <code>aoe_circle</code></p>
+        <p class="ids">skill_weaver_014–020 · 5A/2P</p>
+      </article>
+
+      <article class="card k-frostbind">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Frostbind sprite, idle bob and a Frost Nova clip with a freeze crystal">
+          <use href="#ground"/>
+          <g class="bob2 anim"><use href="#w-staff" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <g class="px nova anim"><circle cx="32" cy="38" r="14" fill="none" stroke="#54b0c6" stroke-width="2"/><circle cx="32" cy="38" r="9" fill="none" stroke="#a7e0e3" stroke-width="1"/></g>
+          <g class="px crystal anim" fill="#a7e0e3" opacity=".45"><rect x="26" y="20" width="12" height="26"/><rect x="24" y="24" width="16" height="18"/></g>
+          <g class="px crystal anim" fill="#54b0c6" opacity=".8"><rect x="28" y="22" width="2" height="22"/><rect x="35" y="24" width="2" height="18"/></g>
+        </svg></div>
+        <h4>Frostbind</h4><span class="tok">frostbind · weaver</span>
+        <p class="meta"><em>lean</em> frost + arcane · warding · focus</p>
+        <p class="idr">The controller</p>
+        <p class="desc">Wins the ground before the fight starts. Chains <code>chill</code>, locks single targets in <code>freeze</code>, paints
+        slow-zones and gravity wells to herd packs, and shelters behind an ice barrier. Control and survivability over raw burst.</p>
+        <ul class="kit"><li>Frost Lance</li><li>Entomb</li><li>Frozen Ground</li><li>Gravity Well</li><li>Ice Barrier</li><li class="p">Permafrost ·P</li><li class="p">Deep Freeze ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Frozen Ground → Entomb (<code>freeze</code>)</p>
+        <p class="ids">skill_weaver_021–027 · 5A/2P</p>
+      </article>
+    </div>
+
+    <h3>Flicker — 2 specs</h3>
+    <div class="grid">
+
+      <article class="card k-duskstep">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Duskstep sprite, idle bob and a Vanish into Backstab clip">
+          <use href="#ground"/>
+          <g class="px ghost anim"><rect x="24" y="28" width="16" height="20" fill="#b064c6" opacity=".45"/><rect x="27" y="22" width="10" height="8" fill="#7a3f9a" opacity=".45"/></g>
+          <g class="blink anim"><g class="bob anim">
+            <use href="#w-dirks" x="16" y="16"/><use href="#body" x="16" y="16"/>
+          </g></g>
+          <g class="px spark anim" fill="#b064c6"><rect x="54" y="30" width="7" height="2"/><rect x="57" y="26" width="2" height="4"/><rect x="57" y="33" width="2" height="4"/></g>
+        </svg></div>
+        <h4>Duskstep</h4><span class="tok">duskstep · flicker</span>
+        <p class="meta"><em>lean</em> shadow + nature · veil · poison</p>
+        <p class="idr">The shadow assassin</p>
+        <p class="desc">Vanishes into <code>veil</code>, appears behind the target, and opens with a poisoned backstab before slipping away.
+        Positional single-target burst built on stealth. Note the counter: <code>arcane</code> sources pierce <code>veil</code>.</p>
+        <ul class="kit"><li>Backstab</li><li>Smoke Bomb</li><li>Envenom</li><li>Shadow Flurry</li><li>Shadowhook</li><li class="p">Deadly Precision ·P</li><li class="p">Evasive Instinct ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Vanish → Backstab (bonus vs unaware)</p>
+        <p class="ids">skill_flicker_007–013 · 5A/2P</p>
+      </article>
+
+      <article class="card k-wildcard">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Wildcard sprite, idle bob and a Whirlblade clip with a tossed coin">
+          <use href="#ground"/>
+          <g class="whirl anim"><g class="px"><rect x="16" y="32" width="14" height="2" fill="#9a92a0"/><rect x="34" y="32" width="14" height="2" fill="#9a92a0"/>
+            <rect x="31" y="18" width="2" height="12" fill="#e8e2d8"/><rect x="31" y="36" width="2" height="12" fill="#e8e2d8"/></g></g>
+          <g class="bob anim"><use href="#w-dirks" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <g class="px coin anim"><rect x="42" y="26" width="5" height="5" fill="#f6c34b"/><rect x="43" y="27" width="3" height="3" fill="#e3c67a"/></g>
+        </svg></div>
+        <h4>Wildcard</h4><span class="tok">wildcard · flicker</span>
+        <p class="meta"><em>lean</em> fortune · evasion · haste · neutral</p>
+        <p class="idr">The luck-duelist</p>
+        <p class="desc">Trades the shadows for the spotlight. Whirls blades into whole packs, counters with <code>on_dodge</code> ripostes,
+        and lets <code>fortune</code> refund the risk on every crit. No <code>veil</code> reliance — so arcane enemies can't punish a stealth it never uses.</p>
+        <ul class="kit"><li>Whirlblade</li><li>Riposte</li><li>Tumbling Strike</li><li>Coin Toss</li><li>Gambit</li><li class="p">Lucky Streak ·P</li><li class="p">Untouchable ·P</li></ul>
+        <p class="sig"><b>▶ clip</b> Whirlblade + Coin Toss (<code>blind</code>)</p>
+        <p class="ids">skill_flicker_014–020 · 5A/2P</p>
+      </article>
+    </div>
+
+    <p class="law"><b>Re-choice (JOBS §1.2).</b> Default-permanent, but re-choosable at the line's own home-town instructor —
+    <code>respec_spec_fee(L) = round(1000·L)</code> <code>shards</code> (40,000 at Lv 40, 80,000 at Lv 80) on a <b>7 real-time day</b> per-character
+    cooldown. Points in the outgoing roster refund to the free pool; level, stats, gear and quest history are untouched.
+    The <b>line stays permanent</b>. Not a monetization surface: <code>shards</code> only, never sold or shortened for money.</p>
+    <p class="note">Multi-target depth is deliberately <b>uneven across specs</b> — a spec identity axis, not a checklist.
+    <code>weaver</code> is the AoE-richest line; <code>Sureshot</code> and <code>Duskstep</code> are the single-target outliers.
+    A player who wants wide clears picks a spec that supports them; the asymmetry is the choice.</p>
+  </section>
+
+  <!-- ------------------------------------------------------------- 3RD TIER -------------- -->
+  <section class="panel" data-p="3">
+    <p class="sub">Named and reserved for a <b>future arc</b> — default gate <b>Lv 80</b>. Nothing below is authored: no rosters, no quests,
+    no content references these IDs. The names are held so no other doc can claim them. Sprites are silhouette placeholders only.</p>
+    <div class="grid">
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Aegis, reserved third-tier bulwark job, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#w-blade" x="16" y="16"/><use href="#body" x="16" y="16"/><use href="#w-shield" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Aegis <span class="tag res">unauthored</span></h4><span class="tok">bulwark · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Ironbrand / Stoneguard / Warcaller</p>
+        <p class="idr">Reserved capstone name</p>
+        <p class="desc">Held for the 3rd-tier arc. Its roster block and its three-quest advancement line are reserved but empty.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_bulwark_028–045 (18 reserved) · quest_121–123</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Skypiercer, reserved third-tier keeneye job, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#w-bow" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Skypiercer <span class="tag res">unauthored</span></h4><span class="tok">keeneye · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Pathstalker / Sureshot</p>
+        <p class="idr">Reserved capstone name</p>
+        <p class="desc">Held for the 3rd-tier arc. Its roster block and its three-quest advancement line are reserved but empty.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_keeneye_028–045 (18 reserved) · quest_124–126</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Highweaver, reserved third-tier weaver job, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#w-staff" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Highweaver <span class="tag res">unauthored</span></h4><span class="tok">weaver · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Runeweaver / Cindercall / Frostbind</p>
+        <p class="idr">Reserved capstone name</p>
+        <p class="desc">Held for the 3rd-tier arc. Its roster block and its three-quest advancement line are reserved but empty.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_weaver_028–045 (18 reserved) · quest_127–129</p>
+      </article>
+
+      <article class="card reserved k-reserved">
+        <div class="art"><svg viewBox="0 0 64 64" width="192" height="192" role="img" aria-label="Nightdancer, reserved third-tier flicker job, unauthored silhouette">
+          <use href="#ground"/>
+          <g class="pulse anim" opacity=".4"><use href="#w-dirks" x="16" y="16"/><use href="#body" x="16" y="16"/></g>
+          <text x="32" y="14" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#6b6270" text-anchor="middle">RESERVED</text>
+        </svg></div>
+        <h4>Nightdancer <span class="tag res">unauthored</span></h4><span class="tok">flicker · 3rd tier</span>
+        <p class="meta"><em>gate</em> Lv 80 (default) · <em>from</em> Duskstep / Wildcard</p>
+        <p class="idr">Reserved capstone name</p>
+        <p class="desc">Held for the 3rd-tier arc. Its roster block and its three-quest advancement line are reserved but empty.</p>
+        <p class="sig"><b>▶ clip</b> none — reserved pulse only</p>
+        <p class="ids">skill_flicker_028–045 (18 reserved) · quest_130–132</p>
+      </article>
+
+    </div>
+    <p class="note"><b>Open question, not a decision.</b> Whether each name maps as <b>one capstone per line</b> (all of a line's specs
+    converge on the single reserved name, as drawn above) or as <b>per-spec capstones</b> (each spec earns its own, needing new reserved
+    names for the siblings) is a future-arc call. The 18 reserved IDs per line are enough for either model.</p>
+    <p class="law"><b>Designed shape of the 3rd advancement (JOBS §1.1).</b> Three quests: <b>(a) the Calling</b> — the home-town
+    instructor's summons once the character proves itself in the far isles; <b>(b) the Pilgrimage trial</b> — a multi-step journey
+    across the arc-2 isles recovering the line's lost regalia; <b>(c) the Naming rite</b> — a capstone trial that confers the name.</p>
+  </section>
+</div>
+
+<p class="note">This page is a <b>visual aid, never law</b>. Where it and <code>docs/10_systems/JOBS.md</code>,
+<code>docs/40_assets/UI_ART_SPEC.md</code> or <code>docs/40_assets/ART_BIBLE.yaml</code> differ, those files win.
+Sprites are placeholder silhouettes built from ART_BIBLE ramp values to separate the kits at a glance — they are not the
+shipping composited paper-doll (<code>docs/40_assets/CHARACTER_COMPOSITING.md</code>), and no job has authored art yet.
+Home-town instructors are <code>docs/WORLD_PLAN.md</code> §Job instructors'. Level cap is 300; this run authors two arcs to Lv 80.</p>
+
+</div>
+</body>
+</html>
