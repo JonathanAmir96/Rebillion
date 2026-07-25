@@ -135,6 +135,14 @@ PixelLab call.
 Within a region: terrain chunks → structure tilesets → monsters → NPCs → items/icons. UI is global
 and last, and goes through the `UA-` amendment channel, never authored ad hoc.
 
+**Run `python3 tools/art_check.py <sheet.png> --class <size_class>` before submitting anything to
+the QA gate** — add `--state <token>` when the sheet is one animation state, `--frames N` when the
+brief declared a count, and `--anchor x,y` for an anchored part's `origin_px`. It is stdlib-only,
+offline and free; it fails on off-palette or anti-aliased color, a wrong frame grid, a frame count
+outside `ART_BIBLE.yaml` `animation.frame_budgets`, a floating sprite, an opaque background, and an
+anchor that will not survive the facing mirror. A reviewer's time is the scarce thing; do not spend
+it on a defect a regex could have caught (RUNBOOK §5).
+
 Exemplar gate per asset class per region: generate exactly one, pass QA, then bulk. A reject sends
 the brief back — bulk never starts on a rejected exemplar. `delete_animation` before any re-roll.
 Two regeneration attempts is the runbook's ceiling and the budget band lowers it — one re-roll in
