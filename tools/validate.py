@@ -271,7 +271,7 @@ RAID_FINALE_ARENAS = {42, 200, 244, 284, 324}
 ITEM_ROW_COMMON = {"id", "name", "category", "rarity", "req_level", "price", "flavor"}
 ALLOWED_ROW = {
     "equip": ITEM_ROW_COMMON | {"slot", "tier", "stats", "enhance_max", "line_hint",
-                                "weapon_type", "unique_of"},
+                                "weapon_type", "shield_class", "unique_of"},
     "use": ITEM_ROW_COMMON | {"effects", "use_cooldown", "stack"},
     "etc": ITEM_ROW_COMMON | {"source_hint", "stack"},
 }
@@ -805,6 +805,11 @@ def validate_item(rep, path, ln, data):
             enum_check(rep, path, ln, "items[%s].slot" % rid, row["slot"], "slot")
         if row.get("weapon_type") is not None:
             enum_check(rep, path, ln, "items[%s].weapon_type" % rid, row["weapon_type"], "weapon_type")
+        # 10_systems/ITEMS.md §2.3 — the `shield` slot's two classes. Only a shield may carry it.
+        if row.get("shield_class") is not None:
+            enum_check(rep, path, ln, "items[%s].shield_class" % rid, row["shield_class"], "shield_class")
+            if row.get("slot") != "shield":
+                rep.fail(3, path, ln, "items[%s].shield_class is only valid on slot 'shield'" % rid)
         if row.get("line_hint") is not None:
             if row["line_hint"] not in REGISTRY["weapon_line"]:
                 rep.fail(3, path, ln, "items[%s].line_hint '%s' not a job line" % (rid, row["line_hint"]))
