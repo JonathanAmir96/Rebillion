@@ -50,8 +50,9 @@ single equipped-`title` slot (§5) — a player never sees two title systems.
 
 ## 3. Content shape (`item_cosmetic_NNNN`)
 
-Cosmetic content is authored as one batch table, `50_content/items/cosmetics.yaml`
-(`id: item_table_cosmetics`), following `10_systems/ITEMS.md` §12's table convention;
+Cosmetic content lands as one batch table at `50_content/items/cosmetics.yaml`
+(`id: item_table_cosmetics`) — **reserved and unauthored**; the path is its future home, not a
+file that exists today. It follows `10_systems/ITEMS.md` §12's table convention;
 `20_schemas/item.schema.md` formalizes the row when the first cosmetic batch is authored (flagged
 there). Row shape owned here:
 

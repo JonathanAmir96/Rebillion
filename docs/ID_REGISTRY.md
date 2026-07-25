@@ -462,8 +462,9 @@ ramp keys; binding in CHARACTER_COMPOSITING.md §5).
 
 ## Seasons — `season_001`–`season_050`
 Owner: 10_systems/BATTLE_PASS.md (the Wayfarer's Charter). One ID per 30-day season, minted in
-chronological order; season content files land under `50_content/seasons/` (schema
-`20_schemas/season.schema.md`). `season_001` is the launch season (authored at the content pass);
+chronological order; season content files land under `50_content/seasons/`, against a
+`20_schemas/season.schema.md` that is **owed at the schema pass and not yet written**
+(`10_systems/BATTLE_PASS.md` Open Questions). `season_001` is the launch season (authored at the content pass);
 `002`–`050` reserved. Charter tasks carry no global IDs — they are per-season keys inside the
 season file. (Block added, before any season IDs were minted.)
 

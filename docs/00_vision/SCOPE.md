@@ -43,7 +43,8 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
 (formula-first) with detail tables for the authored range.
 
 ## In scope (this run)
-- All docs and content listed in GENERATE.md §2, including locked Appendices A–C verbatim.
+- All docs and content listed in the master brief `GENERATE.md` §2 — **kept outside this repo**
+  (`README.md`), so it is never a path in this tree — including locked Appendices A–C verbatim.
 - Social/economy systems (trading, party, guild, chat, mail, market): full design docs or
   honest stubs, all flagged server-dependent; **no implementation**.
 - The Wayfarer's Charter seasonal system (30-day battle pass, free + `shards`-purchased gilt
@@ -104,7 +105,7 @@ until future arcs land. 10_systems/LEVELING.md designs the full curve to 300
   pass (terrain is Maple-style footholds + painted chunks per ART_BIBLE amendment
   AB-001 — a deliberate art-scope increase over reusable tilesets, owner-approved).
 
-## Phase deliverables (gates per GENERATE.md §5)
+## Phase deliverables (gates per the master brief's §5 — `GENERATE.md`, outside this repo)
 - **A** Vision & vocabulary: 00_vision/*, ID_REGISTRY.md, WORLD_PLAN.md, VALIDATION.md seed.
 - **B** Systems: all 10_systems/* and 15_maps_system/*.
 - **C** Schemas & asset specs: 20_schemas/*, 40_assets/*, Appendices A–C placed verbatim.
