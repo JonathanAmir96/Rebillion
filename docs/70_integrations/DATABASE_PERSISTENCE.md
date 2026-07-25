@@ -50,13 +50,18 @@ All DDL below is a **design-level sketch** — field lists and key choices a cod
 estimate from. Concrete column types, index tuning, and the migration framework itself are coding-pass
 work (`30_engineering/ENGINEERING_STANDARDS.md`, change-controlled — cited, never edited).
 
-## 2. Storage topology — one database, three schemas, one audit stream, one cache
+## 2. Storage topology — one database, four schemas, one audit stream, one cache
 
 `70_integrations/BACKEND_ARCHITECTURE.md` §3 lists three transactional concerns — **character DB**,
 **wallet/economy ledger**, **social/market DB** — each as its "own logical database/**schema**." This
 doc resolves that slash: the three concerns are **three PostgreSQL schemas inside a single database on
 a single cluster** (`char`, `wallet`, `social`), each owned by its own least-privilege DB role, **not**
 three separate `CREATE DATABASE` databases.
+
+A **fourth schema, `account`**, sits beside them for the credential root (§3.5). It is not one of
+`70_integrations/BACKEND_ARCHITECTURE.md` §3's gameplay concerns — it is the store the auth service
+owns, held deliberately outside `char` so a compromised world process cannot reach a password hash or
+a player's email. Its role grant is auth-service-write-only, and no gameplay path writes to it.
 
 **Why schemas, not separate databases — the cross-concern atomicity decision.** The design has
 transactions that must move value across concern boundaries and commit as one unit: a two-party trade
@@ -233,12 +238,12 @@ account_time_gate(account_id FK → the account root, gate_key text, window_star
                   -- PK (account_id, gate_key); one row per gate per account
 ```
 
-`account_time_gate` **follows the account root**: it holds no game state, only a counter keyed on
-`account_id`, so it lands in whichever schema owns `70_integrations/ACCOUNTS_AUTH.md` §2.1's account
-row — the dedicated `account` schema under this doc's default, or `char` if the root lands there
-instead (Open Questions). Either way the FK stays inside one schema and §2's cross-schema story is
-unchanged; under the `account`-schema outcome that schema's write grant widens past auth-service-only
-to the purchase path, settled with the same placement bullet. The cap value, what counts against it,
+`account_time_gate` **follows the account root** into the `account` schema (§3.5): it holds no game
+state, only a counter keyed on `account_id`, so it belongs beside
+`70_integrations/ACCOUNTS_AUTH.md` §2.1's account row rather than in `char`. The FK therefore stays
+inside one schema and §2's cross-schema story is unchanged. This is the one row that widens the
+`account` schema's grant past auth-service-write-only: the purchase path must increment it, and gets
+a write grant on this table alone — never on the credential rows beside it. The cap value, what counts against it,
 and its account scope stay `10_systems/GACHAPON.md` §1.3/§7's (`authority: server` there, per
 `10_systems/PERSISTENCE.md` §2) — this table holds only the count and the window it opened in, and
 that window is that doc's §2.1 week boundary, the same one every weekly counter above resets on. No
@@ -346,6 +351,77 @@ Both flow through the single seeded RNG service so any result is server-verifiab
 log (`70_integrations/BACKEND_ARCHITECTURE.md` §2/§4). Retention window and storage class are
 **owner-priced** — see `70_integrations/BACKEND_ARCHITECTURE.md` Open Questions (§3); not duplicated
 here.
+
+### 3.5 `account` schema — account root & credentials
+
+The root every `char.character.account_id` points at. `70_integrations/ACCOUNTS_AUTH.md` owns every
+policy here — what a username may contain, how the password is hashed, how long a session lives, what
+verification gates. This section owns only where those fields land and which of them are **not** in
+Postgres at all.
+
+```sql
+-- Account root (ACCOUNTS_AUTH §2.1/§8; every field there is authority: server)
+account(
+  account_id        pk,            -- server-minted surrogate (§2 runtime-key convention)
+  username          citext unique, -- the login handle (ACCOUNTS_AUTH §3.1): unique and immutable.
+                                   --   Case-INsensitive unique: "Admin" and "admin" must not be two
+                                   --   accounts — that is a support-desk and impersonation hazard,
+                                   --   not a feature. Never displayed in game (ACCOUNTS_AUTH §3.1).
+  email             citext unique, -- recovery address ONLY (ACCOUNTS_AUTH §3.1/§6) — never the login
+                                   --   handle. Unique so one address cannot silently root two
+                                   --   accounts, which is also what makes "one human, one account"
+                                   --   (ACCOUNTS_AUTH §2.1) enforceable at all. Mutable: changing it
+                                   --   re-runs verification at the new address and changes nothing
+                                   --   about who the account is.
+  email_verified_ts timestamptz,   -- null while ACCOUNTS_AUTH §2.3's `pending-verification` holds
+  password_hash     text,          -- Argon2id output incl. its per-credential salt and cost
+                                   --   parameters (ACCOUNTS_AUTH §3.2 owns algorithm + floor; the
+                                   --   pepper is environment-managed and NEVER a column, §9)
+  slot_quota        int,           -- 4 at launch (ACCOUNTS_AUTH §2.2 owns the number); stored, not
+                                   --   hard-coded, so raising it is data and not a migration
+  status            enum,          -- active | pending-verification | closed (ACCOUNTS_AUTH §2.3/§6)
+  created_ts        timestamptz,
+  closed_ts         timestamptz )  -- set by the §6 deletion path; see the erasure note below
+
+-- Federated sign-in, if a provider is ever added (ACCOUNTS_AUTH §3.1 — none at launch)
+account_identity(
+  account_id        fk,
+  provider          text,          -- one row per linked platform/storefront identity
+  provider_subject  text,          -- the provider's opaque user id, never a password
+                                   -- PK (provider, provider_subject); unique so one platform
+                                   --   identity cannot link to two accounts
+  linked_ts         timestamptz )
+
+-- One-way import lock (ACCOUNTS_AUTH §2.4 step 7)
+account_import_lock(
+  save_identity     pk,            -- the consumed local save's identity
+  account_id        fk,
+  imported_ts       timestamptz )  -- presence of the row IS the lock: a save imports exactly once
+```
+
+**Not stored here — and the omissions are deliberate:**
+
+- **Session and refresh tokens.** `70_integrations/ACCOUNTS_AUTH.md` §3.4 makes them opaque
+  server-side records whose whole value is instant revocation; they live in the §2 cache tier (Redis
+  + BEAM Presence), not Postgres. A token table on disk would buy durability nobody wants — an
+  expired session should evaporate, not need reaping.
+- **Failure counters and lockout backoff.** `70_integrations/ACCOUNTS_AUTH.md` §3.5's per-account and
+  per-source limits are cache-tier state by that section's own construction (it names Redis as the
+  coordination and fails closed to per-node local limits when degraded). No column.
+- **The password pepper.** Environment-managed, never in this tree and never in a row (§9).
+
+**Erasure and the append-only stream.** The email is the one genuinely identifying field in the whole
+database (`70_integrations/ACCOUNTS_AUTH.md` §6), and §3.4's audit store is **write-once** — it cannot
+honor a deletion request, only refuse to have received the data. So the guarantee is upstream, not
+downstream: email never enters the audit stream, the telemetry pipeline, or the log chain in the first
+place (`70_integrations/TELEMETRY_ANALYTICS.md`, `70_integrations/SERVER_LOGGING_SPEC.md` — both already
+forbid it, cited not restated). A §6 deletion therefore has to reach only this schema's `account` row
+plus the character rows in `char`, which is exactly why the identifying field is isolated here rather
+than denormalized across the gameplay schemas.
+
+**Write cadence.** Every row above is transactional-immediate (§5) but *rare* — creation, a password
+change, an email change, a verification, a deletion. This schema is the lowest-traffic store in the
+system and needs no checkpoint or write-behind path; it is on the login path, not the gameplay path.
 
 ## 4. Transaction boundaries
 
@@ -546,8 +622,14 @@ table's stances (fail-loud in dev, fail-safe in prod; refuse rather than fabrica
   its own cap; a runaway role starves itself rather than the wallet writer. Caps are sized at
   the coding pass against measured concurrency — the discipline is fixed here, only the numbers
   are measured.
-- **Resolved — credentials live in a dedicated `account` schema, auth-service-write-only.**
-  The password hash and account root sit outside `char` so a compromised world process cannot
-  reach them, and §3.1's `account_time_gate` follows the root into that schema. The purchase
-  path does **not** get a write grant there: it writes its own `wallet`/`social` rows and reads
-  the account root, which is all it needs.
+- **Resolved — credentials live in a dedicated `account` schema, auth-service-write-only, and
+  §3.5 now models it.** The ruling had landed while the schema itself was never sketched: §2
+  counted three schemas, §3 had no account section, and §3.1's `account_time_gate` pointed at an
+  account root "below" that did not exist. §3.5 closes that — `username`, the recovery `email`,
+  the Argon2id hash, the slot quota, linked identities, and the one-way import lock. The purchase
+  path gets a write grant on `account_time_gate` **alone**, never on the credential rows beside
+  it; it reads the account root, which is all it otherwise needs.
+- **Resolved — the recovery email is stored on the account root, not derived and not duplicated.**
+  It is unique and case-insensitive, mutable behind re-verification, and — being the only truly
+  identifying field in the database — is kept out of §3.4's append-only stream entirely, because a
+  write-once store cannot honor an erasure request (`70_integrations/ACCOUNTS_AUTH.md` §6).
