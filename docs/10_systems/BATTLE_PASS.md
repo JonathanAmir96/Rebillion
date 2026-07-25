@@ -210,7 +210,7 @@ launch.
   (mirrors `10_systems/LEVELING.md` §6's cap-`exp` stance).
 - Whether the solo build's per-install season calendar should instead be per-character (slot
   created mid-season starts its own day 1?) — default is per-install as written (§2).
-- `20_schemas/season.schema.md` and the `50_content/seasons/` exemplar (`season_001`) are Phase
-  C/D deliverables, not yet authored; SCOPE.md totals updated to include them.
+- `20_schemas/season.schema.md` and the `50_content/seasons/` exemplar (`season_001`) are
+  schema-/content-wave deliverables, not yet authored; SCOPE.md totals updated to include them.
 - HUD.md needs a charter-panel row in its frame-usage mapping (§8) — flagged, not yet added
   there.

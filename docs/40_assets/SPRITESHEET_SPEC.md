@@ -209,8 +209,8 @@ states:                             # keys: subset of the 12 canonical tokens th
   tier-specific fps split does not require an atlas-manifest schema change.
 - **`states.attack.hit_frame` / `states.cast.hit_frame`** — present **only** on `attack`/`cast` rows
   (never `telegraph`/other one-shots); the exact 0-indexed frame that fires the combat hit signal.
-  Value and default-formula law belong to `40_assets/ANIMATION_TIMING.md`; this field is where Phase
-  D writes whatever that law (or an authored override) resolves to. `docs/VALIDATION.md` §6 does not
+  Value and default-formula law belong to `40_assets/ANIMATION_TIMING.md`; this field is where the
+  content pass writes whatever that law (or an authored override) resolves to. `docs/VALIDATION.md` §6 does not
   yet check this field's presence — see Open Questions.
 - Every `states` key must be one of the 12 `40_assets/ANIMATION_STATES.md` tokens and must match an
   entry in this entity's own `animation_states` field (`20_schemas/monster.schema.md` /
