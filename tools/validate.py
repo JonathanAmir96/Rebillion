@@ -985,8 +985,22 @@ def id_category(idv):
     return None
 
 
+ID_CHARSET = re.compile(r"[a-z0-9_]+")
+
+
 def check_id(rep, path, ln, idv):
     if not isinstance(idv, str):
+        return
+    # ID validation was anchored only at the ENDS — id_category() checks a prefix,
+    # parse_id_num() a trailing \d+ — so the middle was unconstrained. Every downstream
+    # consumer treats an ID as safe: tools/wiki_gen.py interpolates it raw into HTML
+    # attributes and joins it straight into a filesystem path. An id of
+    # `item_equip_0001'><script>…<b x='0001` passed with 0 failures, and
+    # `../../../ESCAPED` escaped id_category() entirely (returns None -> early return).
+    # The charset gate goes FIRST, before the category lookup, so an unrecognized shape
+    # cannot skip it. This one line closes every downstream sink at once.
+    if not ID_CHARSET.fullmatch(idv):
+        rep.fail(4, path, ln, "id %r contains characters outside [a-z0-9_]" % idv)
         return
     cat = id_category(idv)
     if cat is None:
