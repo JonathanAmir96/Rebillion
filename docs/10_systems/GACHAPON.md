@@ -17,6 +17,15 @@ containment guardrails. The prize pool's values are content
 (`50_content/gacha/capsule_pool.yaml`); shards economy interactions are recorded in
 `10_systems/ECONOMY.md` §6; authority is `10_systems/PERSISTENCE.md`'s.
 
+**Amendment PA-004 (owner).** The §1.3 weekly cap counts **bought** tickets only. §6's 10+1 pack
+read "bonus ticket included in the count", which put 11 tickets against a cap of 10 and made the
+flagship SKU unbuyable as specified. The bonus ticket is **dispensed, not bought** — §1.3's own
+wording is "may be bought with real money", and a dispensed ticket was never bought — so it does
+not consume the cap. PA-004 reads the cap as already written rather than raising it: the published
+ceiling stays **10 bought per account per week**, the pack shape stays 10+1, and no other cap, odds
+row, or pool rule changes. Like PA-002 and PA-003 it loosens nothing and adds no SKU. Authorized by
+owner directive: repo issue #31.
+
 ## 1. The PA-001 containment caps (non-negotiable design bounds)
 
 The owner accepted **small** pay-for-convenience, not a pay-to-win economy. Every cap below is
@@ -39,11 +48,12 @@ pulls, never accesses content others cannot reach.
 
 ### 1.3 Purchase cap
 
-At most **10 tickets per account per week** may be bought with real money
+At most **10 tickets per account per week** may be **bought** with real money
 — **account-wide, not per character** (owner amendment **PA-002**, logged in
 `10_systems/MONETIZATION.md`; `70_integrations/ACCOUNTS_AUTH.md` §2.2's 4 character slots
 would otherwise make the true bound 40/week). No bulk discounts beyond §6's single small
-pack bonus; no "limited-time" pressure mechanics, ever.
+pack bonus, whose bonus ticket is dispensed rather than bought and so does not count against this
+cap (**PA-004**, §6); no "limited-time" pressure mechanics, ever.
 
 ### 1.4 Published odds + pity
 
@@ -84,7 +94,7 @@ those. Free-earned and bought tickets stack indistinguishably, so the bind appli
 | Charter free lane | 4 / season | `10_systems/BATTLE_PASS.md` §5.1 |
 | Charter gilt lane | +8 / season | gilt total 12/season |
 | Rare world drop | ≈ 1 per 6–8 h at-level play (owner-set band) | drop-table row, the content pass (`10_systems/DROPS.md`) |
-| Real-money pack (live build only) | ≤ 10 / week / **account** | §1.3 (PA-002), §6; the solo build has **no store** |
+| Real-money pack (live build only) | ≤ 10 bought / week / **account**, +1 dispensed with the 10+1 pack | §1.3 (PA-002, PA-004), §6; the solo build has **no store** |
 
 ## 4. Pull resolution
 
@@ -121,7 +131,9 @@ Equipment prizes reuse the existing `pool_equip_rNN` roll of the character's cur
 ## 6. The real-money SKU (live build only)
 
 - Packs: **1** ticket, **5** tickets, and **10+1** tickets (the sole bonus, §1.3) — subject to
-  the 10-per-week **account-wide** purchase cap (bonus ticket included in the count).
+  the 10-per-week **account-wide** purchase cap. The bonus ticket is **dispensed, not bought**,
+  and does not consume that cap (amendment **PA-004**): a 10+1 buyer spends the full weekly
+  allowance of 10 bought tickets and holds 11.
 - Real-currency pricing is a store/business decision, not a design number — owner sets it at
   live-ops launch (Open Questions). This doc fixes only the caps and pack shapes.
 - The interim solo build ships **no store**: tickets come only from the charter and world drops,
@@ -160,7 +172,8 @@ Equipment prizes reuse the existing `pool_equip_rNN` roll of the character's cur
   counter, weekly purchase-cap counter (**account-scoped** per §1.3, unlike the per-character
   `capsule_pity` counter; stored as an `account_time_gate` row,
   `70_integrations/DATABASE_PERSISTENCE.md` §3.1, resetting on `10_systems/PERSISTENCE.md` §2.1's
-  week boundary), and SKU entitlements/receipts. The client never rolls a
+  week boundary; it increments by **bought** tickets only, so a 10+1 pack advances it by 10, not
+  11 — PA-004), and SKU entitlements/receipts. The client never rolls a
   prize (PERSISTENCE §7's "no self-assigned drop" rule applies verbatim). Ticket counts live in
   ordinary server-authoritative inventory.
 - Capsule state (pity, cap counters, receipts) is **excluded from the offline→online import**
