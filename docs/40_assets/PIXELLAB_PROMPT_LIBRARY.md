@@ -569,6 +569,37 @@ came out as arms thrown sideways. So:
 **Rule of thumb: if you cannot name the peak pose, you have not anchored the action — you have
 anchored its punctuation.**
 
+#### The two-half method — three pinned poses from two anchor slots
+
+`animate_character` gives **two** anchor slots and an action needs **three** poses pinned: where it
+starts, where it peaks, where it ends. Every failure in this section came from that shortfall. The
+resolution is to generate the action as two calls and concatenate them:
+
+```
+call A   start = home pose   ->  end = peak pose    (frame_count/2)
+call B   start = peak pose   ->  end = home pose    (frame_count/2)
+concatenate A + B            ->  every keyframe is a real image, nothing invented
+```
+
+The clip then opens and closes on the **home pose** — one shared upright stance every state returns
+to — so the state machine's cut between any two clips lands on identical pixels. That is how
+transitions are bought in this tree: **there are no transition clips and there cannot be**, because
+`ANIMATION_STATES.md` §1 fixes twelve tokens and forbids a thirteenth. Smooth state changes come
+from a shared home pose, not from extra animation.
+
+Two constraints before reaching for it:
+
+- **v3's `frame_count` minimum is 4**, so two halves cost at least 8 frames. That fits `cast`
+  ([4,8]) exactly and **overruns `attack` ([4,6])** — trim the two lowest-information frames after
+  concatenating, or widen the budget by amendment.
+- **Not every action needs it.** A jab's extension is the obvious interpolation between two guard
+  poses, so `attack` reached a 46 px peak from a single `start = end = home` call. Spend the second
+  call only where the peak is a pose the model would not otherwise find — a two-handed forward
+  release being the measured example.
+
+Exceptions that must NOT close on the home pose: `die` (ends dead), `jump`/`fall` (held poses whose
+duration is a physics clock), and `hit` (a flinch, not a return).
+
 **Corollary — anchor on the ACTION'S OWN stance, not on the neutral rotation.** For a one-shot
 that must close, `start = end` is right (§3.1.1 rule 4) but *which* pose decides whether it works.
 The neutral idle rotation produced a punch v3 had to invent around; the same call anchored on the
