@@ -571,6 +571,15 @@ came out as arms thrown sideways. So:
   `start = the ready pose, end = the template's actual release frame`. The clip then ends extended
   rather than closed — legal for a one-shot followed by `idle`, and the price of a real release.
 
+**The anchor must carry EVERY invariant the clip must keep, not one of them.** Measured on `walk`
+twice, failing in opposite directions: anchored on a template contact pose (stride, arms down) the
+cycle strode 53 px but entered arms-down and popped against `idle`'s guard; re-anchored on the
+guard *standing* stance the entry matched (w50 vs idle w54) but the stride collapsed to 8 px — the
+tiptoe shuffle again, through the front door. Each anchor carried one invariant and the model
+dropped the other. A state with two invariants (gait + guard) needs an anchor pose showing
+**both**, and when no template holds that pose, author it via the §3.2.1 pose route and anchor on
+that.
+
 **Rule of thumb: if you cannot name the peak pose, you have not anchored the action — you have
 anchored its punctuation.**
 
