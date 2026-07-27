@@ -961,10 +961,33 @@ Each exists because of a verified property of the generator. Nothing below overr
    whole body sideways mid-clip. After this step every frame's lowest opaque row is the content
    box's last row and its feet sit within a pixel of `cw/2`; `tools/art_check.py` check 5 is what
    proves it.
-2. **Indexed palette remap.** Because no palette parameter exists (§0.1(2)), every accepted asset
-   is remapped to `ART_BIBLE.yaml` `palette` ramps at import — the same build-step mechanism
-   `CHARACTER_COMPOSITING.md` §5/§10 specifies for skin and hair swatches. A remap that cannot land
-   on-ramp without visible damage is a **QA reject**, not a remap to force.
+2. **Indexed palette remap — ONE palette per CHARACTER, not per clip.** Because no palette
+   parameter exists (§0.1(2)), every accepted asset is remapped to `ART_BIBLE.yaml` `palette` ramps
+   at import — the same build-step mechanism `CHARACTER_COMPOSITING.md` §5/§10 specifies for skin
+   and hair swatches. A remap that cannot land on-ramp without visible damage is a **QA reject**,
+   not a remap to force. Three things the spike measured about how to do it:
+
+   - **Decide the mapping over every frame of every clip at once.** Deciding per clip lets the same
+     surface land on different palette entries in different states, so the character changes colour
+     when the state machine switches. Measured across five clips of one body: 20 colours in the
+     union, 15 shared by all. (Different clips legitimately *use* different subsets — a raised arm
+     exposes highlights a neutral pose does not — so the test is not "identical colour sets"; it is
+     that one source colour always resolves to one target.)
+   - **Restrict the targets to the asset's BRIEFED ramps.** `palette.usage_rules` is "1 dominant
+     ramp + neutrals + <=1 accent per sprite", so a base body briefed as neutral undergarb on skin
+     may reach neutrals and the AB-002 skin ramps and nothing else. Letting the whole bible in put a
+     white shirt's blue-grey shading on `tide` (saturated cyan) and a **bald** character's scalp on
+     `earth`, which reads as brown hair. Both are palette violations the export *introduced*.
+   - **Match exposure to a reference frame before quantising.** A clip assembled from two `v3` calls
+     arrives with the halves at different exposure: measured 71 vs 133 mean luminance across the
+     join, which reads as a brightness pop mid-clip. Scaling each frame's luminance to the reference
+     took the spread from **62 to 10** with no regeneration.
+
+   Also cluster near-identical source colours before mapping, and gate low-saturation sources to
+   the neutrals — `v3` regenerates every frame, so the same surface arrives 1-2 values different
+   between frames and a plain nearest-RGB map turns that drift into a flicker.
+
+
 3. **Frame reconciliation.** Confirm the stored frame count equals the authored `frame_count`
    **and that frame 0 is a generated frame, not the retained reference pose** — a retained
    reference shifts every index by one and desyncs `hit_frame` from `grip_pose` (§3.1). A
