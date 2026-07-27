@@ -33,7 +33,7 @@ Questions).
 | `walk` | 9 | loop | [6,8] | 0.667 s – 0.889 s / cycle |
 | `jump` | 10 | one-shot, holds (§2.2) | [1,2] | 0.1 s – 0.2 s |
 | `fall` | 10 | one-shot, holds (§2.2) | [1,2] | 0.1 s – 0.2 s |
-| `climb` | 8 | loop | [2,4] | 0.25 s – 0.5 s / cycle |
+| `climb` | 8 | loop | [4,8] | 0.5 s – 1.0 s / cycle |
 | `attack` | 11 | one-shot, haste-scaled (§3) | [4,6] | 0.364 s – 0.545 s (unhasted) |
 | `cast` | 11 | one-shot, haste-scaled (§3) | [4,8] | 0.364 s – 0.727 s (unhasted) |
 | `hit` | 12 | one-shot | [2,3] | 0.167 s – 0.25 s |

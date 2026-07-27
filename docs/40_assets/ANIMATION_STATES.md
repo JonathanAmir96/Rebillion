@@ -64,7 +64,7 @@ this doc owns).
 | `walk` | 6–8 | `animation.frame_budgets.walk` |
 | `jump` | 1–2 | `animation.frame_budgets.jump` |
 | `fall` | 1–2 | `animation.frame_budgets.fall` |
-| `climb` | 2–4 | `animation.frame_budgets.climb` |
+| `climb` | 4–8 | `animation.frame_budgets.climb` (widened by AB-006) |
 | `attack` | 4–6 | `animation.frame_budgets.attack` |
 | `cast` | 4–8 | `animation.frame_budgets.cast` (widened by AB-006) |
 | `hit` | 2–3 | `animation.frame_budgets.hit` |
