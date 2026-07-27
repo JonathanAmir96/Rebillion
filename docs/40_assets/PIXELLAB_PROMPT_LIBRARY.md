@@ -723,11 +723,25 @@ create_character_state(
   character_id     = <base body>,
   edit_description = "<the jump rise pose | the descent pose>",
   use_color_palette_from_reference = true,
+  seed             = <recorded, §5.2 step 7 — this is how a reject re-rolls deterministically>,
 )
 ```
 
-…then take the side-facing rotation as the state's frame. This follows `ANIMATION_STATES.md` §1.1
-rather than working around it. Two consequences the operator must carry, neither resolved:
+…then take the side-facing rotation as the state's frame. **Write the pose, not the verb.** The
+spike's usable poses each name where every limb goes and what is off the ground — "airborne with
+both feet well clear of the ground, knees bent and drawn up toward the chest, shins tucked back,
+both arms swept upward past the shoulders" produced a jump on the first attempt; a bare "jumping"
+is the same vague-description failure §3.1.0 measures for clips.
+
+**Anything the pose is described as touching gets DRAWN.** A climb pose briefed as "hanging from a
+vertical rope" came back with the rope rendered into the sprite, and the rope is map art
+(`ART_BIBLE.yaml` `interactables.rope`), not character art. It cannot be removed by connected-
+component analysis either — the hands grip it, so it is one component with the body. It came out
+geometrically instead: rows whose opaque run is <= 7 px are rope-only and are cleared, which
+strips the line above the hands and below the feet and leaves the few gripped pixels reading as
+closed fingers. Budget the clean-up step, or brief the pose without naming the prop.
+
+Two consequences the operator must carry, neither resolved:
 
 - It collapses a locked range to its low end — the same acceptable pinning as the states above,
   not a de-facto narrowing.
