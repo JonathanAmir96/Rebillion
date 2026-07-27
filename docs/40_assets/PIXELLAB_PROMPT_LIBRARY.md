@@ -973,11 +973,21 @@ Each exists because of a verified property of the generator. Nothing below overr
      union, 15 shared by all. (Different clips legitimately *use* different subsets — a raised arm
      exposes highlights a neutral pose does not — so the test is not "identical colour sets"; it is
      that one source colour always resolves to one target.)
-   - **Restrict the targets to the asset's BRIEFED ramps.** `palette.usage_rules` is "1 dominant
-     ramp + neutrals + <=1 accent per sprite", so a base body briefed as neutral undergarb on skin
-     may reach neutrals and the AB-002 skin ramps and nothing else. Letting the whole bible in put a
-     white shirt's blue-grey shading on `tide` (saturated cyan) and a **bald** character's scalp on
-     `earth`, which reads as brown hair. Both are palette violations the export *introduced*.
+   - **Restrict the targets to the asset's BRIEFED ramps — and to ONE ramp per surface.**
+     `palette.usage_rules` is "1 dominant ramp + neutrals + <=1 accent per sprite", so a base body
+     briefed as neutral undergarb on skin may reach neutrals and **one** skin ramp, nothing else.
+     Two ways this goes wrong, both measured:
+     *Too wide a family:* letting the whole bible in put a white shirt's blue-grey shading on
+     `tide` (saturated cyan) and a **bald** character's scalp on `earth`, which renders as brown
+     hair on a head that has none.
+     *Too wide within a family:* allowing all five AB-002 skin ramps let the same body draw
+     `#301a1c` (skin_04), `#9a5a4a` (skin_00) and `#bd7f55` (skin_03) at once — three skin tones
+     competing on one character, which reads as the colour changing between states even though the
+     mapping was shared. `CHARACTER_COMPOSITING.md` §5 already says it: the base body authors **one
+     canonical skin ramp** and the other four are free remaps *of* it. Restricting to the canonical
+     ramp took the whole character from 24 colours to **8** (one 4-step skin ramp plus neutrals),
+     with 7 of the 8 shared by every clip.
+
    - **Match exposure to a reference frame before quantising.** A clip assembled from two `v3` calls
      arrives with the halves at different exposure: measured 71 vs 133 mean luminance across the
      join, which reads as a brightness pop mid-clip. Scaling each frame's luminance to the reference
