@@ -511,8 +511,13 @@ animate_character(
   contact pose, and use that frame as `v3`'s interpolation anchor (§3.1.1). Template gait, `v3`
   fidelity. Several ids publish their frame count in the identifier (`walking-8-frames`,
   `cross-punch`, `lead-jab`, …); the rest do not, so check the stored count against the budget on
-  arrival — `walking-2` silently returned 4 frames, outside `walk`'s [6,8], and is an auto-reject.
-  `ai_freedom: 0` keeps the template pose rigid; template-only, ignored in `v3`.
+  arrival. **Never trust an unpublished count** — three of the five templates sampled at the
+  spike came back outside their state's budget: `walking-2` -> 4 against `walk` [6,8],
+  `lead-jab` -> 3 and `falling-back-death` -> 7 against `attack`/`die` [4,6]. As a *clip* each
+  is an automatic reject; as a **pose source** the count is irrelevant, which is why §3.1.0
+  separates the two uses — `lead-jab` was illegal as a clip and still supplied the stance that
+  made `attack` work. `ai_freedom: 0` keeps the template pose rigid; template-only, ignored
+  in `v3`.
 
 ### 3.1.0 The one rule that decides whether a v3 clip works: ANCHOR THE POSE
 
