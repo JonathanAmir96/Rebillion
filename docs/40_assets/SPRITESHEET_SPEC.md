@@ -216,6 +216,24 @@ states:                             # keys: subset of the 12 canonical tokens th
   Value and default-formula law belong to `40_assets/ANIMATION_TIMING.md`; this field is where the
   content pass writes whatever that law (or an authored override) resolves to. `docs/VALIDATION.md` §6 does not
   yet check this field's presence — see Open Questions.
+- **`states.<token>.variants` (extension, this doc's ruling).** A state may carry visual
+  **variant rows** selected per-interactable at runtime, without minting a 13th token. The one
+  authored case is `climb`: `15_maps_system/MAP_TRAVERSAL.md` §4 keeps a single climb state for
+  ropes and ladders and its climbable carries `visual: rope | ladder` — the genre reference works
+  identically (one "ladderRope" system, two character stances; vines are rope-type climbables in
+  vine map art, reusing the rope stance). The base `climb` row IS the rope clip; a `variants:`
+  map adds alternates:
+
+  ```yaml
+  climb: { row: 4, frame_count: 8, fps_ref: climb,
+           variants: { ladder: { row: 9, frame_count: 8 } } }   # rope = the base row; vine -> base
+  ```
+
+  The FSM knows only `climb`; the renderer picks the row from the climbable's `visual`, defaulting
+  to the base. Loose-frame naming stays canonical — variant frames live in a `climb.ladder/`
+  subfolder of the entity's export folder, files still named `{entity_id}_climb_NN`, so
+  `ART_BIBLE.yaml` `export_contract.frame_naming` is untouched. Adding `vine` to the `visual` enum
+  is a `MAP_TRAVERSAL.md` edit and is flagged there, not taken here.
 - Every `states` key must be one of the 12 `40_assets/ANIMATION_STATES.md` tokens and must match an
   entry in this entity's own `animation_states` field (`20_schemas/monster.schema.md` /
   `20_schemas/npc.schema.md` once that schema gains the field, see that doc's own Open Questions) —
