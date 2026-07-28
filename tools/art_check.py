@@ -208,9 +208,14 @@ def check_sheet(path, size_class, state=None, frames=None, anchor=None, bible=No
     if not grounded:
         fails.append("check 5 pivot: no frame touches the content box's bottom row — the sprite "
                      "floats above its feet-center pivot in all %d frames" % count)
-    elif not any(px[3] for px in frame(grounded[0])[fh - 1][fw // 3:fw * 2 // 3 + 1]):
-        fails.append("check 5 pivot: frame %d touches the bottom row only outside its middle "
-                     "third — the ground contact is not at feet-center" % grounded[0])
+    elif not any(px[3] for g in grounded
+                 for px in frame(g)[fh - 1][fw // 3:fw * 2 // 3 + 1]):
+        # ANY-frame, like the grounding rule above: the defect this hunts (a bbox-cropped or
+        # centered-in-box sheet) offsets EVERY frame, while a legitimate stride extreme plants
+        # its foot off-center in SOME frames under stable-camera registration.
+        fails.append("check 5 pivot: no grounded frame touches the bottom row inside its middle "
+                     "third — the ground contact is never at feet-center (%d grounded frames)"
+                     % len(grounded))
 
     # 6. The corner pixel is fully transparent.
     if rows[0][0][3]:
