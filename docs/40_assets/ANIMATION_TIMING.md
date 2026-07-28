@@ -34,7 +34,7 @@ Questions).
 | `jump` | 10 | one-shot, holds (§2.2) | [1,2] | 0.1 s – 0.2 s |
 | `fall` | 10 | one-shot, holds (§2.2) | [1,2] | 0.1 s – 0.2 s |
 | `climb` | 8 | loop | [4,8] | 0.5 s – 1.0 s / cycle |
-| `attack` | 11 | one-shot, haste-scaled (§3) | [4,6] | 0.364 s – 0.545 s (unhasted) |
+| `attack` | 11 | one-shot, haste-scaled (§3) | [4,8] | 0.364 s – 0.727 s (unhasted) |
 | `cast` | 11 | one-shot, haste-scaled (§3) | [4,8] | 0.364 s – 0.727 s (unhasted) |
 | `hit` | 12 | one-shot | [2,3] | 0.167 s – 0.25 s |
 | `die` | 8 | one-shot | [4,6] | 0.5 s – 0.75 s |
