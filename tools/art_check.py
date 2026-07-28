@@ -208,14 +208,21 @@ def check_sheet(path, size_class, state=None, frames=None, anchor=None, bible=No
     if not grounded:
         fails.append("check 5 pivot: no frame touches the content box's bottom row — the sprite "
                      "floats above its feet-center pivot in all %d frames" % count)
-    elif not any(px[3] for g in grounded
-                 for px in frame(g)[fh - 1][fw // 3:fw * 2 // 3 + 1]):
+    else:
         # ANY-frame, like the grounding rule above: the defect this hunts (a bbox-cropped or
         # centered-in-box sheet) offsets EVERY frame, while a legitimate stride extreme plants
-        # its foot off-center in SOME frames under stable-camera registration.
-        fails.append("check 5 pivot: no grounded frame touches the bottom row inside its middle "
-                     "third — the ground contact is never at feet-center (%d grounded frames)"
-                     % len(grounded))
+        # its foot off-center in SOME frames under stable-camera registration. Two legal shapes:
+        # contact inside the middle third (upright support gathered under the body), or contact
+        # STRADDLING the center column (prone/wide support — a crawl grounds hands at the front
+        # and knees at the rear, never in the middle). A mis-registered sheet has neither.
+        def over_pivot(g):
+            xs = [x for x, px in enumerate(frame(g)[fh - 1]) if px[3]]
+            return (any(fw // 3 <= x <= fw * 2 // 3 for x in xs)
+                    or (min(xs) < fw // 2 < max(xs)))
+        if not any(over_pivot(g) for g in grounded):
+            fails.append("check 5 pivot: no grounded frame's bottom-row contact is inside the "
+                         "middle third or straddling the center — the sprite never stands over "
+                         "its feet-center pivot (%d grounded frames)" % len(grounded))
 
     # 6. The corner pixel is fully transparent.
     if rows[0][0][3]:
