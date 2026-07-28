@@ -217,8 +217,8 @@ states:                             # keys: subset of the 12 canonical tokens th
   content pass writes whatever that law (or an authored override) resolves to. `docs/VALIDATION.md` §6 does not
   yet check this field's presence — see Open Questions.
 - **`states.<token>.variants` (extension, this doc's ruling).** A state may carry visual
-  **variant rows** selected per-interactable at runtime, without minting a 13th token. The one
-  authored case is `climb`: `15_maps_system/MAP_TRAVERSAL.md` §4 keeps a single climb state for
+  **variant rows** selected per-interactable at runtime, without minting a 13th token. The founding
+  case is `climb`: `15_maps_system/MAP_TRAVERSAL.md` §4 keeps a single climb state for
   ropes and ladders and its climbable carries `visual: rope | ladder` — the genre reference works
   identically (one "ladderRope" system, two character stances; vines are rope-type climbables in
   vine map art, reusing the rope stance). The base `climb` row IS the rope clip; a `variants:`
@@ -234,6 +234,14 @@ states:                             # keys: subset of the 12 canonical tokens th
   subfolder of the entity's export folder, files still named `{entity_id}_climb_NN`, so
   `ART_BIBLE.yaml` `export_contract.frame_naming` is untouched. Adding `vine` to the `visual` enum
   is a `MAP_TRAVERSAL.md` edit and is flagged there, not taken here.
+
+  The player body extends the same mechanism (owner-directed): `attack.variants.kick` (selector:
+  the input/skill that fired the attack; base row = the jab), `idle.variants.crouch` and
+  `idle.variants.sit` (selectors: held down-input / a rest interactable), `walk.variants.crawl`
+  (selector: moving while crouched). The selector is always context the FSM already carries —
+  input, interactable, skill — never a new state token, and a variant's `frame_count` sits inside
+  the **base** state's `frame_budgets` band; the `<state>.<variant>/` subfolder rule above
+  generalizes unchanged.
 - Every `states` key must be one of the 12 `40_assets/ANIMATION_STATES.md` tokens and must match an
   entry in this entity's own `animation_states` field (`20_schemas/monster.schema.md` /
   `20_schemas/npc.schema.md` once that schema gains the field, see that doc's own Open Questions) —
