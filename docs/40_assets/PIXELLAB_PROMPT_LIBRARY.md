@@ -583,6 +583,13 @@ that.
 **Rule of thumb: if you cannot name the peak pose, you have not anchored the action — you have
 anchored its punctuation.**
 
+**For a gait, the anchor is the stride, never the neutral stance.** Measured twice: `walk`
+anchored on standing-guard shuffled (8 px stride); the crawl variant anchored on neutral all-fours
+inchwormed — body length pulsed 123→145→118 px as the model invented a kneel-then-lunge between the
+identical endpoints. Both were cured the same way: author the mid-stride pose (§3.2.1) carrying the
+gait's geometry — stride length, back line, guard — and anchor `start = end` on *that*. The cycle
+then breathes around the stride instead of collapsing to, or lurching from, a standstill.
+
 #### The two-half method — three pinned poses from two anchor slots
 
 `animate_character` gives **two** anchor slots and an action needs **three** poses pinned: where it
