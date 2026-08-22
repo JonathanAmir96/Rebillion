@@ -1,0 +1,19 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html",       "x": 0,    "y": 0,   "w": 940, "h": 780, "title": "Walk cycle" },
+    { "file": "Frames.dc.html",     "x": 1040, "y": 0,   "w": 900, "h": 700, "title": "Frame breakdown" },
+    { "file": "Silhouette.dc.html", "x": 0,    "y": 920, "w": 860, "h": 640, "title": "Silhouette & rig" },
+    { "file": "Palette.dc.html",    "x": 960,  "y": 920, "w": 700, "h": 700, "title": "Palette & shading" },
+    { "file": "Atlas.dc.html",      "x": 1760, "y": 920, "w": 880, "h": 760, "title": "Atlas contract" }
+  ],
+  "annotations": [
+    {
+      "id": "brief",
+      "x": 0,
+      "y": -250,
+      "w": 620,
+      "text": "Rayman is Ubisoft's character, and ART_BIBLE anti_goals already says \"must NOT clone any existing IP\" - so this is the limbless idiom (detached hands and feet, no arms or legs), drawn as an original Rebillion novice rather than as Rayman.\n\nAssumed the walk is for the player, since the tree has no player sprite yet and no monster was named. 8 frames rather than 6: it is the top of the locked budget and it is what makes cols = 8 in the atlas worked example.\n\nEverything numeric here is lifted from ART_BIBLE.yaml, ANIMATION_TIMING.md and SPRITESHEET_SPEC.md rather than chosen. The one real design call is the tide ramp - see the note on the palette board."
+    }
+  ],
+  "launch": { "view": "canvas" }
+}

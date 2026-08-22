@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    body { margin: 0; background: #241726; color: #e8e2d8;
+           font-family: "IBM Plex Mono", ui-monospace, "Courier New", monospace; }
+    a { color: #eb7a2c; } a:hover { color: #f6c34b; }
+    .disp { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; }
+    .cell { position: relative; width: 160px; height: 160px; background: #1c1220;
+            image-rendering: pixelated; background-image: url("walk_strip.png");
+            background-repeat: no-repeat; background-size: 1280px 160px; }
+    .ovl { position: absolute; inset: 0; pointer-events: none; background-image:
+      repeating-linear-gradient(to right,  rgba(232,226,216,0.10) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(to bottom, rgba(232,226,216,0.10) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(to right,  rgba(232,226,216,0.24) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(to bottom, rgba(232,226,216,0.24) 0 1px, transparent 1px 40px); }
+    .pvx { position: absolute; top: 0; bottom: 0; left: 80px; width: 1px; background: #eb7a2c; opacity: 0.85; }
+    .pvy { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #eb7a2c; opacity: 0.85; }
+    .pvd { position: absolute; left: 76px; bottom: -4px; width: 9px; height: 9px;
+           border: 1px solid #eb7a2c; background: #241726; }
+    .chip { font-size: 9.5px; padding: 2px 6px; border: 1px solid #3a2b40; color: #9a92a0; }
+  </style>
+</helmet>
+
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 26px 28px 24px">
+
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+              border-bottom: 1px solid #6b6270; padding-bottom: 14px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 11px; letter-spacing: 0.18em; color: #9a92a0">REBILLION / PLAYER / NOVICE</div>
+      <div class="disp" style="font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -0.015em">Frame breakdown</div>
+    </div>
+    <div style="font-size: 10.5px; line-height: 1.6; color: #9a92a0; text-align: right; max-width: 300px; text-wrap: pretty">
+      5&times; magnification. Fine rule = 1 art pixel, heavy rule = 8 px.
+      Ember crosshair marks the feet-center pivot at <span style="color: #e8e2d8">(16, 32)</span>.
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 26px">
+    <sc-for list="{{frames}}" as="f" hint-placeholder-count="8">
+      <div style="display: flex; flex-direction: column; gap: 9px; width: 160px">
+        <div class="cell" style="background-position: {{f.pos}}; box-shadow: 0 0 0 1px {{f.border}}">
+          <sc-if value="{{showGrid}}" hint-placeholder-val="{{ true }}"><div class="ovl"></div></sc-if>
+          <sc-if value="{{showPivot}}" hint-placeholder-val="{{ true }}">
+            <div class="pvx"></div><div class="pvy"></div><div class="pvd"></div>
+          </sc-if>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 4px">
+          <span style="font-size: 11px; color: #e8e2d8">player_walk_{{f.nn}}</span>
+          <span style="font-size: 10px; color: {{f.tone}}">{{f.pose}}</span>
+        </div>
+        <div style="display: flex; gap: 5px">
+          <span class="chip">bob {{f.bob}}</span>
+          <span class="chip">{{f.air}}</span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; gap: 26px; border-top: 1px solid #3a2b40; padding-top: 14px">
+    <div style="flex-grow: 1; font-size: 10.5px; line-height: 1.6; color: #9a92a0; text-wrap: pretty">
+      The cycle is contact &rarr; down &rarr; pass &rarr; up, run twice with the near and far limbs swapped.
+      The planted foot never bobs &mdash; it holds the ground line while the body rises and falls over it, which is
+      what keeps a legless character reading as walking rather than hovering.
+    </div>
+    <div style="width: 250px; font-size: 10.5px; line-height: 1.6; color: #9a92a0; text-wrap: pretty">
+      No sub-pixel motion: every offset in this table is a whole art pixel
+      (<span style="color: #e8e2d8">pixel.no_sub_pixel: true</span>).
+    </div>
+  </div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"showGrid":{"editor":"boolean","default":true,"section":"Overlay"},"showPivot":{"editor":"boolean","default":true,"section":"Overlay"},"$preview":{"width":900,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var rig = [
+      { pose: 'contact', bob: ' 0', air: 'both planted' },
+      { pose: 'down',    bob: '+1', air: 'far lifts 2' },
+      { pose: 'pass',    bob: '-1', air: 'far lifts 3' },
+      { pose: 'up',      bob: ' 0', air: 'far reaches' },
+      { pose: 'contact', bob: ' 0', air: 'both planted' },
+      { pose: 'down',    bob: '+1', air: 'near lifts 2' },
+      { pose: 'pass',    bob: '-1', air: 'near lifts 3' },
+      { pose: 'up',      bob: ' 0', air: 'near reaches' }
+    ];
+    var frames = rig.map(function (r, i) {
+      return {
+        nn: '0' + i, pose: r.pose, bob: r.bob, air: r.air,
+        pos: (-160 * i) + 'px 0',
+        border: (i === 0 || i === 4) ? '#eb7a2c' : '#3a2b40',
+        tone: (i === 0 || i === 4) ? '#eb7a2c' : '#9a92a0'
+      };
+    });
+    return {
+      frames: frames,
+      showGrid: this.props.showGrid !== false,
+      showPivot: this.props.showPivot !== false
+    };
+  }
+}
+</script>
+</body>
+</html>

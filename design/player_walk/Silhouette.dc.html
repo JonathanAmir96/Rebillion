@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    body { margin: 0; background: #241726; color: #e8e2d8;
+           font-family: "IBM Plex Mono", ui-monospace, "Courier New", monospace; }
+    a { color: #eb7a2c; } a:hover { color: #f6c34b; }
+    .disp { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; }
+    .sil { width: 90px; height: 90px; background: #e8e2d8; image-rendering: pixelated;
+           background-image: url("walk_sil.png"); background-repeat: no-repeat;
+           background-size: 720px 90px; }
+    .ref { width: 160px; height: 160px; background: #1c1220; image-rendering: pixelated;
+           background-image: url("walk_strip.png"); background-repeat: no-repeat;
+           background-size: 1280px 160px; background-position: 0 0; box-shadow: 0 0 0 1px #3a2b40; }
+    .row { display: grid; grid-template-columns: 108px 62px 34px 1fr; gap: 0;
+           font-size: 10.5px; padding: 6px 0; border-bottom: 1px solid #2f2136; }
+    .hd  { color: #6b6270; letter-spacing: 0.1em; font-size: 9.5px; }
+  </style>
+</helmet>
+
+<div style="display: flex; flex-direction: column; gap: 22px; padding: 26px 28px 24px">
+
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+              border-bottom: 1px solid #6b6270; padding-bottom: 14px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 11px; letter-spacing: 0.18em; color: #9a92a0">READABILITY / SILHOUETTE_FIRST</div>
+      <div class="disp" style="font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -0.015em">Silhouette &amp; rig</div>
+    </div>
+    <div style="font-size: 10.5px; line-height: 1.6; color: #9a92a0; text-align: right; max-width: 290px; text-wrap: pretty">
+      ART_BIBLE <span style="color: #e8e2d8">readability.rules</span>: every frame must be recognizable
+      in solid black.
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; gap: 8px">
+      <div class="sil" style="background-position: 0 0"></div>
+      <div class="sil" style="background-position: -90px 0"></div>
+      <div class="sil" style="background-position: -180px 0"></div>
+      <div class="sil" style="background-position: -270px 0"></div>
+      <div class="sil" style="background-position: -360px 0"></div>
+      <div class="sil" style="background-position: -450px 0"></div>
+      <div class="sil" style="background-position: -540px 0"></div>
+      <div class="sil" style="background-position: -630px 0"></div>
+    </div>
+    <div style="font-size: 10.5px; line-height: 1.6; color: #9a92a0; text-wrap: pretty">
+      Four detached masses &mdash; head, tunic, two mitts, two boots &mdash; never merge into one blob at any
+      point in the cycle, and the pass frames (02, 06) stay distinct from the contact frames (00, 04)
+      by the raised boot alone. That separation is the whole reason the limbless build is worth using
+      at 32 px: it buys pose legibility no jointed 32 px figure gets.
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 26px; align-items: flex-start">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div class="ref"></div>
+      <div style="font-size: 9.5px; color: #6b6270; letter-spacing: 0.1em">FRAME 00 &mdash; 5&times;</div>
+    </div>
+
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 0">
+      <div class="row hd">
+        <span>PART</span><span>SIZE</span><span>Z</span><span>PALETTE</span>
+      </div>
+      <div class="row"><span style="color: #e8e2d8">hood + head</span><span>13 &times; 11</span><span>5</span><span style="color: #9a92a0">tide L&rarr;S, bone face, 2 px ink eye</span></div>
+      <div class="row"><span style="color: #e8e2d8">tunic</span><span>11 &times; 8</span><span>4</span><span style="color: #9a92a0">tide L&rarr;D, ash belt</span></div>
+      <div class="row"><span style="color: #eb7a2c">scarf</span><span>8 &times; 5</span><span>3</span><span style="color: #9a92a0">ember &mdash; the one accent, 2 flutter poses</span></div>
+      <div class="row"><span style="color: #e8e2d8">near mitt</span><span>6 &times; 5</span><span>6</span><span style="color: #9a92a0">bone / ash</span></div>
+      <div class="row"><span style="color: #e8e2d8">far mitt</span><span>6 &times; 5</span><span>2</span><span style="color: #9a92a0">ash / stone &mdash; held a value darker for depth</span></div>
+      <div class="row"><span style="color: #e8e2d8">near boot</span><span>7 &times; 5</span><span>7</span><span style="color: #9a92a0">tide L&rarr;S</span></div>
+      <div class="row" style="border-bottom: none"><span style="color: #e8e2d8">far boot</span><span>7 &times; 5</span><span>1</span><span style="color: #9a92a0">tide M&rarr;D</span></div>
+      <div style="font-size: 10.5px; line-height: 1.6; color: #9a92a0; padding-top: 12px; text-wrap: pretty">
+        Seven stamps, composed per frame at whole-pixel offsets &mdash; no part is redrawn between frames,
+        so a job-line reskin swaps a stamp rather than repainting eight frames. The mitts are what hold
+        <span style="color: #e8e2d8">blade</span>, <span style="color: #e8e2d8">bow</span>,
+        <span style="color: #e8e2d8">staff</span> and <span style="color: #e8e2d8">dirk</span> after Lv 8.
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview":{"width":860,"height":640}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

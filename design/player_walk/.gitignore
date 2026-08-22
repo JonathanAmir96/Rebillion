@@ -1,0 +1,5 @@
+# Regenerable build outputs, not sources.
+# _contact_sheet.png    -- 8x eyeballing sheet, rewritten by every gen_sprites.mjs run
+# *.html at this level  -- the seeded design canvas (~2.2 MB), reseeded from the .dc.html files
+_contact_sheet.png
+rebillion-novice-walk-cycle.html

@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    body { margin: 0; background: #241726; color: #e8e2d8;
+           font-family: "IBM Plex Mono", ui-monospace, "Courier New", monospace; }
+    a { color: #eb7a2c; } a:hover { color: #f6c34b; }
+    .disp { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; }
+    .sw { height: 52px; box-shadow: 0 0 0 1px #3a2b40; }
+    .hex { font-size: 10.5px; padding-top: 7px; color: #e8e2d8; }
+    .use { font-size: 9.5px; color: #6b6270; line-height: 1.4; }
+    .grp { font-size: 9.5px; letter-spacing: 0.14em; color: #9a92a0; padding-bottom: 9px; }
+    .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .two  { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 50%; }
+    .ck { display: flex; gap: 9px; align-items: baseline; font-size: 10.5px; line-height: 1.55; }
+    .ok { color: #3f9a45; }
+  </style>
+</helmet>
+
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 26px 28px 24px">
+
+  <div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #6b6270; padding-bottom: 14px">
+    <div style="font-size: 11px; letter-spacing: 0.18em; color: #9a92a0">ART_BIBLE / PALETTE + SHADING</div>
+    <div class="disp" style="font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -0.015em">Ten colors</div>
+  </div>
+
+  <div>
+    <div class="grp">DOMINANT RAMP &mdash; palette.ramps.tide</div>
+    <div class="four">
+      <div><div class="sw" style="background: #122a4a"></div><div class="hex">#122a4a</div><div class="use">tide[0] &middot; deepest shade, boot soles</div></div>
+      <div><div class="sw" style="background: #1e4c78"></div><div class="hex">#1e4c78</div><div class="use">tide[1] &middot; shade side, hood underside</div></div>
+      <div><div class="sw" style="background: #2f7aa0"></div><div class="hex">#2f7aa0</div><div class="use">tide[2] &middot; base cloth</div></div>
+      <div><div class="sw" style="background: #54b0c6"></div><div class="hex">#54b0c6</div><div class="use">tide[3] &middot; lit from top-left</div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="grp">NEUTRALS &mdash; palette.neutrals</div>
+    <div class="four">
+      <div><div class="sw" style="background: #241726"></div><div class="hex">#241726</div><div class="use">ink &middot; selective outline</div></div>
+      <div><div class="sw" style="background: #6b6270"></div><div class="hex">#6b6270</div><div class="use">stone &middot; far mitt shade</div></div>
+      <div><div class="sw" style="background: #9a92a0"></div><div class="hex">#9a92a0</div><div class="use">ash &middot; belt, far mitt, jaw</div></div>
+      <div><div class="sw" style="background: #e8e2d8"></div><div class="hex">#e8e2d8</div><div class="use">bone &middot; face, near mitt</div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="grp">ACCENT (ONE) &mdash; palette.ramps.ember</div>
+    <div class="two">
+      <div><div class="sw" style="background: #c8461f"></div><div class="hex">#c8461f</div><div class="use">ember[2] &middot; scarf shade</div></div>
+      <div><div class="sw" style="background: #eb7a2c"></div><div class="hex">#eb7a2c</div><div class="use">ember[3] &middot; scarf light</div></div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 7px; border-top: 1px solid #3a2b40; padding-top: 15px">
+    <div class="ck"><span class="ok">PASS</span><span style="color: #9a92a0"><span style="color: #e8e2d8">usage_rules</span> &mdash; one dominant ramp (tide), neutrals, exactly one accent (ember).</span></div>
+    <div class="ck"><span class="ok">PASS</span><span style="color: #9a92a0"><span style="color: #e8e2d8">shading.ramp_steps: 4</span> &mdash; all four tide steps appear; no gradient, no dithering, banding is stepped on purpose.</span></div>
+    <div class="ck"><span class="ok">PASS</span><span style="color: #9a92a0"><span style="color: #e8e2d8">light_source: top-left</span> &mdash; hood crown, tunic shoulder and boot uppers carry tide[3]; soles and hems carry tide[0].</span></div>
+    <div class="ck"><span class="ok">PASS</span><span style="color: #9a92a0"><span style="color: #e8e2d8">outline.mode: selective</span> &mdash; ink runs the outer silhouette and the seams between detached parts only; interior form is stepped in the local color.</span></div>
+  </div>
+
+  <div style="font-size: 10.5px; line-height: 1.65; color: #9a92a0; text-wrap: pretty;
+              border-left: 2px solid #eb7a2c; padding-left: 12px">
+    <span style="color: #e8e2d8">Why tide and not ember.</span>
+    The whole first arc is spent on Emberfoot Isle, whose tiles are the ember ramp. Dressing the player
+    in that same ramp would sink them into their own map. Tide is the far side of the wheel, so the
+    character carries the highest foreground contrast the palette allows &mdash; the one place it costs
+    anything is Tidewatch, which the biome tweak on the walk-cycle board is there to test.
+  </div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview":{"width":700,"height":700}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

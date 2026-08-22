@@ -1,0 +1,140 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    body { margin: 0; background: #241726; color: #e8e2d8;
+           font-family: "IBM Plex Mono", ui-monospace, "Courier New", monospace; }
+    a { color: #eb7a2c; } a:hover { color: #f6c34b; }
+    .disp { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; }
+    .sp { image-rendering: pixelated; background-image: url("walk_strip.png");
+          background-repeat: no-repeat; animation-timing-function: steps(8);
+          animation-iteration-count: infinite; animation-duration: var(--d, 0.889s); }
+    .x1 { width: 32px;  height: 32px;  background-size: 256px 32px;   animation-name: w1; }
+    .x3 { width: 96px;  height: 96px;  background-size: 768px 96px;   animation-name: w3; }
+    .x4 { width: 128px; height: 128px; background-size: 1024px 128px; animation-name: w4; }
+    .x7 { width: 224px; height: 224px; background-size: 1792px 224px; animation-name: w7; }
+    @keyframes w1 { from { background-position: 0 0; }  to { background-position: -256px 0; } }
+    @keyframes w3 { from { background-position: 0 0; }  to { background-position: -768px 0; } }
+    @keyframes w4 { from { background-position: 0 0; }  to { background-position: -1024px 0; } }
+    @keyframes w7 { from { background-position: 0 0; }  to { background-position: -1792px 0; } }
+    .still { image-rendering: pixelated; background-image: url("walk_strip.png");
+             background-repeat: no-repeat; width: 100px; height: 100px;
+             background-size: 800px 100px; background-color: #1c1220; margin: 0 auto; }
+  </style>
+</helmet>
+
+<div style="display: flex; flex-direction: column; gap: 22px; padding: 26px 28px 24px">
+
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+              border-bottom: 1px solid #6b6270; padding-bottom: 14px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 11px; letter-spacing: 0.18em; color: #9a92a0">REBILLION / PLAYER / NOVICE</div>
+      <div class="disp" style="font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.015em">Walk cycle</div>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <div style="border: 1px solid #6b6270; padding: 5px 9px; font-size: 11px; color: #e8e2d8">32 &times; 32 px</div>
+      <div style="border: 1px solid #6b6270; padding: 5px 9px; font-size: 11px; color: #e8e2d8">8 frames</div>
+      <div style="border: 1px solid #eb7a2c; padding: 5px 9px; font-size: 11px; color: #eb7a2c">{{cycleLabel}}</div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 20px; align-items: stretch">
+    <div style="position: relative; flex-grow: 1; height: 288px; overflow: hidden;
+                border: 1px solid #6b6270; background: {{skyTop}}">
+      <div style="position: absolute; left: 0; right: 0; top: 0; height: 196px; background: {{skyBot}}; opacity: 0.55"></div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 92px; background: {{groundDeep}}"></div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 88px; height: 4px; background: {{ground}}"></div>
+      <div class="sp x7" style="position: absolute; left: 50%; margin-left: -112px; bottom: 88px; --d: {{dur}}"></div>
+      <div style="position: absolute; left: 12px; top: 10px; font-size: 10px; letter-spacing: 0.14em; color: #e8e2d8; opacity: 0.75">{{biomeLabel}}</div>
+      <div style="position: absolute; right: 12px; bottom: 8px; font-size: 10px; color: #e8e2d8; opacity: 0.7">feet-center pivot on the ground line</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; justify-content: space-between; width: 176px;
+                border: 1px solid #6b6270; padding: 14px 14px 12px; background: #3a2b40">
+      <div style="font-size: 10px; letter-spacing: 0.14em; color: #9a92a0">IN-GAME SCALE</div>
+      <div style="display: flex; align-items: flex-end; gap: 16px">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 7px">
+          <div class="sp x1" style="--d: {{dur}}"></div>
+          <div style="font-size: 10px; color: #9a92a0">1&times;</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 7px">
+          <div class="sp x3" style="--d: {{dur}}"></div>
+          <div style="font-size: 10px; color: #eb7a2c">3&times;</div>
+        </div>
+      </div>
+      <div style="font-size: 10.5px; line-height: 1.5; color: #9a92a0; text-wrap: pretty">
+        640&times;360 render base, integer scaling only. 3&times; is the 1920&times;1080 case.
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <div style="font-size: 11px; letter-spacing: 0.14em; color: #9a92a0">FRAMES &mdash; player_walk_00 &hellip; 07</div>
+      <div style="font-size: 10.5px; color: #9a92a0">contact / down / pass / up, twice</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{frames}}" as="f" hint-placeholder-count="8">
+        <div style="display: flex; flex-direction: column; gap: 6px; width: 100px; margin: 0 auto">
+          <div class="still" style="background-position: {{f.pos}}; box-shadow: 0 0 0 1px {{f.border}}"></div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline">
+            <span style="font-size: 10px; color: #e8e2d8">{{f.nn}}</span>
+            <span style="font-size: 9.5px; color: {{f.tone}}">{{f.pose}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="font-size: 10.5px; line-height: 1.6; color: #9a92a0; text-wrap: pretty; border-top: 1px solid #3a2b40; padding-top: 12px">
+    Frame budget, fps and pivot are read from <span style="color: #e8e2d8">40_assets/ART_BIBLE.yaml</span> and
+    <span style="color: #e8e2d8">40_assets/ANIMATION_TIMING.md</span> &mdash; walk is a loop at 6&ndash;8 frames, base 9 fps.
+    Limbs are unattached, so the rig carries no arm or leg geometry to bend.
+  </div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"fps":{"editor":"range","default":9,"min":4,"max":18,"step":1,"section":"Playback"},"biome":{"editor":"enum","default":"emberfoot","options":["emberfoot","verdant_hollow","old_town","arcane_reach","tidewatch"],"section":"Contrast check"},"$preview":{"width":940,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var fps = Number(this.props.fps) || 9;
+    var biome = this.props.biome || 'emberfoot';
+    // ramps copied verbatim from 40_assets/ART_BIBLE.yaml palette.ramps
+    var B = {
+      emberfoot:      { r: ['#5a1e14','#8f2d1b','#c8461f'], label: 'EMBERFOOT ISLE / ember' },
+      verdant_hollow: { r: ['#173a24','#256b34','#3f9a45'], label: 'VERDANT HOLLOW / verdant' },
+      old_town:       { r: ['#3a2b1e','#6b4a2d','#9a6f3f'], label: 'MILLBROOK / earth' },
+      arcane_reach:   { r: ['#2a1a4a','#4b2a78','#7a3f9a'], label: 'ARCANE REACH / arcane' },
+      tidewatch:      { r: ['#122a4a','#1e4c78','#2f7aa0'], label: 'TIDEWATCH / tide — worst case, shares the player ramp' }
+    };
+    var b = B[biome] || B.emberfoot;
+    var poses = ['contact','down','pass','up','contact','down','pass','up'];
+    var frames = [];
+    for (var i = 0; i < 8; i++) {
+      frames.push({
+        nn: '0' + i,
+        pose: poses[i],
+        pos: (-100 * i) + 'px 0',
+        border: (i === 0 || i === 4) ? '#eb7a2c' : '#3a2b40',
+        tone: (i === 0 || i === 4) ? '#eb7a2c' : '#9a92a0'
+      });
+    }
+    return {
+      dur: (8 / fps).toFixed(3) + 's',
+      cycleLabel: fps + ' fps · ' + (8 / fps).toFixed(3) + ' s / cycle',
+      skyTop: b.r[0], skyBot: b.r[1], ground: b.r[2], groundDeep: b.r[0],
+      biomeLabel: b.label,
+      frames: frames
+    };
+  }
+}
+</script>
+</body>
+</html>
