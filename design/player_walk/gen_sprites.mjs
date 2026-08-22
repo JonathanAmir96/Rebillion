@@ -132,15 +132,38 @@ const FOOT_FAR  = ['.KKK...', 'KMMMK..', 'KMMMSK.', 'KSSDDDK', '.KKKKK.'];
 // Hands orbit wide enough to stay off the torso silhouette: detached limbs are the
 // whole point of the read, so they must never merge into the tunic.
 const FRAMES = [
-  { pose: 'contact', bob: 0,  nFX: 6,  nFY: 0,  fFX: -6, fFY: -1, nHX: 9,  nHY: 0, fHX: -9, fHY: 0, sc: 'A' },
+  { pose: 'contact', bob: 0,  nFX: 6,  nFY: 0,  fFX: -6, fFY: 0,  nHX: 9,  nHY: 0, fHX: -9, fHY: 0, sc: 'A' },
   { pose: 'down',    bob: 1,  nFX: 2,  nFY: 0,  fFX: -3, fFY: -2, nHX: 7,  nHY: 1, fHX: -7, fHY: 1, sc: 'A' },
   { pose: 'pass',    bob: -1, nFX: -2, nFY: 0,  fFX: 1,  fFY: -3, nHX: 1,  nHY: 3, fHX: -1, fHY: 3, sc: 'B' },
-  { pose: 'up',      bob: 0,  nFX: -6, nFY: -1, fFX: 5,  fFY: -1, nHX: -7, nHY: 1, fHX: 7,  fHY: 1, sc: 'B' },
-  { pose: 'contact', bob: 0,  nFX: -6, nFY: -1, fFX: 6,  fFY: 0,  nHX: -9, nHY: 0, fHX: 9,  fHY: 0, sc: 'A' },
-  { pose: 'down',    bob: 1,  nFX: -3, nFY: -2, fFX: 2,  fFY: 0,  nHX: -6, nHY: 1, fHX: 6,  fHY: 1, sc: 'A' },
+  { pose: 'up',      bob: 0,  nFX: -6, nFY: 0,  fFX: 5,  fFY: -1, nHX: -6, nHY: 1, fHX: 6,  fHY: 1, sc: 'B' },
+  { pose: 'contact', bob: 0,  nFX: -6, nFY: 0,  fFX: 6,  fFY: 0,  nHX: -9, nHY: 0, fHX: 9,  fHY: 0, sc: 'A' },
+  { pose: 'down',    bob: 1,  nFX: -3, nFY: -2, fFX: 2,  fFY: 0,  nHX: -7, nHY: 1, fHX: 7,  fHY: 1, sc: 'A' },
   { pose: 'pass',    bob: -1, nFX: 1,  nFY: -3, fFX: -2, fFY: 0,  nHX: -1, nHY: 3, fHX: 1,  fHY: 3, sc: 'B' },
-  { pose: 'up',      bob: 0,  nFX: 5,  nFY: -1, fFX: -6, fFY: -1, nHX: 6,  nHY: 1, fHX: -6, fHY: 1, sc: 'B' },
+  { pose: 'up',      bob: 0,  nFX: 5,  nFY: -1, fFX: -6, fFY: 0,  nHX: 6,  nHY: 1, fHX: -6, fHY: 1, sc: 'B' },
 ];
+
+/* ---------- rig invariants (a walk that breaks these reads as a limp or a hover) ---------- */
+(function assertRig() {
+  var bad = [];
+  FRAMES.forEach(function (f, i) {
+    // ART_BIBLE sizing.pivot is a hard rule: something must touch the ground line every frame.
+    if (f.nFY !== 0 && f.fFY !== 0) bad.push('f' + i + ': both feet airborne');
+  });
+  // The second half is the first half with the near and far limbs exchanged - not negated.
+  for (var i = 0; i < 4; i++) {
+    var a = FRAMES[i], b = FRAMES[i + 4];
+    [['nFX', 'fFX'], ['fFX', 'nFX'], ['nFY', 'fFY'], ['fFY', 'nFY'],
+     ['nHX', 'fHX'], ['fHX', 'nHX'], ['nHY', 'fHY'], ['fHY', 'nHY']].forEach(function (p) {
+      if (b[p[0]] !== a[p[1]]) {
+        bad.push('f' + (i + 4) + '.' + p[0] + ' should equal f' + i + '.' + p[1] +
+                 ' (' + b[p[0]] + ' vs ' + a[p[1]] + ')');
+      }
+    });
+    if (a.bob !== b.bob) bad.push('f' + i + '/f' + (i + 4) + ' bob differs');
+    if (a.sc !== b.sc) bad.push('f' + i + '/f' + (i + 4) + ' scarf pose differs');
+  }
+  if (bad.length) { console.error('RIG INVARIANT FAILED:\n  ' + bad.join('\n  ')); process.exit(1); }
+})();
 
 function buildFrame(f) {
   const g = makeGrid(32, 32);

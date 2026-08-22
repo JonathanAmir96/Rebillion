@@ -7,15 +7,15 @@
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=IBM+Plex+Mono:wght@400;500;600&display=swap">
   <style>
     body { margin: 0; background: #241726; color: #e8e2d8;
            font-family: "IBM Plex Mono", ui-monospace, "Courier New", monospace; }
     a { color: #eb7a2c; } a:hover { color: #f6c34b; }
     .disp { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; }
-    .sil { width: 90px; height: 90px; background: #e8e2d8; image-rendering: pixelated;
+    .sil { width: 96px; height: 96px; background: #e8e2d8; image-rendering: pixelated;
            background-image: url("walk_sil.png"); background-repeat: no-repeat;
-           background-size: 720px 90px; }
+           background-size: 768px 96px; }
     .ref { width: 160px; height: 160px; background: #1c1220; image-rendering: pixelated;
            background-image: url("walk_strip.png"); background-repeat: no-repeat;
            background-size: 1280px 160px; background-position: 0 0; box-shadow: 0 0 0 1px #3a2b40; }
@@ -42,19 +42,20 @@
   <div style="display: flex; flex-direction: column; gap: 10px">
     <div style="display: flex; gap: 8px">
       <div class="sil" style="background-position: 0 0"></div>
-      <div class="sil" style="background-position: -90px 0"></div>
-      <div class="sil" style="background-position: -180px 0"></div>
-      <div class="sil" style="background-position: -270px 0"></div>
-      <div class="sil" style="background-position: -360px 0"></div>
-      <div class="sil" style="background-position: -450px 0"></div>
-      <div class="sil" style="background-position: -540px 0"></div>
-      <div class="sil" style="background-position: -630px 0"></div>
+      <div class="sil" style="background-position: -96px 0"></div>
+      <div class="sil" style="background-position: -192px 0"></div>
+      <div class="sil" style="background-position: -288px 0"></div>
+      <div class="sil" style="background-position: -384px 0"></div>
+      <div class="sil" style="background-position: -480px 0"></div>
+      <div class="sil" style="background-position: -576px 0"></div>
+      <div class="sil" style="background-position: -672px 0"></div>
     </div>
     <div style="font-size: 10.5px; line-height: 1.6; color: #9a92a0; text-wrap: pretty">
-      Four detached masses &mdash; head, tunic, two mitts, two boots &mdash; never merge into one blob at any
-      point in the cycle, and the pass frames (02, 06) stay distinct from the contact frames (00, 04)
-      by the raised boot alone. That separation is the whole reason the limbless build is worth using
-      at 32 px: it buys pose legibility no jointed 32 px figure gets.
+      Head, tunic and both boots hold as separate masses right through the cycle; the mitts cross the
+      tunic on the pass frames (02, 06), which is a swing reading as a swing rather than a failure.
+      Pass frames stay distinct from contact frames on three counts at once &mdash; the raised boot, the
+      one-pixel body drop, and both mitt positions. That separation is why the limbless build earns
+      its place at 32 px: it buys pose legibility no jointed 32 px figure gets.
     </div>
   </div>
 
@@ -86,7 +87,7 @@
 </div>
 </x-dc>
 
-<script data-dc-script data-props='{"$preview":{"width":860,"height":640}}'>
+<script data-dc-script data-props='{"$preview":{"width":900,"height":660}}'>
 class Component extends DCLogic {}
 </script>
 </body>

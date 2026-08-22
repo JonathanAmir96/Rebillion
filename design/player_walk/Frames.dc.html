@@ -7,7 +7,7 @@
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=IBM+Plex+Mono:wght@400;500;600&display=swap">
   <style>
     body { margin: 0; background: #241726; color: #e8e2d8;
            font-family: "IBM Plex Mono", ui-monospace, "Courier New", monospace; }
@@ -23,7 +23,7 @@
       repeating-linear-gradient(to bottom, rgba(232,226,216,0.24) 0 1px, transparent 1px 40px); }
     .pvx { position: absolute; top: 0; bottom: 0; left: 80px; width: 1px; background: #eb7a2c; opacity: 0.85; }
     .pvy { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #eb7a2c; opacity: 0.85; }
-    .pvd { position: absolute; left: 76px; bottom: -4px; width: 9px; height: 9px;
+    .pvd { position: absolute; box-sizing: border-box; left: 75px; bottom: -5px; width: 10px; height: 10px;
            border: 1px solid #eb7a2c; background: #241726; }
     .chip { font-size: 9.5px; padding: 2px 6px; border: 1px solid #3a2b40; color: #9a92a0; }
   </style>
@@ -78,18 +78,18 @@
 </div>
 </x-dc>
 
-<script data-dc-script data-props='{"showGrid":{"editor":"boolean","default":true,"section":"Overlay"},"showPivot":{"editor":"boolean","default":true,"section":"Overlay"},"$preview":{"width":900,"height":700}}'>
+<script data-dc-script data-props='{"showGrid":{"editor":"boolean","default":true,"section":"Overlay"},"showPivot":{"editor":"boolean","default":true,"section":"Overlay"},"$preview":{"width":900,"height":760}}'>
 class Component extends DCLogic {
   renderVals() {
     var rig = [
       { pose: 'contact', bob: ' 0', air: 'both planted' },
       { pose: 'down',    bob: '+1', air: 'far lifts 2' },
       { pose: 'pass',    bob: '-1', air: 'far lifts 3' },
-      { pose: 'up',      bob: ' 0', air: 'far reaches' },
+      { pose: 'up',      bob: ' 0', air: 'far lifts 1' },
       { pose: 'contact', bob: ' 0', air: 'both planted' },
       { pose: 'down',    bob: '+1', air: 'near lifts 2' },
       { pose: 'pass',    bob: '-1', air: 'near lifts 3' },
-      { pose: 'up',      bob: ' 0', air: 'near reaches' }
+      { pose: 'up',      bob: ' 0', air: 'near lifts 1' }
     ];
     var frames = rig.map(function (r, i) {
       return {
